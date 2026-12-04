@@ -1,0 +1,8093 @@
+{
+  "_meta": {
+    "version": 24,
+    "info": {
+      "name": "La Galería de Arte",
+      "image": "/assets/-1352063392_10762",
+      "rules": "",
+      "bgg": "",
+      "year": "1992",
+      "mode": "vs",
+      "time": "45",
+      "attribution": "<div>This implementation is by Mitchell Stolycia and released under CC BY 4.0.</div><div><br></div><div>The following list refers to the artist names on the cards and how their art is licensed:</div><blockquote><div><i>Dex </i>is by Dex's children, released under CC BY 4.0.</div><div><i>Jeromie </i>is<i>&nbsp;</i>by Jeromie Rand, released under CC0.</div><div><i>Jim </i>is by Jim Keller, released under CC BY-NC-ND 4.0.</div><div><i>Labravos</i>&nbsp;is by the Labravos Kids, released under CC BY-NC 4.0.</div><div><i>Mitch </i>is by Mitchell Stolycia, released under CC BY 4.0.</div><div><i>Pavlo </i>is by Pavlo Bondarenko, released under CC BY-NC 4.0.</div><div><i>Robin&nbsp;</i>is by Robin Harn, released under CC BY 4.0.</div><div><i>Nicolas </i>is by Nicolas Weiss / PaladinOfCats under \"Permission granted to use, modify and redistribute this artwork solely as part of the VirtualTabletop project <i>La Galería de Arte</i>, including its source code and distributions. Any other use, reproduction or redistribution, whether commercial or non-commercial, requires prior written permission from the author. This licence does not grant rights to any third-party intellectual property referenced by the artwork or to the likeness of Nicolas's pets.\"</div></blockquote><div>Non-card art, such as the gavel and easel, and art contained in the Easter egg (tefze fp xzzbppba yv hklzhfkd \"pbzobq\" tfqe qeb dxsbi ybclob pbqqfkd rm qeb dxjb), is by Mitchell Stolycia and released under CC BY 4.0.</div><div><br></div><div>The gavel audio is by IntrepidMedia, available under the Pixabay license at https://pixabay.com/sound-effects/film-special-effects-gavel-of-justice-124029/</div>",
+      "lastUpdate": 1796310144647,
+      "skill": "",
+      "description": "Auction off different pieces of art in an attempt to own the most profitable gallery.",
+      "similarImage": "",
+      "similarName": "Modern Art",
+      "similarDesigner": "Reiner Knizia",
+      "similarAwards": "2009 Tric Trac Nominee\n2009 Årets Spill Best Family Game Nominee\n2008 Vuoden Peli Adult Game of the Year Winner\n2008 Vuoden Peli Adult Game of the Year Nominee\n2008 JoTa Best Game Released in Brazil Winner\n2008 JoTa Best Game Released in Brazil Nominee\n2004 Japan Boardgame Prize Best Advanced Game Nominee\n1993 Spiel des Jahres Recommended\n1993 Deutscher Spiele Preis Best Family/Adult Game Winner",
+      "ruleText": "",
+      "helpText": "<div><b>Setup</b></div><div><ol><li>Have everyone take a seat by clicking on a seat at the bottom of the screen.</li><li><b>Select the artists</b> you want in play by dragging their&nbsp;<i>Deck Preview</i>&nbsp;card to one of the holders at the top of the screen labelled \"12 card deck\", \"13 card deck\", etc. You may select up to five artists. If any of the holders are left empty, a random artist will be selected from the ones left unchosen. The artist decks are 16 cards by default, but depending on the holder they are placed in, some cards will be removed.</li><li>Click&nbsp;<i>Setup&nbsp;</i>to begin.</li></ol><div>A start player will be chosen at random, with the gavel placed above their seat. Keep track of whose turn it is by passing the gavel around the table.</div><div><br></div><div><b>Auctions</b></div><div><ol><li>Drag a card from your hand on the far left of the screen to the easel on the right to auction it off.</li><li><b>To bid</b>, click on the box labelled&nbsp;<i>Bid here</i>. Bids will generally appear as they are entered in to the <i>Bid here</i> field, unless the current auction is a secret auction. For more information on this, see the <i>Bidding for different auctions </i>section&nbsp;below.</li><li>When you are to<b>&nbsp;gain or lose money</b>, adjust your money by clicking the + or - button below your seat, and type in the appropriate value (of zero or greater).&nbsp;</li><li>If you win an auction, drag your won card(s) from the easel(s) to the holder above your seat.</li></ol> <b>Bidding for different auctions</b></div><div><blockquote>If the current auction is a <b>secret auction</b>, your bid will not be revealed until the&nbsp;<i>Reveal bids</i>&nbsp;button (below the easel) is clicked - which only appears after one player has submitted a bit. Additionally, checkboxes will appear next to players' seats. You may click on these to mark a player as not ready to reveal.</blockquote><blockquote>If the current auction is a&nbsp;<b>double auction</b>, a new easel will magically appear for you to place a second artwork on.<br></blockquote><b>Starting a new round</b></div><blockquote><div>After distributing the round's 30, 20, and 10 value tokens on to the artist board, click <i>Next round</i>. If one or more of these tokens are not to be placed, place them near the card discard pile.</div></blockquote><div><b>Miscellaneous</b></div><blockquote><div>The<b>&nbsp;<i>Expanded hand view</i></b>&nbsp;button is an optional use button that allows you to view all the cards in your hand, and play a card to auction.</div><div><br></div><div>An auction reference can be displayed by hovering over the <i><b>Hover for auction info</b></i> button at the top right of the screen.</div><div><br></div><div>After the last round, the&nbsp;<i>Next round</i>&nbsp;button transforms into a&nbsp;<i><b>Reveal scores</b></i>&nbsp;button. Clicking this will reveal the amount of money everyone has.</div></blockquote></div>",
+      "usesAIImagery": false,
+      "usesAILayout": false,
+      "showName": "only similar",
+      "variantImage": "",
+      "variant": "La Galería de Arte",
+      "language": "en-GB",
+      "players": "3-5"
+    },
+    "gameSettings": {
+      "legacyModes": {}
+    }
+  },
+  "card1": {
+    "deck": "deck1",
+    "type": "card",
+    "cardType": "a1",
+    "id": "card1",
+    "z": 11386,
+    "parent": "c3z3"
+  },
+  "card3": {
+    "deck": "deck1",
+    "type": "card",
+    "cardType": "a2",
+    "id": "card3",
+    "z": 11383,
+    "parent": "c3z3"
+  },
+  "card4": {
+    "deck": "deck1",
+    "type": "card",
+    "cardType": "a3",
+    "id": "card4",
+    "z": 11391,
+    "parent": "c3z3"
+  },
+  "card5": {
+    "deck": "deck1",
+    "type": "card",
+    "cardType": "b1",
+    "id": "card5",
+    "z": 11385,
+    "parent": "c3z3"
+  },
+  "card6": {
+    "deck": "deck1",
+    "type": "card",
+    "cardType": "b2",
+    "id": "card6",
+    "z": 11392,
+    "parent": "c3z3"
+  },
+  "card7": {
+    "deck": "deck1",
+    "type": "card",
+    "cardType": "b3",
+    "id": "card7",
+    "z": 11387,
+    "parent": "c3z3"
+  },
+  "card8": {
+    "deck": "deck1",
+    "type": "card",
+    "cardType": "c1",
+    "id": "card8",
+    "z": 11389,
+    "parent": "c3z3"
+  },
+  "card9": {
+    "deck": "deck1",
+    "type": "card",
+    "cardType": "c2",
+    "id": "card9",
+    "z": 11380,
+    "parent": "c3z3"
+  },
+  "card10": {
+    "deck": "deck1",
+    "type": "card",
+    "cardType": "c3",
+    "id": "card10",
+    "z": 11393,
+    "parent": "c3z3"
+  },
+  "card11": {
+    "deck": "deck1",
+    "type": "card",
+    "cardType": "d1",
+    "id": "card11",
+    "z": 11384,
+    "parent": "c3z3"
+  },
+  "card12": {
+    "deck": "deck1",
+    "type": "card",
+    "cardType": "d2",
+    "id": "card12",
+    "z": 11394,
+    "parent": "c3z3"
+  },
+  "card13": {
+    "deck": "deck1",
+    "type": "card",
+    "cardType": "d3",
+    "id": "card13",
+    "z": 11395,
+    "parent": "c3z3"
+  },
+  "card14": {
+    "deck": "deck1",
+    "type": "card",
+    "cardType": "e1",
+    "id": "card14",
+    "z": 11390,
+    "parent": "c3z3"
+  },
+  "card15": {
+    "deck": "deck1",
+    "type": "card",
+    "cardType": "e2",
+    "id": "card15",
+    "z": 11382,
+    "parent": "c3z3"
+  },
+  "card16": {
+    "deck": "deck1",
+    "type": "card",
+    "cardType": "e3",
+    "id": "card16",
+    "z": 11381,
+    "parent": "c3z3"
+  },
+  "card17": {
+    "deck": "deck1",
+    "type": "card",
+    "cardType": "e4",
+    "id": "card17",
+    "z": 11388,
+    "parent": "c3z3"
+  },
+  "deck1": {
+    "type": "deck",
+    "id": "deck1",
+    "parent": "deck1Holder",
+    "x": 12,
+    "y": 41,
+    "cardDefaults": {
+      "width": 120,
+      "height": 168
+    },
+    "cardTypes": {
+      "a1": {
+        "image": "/assets/1889277674_78206",
+        "bidType": "1"
+      },
+      "a2": {
+        "image": "/assets/254232110_94013",
+        "bidType": "1"
+      },
+      "a3": {
+        "image": "/assets/1493928296_78816",
+        "bidType": "1"
+      },
+      "b1": {
+        "image": "/assets/-2049288997_56266",
+        "bidType": "x2"
+      },
+      "b2": {
+        "image": "/assets/-1097893039_68112",
+        "bidType": "x2"
+      },
+      "b3": {
+        "image": "/assets/-1042414735_76768",
+        "bidType": "x2"
+      },
+      "c1": {
+        "image": "/assets/-2083794948_53488",
+        "bidType": "S"
+      },
+      "c2": {
+        "image": "/assets/-1859603567_69448",
+        "bidType": "S"
+      },
+      "c3": {
+        "image": "/assets/737933840_44988",
+        "bidType": "S"
+      },
+      "d1": {
+        "image": "/assets/1471066314_66410",
+        "bidType": "Fx"
+      },
+      "d2": {
+        "image": "/assets/-1259584256_50480",
+        "bidType": "Fx"
+      },
+      "d3": {
+        "image": "/assets/2093246374_47046",
+        "bidType": "Fx"
+      },
+      "e1": {
+        "image": "/assets/-134909681_64844",
+        "bidType": "O"
+      },
+      "e2": {
+        "image": "/assets/242840322_43360",
+        "bidType": "O"
+      },
+      "e3": {
+        "image": "/assets/9289896_7722",
+        "bidType": "O"
+      },
+      "e4": {
+        "image": "/assets/2101726188_62354",
+        "bidType": "O"
+      }
+    },
+    "faceTemplates": [
+      {
+        "objects": [
+          {
+            "type": "image",
+            "x": 0,
+            "y": 0,
+            "color": "orange",
+            "width": 120,
+            "height": 168
+          },
+          {
+            "type": "image",
+            "x": 0,
+            "y": 59,
+            "color": "coral",
+            "width": 120,
+            "height": 50,
+            "css": {
+              "border": "2px solid black"
+            }
+          },
+          {
+            "type": "text",
+            "x": 0,
+            "y": 59,
+            "fontSize": 20,
+            "textAlign": "center",
+            "width": 120,
+            "height": 50,
+            "value": "Art deck",
+            "css": {
+              "justify-content": "center",
+              "align-items": "center",
+              "text-align": "center",
+              "display": "flex",
+              "font-size": "30px"
+            }
+          }
+        ],
+        "border": 2,
+        "radius": 8
+      },
+      {
+        "border": 4,
+        "radius": 8,
+        "properties": {
+          "enlarge": 3
+        },
+        "objects": [
+          {
+            "type": "image",
+            "x": 0,
+            "y": 36,
+            "width": 120,
+            "height": 132,
+            "color": "transparent",
+            "dynamicProperties": {
+              "value": "image"
+            }
+          },
+          {
+            "type": "image",
+            "x": 0,
+            "y": 0,
+            "color": "#fabed4",
+            "width": 120,
+            "height": 36,
+            "css": {
+              "border": "3px solid black"
+            }
+          },
+          {
+            "type": "text",
+            "x": 14,
+            "y": 6,
+            "fontSize": 20,
+            "textAlign": "center",
+            "width": 120,
+            "value": "Mitchell"
+          },
+          {
+            "type": "image",
+            "x": 0,
+            "y": 0,
+            "color": "white",
+            "width": 31,
+            "height": 31,
+            "css": {
+              "border": "3px solid black"
+            }
+          },
+          {
+            "type": "text",
+            "x": 6,
+            "y": 5,
+            "fontSize": 20,
+            "textAlign": "center",
+            "width": 20,
+            "height": 31,
+            "dynamicProperties": {
+              "value": "bidType"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "deck1Holder": {
+    "type": "holder",
+    "id": "deck1Holder",
+    "x": 339,
+    "y": 1135,
+    "dropTarget": {
+      "type": "card"
+    }
+  },
+  "deck2": {
+    "type": "deck",
+    "id": "deck2",
+    "parent": "deck2Holder",
+    "x": 12,
+    "y": 41,
+    "cardDefaults": {
+      "width": 120,
+      "height": 168
+    },
+    "cardTypes": {
+      "a1": {
+        "image": "/assets/273620018_10352",
+        "bidType": "1"
+      },
+      "a2": {
+        "image": "/assets/-1737869855_14680",
+        "bidType": "1"
+      },
+      "a3": {
+        "image": "/assets/-2098285261_7100",
+        "bidType": "1"
+      },
+      "b1": {
+        "image": "/assets/430363635_14482",
+        "bidType": "x2"
+      },
+      "b2": {
+        "image": "/assets/1687008273_5682",
+        "bidType": "x2"
+      },
+      "b3": {
+        "image": "/assets/1727173270_11832",
+        "bidType": "x2"
+      },
+      "c1": {
+        "image": "/assets/-1964627710_7706",
+        "bidType": "S"
+      },
+      "c2": {
+        "image": "/assets/227454104_51974",
+        "bidType": "S"
+      },
+      "c3": {
+        "image": "/assets/-931017693_5908",
+        "bidType": "S"
+      },
+      "d1": {
+        "image": "/assets/1137325829_12568",
+        "bidType": "Fx"
+      },
+      "d2": {
+        "image": "/assets/-1517836861_6062",
+        "bidType": "Fx"
+      },
+      "d3": {
+        "image": "/assets/1540780759_7146",
+        "bidType": "Fx"
+      },
+      "e1": {
+        "image": "/assets/1187285256_11000",
+        "bidType": "O"
+      },
+      "e2": {
+        "image": "/assets/759316816_6980",
+        "bidType": "O"
+      },
+      "e3": {
+        "image": "/assets/1516973541_12204",
+        "bidType": "O"
+      },
+      "e4": {
+        "image": "/assets/-323026292_2470",
+        "bidType": "O"
+      }
+    },
+    "faceTemplates": [
+      {
+        "objects": [
+          {
+            "type": "image",
+            "x": 0,
+            "y": 0,
+            "color": "orange",
+            "width": 120,
+            "height": 168
+          },
+          {
+            "type": "image",
+            "x": 0,
+            "y": 59,
+            "color": "coral",
+            "width": 120,
+            "height": 50,
+            "css": {
+              "border": "2px solid black"
+            }
+          },
+          {
+            "type": "text",
+            "x": 0,
+            "y": 59,
+            "fontSize": 20,
+            "textAlign": "center",
+            "width": 120,
+            "height": 50,
+            "value": "Art deck",
+            "css": {
+              "justify-content": "center",
+              "align-items": "center",
+              "text-align": "center",
+              "display": "flex",
+              "font-size": "30px"
+            }
+          }
+        ],
+        "border": 2,
+        "radius": 8
+      },
+      {
+        "border": 4,
+        "radius": 8,
+        "properties": {
+          "enlarge": 3
+        },
+        "objects": [
+          {
+            "type": "image",
+            "x": 0,
+            "y": 36,
+            "width": 120,
+            "height": 132,
+            "color": "transparent",
+            "dynamicProperties": {
+              "value": "image"
+            }
+          },
+          {
+            "type": "image",
+            "x": 0,
+            "y": 0,
+            "color": "#e6194B",
+            "width": 120,
+            "height": 36,
+            "css": {
+              "border": "3px solid black"
+            }
+          },
+          {
+            "type": "text",
+            "x": 14,
+            "y": 6,
+            "fontSize": 20,
+            "textAlign": "center",
+            "width": 120,
+            "value": "Jim"
+          },
+          {
+            "type": "image",
+            "x": 0,
+            "y": 0,
+            "color": "white",
+            "width": 31,
+            "height": 31,
+            "css": {
+              "border": "3px solid black"
+            }
+          },
+          {
+            "type": "text",
+            "x": 6,
+            "y": 5,
+            "fontSize": 20,
+            "textAlign": "center",
+            "width": 20,
+            "height": 31,
+            "dynamicProperties": {
+              "value": "bidType"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "deck2Holder": {
+    "type": "holder",
+    "id": "deck2Holder",
+    "x": 450,
+    "y": 1135,
+    "dropTarget": {
+      "type": "card"
+    }
+  },
+  "deck3": {
+    "type": "deck",
+    "id": "deck3",
+    "parent": "deck3Holder",
+    "x": 12,
+    "y": 41,
+    "cardDefaults": {
+      "width": 120,
+      "height": 168
+    },
+    "cardTypes": {
+      "a1": {
+        "image": "/assets/963245670_4815",
+        "bidType": "1"
+      },
+      "a2": {
+        "image": "/assets/-2098718490_6943",
+        "bidType": "1"
+      },
+      "a3": {
+        "image": "/assets/1852646365_4849",
+        "bidType": "1"
+      },
+      "b1": {
+        "image": "/assets/-39391973_5004861",
+        "bidType": "x2"
+      },
+      "b2": {
+        "image": "/assets/2135326639_741700",
+        "bidType": "x2"
+      },
+      "b3": {
+        "image": "/assets/-985913629_811675",
+        "bidType": "x2"
+      },
+      "c1": {
+        "image": "/assets/-1257689554_7101",
+        "bidType": "S"
+      },
+      "c2": {
+        "image": "/assets/-1923220869_12994",
+        "bidType": "S"
+      },
+      "c3": {
+        "image": "/assets/-1156696688_6530",
+        "bidType": "S"
+      },
+      "d1": {
+        "image": "/assets/1765212878_32437",
+        "bidType": "Fx"
+      },
+      "d2": {
+        "image": "/assets/365195579_6980",
+        "bidType": "Fx"
+      },
+      "d3": {
+        "image": "/assets/1347229168_449590",
+        "bidType": "Fx"
+      },
+      "e1": {
+        "image": "/assets/-1194443900_60669",
+        "bidType": "O"
+      },
+      "e2": {
+        "image": "/assets/-2021531551_25753",
+        "bidType": "O"
+      },
+      "e3": {
+        "image": "/assets/1759383007_4683",
+        "bidType": "O"
+      },
+      "e4": {
+        "image": "/assets/1375333906_4619",
+        "bidType": "O"
+      }
+    },
+    "faceTemplates": [
+      {
+        "objects": [
+          {
+            "type": "image",
+            "x": 0,
+            "y": 0,
+            "color": "orange",
+            "width": 120,
+            "height": 168
+          },
+          {
+            "type": "image",
+            "x": 0,
+            "y": 59,
+            "color": "coral",
+            "width": 120,
+            "height": 50,
+            "css": {
+              "border": "2px solid black"
+            }
+          },
+          {
+            "type": "text",
+            "x": 0,
+            "y": 59,
+            "fontSize": 20,
+            "textAlign": "center",
+            "width": 120,
+            "height": 50,
+            "value": "Art deck",
+            "css": {
+              "justify-content": "center",
+              "align-items": "center",
+              "text-align": "center",
+              "display": "flex",
+              "font-size": "30px"
+            }
+          }
+        ],
+        "border": 2,
+        "radius": 8
+      },
+      {
+        "border": 4,
+        "radius": 8,
+        "properties": {
+          "enlarge": 3
+        },
+        "objects": [
+          {
+            "type": "image",
+            "x": 0,
+            "y": 36,
+            "width": 120,
+            "height": 132,
+            "color": "transparent",
+            "dynamicProperties": {
+              "value": "image"
+            }
+          },
+          {
+            "type": "image",
+            "x": 0,
+            "y": 0,
+            "color": "#ffe119",
+            "width": 120,
+            "height": 36,
+            "css": {
+              "border": "3px solid black"
+            }
+          },
+          {
+            "type": "text",
+            "x": 14,
+            "y": 6,
+            "fontSize": 20,
+            "textAlign": "center",
+            "width": 120,
+            "value": "Nicolas"
+          },
+          {
+            "type": "image",
+            "x": 0,
+            "y": 0,
+            "color": "white",
+            "width": 31,
+            "height": 31,
+            "css": {
+              "border": "3px solid black"
+            }
+          },
+          {
+            "type": "text",
+            "x": 6,
+            "y": 5,
+            "fontSize": 20,
+            "textAlign": "center",
+            "width": 20,
+            "height": 31,
+            "dynamicProperties": {
+              "value": "bidType"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "deck3Holder": {
+    "type": "holder",
+    "id": "deck3Holder",
+    "x": 561,
+    "y": 1135,
+    "dropTarget": {
+      "type": "card"
+    }
+  },
+  "deck4": {
+    "type": "deck",
+    "id": "deck4",
+    "parent": "deck4Holder",
+    "x": 12,
+    "y": 41,
+    "cardDefaults": {
+      "width": 120,
+      "height": 168
+    },
+    "cardTypes": {
+      "a1": {
+        "image": "/assets/-675522772_133614",
+        "bidType": "1"
+      },
+      "a2": {
+        "image": "/assets/-637066812_154320",
+        "bidType": "1"
+      },
+      "a3": {
+        "image": "/assets/591184477_37002",
+        "bidType": "1"
+      },
+      "b1": {
+        "image": "/assets/-1598145268_49312",
+        "bidType": "x2"
+      },
+      "b2": {
+        "image": "/assets/2058446227_21082",
+        "bidType": "x2"
+      },
+      "b3": {
+        "image": "/assets/-921281096_89664",
+        "bidType": "x2"
+      },
+      "c1": {
+        "image": "/assets/1917951966_86434",
+        "bidType": "S"
+      },
+      "c2": {
+        "image": "/assets/-2068907344_125758",
+        "bidType": "S"
+      },
+      "c3": {
+        "image": "/assets/-1802803530_117960",
+        "bidType": "S"
+      },
+      "d1": {
+        "image": "/assets/-1181266207_26724",
+        "bidType": "Fx"
+      },
+      "d2": {
+        "image": "/assets/1855815394_75444",
+        "bidType": "Fx"
+      },
+      "d3": {
+        "image": "/assets/476746425_181700",
+        "bidType": "Fx"
+      },
+      "e1": {
+        "image": "/assets/-1500477703_44938",
+        "bidType": "O"
+      },
+      "e2": {
+        "image": "/assets/-838922915_37406",
+        "bidType": "O"
+      },
+      "e3": {
+        "image": "/assets/1340445790_50870",
+        "bidType": "O"
+      },
+      "e4": {
+        "image": "/assets/1784460475_133176",
+        "bidType": "O"
+      }
+    },
+    "faceTemplates": [
+      {
+        "objects": [
+          {
+            "type": "image",
+            "x": 0,
+            "y": 0,
+            "color": "orange",
+            "width": 120,
+            "height": 168
+          },
+          {
+            "type": "image",
+            "x": 0,
+            "y": 59,
+            "color": "coral",
+            "width": 120,
+            "height": 50,
+            "css": {
+              "border": "2px solid black"
+            }
+          },
+          {
+            "type": "text",
+            "x": 0,
+            "y": 59,
+            "fontSize": 20,
+            "textAlign": "center",
+            "width": 120,
+            "height": 50,
+            "value": "Art deck",
+            "css": {
+              "justify-content": "center",
+              "align-items": "center",
+              "text-align": "center",
+              "display": "flex",
+              "font-size": "30px"
+            }
+          }
+        ],
+        "border": 2,
+        "radius": 8
+      },
+      {
+        "border": 4,
+        "radius": 8,
+        "properties": {
+          "enlarge": 3
+        },
+        "objects": [
+          {
+            "type": "image",
+            "x": 0,
+            "y": 36,
+            "width": 120,
+            "height": 132,
+            "color": "transparent",
+            "dynamicProperties": {
+              "value": "image"
+            }
+          },
+          {
+            "type": "image",
+            "x": 0,
+            "y": 0,
+            "color": "#42d4f4",
+            "width": 120,
+            "height": 36,
+            "css": {
+              "border": "3px solid black"
+            }
+          },
+          {
+            "type": "text",
+            "x": 14,
+            "y": 6,
+            "fontSize": 20,
+            "textAlign": "center",
+            "width": 120,
+            "value": "Labravos"
+          },
+          {
+            "type": "image",
+            "x": 0,
+            "y": 0,
+            "color": "white",
+            "width": 31,
+            "height": 31,
+            "css": {
+              "border": "3px solid black"
+            }
+          },
+          {
+            "type": "text",
+            "x": 6,
+            "y": 5,
+            "fontSize": 20,
+            "textAlign": "center",
+            "width": 20,
+            "height": 31,
+            "dynamicProperties": {
+              "value": "bidType"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "deck4Holder": {
+    "type": "holder",
+    "id": "deck4Holder",
+    "y": 1135,
+    "dropTarget": {
+      "type": "card"
+    },
+    "x": 672
+  },
+  "deck5": {
+    "type": "deck",
+    "id": "deck5",
+    "parent": "deck5Holder",
+    "x": 12,
+    "y": 41,
+    "cardDefaults": {
+      "width": 120,
+      "height": 168
+    },
+    "cardTypes": {
+      "a1": {
+        "image": "/assets/-283915920_279112",
+        "bidType": "1"
+      },
+      "a2": {
+        "image": "/assets/859036543_39398",
+        "bidType": "1"
+      },
+      "a3": {
+        "image": "/assets/1175242865_170580",
+        "bidType": "1"
+      },
+      "b1": {
+        "image": "/assets/98888238_35400",
+        "bidType": "x2"
+      },
+      "b2": {
+        "image": "/assets/-1535366333_127188",
+        "bidType": "x2"
+      },
+      "b3": {
+        "image": "/assets/-2105400069_45216",
+        "bidType": "x2"
+      },
+      "c1": {
+        "image": "/assets/932151384_40294",
+        "bidType": "S"
+      },
+      "c2": {
+        "image": "/assets/1760671909_38732",
+        "bidType": "S"
+      },
+      "c3": {
+        "image": "/assets/-400617686_88342",
+        "bidType": "S"
+      },
+      "d1": {
+        "image": "/assets/-600346729_156502",
+        "bidType": "Fx"
+      },
+      "d2": {
+        "image": "/assets/-444703186_127250",
+        "bidType": "Fx"
+      },
+      "d3": {
+        "image": "/assets/1913017432_101828",
+        "bidType": "Fx"
+      },
+      "e1": {
+        "image": "/assets/1773860682_42172",
+        "bidType": "O"
+      },
+      "e2": {
+        "image": "/assets/-832825863_39774",
+        "bidType": "O"
+      },
+      "e3": {
+        "image": "/assets/-206401829_41326",
+        "bidType": "O"
+      },
+      "e4": {
+        "image": "/assets/-2056736121_60218",
+        "bidType": "O"
+      }
+    },
+    "faceTemplates": [
+      {
+        "objects": [
+          {
+            "type": "image",
+            "x": 0,
+            "y": 0,
+            "color": "orange",
+            "width": 120,
+            "height": 168
+          },
+          {
+            "type": "image",
+            "x": 0,
+            "y": 59,
+            "color": "coral",
+            "width": 120,
+            "height": 50,
+            "css": {
+              "border": "2px solid black"
+            }
+          },
+          {
+            "type": "text",
+            "x": 0,
+            "y": 59,
+            "fontSize": 20,
+            "textAlign": "center",
+            "width": 120,
+            "height": 50,
+            "value": "Art deck",
+            "css": {
+              "justify-content": "center",
+              "align-items": "center",
+              "text-align": "center",
+              "display": "flex",
+              "font-size": "30px"
+            }
+          }
+        ],
+        "border": 2,
+        "radius": 8
+      },
+      {
+        "border": 4,
+        "radius": 8,
+        "properties": {
+          "enlarge": 3
+        },
+        "objects": [
+          {
+            "type": "image",
+            "x": 0,
+            "y": 36,
+            "width": 120,
+            "height": 132,
+            "color": "transparent",
+            "dynamicProperties": {
+              "value": "image"
+            }
+          },
+          {
+            "type": "image",
+            "x": 0,
+            "y": 0,
+            "color": "#fffac8",
+            "width": 120,
+            "height": 36,
+            "css": {
+              "border": "3px solid black"
+            }
+          },
+          {
+            "type": "text",
+            "x": 14,
+            "y": 6,
+            "fontSize": 20,
+            "textAlign": "center",
+            "width": 120,
+            "value": "Pavlo"
+          },
+          {
+            "type": "image",
+            "x": 0,
+            "y": 0,
+            "color": "white",
+            "width": 31,
+            "height": 31,
+            "css": {
+              "border": "3px solid black"
+            }
+          },
+          {
+            "type": "text",
+            "x": 6,
+            "y": 5,
+            "fontSize": 20,
+            "textAlign": "center",
+            "width": 20,
+            "height": 31,
+            "dynamicProperties": {
+              "value": "bidType"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "deck5Holder": {
+    "type": "holder",
+    "id": "deck5Holder",
+    "x": 783,
+    "y": 1135,
+    "dropTarget": {
+      "type": "card"
+    }
+  },
+  "deck6": {
+    "type": "deck",
+    "id": "deck6",
+    "parent": "deck6Holder",
+    "x": 12,
+    "y": 41,
+    "cardDefaults": {
+      "width": 120,
+      "height": 168
+    },
+    "cardTypes": {
+      "a1": {
+        "image": "",
+        "bidType": "1"
+      },
+      "a2": {
+        "image": "",
+        "bidType": "1"
+      },
+      "a3": {
+        "image": "",
+        "bidType": "1"
+      },
+      "b1": {
+        "image": "",
+        "bidType": "x2"
+      },
+      "b2": {
+        "image": "",
+        "bidType": "x2"
+      },
+      "b3": {
+        "image": "",
+        "bidType": "x2"
+      },
+      "c1": {
+        "image": "",
+        "bidType": "S"
+      },
+      "c2": {
+        "image": "",
+        "bidType": "S"
+      },
+      "c3": {
+        "image": "",
+        "bidType": "S"
+      },
+      "d1": {
+        "image": "",
+        "bidType": "Fx"
+      },
+      "d2": {
+        "image": "",
+        "bidType": "Fx"
+      },
+      "d3": {
+        "image": "",
+        "bidType": "Fx"
+      },
+      "e1": {
+        "image": "",
+        "bidType": "O"
+      },
+      "e2": {
+        "image": "",
+        "bidType": "O"
+      },
+      "e3": {
+        "image": "",
+        "bidType": "O"
+      },
+      "e4": {
+        "image": "",
+        "bidType": "O"
+      }
+    },
+    "faceTemplates": [
+      {
+        "objects": [
+          {
+            "type": "image",
+            "x": 0,
+            "y": 0,
+            "color": "orange",
+            "width": 120,
+            "height": 168
+          },
+          {
+            "type": "image",
+            "x": 0,
+            "y": 59,
+            "color": "coral",
+            "width": 120,
+            "height": 50,
+            "css": {
+              "border": "2px solid black"
+            }
+          },
+          {
+            "type": "text",
+            "x": 0,
+            "y": 59,
+            "fontSize": 20,
+            "textAlign": "center",
+            "width": 120,
+            "height": 50,
+            "value": "Art deck",
+            "css": {
+              "justify-content": "center",
+              "align-items": "center",
+              "text-align": "center",
+              "display": "flex",
+              "font-size": "30px"
+            }
+          }
+        ],
+        "border": 2,
+        "radius": 8
+      },
+      {
+        "border": 4,
+        "radius": 8,
+        "properties": {
+          "enlarge": 3
+        },
+        "objects": [
+          {
+            "type": "image",
+            "x": 0,
+            "y": 36,
+            "width": 120,
+            "height": 132,
+            "color": "transparent",
+            "dynamicProperties": {
+              "value": "image"
+            }
+          },
+          {
+            "type": "image",
+            "x": 0,
+            "y": 0,
+            "color": "#9A6324",
+            "width": 120,
+            "height": 36,
+            "css": {
+              "border": "3px solid black"
+            }
+          },
+          {
+            "type": "text",
+            "x": 14,
+            "y": 6,
+            "fontSize": 20,
+            "textAlign": "center",
+            "width": 120,
+            "value": "Tobias"
+          },
+          {
+            "type": "image",
+            "x": 0,
+            "y": 0,
+            "color": "white",
+            "width": 31,
+            "height": 31,
+            "css": {
+              "border": "3px solid black"
+            }
+          },
+          {
+            "type": "text",
+            "x": 6,
+            "y": 5,
+            "fontSize": 20,
+            "textAlign": "center",
+            "width": 20,
+            "height": 31,
+            "dynamicProperties": {
+              "value": "bidType"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "deck6Holder": {
+    "type": "holder",
+    "id": "deck6Holder",
+    "x": 894,
+    "y": 1135,
+    "dropTarget": {
+      "type": "card"
+    }
+  },
+  "deck7": {
+    "type": "deck",
+    "id": "deck7",
+    "parent": "deck7Holder",
+    "x": 12,
+    "y": 41,
+    "cardDefaults": {
+      "width": 120,
+      "height": 168
+    },
+    "cardTypes": {
+      "a1": {
+        "image": "",
+        "bidType": "1"
+      },
+      "a2": {
+        "image": "",
+        "bidType": "1"
+      },
+      "a3": {
+        "image": "",
+        "bidType": "1"
+      },
+      "b1": {
+        "image": "",
+        "bidType": "x2"
+      },
+      "b2": {
+        "image": "",
+        "bidType": "x2"
+      },
+      "b3": {
+        "image": "",
+        "bidType": "x2"
+      },
+      "c1": {
+        "image": "",
+        "bidType": "S"
+      },
+      "c2": {
+        "image": "",
+        "bidType": "S"
+      },
+      "c3": {
+        "image": "",
+        "bidType": "S"
+      },
+      "d1": {
+        "image": "",
+        "bidType": "Fx"
+      },
+      "d2": {
+        "image": "",
+        "bidType": "Fx"
+      },
+      "d3": {
+        "image": "",
+        "bidType": "Fx"
+      },
+      "e1": {
+        "image": "",
+        "bidType": "O"
+      },
+      "e2": {
+        "image": "",
+        "bidType": "O"
+      },
+      "e3": {
+        "image": "",
+        "bidType": "O"
+      },
+      "e4": {
+        "image": "",
+        "bidType": "O"
+      }
+    },
+    "faceTemplates": [
+      {
+        "objects": [
+          {
+            "type": "image",
+            "x": 0,
+            "y": 0,
+            "color": "orange",
+            "width": 120,
+            "height": 168
+          },
+          {
+            "type": "image",
+            "x": 0,
+            "y": 59,
+            "color": "coral",
+            "width": 120,
+            "height": 50,
+            "css": {
+              "border": "2px solid black"
+            }
+          },
+          {
+            "type": "text",
+            "x": 0,
+            "y": 59,
+            "fontSize": 20,
+            "textAlign": "center",
+            "width": 120,
+            "height": 50,
+            "value": "Art deck",
+            "css": {
+              "justify-content": "center",
+              "align-items": "center",
+              "text-align": "center",
+              "display": "flex",
+              "font-size": "30px"
+            }
+          }
+        ],
+        "border": 2,
+        "radius": 8
+      },
+      {
+        "border": 4,
+        "radius": 8,
+        "properties": {
+          "enlarge": 3
+        },
+        "objects": [
+          {
+            "type": "image",
+            "x": 0,
+            "y": 36,
+            "width": 120,
+            "height": 132,
+            "color": "transparent",
+            "dynamicProperties": {
+              "value": "image"
+            }
+          },
+          {
+            "type": "image",
+            "x": 0,
+            "y": 0,
+            "color": "#3cb44b",
+            "width": 120,
+            "height": 36,
+            "css": {
+              "border": "3px solid black"
+            }
+          },
+          {
+            "type": "text",
+            "x": 14,
+            "y": 6,
+            "fontSize": 20,
+            "textAlign": "center",
+            "width": 120,
+            "value": "Andy"
+          },
+          {
+            "type": "image",
+            "x": 0,
+            "y": 0,
+            "color": "white",
+            "width": 31,
+            "height": 31,
+            "css": {
+              "border": "3px solid black"
+            }
+          },
+          {
+            "type": "text",
+            "x": 6,
+            "y": 5,
+            "fontSize": 20,
+            "textAlign": "center",
+            "width": 20,
+            "height": 31,
+            "dynamicProperties": {
+              "value": "bidType"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "deck7Holder": {
+    "type": "holder",
+    "id": "deck7Holder",
+    "x": 1005,
+    "y": 1135,
+    "dropTarget": {
+      "type": "card"
+    }
+  },
+  "deck8": {
+    "type": "deck",
+    "id": "deck8",
+    "parent": "deck8Holder",
+    "x": 12,
+    "y": 41,
+    "cardDefaults": {
+      "width": 120,
+      "height": 168
+    },
+    "cardTypes": {
+      "a1": {
+        "image": "/assets/1292788156_30736",
+        "bidType": "1"
+      },
+      "a2": {
+        "image": "/assets/-1905939980_91772",
+        "bidType": "1"
+      },
+      "a3": {
+        "image": "/assets/-729412763_123778",
+        "bidType": "1"
+      },
+      "b1": {
+        "image": "/assets/-1584784661_149226",
+        "bidType": "x2"
+      },
+      "b2": {
+        "image": "/assets/1943235039_432592",
+        "bidType": "x2"
+      },
+      "b3": {
+        "image": "/assets/518827158_87750",
+        "bidType": "x2"
+      },
+      "c1": {
+        "image": "/assets/1514716477_604294",
+        "bidType": "S"
+      },
+      "c2": {
+        "image": "/assets/86651274_213194",
+        "bidType": "S"
+      },
+      "c3": {
+        "image": "/assets/-908913338_674264",
+        "bidType": "S"
+      },
+      "d1": {
+        "image": "/assets/220648343_217216",
+        "bidType": "Fx"
+      },
+      "d2": {
+        "image": "/assets/-2112662739_135396",
+        "bidType": "Fx"
+      },
+      "d3": {
+        "image": "/assets/-509900885_613558",
+        "bidType": "Fx"
+      },
+      "e1": {
+        "image": "/assets/-1697457692_110640",
+        "bidType": "O"
+      },
+      "e2": {
+        "image": "/assets/1940351269_836870",
+        "bidType": "O"
+      },
+      "e3": {
+        "image": "/assets/46000560_122094",
+        "bidType": "O"
+      },
+      "e4": {
+        "image": "/assets/1907503894_793794",
+        "bidType": "O"
+      }
+    },
+    "faceTemplates": [
+      {
+        "objects": [
+          {
+            "type": "image",
+            "x": 0,
+            "y": 0,
+            "color": "orange",
+            "width": 120,
+            "height": 168
+          },
+          {
+            "type": "image",
+            "x": 0,
+            "y": 59,
+            "color": "coral",
+            "width": 120,
+            "height": 50,
+            "css": {
+              "border": "2px solid black"
+            }
+          },
+          {
+            "type": "text",
+            "x": 0,
+            "y": 59,
+            "fontSize": 20,
+            "textAlign": "center",
+            "width": 120,
+            "height": 50,
+            "value": "Art deck",
+            "css": {
+              "justify-content": "center",
+              "align-items": "center",
+              "text-align": "center",
+              "display": "flex",
+              "font-size": "30px"
+            }
+          }
+        ],
+        "border": 2,
+        "radius": 8
+      },
+      {
+        "border": 4,
+        "radius": 8,
+        "properties": {
+          "enlarge": 3
+        },
+        "objects": [
+          {
+            "type": "image",
+            "x": 0,
+            "y": 36,
+            "width": 120,
+            "height": 132,
+            "color": "transparent",
+            "dynamicProperties": {
+              "value": "image"
+            }
+          },
+          {
+            "type": "image",
+            "x": 0,
+            "y": 0,
+            "color": "#000075",
+            "width": 120,
+            "height": 36,
+            "css": {
+              "border": "3px solid black"
+            }
+          },
+          {
+            "type": "text",
+            "x": 14,
+            "y": 6,
+            "fontSize": 20,
+            "textAlign": "center",
+            "width": 120,
+            "value": "Jeromie",
+            "css": {
+              "color": "white"
+            }
+          },
+          {
+            "type": "image",
+            "x": 0,
+            "y": 0,
+            "color": "white",
+            "width": 31,
+            "height": 31,
+            "css": {
+              "border": "3px solid black"
+            }
+          },
+          {
+            "type": "text",
+            "x": 6,
+            "y": 5,
+            "fontSize": 20,
+            "textAlign": "center",
+            "width": 20,
+            "height": 31,
+            "dynamicProperties": {
+              "value": "bidType"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "deck8Holder": {
+    "type": "holder",
+    "id": "deck8Holder",
+    "x": 1116,
+    "y": 1135,
+    "dropTarget": {
+      "type": "card"
+    }
+  },
+  "card2": {
+    "deck": "deck2",
+    "type": "card",
+    "cardType": "a1",
+    "id": "card2",
+    "z": 11427,
+    "parent": "oi7n"
+  },
+  "card18": {
+    "deck": "deck2",
+    "type": "card",
+    "cardType": "a2",
+    "id": "card18",
+    "z": 11426,
+    "parent": "oi7n"
+  },
+  "card19": {
+    "deck": "deck2",
+    "type": "card",
+    "cardType": "a3",
+    "id": "card19",
+    "z": 11418,
+    "parent": "oi7n"
+  },
+  "card20": {
+    "deck": "deck2",
+    "type": "card",
+    "cardType": "b1",
+    "id": "card20",
+    "z": 11420,
+    "parent": "oi7n"
+  },
+  "card21": {
+    "deck": "deck2",
+    "type": "card",
+    "cardType": "b2",
+    "id": "card21",
+    "z": 11431,
+    "parent": "oi7n"
+  },
+  "card22": {
+    "deck": "deck2",
+    "type": "card",
+    "cardType": "b3",
+    "id": "card22",
+    "z": 11419,
+    "parent": "oi7n"
+  },
+  "card23": {
+    "deck": "deck2",
+    "type": "card",
+    "cardType": "c1",
+    "id": "card23",
+    "z": 11421,
+    "parent": "oi7n"
+  },
+  "card24": {
+    "deck": "deck2",
+    "type": "card",
+    "cardType": "c2",
+    "id": "card24",
+    "z": 11430,
+    "parent": "oi7n"
+  },
+  "card25": {
+    "deck": "deck2",
+    "type": "card",
+    "cardType": "c3",
+    "id": "card25",
+    "z": 11433,
+    "parent": "oi7n"
+  },
+  "card26": {
+    "deck": "deck2",
+    "type": "card",
+    "cardType": "d1",
+    "id": "card26",
+    "z": 11432,
+    "parent": "oi7n"
+  },
+  "card27": {
+    "deck": "deck2",
+    "type": "card",
+    "cardType": "d2",
+    "id": "card27",
+    "z": 11424,
+    "parent": "oi7n"
+  },
+  "card28": {
+    "deck": "deck2",
+    "type": "card",
+    "cardType": "d3",
+    "id": "card28",
+    "z": 11423,
+    "parent": "oi7n"
+  },
+  "card29": {
+    "deck": "deck2",
+    "type": "card",
+    "cardType": "e1",
+    "id": "card29",
+    "z": 11428,
+    "parent": "oi7n"
+  },
+  "card30": {
+    "deck": "deck2",
+    "type": "card",
+    "cardType": "e2",
+    "id": "card30",
+    "z": 11425,
+    "parent": "oi7n"
+  },
+  "card31": {
+    "deck": "deck2",
+    "type": "card",
+    "cardType": "e3",
+    "id": "card31",
+    "z": 11429,
+    "parent": "oi7n"
+  },
+  "card32": {
+    "deck": "deck2",
+    "type": "card",
+    "cardType": "e4",
+    "id": "card32",
+    "z": 11422,
+    "parent": "oi7n"
+  },
+  "card33": {
+    "deck": "deck3",
+    "type": "card",
+    "cardType": "a1",
+    "id": "card33",
+    "z": 11465,
+    "parent": "injx"
+  },
+  "card34": {
+    "deck": "deck3",
+    "type": "card",
+    "cardType": "a2",
+    "id": "card34",
+    "z": 11467,
+    "parent": "injx"
+  },
+  "card35": {
+    "deck": "deck3",
+    "type": "card",
+    "cardType": "a3",
+    "id": "card35",
+    "z": 11471,
+    "parent": "injx"
+  },
+  "card36": {
+    "deck": "deck3",
+    "type": "card",
+    "cardType": "b1",
+    "id": "card36",
+    "z": 11466,
+    "parent": "injx"
+  },
+  "card37": {
+    "deck": "deck3",
+    "type": "card",
+    "cardType": "b2",
+    "id": "card37",
+    "z": 11456,
+    "parent": "injx"
+  },
+  "card38": {
+    "deck": "deck3",
+    "type": "card",
+    "cardType": "b3",
+    "id": "card38",
+    "z": 11460,
+    "parent": "injx"
+  },
+  "card39": {
+    "deck": "deck3",
+    "type": "card",
+    "cardType": "c1",
+    "id": "card39",
+    "z": 11470,
+    "parent": "injx"
+  },
+  "card40": {
+    "deck": "deck3",
+    "type": "card",
+    "cardType": "c2",
+    "id": "card40",
+    "z": 11457,
+    "parent": "injx"
+  },
+  "card41": {
+    "deck": "deck3",
+    "type": "card",
+    "cardType": "c3",
+    "id": "card41",
+    "z": 11462,
+    "parent": "injx"
+  },
+  "card42": {
+    "deck": "deck3",
+    "type": "card",
+    "cardType": "d1",
+    "id": "card42",
+    "z": 11464,
+    "parent": "injx"
+  },
+  "card43": {
+    "deck": "deck3",
+    "type": "card",
+    "cardType": "d2",
+    "id": "card43",
+    "z": 11458,
+    "parent": "injx"
+  },
+  "card44": {
+    "deck": "deck3",
+    "type": "card",
+    "cardType": "d3",
+    "id": "card44",
+    "z": 11468,
+    "parent": "injx"
+  },
+  "card45": {
+    "deck": "deck3",
+    "type": "card",
+    "cardType": "e1",
+    "id": "card45",
+    "z": 11469,
+    "parent": "injx"
+  },
+  "card46": {
+    "deck": "deck3",
+    "type": "card",
+    "cardType": "e2",
+    "id": "card46",
+    "z": 11461,
+    "parent": "injx"
+  },
+  "card47": {
+    "deck": "deck3",
+    "type": "card",
+    "cardType": "e3",
+    "id": "card47",
+    "z": 11463,
+    "parent": "injx"
+  },
+  "card48": {
+    "deck": "deck3",
+    "type": "card",
+    "cardType": "e4",
+    "id": "card48",
+    "z": 11459,
+    "parent": "injx"
+  },
+  "card49": {
+    "deck": "deck4",
+    "type": "card",
+    "cardType": "a1",
+    "id": "card49",
+    "z": 11501,
+    "parent": "0ony"
+  },
+  "card50": {
+    "deck": "deck4",
+    "type": "card",
+    "cardType": "a2",
+    "id": "card50",
+    "z": 11506,
+    "parent": "0ony"
+  },
+  "card51": {
+    "deck": "deck4",
+    "type": "card",
+    "cardType": "a3",
+    "id": "card51",
+    "z": 11507,
+    "parent": "0ony"
+  },
+  "card52": {
+    "deck": "deck4",
+    "type": "card",
+    "cardType": "b1",
+    "id": "card52",
+    "z": 11497,
+    "parent": "0ony"
+  },
+  "card53": {
+    "deck": "deck4",
+    "type": "card",
+    "cardType": "b2",
+    "id": "card53",
+    "z": 11502,
+    "parent": "0ony"
+  },
+  "card54": {
+    "deck": "deck4",
+    "type": "card",
+    "cardType": "b3",
+    "id": "card54",
+    "z": 11500,
+    "parent": "0ony"
+  },
+  "card55": {
+    "deck": "deck4",
+    "type": "card",
+    "cardType": "c1",
+    "id": "card55",
+    "z": 11505,
+    "parent": "0ony"
+  },
+  "card56": {
+    "deck": "deck4",
+    "type": "card",
+    "cardType": "c2",
+    "id": "card56",
+    "z": 11499,
+    "parent": "0ony"
+  },
+  "card57": {
+    "deck": "deck4",
+    "type": "card",
+    "cardType": "c3",
+    "id": "card57",
+    "z": 11503,
+    "parent": "0ony"
+  },
+  "card58": {
+    "deck": "deck4",
+    "type": "card",
+    "cardType": "d1",
+    "id": "card58",
+    "z": 11496,
+    "parent": "0ony"
+  },
+  "card59": {
+    "deck": "deck4",
+    "type": "card",
+    "cardType": "d2",
+    "id": "card59",
+    "z": 11498,
+    "parent": "0ony"
+  },
+  "card60": {
+    "deck": "deck4",
+    "type": "card",
+    "cardType": "d3",
+    "id": "card60",
+    "z": 11494,
+    "parent": "0ony"
+  },
+  "card61": {
+    "deck": "deck4",
+    "type": "card",
+    "cardType": "e1",
+    "id": "card61",
+    "z": 11508,
+    "parent": "0ony"
+  },
+  "card62": {
+    "deck": "deck4",
+    "type": "card",
+    "cardType": "e2",
+    "id": "card62",
+    "z": 11495,
+    "parent": "0ony"
+  },
+  "card63": {
+    "deck": "deck4",
+    "type": "card",
+    "cardType": "e3",
+    "id": "card63",
+    "z": 11504,
+    "parent": "0ony"
+  },
+  "card64": {
+    "deck": "deck4",
+    "type": "card",
+    "cardType": "e4",
+    "id": "card64",
+    "z": 11509,
+    "parent": "0ony"
+  },
+  "card65": {
+    "deck": "deck5",
+    "type": "card",
+    "cardType": "a1",
+    "id": "card65",
+    "z": 11547,
+    "parent": "q3kv"
+  },
+  "card66": {
+    "deck": "deck5",
+    "type": "card",
+    "cardType": "a2",
+    "id": "card66",
+    "z": 11540,
+    "parent": "q3kv"
+  },
+  "card67": {
+    "deck": "deck5",
+    "type": "card",
+    "cardType": "a3",
+    "id": "card67",
+    "z": 11532,
+    "parent": "q3kv"
+  },
+  "card68": {
+    "deck": "deck5",
+    "type": "card",
+    "cardType": "b1",
+    "id": "card68",
+    "z": 11535,
+    "parent": "q3kv"
+  },
+  "card69": {
+    "deck": "deck5",
+    "type": "card",
+    "cardType": "b2",
+    "id": "card69",
+    "z": 11541,
+    "parent": "q3kv"
+  },
+  "card70": {
+    "deck": "deck5",
+    "type": "card",
+    "cardType": "b3",
+    "id": "card70",
+    "z": 11539,
+    "parent": "q3kv"
+  },
+  "card71": {
+    "deck": "deck5",
+    "type": "card",
+    "cardType": "c1",
+    "id": "card71",
+    "z": 11538,
+    "parent": "q3kv"
+  },
+  "card72": {
+    "deck": "deck5",
+    "type": "card",
+    "cardType": "c2",
+    "id": "card72",
+    "z": 11533,
+    "parent": "q3kv"
+  },
+  "card73": {
+    "deck": "deck5",
+    "type": "card",
+    "cardType": "c3",
+    "id": "card73",
+    "z": 11534,
+    "parent": "q3kv"
+  },
+  "card74": {
+    "deck": "deck5",
+    "type": "card",
+    "cardType": "d1",
+    "id": "card74",
+    "z": 11536,
+    "parent": "q3kv"
+  },
+  "card75": {
+    "deck": "deck5",
+    "type": "card",
+    "cardType": "d2",
+    "id": "card75",
+    "z": 11544,
+    "parent": "q3kv"
+  },
+  "card76": {
+    "deck": "deck5",
+    "type": "card",
+    "cardType": "d3",
+    "id": "card76",
+    "z": 11542,
+    "parent": "q3kv"
+  },
+  "card77": {
+    "deck": "deck5",
+    "type": "card",
+    "cardType": "e1",
+    "id": "card77",
+    "z": 11545,
+    "parent": "q3kv"
+  },
+  "card78": {
+    "deck": "deck5",
+    "type": "card",
+    "cardType": "e2",
+    "id": "card78",
+    "z": 11537,
+    "parent": "q3kv"
+  },
+  "card79": {
+    "deck": "deck5",
+    "type": "card",
+    "cardType": "e3",
+    "id": "card79",
+    "z": 11546,
+    "parent": "q3kv"
+  },
+  "card80": {
+    "deck": "deck5",
+    "type": "card",
+    "cardType": "e4",
+    "id": "card80",
+    "z": 11543,
+    "parent": "q3kv"
+  },
+  "card81": {
+    "deck": "deck6",
+    "type": "card",
+    "cardType": "a1",
+    "id": "card81",
+    "z": 11570,
+    "parent": "u8dn"
+  },
+  "card82": {
+    "deck": "deck6",
+    "type": "card",
+    "cardType": "a2",
+    "id": "card82",
+    "z": 11580,
+    "parent": "u8dn"
+  },
+  "card83": {
+    "deck": "deck6",
+    "type": "card",
+    "cardType": "a3",
+    "id": "card83",
+    "z": 11573,
+    "parent": "u8dn"
+  },
+  "card84": {
+    "deck": "deck6",
+    "type": "card",
+    "cardType": "b1",
+    "id": "card84",
+    "z": 11577,
+    "parent": "u8dn"
+  },
+  "card85": {
+    "deck": "deck6",
+    "type": "card",
+    "cardType": "b2",
+    "id": "card85",
+    "z": 11579,
+    "parent": "u8dn"
+  },
+  "card86": {
+    "deck": "deck6",
+    "type": "card",
+    "cardType": "b3",
+    "id": "card86",
+    "z": 11572,
+    "parent": "u8dn"
+  },
+  "card87": {
+    "deck": "deck6",
+    "type": "card",
+    "cardType": "c1",
+    "id": "card87",
+    "z": 11583,
+    "parent": "u8dn"
+  },
+  "card88": {
+    "deck": "deck6",
+    "type": "card",
+    "cardType": "c2",
+    "id": "card88",
+    "z": 11571,
+    "parent": "u8dn"
+  },
+  "card89": {
+    "deck": "deck6",
+    "type": "card",
+    "cardType": "c3",
+    "id": "card89",
+    "z": 11578,
+    "parent": "u8dn"
+  },
+  "card90": {
+    "deck": "deck6",
+    "type": "card",
+    "cardType": "d1",
+    "id": "card90",
+    "z": 11575,
+    "parent": "u8dn"
+  },
+  "card91": {
+    "deck": "deck6",
+    "type": "card",
+    "cardType": "d2",
+    "id": "card91",
+    "z": 11585,
+    "parent": "u8dn"
+  },
+  "card92": {
+    "deck": "deck6",
+    "type": "card",
+    "cardType": "d3",
+    "id": "card92",
+    "z": 11576,
+    "parent": "u8dn"
+  },
+  "card93": {
+    "deck": "deck6",
+    "type": "card",
+    "cardType": "e1",
+    "id": "card93",
+    "z": 11582,
+    "parent": "u8dn"
+  },
+  "card94": {
+    "deck": "deck6",
+    "type": "card",
+    "cardType": "e2",
+    "id": "card94",
+    "z": 11574,
+    "parent": "u8dn"
+  },
+  "card95": {
+    "deck": "deck6",
+    "type": "card",
+    "cardType": "e3",
+    "id": "card95",
+    "z": 11584,
+    "parent": "u8dn"
+  },
+  "card96": {
+    "deck": "deck6",
+    "type": "card",
+    "cardType": "e4",
+    "id": "card96",
+    "z": 11581,
+    "parent": "u8dn"
+  },
+  "card97": {
+    "deck": "deck7",
+    "type": "card",
+    "cardType": "a1",
+    "id": "card97",
+    "z": 11609,
+    "parent": "xfq3"
+  },
+  "card98": {
+    "deck": "deck7",
+    "type": "card",
+    "cardType": "a2",
+    "id": "card98",
+    "z": 11619,
+    "parent": "xfq3"
+  },
+  "card99": {
+    "deck": "deck7",
+    "type": "card",
+    "cardType": "a3",
+    "id": "card99",
+    "z": 11615,
+    "parent": "xfq3"
+  },
+  "card100": {
+    "deck": "deck7",
+    "type": "card",
+    "cardType": "b1",
+    "id": "card100",
+    "z": 11617,
+    "parent": "xfq3"
+  },
+  "card101": {
+    "deck": "deck7",
+    "type": "card",
+    "cardType": "b2",
+    "id": "card101",
+    "z": 11616,
+    "parent": "xfq3"
+  },
+  "card102": {
+    "deck": "deck7",
+    "type": "card",
+    "cardType": "b3",
+    "id": "card102",
+    "z": 11610,
+    "parent": "xfq3"
+  },
+  "card103": {
+    "deck": "deck7",
+    "type": "card",
+    "cardType": "c1",
+    "id": "card103",
+    "z": 11612,
+    "parent": "xfq3"
+  },
+  "card104": {
+    "deck": "deck7",
+    "type": "card",
+    "cardType": "c2",
+    "id": "card104",
+    "z": 11623,
+    "parent": "xfq3"
+  },
+  "card105": {
+    "deck": "deck7",
+    "type": "card",
+    "cardType": "c3",
+    "id": "card105",
+    "z": 11621,
+    "parent": "xfq3"
+  },
+  "card106": {
+    "deck": "deck7",
+    "type": "card",
+    "cardType": "d1",
+    "id": "card106",
+    "z": 11614,
+    "parent": "xfq3"
+  },
+  "card107": {
+    "deck": "deck7",
+    "type": "card",
+    "cardType": "d2",
+    "id": "card107",
+    "z": 11618,
+    "parent": "xfq3"
+  },
+  "card108": {
+    "deck": "deck7",
+    "type": "card",
+    "cardType": "d3",
+    "id": "card108",
+    "z": 11608,
+    "parent": "xfq3"
+  },
+  "card109": {
+    "deck": "deck7",
+    "type": "card",
+    "cardType": "e1",
+    "id": "card109",
+    "z": 11613,
+    "parent": "xfq3"
+  },
+  "card110": {
+    "deck": "deck7",
+    "type": "card",
+    "cardType": "e2",
+    "id": "card110",
+    "z": 11611,
+    "parent": "xfq3"
+  },
+  "card111": {
+    "deck": "deck7",
+    "type": "card",
+    "cardType": "e3",
+    "id": "card111",
+    "z": 11622,
+    "parent": "xfq3"
+  },
+  "card112": {
+    "deck": "deck7",
+    "type": "card",
+    "cardType": "e4",
+    "id": "card112",
+    "z": 11620,
+    "parent": "xfq3"
+  },
+  "card113": {
+    "deck": "deck8",
+    "type": "card",
+    "cardType": "a1",
+    "id": "card113",
+    "z": 11648,
+    "parent": "wrhj"
+  },
+  "card114": {
+    "deck": "deck8",
+    "type": "card",
+    "cardType": "a2",
+    "id": "card114",
+    "z": 11646,
+    "parent": "wrhj"
+  },
+  "card115": {
+    "deck": "deck8",
+    "type": "card",
+    "cardType": "a3",
+    "id": "card115",
+    "z": 11660,
+    "parent": "wrhj"
+  },
+  "card116": {
+    "deck": "deck8",
+    "type": "card",
+    "cardType": "b1",
+    "id": "card116",
+    "z": 11657,
+    "parent": "wrhj"
+  },
+  "card117": {
+    "deck": "deck8",
+    "type": "card",
+    "cardType": "b2",
+    "id": "card117",
+    "z": 11650,
+    "parent": "wrhj"
+  },
+  "card118": {
+    "deck": "deck8",
+    "type": "card",
+    "cardType": "b3",
+    "id": "card118",
+    "z": 11651,
+    "parent": "wrhj"
+  },
+  "card119": {
+    "deck": "deck8",
+    "type": "card",
+    "cardType": "c1",
+    "id": "card119",
+    "z": 11661,
+    "parent": "wrhj"
+  },
+  "card120": {
+    "deck": "deck8",
+    "type": "card",
+    "cardType": "c2",
+    "id": "card120",
+    "z": 11647,
+    "parent": "wrhj"
+  },
+  "card121": {
+    "deck": "deck8",
+    "type": "card",
+    "cardType": "c3",
+    "id": "card121",
+    "z": 11655,
+    "parent": "wrhj"
+  },
+  "card122": {
+    "deck": "deck8",
+    "type": "card",
+    "cardType": "d1",
+    "id": "card122",
+    "z": 11653,
+    "parent": "wrhj"
+  },
+  "card123": {
+    "deck": "deck8",
+    "type": "card",
+    "cardType": "d2",
+    "id": "card123",
+    "z": 11654,
+    "parent": "wrhj"
+  },
+  "card124": {
+    "deck": "deck8",
+    "type": "card",
+    "cardType": "d3",
+    "id": "card124",
+    "z": 11658,
+    "parent": "wrhj"
+  },
+  "card125": {
+    "deck": "deck8",
+    "type": "card",
+    "cardType": "e1",
+    "id": "card125",
+    "z": 11656,
+    "parent": "wrhj"
+  },
+  "card126": {
+    "deck": "deck8",
+    "type": "card",
+    "cardType": "e2",
+    "id": "card126",
+    "z": 11649,
+    "parent": "wrhj"
+  },
+  "card127": {
+    "deck": "deck8",
+    "type": "card",
+    "cardType": "e3",
+    "id": "card127",
+    "z": 11659,
+    "parent": "wrhj"
+  },
+  "card128": {
+    "deck": "deck8",
+    "type": "card",
+    "cardType": "e4",
+    "id": "card128",
+    "z": 11652,
+    "parent": "wrhj"
+  },
+  "holder1": {
+    "type": "holder",
+    "x": 410,
+    "y": 16,
+    "z": 1,
+    "id": "holder1",
+    "width": 168,
+    "css": {
+      "border": "4px solid black",
+      "border-radius": 0,
+      ".droppable": {
+        "background": "lightgrey"
+      },
+      ".droptarget": {
+        "background": "grey"
+      }
+    },
+    "height": 120,
+    "dropOffsetX": 0,
+    "dropOffsetY": 0,
+    "dropTarget": {
+      "width": 168
+    },
+    "text": "12 card deck",
+    "dropLimit": 1
+  },
+  "holder2": {
+    "type": "holder",
+    "x": 578,
+    "y": 16,
+    "z": 1,
+    "id": "holder2",
+    "width": 168,
+    "height": 120,
+    "inheritFrom": "holder1",
+    "text": "13 card deck",
+    "display": true
+  },
+  "holder3": {
+    "type": "holder",
+    "x": 746,
+    "y": 16,
+    "z": 1,
+    "id": "holder3",
+    "width": 168,
+    "height": 120,
+    "inheritFrom": "holder1",
+    "text": "14 card deck",
+    "display": true
+  },
+  "holder4": {
+    "type": "holder",
+    "x": 914,
+    "y": 16,
+    "z": 1,
+    "id": "holder4",
+    "width": 168,
+    "height": 120,
+    "inheritFrom": "holder1",
+    "text": "15 card deck",
+    "display": true
+  },
+  "holder5": {
+    "type": "holder",
+    "x": 1082,
+    "y": 16,
+    "z": 1,
+    "id": "holder5",
+    "width": 168,
+    "height": 120,
+    "inheritFrom": "holder1",
+    "text": "16 card deck",
+    "display": true
+  },
+  "scoreboard1": {
+    "type": "holder",
+    "id": "scoreboard1",
+    "x": 410,
+    "y": 136,
+    "width": 168,
+    "height": 330,
+    "z": 1,
+    "css": {
+      "border": "4px solid black",
+      "border-radius": 0,
+      "background": "transparent"
+    },
+    "dropTarget": {
+      "type": "nothing"
+    }
+  },
+  "scoreboard2": {
+    "type": "holder",
+    "id": "scoreboard2",
+    "x": 578,
+    "y": 136,
+    "inheritFrom": "scoreboard1",
+    "display": true
+  },
+  "scoreboard3": {
+    "type": "holder",
+    "id": "scoreboard3",
+    "x": 746,
+    "y": 136,
+    "inheritFrom": "scoreboard1",
+    "display": true
+  },
+  "scoreboard4": {
+    "type": "holder",
+    "id": "scoreboard4",
+    "x": 914,
+    "y": 136,
+    "inheritFrom": "scoreboard1",
+    "display": true
+  },
+  "scoreboard5": {
+    "type": "holder",
+    "id": "scoreboard5",
+    "x": 1082,
+    "y": 136,
+    "inheritFrom": "scoreboard1",
+    "display": true
+  },
+  "scoreHolder11": {
+    "type": "holder",
+    "id": "scoreHolder11",
+    "parent": "scoreboard1",
+    "x": 54,
+    "y": 25,
+    "width": 60,
+    "height": 60,
+    "layer": 2,
+    "z": 3,
+    "css": {
+      "border": "4px solid black",
+      "border-radius": 0
+    },
+    "dropLimit": 1,
+    "dropOffsetX": 0,
+    "dropOffsetY": 0,
+    "dropTarget": {
+      "width": 55
+    }
+  },
+  "scoreHolder12": {
+    "type": "holder",
+    "id": "scoreHolder12",
+    "x": 54,
+    "y": 98,
+    "width": 60,
+    "height": 60,
+    "inheritFrom": "scoreHolder11",
+    "display": true
+  },
+  "scoreHolder13": {
+    "type": "holder",
+    "id": "scoreHolder13",
+    "x": 54,
+    "y": 170,
+    "width": 60,
+    "height": 60,
+    "inheritFrom": "scoreHolder11",
+    "display": true
+  },
+  "scoreHolder14": {
+    "type": "holder",
+    "id": "scoreHolder14",
+    "x": 54,
+    "y": 243,
+    "width": 60,
+    "height": 60,
+    "inheritFrom": "scoreHolder11",
+    "display": true
+  },
+  "scoreHolder21": {
+    "type": "holder",
+    "id": "scoreHolder21",
+    "parent": "scoreboard2",
+    "x": 54,
+    "y": 25,
+    "inheritFrom": "scoreHolder11",
+    "display": true
+  },
+  "scoreHolder22": {
+    "type": "holder",
+    "id": "scoreHolder22",
+    "x": 54,
+    "y": 98,
+    "width": 60,
+    "height": 60,
+    "inheritFrom": "scoreHolder21",
+    "display": true
+  },
+  "scoreHolder23": {
+    "type": "holder",
+    "id": "scoreHolder23",
+    "x": 54,
+    "y": 170,
+    "width": 60,
+    "height": 60,
+    "inheritFrom": "scoreHolder21",
+    "display": true
+  },
+  "scoreHolder24": {
+    "type": "holder",
+    "id": "scoreHolder24",
+    "x": 54,
+    "y": 243,
+    "width": 60,
+    "height": 60,
+    "inheritFrom": "scoreHolder21",
+    "display": true
+  },
+  "scoreHolder31": {
+    "type": "holder",
+    "id": "scoreHolder31",
+    "parent": "scoreboard3",
+    "x": 54,
+    "y": 25,
+    "inheritFrom": "scoreHolder11",
+    "display": true
+  },
+  "scoreHolder32": {
+    "type": "holder",
+    "id": "scoreHolder32",
+    "parent": "scoreboard3",
+    "x": 54,
+    "y": 98,
+    "width": 60,
+    "height": 60,
+    "z": 3,
+    "inheritFrom": "scoreHolder31",
+    "display": true
+  },
+  "scoreHolder33": {
+    "type": "holder",
+    "id": "scoreHolder33",
+    "parent": "scoreboard3",
+    "x": 54,
+    "y": 170,
+    "width": 60,
+    "height": 60,
+    "z": 3,
+    "inheritFrom": "scoreHolder31",
+    "display": true
+  },
+  "scoreHolder34": {
+    "type": "holder",
+    "id": "scoreHolder34",
+    "parent": "scoreboard3",
+    "x": 54,
+    "y": 243,
+    "width": 60,
+    "height": 60,
+    "z": 3,
+    "inheritFrom": "scoreHolder31",
+    "display": true
+  },
+  "scoreHolder41": {
+    "type": "holder",
+    "id": "scoreHolder41",
+    "parent": "scoreboard4",
+    "x": 54,
+    "y": 25,
+    "inheritFrom": "scoreHolder11",
+    "display": true
+  },
+  "scoreHolder42": {
+    "type": "holder",
+    "id": "scoreHolder42",
+    "parent": "scoreboard4",
+    "x": 54,
+    "y": 98,
+    "width": 60,
+    "height": 60,
+    "z": 3,
+    "inheritFrom": "scoreHolder41",
+    "display": true
+  },
+  "scoreHolder43": {
+    "type": "holder",
+    "id": "scoreHolder43",
+    "parent": "scoreboard4",
+    "x": 54,
+    "y": 170,
+    "width": 60,
+    "height": 60,
+    "z": 3,
+    "inheritFrom": "scoreHolder41",
+    "display": true
+  },
+  "scoreHolder44": {
+    "type": "holder",
+    "id": "scoreHolder44",
+    "parent": "scoreboard4",
+    "x": 54,
+    "y": 243,
+    "width": 60,
+    "height": 60,
+    "z": 3,
+    "inheritFrom": "scoreHolder41",
+    "display": true
+  },
+  "scoreHolder51": {
+    "type": "holder",
+    "id": "scoreHolder51",
+    "parent": "scoreboard5",
+    "x": 54,
+    "y": 25,
+    "inheritFrom": "scoreHolder11",
+    "display": true
+  },
+  "scoreHolder52": {
+    "type": "holder",
+    "id": "scoreHolder52",
+    "parent": "scoreboard5",
+    "x": 54,
+    "y": 98,
+    "width": 60,
+    "height": 60,
+    "z": 3,
+    "inheritFrom": "scoreHolder51",
+    "display": true
+  },
+  "scoreHolder53": {
+    "type": "holder",
+    "id": "scoreHolder53",
+    "parent": "scoreboard5",
+    "x": 54,
+    "y": 170,
+    "width": 60,
+    "height": 60,
+    "z": 3,
+    "inheritFrom": "scoreHolder51",
+    "display": true
+  },
+  "scoreHolder54": {
+    "type": "holder",
+    "id": "scoreHolder54",
+    "parent": "scoreboard5",
+    "x": 54,
+    "y": 243,
+    "width": 60,
+    "height": 60,
+    "z": 3,
+    "inheritFrom": "scoreHolder51",
+    "display": true
+  },
+  "seat1": {
+    "type": "seat",
+    "id": "seat1",
+    "x": 246,
+    "y": 894,
+    "z": 22,
+    "colorEmpty": "#ffe119",
+    "hideWhenUnused": true,
+    "clickRoutine": [
+      "var LeaveSeat = false",
+      "var name = ${PROPERTY player}",
+      "var color = ${PROPERTY color}",
+      {
+        "func": "IF",
+        "operand1": "${PROPERTY player}",
+        "relation": "==",
+        "operand2": "",
+        "thenRoutine": [
+          {
+            "func": "INPUT",
+            "header": "Enter your name.",
+            "fields": [
+              {
+                "type": "string",
+                "label": "Your Name:",
+                "variable": "name",
+                "value": "${playerName}"
+              },
+              {
+                "type": "palette",
+                "label": "Color",
+                "colors": [
+                  "#ffffff",
+                  "#f44336",
+                  "#f06292",
+                  "#9c27b0",
+                  "#3f51b5",
+                  "#1976d2",
+                  "#00bcd4",
+                  "#009688",
+                  "#4caf50",
+                  "#8bc34a",
+                  "#cddc39",
+                  "#ffeb3b",
+                  "#ffc107",
+                  "#ff9800",
+                  "#bf360c",
+                  "#795548",
+                  "#607d8b"
+                ],
+                "variable": "playerColor",
+                "value": "${playerColor}"
+              }
+            ]
+          }
+        ],
+        "elseRoutine": [
+          {
+            "func": "IF",
+            "operand1": "${PROPERTY player}",
+            "relation": "==",
+            "operand2": "${playerName}",
+            "thenRoutine": [
+              {
+                "func": "INPUT",
+                "header": "Enter your name.",
+                "fields": [
+                  {
+                    "type": "string",
+                    "label": "Your Name:",
+                    "variable": "name",
+                    "value": "${playerName}"
+                  },
+                  {
+                    "type": "palette",
+                    "label": "Color",
+                    "colors": [
+                      "#ffffff",
+                      "#f44336",
+                      "#f06292",
+                      "#9c27b0",
+                      "#3f51b5",
+                      "#1976d2",
+                      "#00bcd4",
+                      "#009688",
+                      "#4caf50",
+                      "#8bc34a",
+                      "#cddc39",
+                      "#ffeb3b",
+                      "#ffc107",
+                      "#ff9800",
+                      "#bf360c",
+                      "#795548",
+                      "#607d8b"
+                    ],
+                    "variable": "playerColor",
+                    "value": "${playerColor}"
+                  },
+                  {
+                    "type": "subtitle",
+                    "text": "All done?",
+                    "css": "background-color: var(--VTTblue);color:white;"
+                  },
+                  {
+                    "type": "checkbox",
+                    "label": "Stand up from seat",
+                    "variable": "LeaveSeat",
+                    "value": false
+                  }
+                ]
+              }
+            ],
+            "elseRoutine": [
+              {
+                "func": "INPUT",
+                "header": "Are you sure you want to remove ${PROPERTY player} from this seat?",
+                "cancelButtonText": "Cancel",
+                "confirmButtonText": "Okay",
+                "fields": [
+                  {
+                    "type": "checkbox",
+                    "label": "Remove this player from their seat",
+                    "variable": "LeaveSeat",
+                    "value": false
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "func": "IF",
+        "condition": "${LeaveSeat}",
+        "thenRoutine": [
+          {
+            "func": "SET",
+            "collection": "thisButton",
+            "property": "color",
+            "value": null
+          },
+          {
+            "func": "SET",
+            "collection": "thisButton",
+            "property": "player",
+            "value": ""
+          }
+        ],
+        "elseRoutine": [
+          "var updatePlayerandColor = false",
+          {
+            "func": "IF",
+            "operand1": "${PROPERTY player}",
+            "relation": "==",
+            "operand2": "${playerName}",
+            "thenRoutine": [
+              "var updatePlayerandColor = true"
+            ]
+          },
+          {
+            "func": "IF",
+            "operand1": "${PROPERTY player}",
+            "relation": "==",
+            "operand2": "",
+            "thenRoutine": [
+              "var updatePlayerandColor = true"
+            ]
+          },
+          {
+            "func": "IF",
+            "condition": "${name}",
+            "elseRoutine": [
+              "var updatePlayerandColor = false"
+            ]
+          },
+          {
+            "func": "IF",
+            "condition": "${updatePlayerandColor}",
+            "thenRoutine": [
+              {
+                "func": "SET",
+                "collection": "thisButton",
+                "property": "color",
+                "value": "${playerColor}"
+              },
+              {
+                "func": "SET",
+                "collection": "thisButton",
+                "property": "player",
+                "value": "${name}"
+              },
+              "var playerName = ${name}",
+              {
+                "func": "SET",
+                "collection": "thisButton",
+                "property": "mainColor",
+                "value": "${playerColor}"
+              },
+              "var newText = colorContrast ${PROPERTY mainColor}",
+              "var newGlow = colorContrast ${PROPERTY mainColor} 0.3",
+              {
+                "func": "SET",
+                "collection": "thisButton",
+                "property": "textColor",
+                "value": "${newText}"
+              },
+              {
+                "func": "SET",
+                "collection": "thisButton",
+                "property": "glowColor",
+                "value": "${newGlow}"
+              },
+              {
+                "func": "GET",
+                "property": "id",
+                "collection": "thisButton"
+              },
+              {
+                "func": "GET",
+                "property": "mainColor",
+                "collection": "thisButton"
+              },
+              {
+                "func": "SELECT",
+                "property": "balls",
+                "value": 1,
+                "collection": "balls"
+              },
+              {
+                "func": "SELECT",
+                "property": "linkedToSeat",
+                "value": "${id}",
+                "source": "balls"
+              },
+              {
+                "func": "FOREACH",
+                "collection": "DEFAULT",
+                "loopRoutine": [
+                  {
+                    "func": "SET",
+                    "property": "color",
+                    "value": "${mainColor}"
+                  },
+                  {
+                    "func": "IF",
+                    "operand1": "${color}",
+                    "relation": "==",
+                    "operand2": "#dddddd",
+                    "thenRoutine": [
+                      {
+                        "func": "SET",
+                        "property": "display",
+                        "value": false
+                      }
+                    ],
+                    "elseRoutine": [
+                      {
+                        "func": "SET",
+                        "property": "display",
+                        "value": true
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "func": "IF",
+        "operand1": "${PROPERTY player}",
+        "relation": "==",
+        "operand2": "",
+        "thenRoutine": [
+          {
+            "func": "SET",
+            "collection": "thisButton",
+            "property": "mainColor",
+            "value": "#dddddd"
+          },
+          {
+            "func": "SET",
+            "collection": "thisButton",
+            "property": "textColor",
+            "value": "#000000"
+          },
+          {
+            "func": "SET",
+            "collection": "thisButton",
+            "property": "glowColor",
+            "value": null
+          }
+        ]
+      }
+    ],
+    "css": {
+      ".seated": {
+        "background": "${PROPERTY color}",
+        "border": "5px solid #000000"
+      },
+      ".seated.turn": {
+        "border": "5px dotted #000000"
+      },
+      "default": {
+        "color": "black"
+      }
+    },
+    "mainColor": "#dddddd",
+    "textColor": "#000000"
+  },
+  "wonCards1": {
+    "type": "holder",
+    "id": "wonCards1",
+    "x": 269,
+    "z": 9,
+    "dropTarget": {
+      "width": 120
+    },
+    "onEnter": {
+      "activeFace": 1
+    },
+    "onLeave": {
+      "activeFace": 1
+    },
+    "preventPiles": true,
+    "enterRoutine": [
+      {
+        "func": "CALL",
+        "routine": "heightRoutine"
+      }
+    ],
+    "leaveRoutine": [
+      {
+        "func": "CALL",
+        "routine": "heightRoutine"
+      }
+    ],
+    "minHeight": 175,
+    "stackOffsetY": 33,
+    "width": 127,
+    "heightRoutine": [
+      "var rightY = ${PROPERTY y} + ${PROPERTY height}",
+      {
+        "func": "SET",
+        "collection": "thisButton",
+        "property": "rightY",
+        "value": "${rightY}"
+      },
+      {
+        "func": "SELECT",
+        "property": "parent",
+        "value": "${PROPERTY id}",
+        "type": "card"
+      },
+      {
+        "func": "COUNT"
+      },
+      {
+        "func": "IF",
+        "operand1": "${COUNT}",
+        "operand2": 0,
+        "thenRoutine": [
+          {
+            "func": "SET",
+            "collection": "thisButton",
+            "property": "height",
+            "value": "${PROPERTY minHeight}"
+          },
+          "var newHeight = ${PROPERTY minHeight}",
+          {
+            "func": "SET",
+            "property": "y",
+            "collection": "thisButton",
+            "value": "${PROPERTY startY}"
+          }
+        ],
+        "elseRoutine": [
+          "var revCount = ${COUNT} - 1",
+          "var revCount = ${revCount} * ${PROPERTY stackOffsetY}",
+          "var newHeight = ${revCount} + ${PROPERTY minHeight}",
+          "var newY2 = ${PROPERTY startY} - ${revCount}",
+          {
+            "func": "SET",
+            "collection": "thisButton",
+            "property": "y",
+            "value": "${newY2}"
+          }
+        ]
+      },
+      {
+        "func": "SET",
+        "collection": "thisButton",
+        "property": "height",
+        "value": "${newHeight}"
+      }
+    ],
+    "startY": 661,
+    "y": 661,
+    "rightY": 836,
+    "linkedToSeat": "seat1",
+    "text": "Won art",
+    "height": 175,
+    "display": false
+  },
+  "wonCards2": {
+    "type": "holder",
+    "id": "wonCards2",
+    "x": 564,
+    "y": 661,
+    "linkedToSeat": "seat2",
+    "inheritFrom": {
+      "wonCards1": [
+        "!height"
+      ]
+    },
+    "rightY": 836,
+    "display": false,
+    "width": 127,
+    "height": 175
+  },
+  "wonCards3": {
+    "type": "holder",
+    "id": "wonCards3",
+    "x": 858,
+    "y": 661,
+    "linkedToSeat": "seat3",
+    "inheritFrom": {
+      "wonCards1": [
+        "!height"
+      ]
+    },
+    "rightY": 829,
+    "display": false,
+    "width": 127,
+    "height": 175
+  },
+  "wonCards4": {
+    "type": "holder",
+    "id": "wonCards4",
+    "x": 1153,
+    "y": 661,
+    "linkedToSeat": "seat4",
+    "inheritFrom": {
+      "wonCards1": [
+        "!height"
+      ]
+    },
+    "rightY": 829,
+    "display": false,
+    "width": 127,
+    "height": 175
+  },
+  "wonCards5": {
+    "type": "holder",
+    "id": "wonCards5",
+    "x": 1448,
+    "y": 661,
+    "linkedToSeat": "seat5",
+    "inheritFrom": {
+      "wonCards1": [
+        "!height"
+      ]
+    },
+    "rightY": 829,
+    "display": false,
+    "width": 127,
+    "height": 175
+  },
+  "discard": {
+    "type": "holder",
+    "id": "discard",
+    "x": 262,
+    "y": 13,
+    "width": 127,
+    "z": 9,
+    "dropTarget": {
+      "width": 120
+    },
+    "text": "Discard",
+    "height": 175,
+    "display": false
+  },
+  "setup": {
+    "type": "button",
+    "id": "setup",
+    "x": 13,
+    "y": 9,
+    "z": 5,
+    "css": {
+      "default": {
+        "background-color": "#84E291",
+        "border-color": "#595959",
+        "color": "black"
+      },
+      ":hover": {
+        "background-color": "#595959",
+        "border-color": "#84E291"
+      }
+    },
+    "text": "Setup",
+    "clickRoutine": [
+      {
+        "func": "IF",
+        "operand1": "${PROPERTY text}",
+        "relation": "==",
+        "operand2": "Setup",
+        "thenRoutine": [
+          {
+            "func": "CALL",
+            "routine": "preSetupRoutine"
+          }
+        ],
+        "elseRoutine": [
+          {
+            "func": "CALL",
+            "routine": "resetRoutine"
+          }
+        ]
+      }
+    ],
+    "setupRoutine": [
+      {
+        "func": "SET",
+        "property": "roundNo",
+        "value": 1,
+        "collection": [
+          "nextRound"
+        ]
+      },
+      {
+        "func": "CLICK",
+        "collection": [
+          "shuffleAllDecks"
+        ]
+      },
+      {
+        "func": "SELECT",
+        "type": "card",
+        "property": "deck",
+        "value": "refDeck"
+      },
+      {
+        "func": "SELECT",
+        "property": "parent",
+        "value": null,
+        "source": "DEFAULT"
+      },
+      {
+        "func": "MOVE",
+        "to": "refDisplay",
+        "count": "all"
+      },
+      {
+        "func": "SHUFFLE",
+        "holder": "refDisplay"
+      },
+      "var x = 1",
+      {
+        "func": "FOREACH",
+        "range": 5,
+        "loopRoutine": [
+          {
+            "func": "MOVE",
+            "from": "refDisplay",
+            "to": "holder${x}",
+            "fillTo": 1
+          },
+          {
+            "func": "SELECT",
+            "property": "parent",
+            "value": "holder${x}",
+            "type": "card"
+          },
+          {
+            "func": "SET",
+            "property": "activeFace",
+            "value": 1
+          },
+          {
+            "func": "GET",
+            "property": "ref"
+          },
+          {
+            "func": "SELECT",
+            "property": "deck",
+            "value": "${ref}"
+          },
+          {
+            "func": "MOVE",
+            "to": "gameHolder",
+            "count": "all"
+          },
+          {
+            "func": "IF",
+            "operand1": "${x}",
+            "relation": "==",
+            "operand2": 1,
+            "thenRoutine": [
+              {
+                "func": "SELECT",
+                "property": "deck",
+                "value": "${ref}"
+              },
+              {
+                "func": "SELECT",
+                "property": "bidType",
+                "value": "S",
+                "source": "DEFAULT",
+                "max": 1
+              },
+              {
+                "func": "MOVE",
+                "to": "bin",
+                "count": "all"
+              },
+              {
+                "func": "SELECT",
+                "property": "deck",
+                "value": "${ref}"
+              },
+              {
+                "func": "SELECT",
+                "property": "bidType",
+                "value": "Fx",
+                "source": "DEFAULT",
+                "max": 1
+              },
+              {
+                "func": "MOVE",
+                "to": "bin",
+                "count": "all"
+              },
+              {
+                "func": "SELECT",
+                "property": "deck",
+                "value": "${ref}"
+              },
+              {
+                "func": "SELECT",
+                "property": "bidType",
+                "value": "O",
+                "source": "DEFAULT",
+                "max": 2
+              },
+              {
+                "func": "MOVE",
+                "to": "bin",
+                "count": "all"
+              }
+            ]
+          },
+          {
+            "func": "IF",
+            "operand1": "${x}",
+            "relation": "==",
+            "operand2": 2,
+            "thenRoutine": [
+              {
+                "func": "SELECT",
+                "property": "deck",
+                "value": "${ref}"
+              },
+              {
+                "func": "SELECT",
+                "property": "bidType",
+                "value": "1",
+                "source": "DEFAULT",
+                "max": 1
+              },
+              {
+                "func": "MOVE",
+                "to": "bin",
+                "count": "all"
+              },
+              {
+                "func": "SELECT",
+                "property": "deck",
+                "value": "${ref}"
+              },
+              {
+                "func": "SELECT",
+                "property": "bidType",
+                "value": "x2",
+                "source": "DEFAULT",
+                "max": 1
+              },
+              {
+                "func": "MOVE",
+                "to": "bin",
+                "count": "all"
+              },
+              {
+                "func": "SELECT",
+                "property": "deck",
+                "value": "${ref}"
+              },
+              {
+                "func": "SELECT",
+                "property": "bidType",
+                "value": "O",
+                "source": "DEFAULT",
+                "max": 1
+              },
+              {
+                "func": "MOVE",
+                "to": "bin",
+                "count": "all"
+              }
+            ]
+          },
+          {
+            "func": "IF",
+            "operand1": "${x}",
+            "relation": "==",
+            "operand2": 3,
+            "thenRoutine": [
+              {
+                "func": "SELECT",
+                "property": "deck",
+                "value": "${ref}"
+              },
+              {
+                "func": "SELECT",
+                "property": "bidType",
+                "value": "O",
+                "source": "DEFAULT",
+                "max": 2
+              },
+              {
+                "func": "MOVE",
+                "to": "bin",
+                "count": "all"
+              }
+            ]
+          },
+          {
+            "func": "IF",
+            "operand1": "${x}",
+            "relation": "==",
+            "operand2": 4,
+            "thenRoutine": [
+              {
+                "func": "SELECT",
+                "property": "deck",
+                "value": "${ref}"
+              },
+              {
+                "func": "SELECT",
+                "property": "bidType",
+                "value": "O",
+                "source": "DEFAULT",
+                "max": 1
+              },
+              {
+                "func": "MOVE",
+                "to": "bin",
+                "count": "all"
+              }
+            ]
+          },
+          "var x = ${x} + 1"
+        ]
+      },
+      {
+        "func": "SHUFFLE",
+        "holder": "gameHolder"
+      },
+      {
+        "func": "COUNT",
+        "collection": "activeSeats"
+      },
+      {
+        "func": "IF",
+        "operand1": "${COUNT}",
+        "relation": "==",
+        "operand2": 3,
+        "thenRoutine": [
+          "var x = 10"
+        ]
+      },
+      {
+        "func": "IF",
+        "operand1": "${COUNT}",
+        "relation": "==",
+        "operand2": 4,
+        "thenRoutine": [
+          "var x = 9"
+        ]
+      },
+      {
+        "func": "IF",
+        "operand1": "${COUNT}",
+        "relation": "==",
+        "operand2": 5,
+        "thenRoutine": [
+          "var x = 8"
+        ]
+      },
+      {
+        "func": "FOREACH",
+        "collection": "activeSeats",
+        "loopRoutine": [
+          {
+            "func": "MOVE",
+            "from": "gameHolder",
+            "to": "${widgetID}",
+            "count": "${x}"
+          },
+          {
+            "func": "SORT",
+            "holder": "hand",
+            "key": "deck"
+          },
+          {
+            "func": "GET",
+            "property": "id"
+          },
+          {
+            "func": "SELECT",
+            "property": "linkedToSeat",
+            "value": "${id}"
+          },
+          {
+            "func": "SET",
+            "property": "display",
+            "value": true
+          }
+        ]
+      },
+      {
+        "func": "SET",
+        "property": "display",
+        "value": true,
+        "collection": [
+          "nextRound",
+          "gameHolder",
+          "discard",
+          "VPDeckHolder1"
+        ]
+      },
+      {
+        "func": "SET",
+        "property": "display",
+        "value": false,
+        "collection": [
+          "refDisplay",
+          "easel1",
+          "easelImage1",
+          "revealBids",
+          "ready-p1",
+          "ready-p2",
+          "ready-p3",
+          "ready-p4",
+          "ready-p5"
+        ]
+      },
+      {
+        "func": "SELECT",
+        "property": "type",
+        "value": "seat"
+      },
+      {
+        "func": "SELECT",
+        "property": "player",
+        "value": "",
+        "source": "DEFAULT"
+      },
+      {
+        "func": "FOREACH",
+        "collection": "DEFAULT",
+        "loopRoutine": [
+          {
+            "func": "GET",
+            "property": "id"
+          },
+          {
+            "func": "SELECT",
+            "property": "linkedToSeat",
+            "value": "${id}"
+          },
+          {
+            "func": "SET",
+            "property": "display",
+            "value": false
+          }
+        ]
+      },
+      {
+        "func": "SELECT",
+        "property": "parent",
+        "value": "VPDeckHolder",
+        "collection": "VP",
+        "type": "card"
+      },
+      {
+        "func": "SELECT",
+        "source": "VP",
+        "property": "cardType",
+        "value": "10",
+        "max": 1
+      },
+      {
+        "func": "MOVE",
+        "to": "VPDeckHolder1"
+      },
+      {
+        "func": "SELECT",
+        "source": "VP",
+        "property": "cardType",
+        "value": "20",
+        "max": 1
+      },
+      {
+        "func": "MOVE",
+        "to": "VPDeckHolder1"
+      },
+      {
+        "func": "SELECT",
+        "source": "VP",
+        "property": "cardType",
+        "value": "30",
+        "max": 1
+      },
+      {
+        "func": "MOVE",
+        "to": "VPDeckHolder1"
+      },
+      {
+        "func": "SET",
+        "property": "text",
+        "value": 100,
+        "collection": [
+          "l1",
+          "l2",
+          "l3",
+          "l4",
+          "l5"
+        ]
+      },
+      {
+        "func": "FOREACH",
+        "collection": "activeSeats",
+        "loopRoutine": [
+          {
+            "func": "GET",
+            "property": "id"
+          },
+          {
+            "func": "SELECT",
+            "property": "scoreLabel",
+            "value": "${id}"
+          },
+          {
+            "func": "SET",
+            "property": "onlyVisibleForSeat",
+            "value": "${id}"
+          }
+        ]
+      },
+      {
+        "func": "TURN",
+        "turnCycle": "random"
+      },
+      {
+        "func": "SELECT",
+        "property": "turn",
+        "value": true
+      },
+      {
+        "func": "SET",
+        "property": "turn",
+        "value": false
+      },
+      {
+        "func": "GET",
+        "property": "index"
+      },
+      {
+        "func": "GET",
+        "property": "x",
+        "collection": [
+          "wonCards${index}"
+        ]
+      },
+      "var x = ${x} - 15",
+      {
+        "func": "SET",
+        "property": "y",
+        "value": 497,
+        "collection": [
+          "card129"
+        ]
+      },
+      {
+        "func": "SET",
+        "property": "x",
+        "value": "${x}",
+        "collection": [
+          "card129"
+        ]
+      },
+      {
+        "func": "CALL",
+        "routine": "offSetRoutine",
+        "widget": "hand"
+      },
+      {
+        "func": "CLICK",
+        "collection": [
+          "timerR"
+        ]
+      }
+    ],
+    "resetRoutine": [
+      {
+        "func": "INPUT",
+        "header": "Reset game?",
+        "fields": [
+          {
+            "type": "subtitle",
+            "text": "This will reset the game to before the Setup stage."
+          }
+        ]
+      },
+      {
+        "func": "CLICK",
+        "collection": [
+          "shuffleAllDecks",
+          "refDeckHolderB",
+          "VPDeckHolderB"
+        ]
+      },
+      {
+        "func": "SELECT",
+        "property": "parent",
+        "value": "refDeckHolder",
+        "type": "card"
+      },
+      {
+        "func": "FOREACH",
+        "loopRoutine": [
+          {
+            "func": "GET",
+            "property": "image1"
+          },
+          {
+            "func": "IF",
+            "operand1": "${image1}",
+            "relation": "!=",
+            "operand2": "",
+            "thenRoutine": [
+              {
+                "func": "MOVE",
+                "to": "refDisplay"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "func": "FOREACH",
+        "collection": "activeSeats",
+        "loopRoutine": [
+          {
+            "func": "GET",
+            "property": "id"
+          },
+          {
+            "func": "SELECT",
+            "property": "linkedToSeat",
+            "value": "${id}"
+          },
+          {
+            "func": "SET",
+            "property": "display",
+            "value": false
+          }
+        ]
+      },
+      {
+        "func": "SET",
+        "property": "display",
+        "value": false,
+        "collection": [
+          "nextRound",
+          "gameHolder",
+          "discard",
+          "VPDeckHolder1"
+        ]
+      },
+      {
+        "func": "SET",
+        "property": "display",
+        "value": false,
+        "collection": [
+          "easel1",
+          "easelImage1",
+          "revealBids"
+        ]
+      },
+      {
+        "func": "SET",
+        "property": "display",
+        "value": true,
+        "collection": [
+          "refDisplay"
+        ]
+      },
+      {
+        "func": "SET",
+        "property": "text",
+        "value": 0,
+        "collection": [
+          "l1",
+          "l2",
+          "l3",
+          "l4",
+          "l5"
+        ]
+      },
+      {
+        "func": "SET",
+        "property": "text",
+        "value": "Next round",
+        "collection": [
+          "nextRound"
+        ]
+      },
+      {
+        "func": "SET",
+        "property": "y",
+        "value": 160,
+        "collection": [
+          "card129"
+        ]
+      },
+      {
+        "func": "SET",
+        "property": "x",
+        "value": 1410,
+        "collection": [
+          "card129"
+        ]
+      },
+      {
+        "func": "CLICK",
+        "collection": [
+          "onLoad"
+        ]
+      },
+      {
+        "func": "SET",
+        "property": "text",
+        "value": "Setup",
+        "collection": "thisButton"
+      }
+    ],
+    "preSetupRoutine": [
+      {
+        "func": "INPUT",
+        "header": "Are you ready to play?",
+        "fields": [
+          {
+            "type": "subtitle",
+            "text": "Before continuing, place the Deck Preview cards of the artists you want in play in the holders labelled '12 card deck' to '16 card deck'. Any holders left empty will be filled randomly."
+          }
+        ],
+        "block": true
+      },
+      {
+        "func": "CALL",
+        "routine": "setupRoutine"
+      },
+      {
+        "func": "SET",
+        "property": "text",
+        "value": "Reset",
+        "collection": "thisButton"
+      }
+    ]
+  },
+  "easel": {
+    "type": "holder",
+    "id": "easel",
+    "x": 1295,
+    "y": 131,
+    "width": 127,
+    "z": 9,
+    "dropTarget": {
+      "width": 120
+    },
+    "dropOffsetX": 0,
+    "dropOffsetY": 0,
+    "css": {
+      "background": "transparent",
+      "border": "transparent"
+    },
+    "onEnter": {
+      "activeFace": 1
+    },
+    "dropLimit": 1,
+    "enterRoutine": [
+      {
+        "func": "SELECT",
+        "property": "parent",
+        "value": "easel"
+      },
+      {
+        "func": "GET",
+        "property": "bidType"
+      },
+      {
+        "func": "IF",
+        "operand1": "${bidType}",
+        "relation": "==",
+        "operand2": "x2",
+        "thenRoutine": [
+          {
+            "func": "SET",
+            "property": "display",
+            "value": true,
+            "collection": [
+              "easel1",
+              "easelImage1"
+            ]
+          },
+          {
+            "func": "SELECT",
+            "property": "parent",
+            "value": "easel1"
+          },
+          {
+            "func": "GET",
+            "property": "bidType"
+          }
+        ],
+        "elseRoutine": [
+          {
+            "func": "SET",
+            "property": "display",
+            "value": false,
+            "collection": [
+              "easel1",
+              "easelImage1"
+            ]
+          }
+        ]
+      }
+    ],
+    "leaveRoutine": [
+      {
+        "func": "IF",
+        "operand1": "${PROPERTY DLRC}",
+        "relation": "==",
+        "operand2": true,
+        "thenRoutine": [
+          {
+            "note": "fires when card leaves the holder",
+            "func": "SET",
+            "property": "DLRC",
+            "collection": "thisButton",
+            "value": false
+          },
+          {
+            "func": "SET",
+            "property": "text",
+            "value": "Bid here",
+            "collection": [
+              "label1",
+              "label2",
+              "label3",
+              "label4",
+              "label5"
+            ]
+          },
+          {
+            "func": "SET",
+            "property": "activeFace",
+            "value": 0,
+            "collection": [
+              "ready-p1",
+              "ready-p2",
+              "ready-p3",
+              "ready-p4",
+              "ready-p5"
+            ]
+          },
+          {
+            "func": "SET",
+            "property": "display",
+            "value": false,
+            "collection": [
+              "ready-p1",
+              "ready-p2",
+              "ready-p3",
+              "ready-p4",
+              "ready-p5",
+              "revealBids"
+            ]
+          }
+        ],
+        "elseRoutine": [
+          {
+            "note": "fires when card is first picked up",
+            "func": "SET",
+            "property": "DLRC",
+            "collection": "thisButton",
+            "value": true
+          }
+        ]
+      }
+    ],
+    "DLRC": true
+  },
+  "easelImage": {
+    "id": "easelImage",
+    "x": 1273,
+    "y": 83,
+    "width": 161,
+    "height": 315,
+    "layer": -3,
+    "movable": false,
+    "image": "/assets/-1352766849_10636"
+  },
+  "background": {
+    "id": "background",
+    "width": 1600,
+    "height": 1000,
+    "layer": -4,
+    "z": 94,
+    "movable": false,
+    "movableInEdit": false,
+    "css": {
+      "background-image": "linear-gradient(15deg, lightgrey 0%, #96a7cf 75%)"
+    },
+    "clickable": false
+  },
+  "gavelDeck": {
+    "type": "deck",
+    "id": "gavelDeck",
+    "parent": "gavelHolder",
+    "x": 12,
+    "y": 41,
+    "cardTypes": {
+      "gavel": {
+        "image": "/assets/1179619084_4796",
+        "image2": "/assets/283431756_1486"
+      }
+    },
+    "faceTemplates": [
+      {
+        "border": 0,
+        "radius": false,
+        "objects": [
+          {
+            "type": "image",
+            "x": 12,
+            "y": 123,
+            "width": 67,
+            "height": 40,
+            "color": "transparent",
+            "dynamicProperties": {
+              "value": "image2"
+            }
+          },
+          {
+            "type": "image",
+            "x": 64,
+            "y": 39,
+            "width": 142,
+            "height": 83,
+            "color": "transparent",
+            "dynamicProperties": {
+              "value": "image"
+            },
+            "rotation": 100
+          }
+        ]
+      },
+      {
+        "border": 0,
+        "radius": false,
+        "objects": [
+          {
+            "type": "image",
+            "x": 12,
+            "y": 123,
+            "width": 67,
+            "height": 40,
+            "color": "transparent",
+            "dynamicProperties": {
+              "value": "image2"
+            }
+          },
+          {
+            "type": "image",
+            "x": 26,
+            "y": 60,
+            "width": 142,
+            "height": 83,
+            "color": "transparent",
+            "dynamicProperties": {
+              "value": "image"
+            },
+            "rotation": 0
+          }
+        ]
+      }
+    ],
+    "cardDefaults": {
+      "width": 180,
+      "height": 180
+    }
+  },
+  "gavelHolder": {
+    "type": "holder",
+    "id": "gavelHolder",
+    "x": -286,
+    "y": 743,
+    "dropTarget": {
+      "type": "card"
+    }
+  },
+  "gavelHolderB": {
+    "type": "button",
+    "id": "gavelHolderB",
+    "parent": "gavelHolder",
+    "fixedParent": true,
+    "y": 171.36,
+    "width": 111,
+    "height": 40,
+    "movableInEdit": false,
+    "text": "Recall & Shuffle",
+    "clickRoutine": [
+      {
+        "func": "RECALL",
+        "holder": "${PROPERTY parent}"
+      },
+      {
+        "func": "FLIP",
+        "holder": "${PROPERTY parent}",
+        "face": 0
+      },
+      {
+        "func": "SHUFFLE",
+        "holder": "${PROPERTY parent}"
+      }
+    ]
+  },
+  "card129": {
+    "deck": "gavelDeck",
+    "type": "card",
+    "cardType": "gavel",
+    "id": "card129",
+    "z": 8,
+    "height": 169,
+    "width": 184,
+    "clickRoutine": [
+      {
+        "func": "FLIP",
+        "faceCycle": "forward",
+        "collection": "thisButton"
+      },
+      {
+        "func": "IF",
+        "operand1": "${PROPERTY activeFace}",
+        "relation": "==",
+        "operand2": 1,
+        "thenRoutine": [
+          {
+            "func": "AUDIO",
+            "source": "/assets/1835118348_68962",
+            "maxVolume": 110
+          }
+        ]
+      },
+      {
+        "func": "GET",
+        "property": "text",
+        "collection": [
+          "setup"
+        ]
+      },
+      {
+        "func": "IF",
+        "operand1": "${text}",
+        "relation": "==",
+        "operand2": "Setup",
+        "thenRoutine": [
+          {
+            "func": "GET",
+            "property": "milliseconds",
+            "collection": [
+              "timer"
+            ]
+          },
+          {
+            "func": "IF",
+            "operand1": "${PROPERTY activeFace}",
+            "relation": "==",
+            "operand2": 1,
+            "thenRoutine": [
+              {
+                "func": "IF",
+                "operand1": "${milliseconds}",
+                "relation": ">",
+                "operand2": 5000,
+                "thenRoutine": [
+                  "var x = 2",
+                  {
+                    "func": "FOREACH",
+                    "range": 47,
+                    "loopRoutine": [
+                      {
+                        "func": "SET",
+                        "property": "time${x}",
+                        "collection": "thisButton",
+                        "value": null
+                      },
+                      "var x = ${x} + 1"
+                    ]
+                  }
+                ],
+                "elseRoutine": [
+                  "var firstNull = indexOf ${PROPERTY playerCode} null",
+                  "var firstNull = ${firstNull} + 1",
+                  {
+                    "func": "GET",
+                    "property": "time${firstNull}",
+                    "collection": "thisButton",
+                    "variable": "timeVal"
+                  },
+                  {
+                    "func": "IF",
+                    "operand1": "${milliseconds}",
+                    "relation": "<",
+                    "operand2": 1000,
+                    "note": "if its a dot its a one",
+                    "thenRoutine": [
+                      {
+                        "func": "SET",
+                        "property": "time${firstNull}",
+                        "value": 1,
+                        "collection": "thisButton"
+                      }
+                    ],
+                    "elseRoutine": [
+                      "var a = 'not a dot therefore its a space and a zero'",
+                      {
+                        "func": "SET",
+                        "property": "time${firstNull}",
+                        "value": 0,
+                        "collection": "thisButton"
+                      },
+                      "var x = ${firstNull} + 1",
+                      {
+                        "func": "SET",
+                        "property": "time${x}",
+                        "value": 1,
+                        "collection": "thisButton"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "func": "CLICK",
+            "collection": [
+              "timerR"
+            ]
+          },
+          {
+            "func": "CLICK",
+            "collection": [
+              "timerP"
+            ]
+          },
+          {
+            "func": "VAR",
+            "variables": {
+              "playerCode": [
+                "${PROPERTY time1}",
+                "${PROPERTY time2}",
+                "${PROPERTY time3}",
+                "${PROPERTY time4}",
+                "${PROPERTY time5}",
+                "${PROPERTY time6}",
+                "${PROPERTY time7}",
+                "${PROPERTY time8}",
+                "${PROPERTY time9}",
+                "${PROPERTY time10}",
+                "${PROPERTY time11}",
+                "${PROPERTY time12}",
+                "${PROPERTY time13}",
+                "${PROPERTY time14}",
+                "${PROPERTY time15}",
+                "${PROPERTY time16}",
+                "${PROPERTY time17}",
+                "${PROPERTY time18}",
+                "${PROPERTY time19}",
+                "${PROPERTY time20}",
+                "${PROPERTY time21}",
+                "${PROPERTY time22}",
+                "${PROPERTY time23}",
+                "${PROPERTY time24}",
+                "${PROPERTY time25}",
+                "${PROPERTY time26}",
+                "${PROPERTY time27}",
+                "${PROPERTY time28}",
+                "${PROPERTY time29}",
+                "${PROPERTY time30}",
+                "${PROPERTY time31}",
+                "${PROPERTY time32}",
+                "${PROPERTY time33}",
+                "${PROPERTY time34}",
+                "${PROPERTY time35}",
+                "${PROPERTY time36}",
+                "${PROPERTY time37}",
+                "${PROPERTY time38}",
+                "${PROPERTY time39}",
+                "${PROPERTY time40}",
+                "${PROPERTY time41}",
+                "${PROPERTY time42}",
+                "${PROPERTY time43}",
+                "${PROPERTY time44}",
+                "${PROPERTY time45}",
+                "${PROPERTY time46}",
+                "${PROPERTY time47}",
+                "${PROPERTY time48}"
+              ]
+            }
+          },
+          {
+            "func": "SET",
+            "property": "playerCode",
+            "value": "${playerCode}",
+            "collection": "thisButton"
+          },
+          "var playerCode1 = join ${playerCode}",
+          "var match = '1,1,1,1,0,1,1,1,0,1,0,1,1,1,1,1,0,1,0,1,1,1,0,1,1,1,1,0,1,1,0,1,0,1,1,1,1,1,0,1,1,1,1,0,1,1,1,1' in ${playerCode1}",
+          {
+            "func": "IF",
+            "operand1": "${match}",
+            "relation": "==",
+            "operand2": true,
+            "thenRoutine": [
+              {
+                "func": "SET",
+                "property": "x",
+                "value": 0,
+                "collection": [
+                  "marker1"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "x": 1410,
+    "y": 160,
+    "time1": 1
+  },
+  "refDeckHolder": {
+    "type": "holder",
+    "id": "refDeckHolder",
+    "x": 2035,
+    "y": 576,
+    "dropTarget": {
+      "type": "card"
+    }
+  },
+  "refDeckHolderB": {
+    "type": "button",
+    "id": "refDeckHolderB",
+    "parent": "refDeckHolder",
+    "fixedParent": true,
+    "y": 171.36,
+    "width": 111,
+    "height": 40,
+    "movableInEdit": false,
+    "text": "Recall & Shuffle",
+    "clickRoutine": [
+      {
+        "func": "RECALL",
+        "holder": "${PROPERTY parent}"
+      },
+      {
+        "func": "FLIP",
+        "holder": "${PROPERTY parent}",
+        "face": 0
+      },
+      {
+        "func": "SHUFFLE",
+        "holder": "${PROPERTY parent}"
+      }
+    ]
+  },
+  "refDeck": {
+    "type": "deck",
+    "id": "refDeck",
+    "x": 4,
+    "y": 4,
+    "cardTypes": {
+      "type1": {
+        "color": "#fabed4",
+        "artist": "Mitchell",
+        "ref": "deck1"
+      },
+      "type2": {
+        "color": "#e6194B",
+        "artist": "Jim",
+        "ref": "deck2"
+      },
+      "type3": {
+        "color": "#ffe119",
+        "artist": "Nicolas",
+        "ref": "deck3"
+      },
+      "type4": {
+        "color": "#42d4f4",
+        "artist": "Labravos",
+        "ref": "deck4"
+      },
+      "type5": {
+        "color": "#f58231",
+        "artist": "Dex",
+        "ref": "deck9"
+      },
+      "type6": {
+        "color": "#fffac8",
+        "artist": "Pavlo",
+        "ref": "deck5"
+      },
+      "type7": {
+        "color": "#000075",
+        "artist": "Jeromie",
+        "textColor": "white",
+        "ref": "deck8"
+      },
+      "type8": {
+        "color": "#9A6324",
+        "artist": "Tobias",
+        "ref": "deck6"
+      },
+      "type9": {
+        "color": "#4363d8",
+        "artist": "Robin",
+        "ref": "deck10"
+      }
+    },
+    "faceTemplates": [
+      {
+        "border": 4,
+        "radius": 8,
+        "properties": {
+          "enlarge": 5
+        },
+        "objects": [
+          {
+            "type": "image",
+            "x": 0,
+            "y": 0,
+            "width": 168,
+            "height": 120,
+            "color": "white"
+          },
+          {
+            "type": "image",
+            "x": 0,
+            "y": 0,
+            "width": 168,
+            "height": 22,
+            "dynamicProperties": {
+              "color": "color"
+            },
+            "css": {
+              "border": "1px solid black"
+            }
+          },
+          {
+            "type": "text",
+            "x": 0,
+            "y": 2,
+            "width": 168,
+            "height": 20,
+            "fontSize": 18,
+            "textAlign": "center",
+            "dynamicProperties": {
+              "value": "artist",
+              "color": "textColor"
+            }
+          },
+          {
+            "type": "text",
+            "x": 0,
+            "y": 100,
+            "width": 168,
+            "height": 20,
+            "fontSize": 16,
+            "textAlign": "center",
+            "value": "Deck Preview"
+          },
+          {
+            "type": "image",
+            "x": 12,
+            "y": 25,
+            "width": 33,
+            "height": 36.3,
+            "dynamicProperties": {
+              "value": "image1"
+            },
+            "css": {
+              "border": "1px solid black"
+            }
+          },
+          {
+            "type": "image",
+            "x": 69,
+            "y": 25,
+            "width": 33,
+            "height": 36.3,
+            "dynamicProperties": {
+              "value": "image2"
+            },
+            "css": {
+              "border": "1px solid black"
+            }
+          },
+          {
+            "type": "image",
+            "x": 120,
+            "y": 25,
+            "width": 33,
+            "height": 36.3,
+            "dynamicProperties": {
+              "value": "image3"
+            },
+            "css": {
+              "border": "1px solid black"
+            }
+          },
+          {
+            "type": "image",
+            "x": 12,
+            "y": 65,
+            "width": 33,
+            "height": 36.3,
+            "dynamicProperties": {
+              "value": "image4"
+            },
+            "css": {
+              "border": "1px solid black"
+            }
+          },
+          {
+            "type": "image",
+            "x": 69,
+            "y": 65,
+            "width": 33,
+            "height": 36.3,
+            "dynamicProperties": {
+              "value": "image5"
+            },
+            "css": {
+              "border": "1px solid black"
+            }
+          },
+          {
+            "type": "image",
+            "x": 120,
+            "y": 65,
+            "width": 33,
+            "height": 36.3,
+            "dynamicProperties": {
+              "value": "image6"
+            },
+            "css": {
+              "border": "1px solid black"
+            }
+          }
+        ]
+      },
+      {
+        "border": 4,
+        "radius": 8,
+        "objects": [
+          {
+            "type": "image",
+            "x": 0,
+            "y": 0,
+            "width": 168,
+            "height": 120,
+            "dynamicProperties": {
+              "color": "color"
+            },
+            "css": {
+              "border": "1px solid black"
+            }
+          },
+          {
+            "type": "text",
+            "x": 0,
+            "y": 45,
+            "width": 168,
+            "height": 120,
+            "fontSize": 20,
+            "textAlign": "center",
+            "dynamicProperties": {
+              "value": "artist",
+              "color": "textColor"
+            }
+          }
+        ]
+      }
+    ],
+    "cardDefaults": {
+      "width": 168,
+      "height": 120,
+      "clickable": false
+    },
+    "z": 9,
+    "activeFace": 0,
+    "parent": "refDeckHolder"
+  },
+  "deck9Holder": {
+    "type": "holder",
+    "id": "deck9Holder",
+    "x": 1227,
+    "y": 1135,
+    "dropTarget": {
+      "type": "card"
+    }
+  },
+  "deck9": {
+    "type": "deck",
+    "id": "deck9",
+    "parent": "deck9Holder",
+    "x": 12,
+    "y": 41,
+    "cardDefaults": {
+      "width": 120,
+      "height": 168
+    },
+    "cardTypes": {
+      "a1": {
+        "image": "/assets/1479613090_15136",
+        "bidType": "1"
+      },
+      "a2": {
+        "image": "/assets/-154021356_25066",
+        "bidType": "1"
+      },
+      "a3": {
+        "image": "/assets/-1033435330_39732",
+        "bidType": "1"
+      },
+      "b1": {
+        "image": "/assets/-603109049_25410",
+        "bidType": "x2"
+      },
+      "b2": {
+        "image": "/assets/886149844_124772",
+        "bidType": "x2"
+      },
+      "b3": {
+        "image": "/assets/1389538034_57004",
+        "bidType": "x2"
+      },
+      "c1": {
+        "image": "/assets/225128265_47012",
+        "bidType": "S"
+      },
+      "c2": {
+        "image": "/assets/2140944349_95636",
+        "bidType": "S"
+      },
+      "c3": {
+        "image": "/assets/-728101355_37878",
+        "bidType": "S"
+      },
+      "d1": {
+        "image": "/assets/-532447061_163110",
+        "bidType": "Fx"
+      },
+      "d2": {
+        "image": "/assets/1988314800_38422",
+        "bidType": "Fx"
+      },
+      "d3": {
+        "image": "/assets/-1448497478_45930",
+        "bidType": "Fx"
+      },
+      "e1": {
+        "image": "/assets/-1992153009_29930",
+        "bidType": "O"
+      },
+      "e2": {
+        "image": "/assets/1967929582_64732",
+        "bidType": "O"
+      },
+      "e3": {
+        "image": "/assets/1319528185_43602",
+        "bidType": "O"
+      },
+      "e4": {
+        "image": "/assets/132738921_58810",
+        "bidType": "O"
+      }
+    },
+    "faceTemplates": [
+      {
+        "objects": [
+          {
+            "type": "image",
+            "x": 0,
+            "y": 0,
+            "color": "orange",
+            "width": 120,
+            "height": 168
+          },
+          {
+            "type": "image",
+            "x": 0,
+            "y": 59,
+            "color": "coral",
+            "width": 120,
+            "height": 50,
+            "css": {
+              "border": "2px solid black"
+            }
+          },
+          {
+            "type": "text",
+            "x": 0,
+            "y": 59,
+            "fontSize": 20,
+            "textAlign": "center",
+            "width": 120,
+            "height": 50,
+            "value": "Art deck",
+            "css": {
+              "justify-content": "center",
+              "align-items": "center",
+              "text-align": "center",
+              "display": "flex",
+              "font-size": "30px"
+            }
+          }
+        ],
+        "border": 2,
+        "radius": 8
+      },
+      {
+        "border": 4,
+        "radius": 8,
+        "properties": {
+          "enlarge": 3
+        },
+        "objects": [
+          {
+            "type": "image",
+            "x": 0,
+            "y": 36,
+            "width": 120,
+            "height": 132,
+            "color": "transparent",
+            "dynamicProperties": {
+              "value": "image"
+            }
+          },
+          {
+            "type": "image",
+            "x": 0,
+            "y": 0,
+            "color": "#f58231",
+            "width": 120,
+            "height": 36,
+            "css": {
+              "border": "3px solid black"
+            }
+          },
+          {
+            "type": "text",
+            "x": 14,
+            "y": 6,
+            "fontSize": 20,
+            "textAlign": "center",
+            "width": 120,
+            "value": "Dex"
+          },
+          {
+            "type": "image",
+            "x": 0,
+            "y": 0,
+            "color": "white",
+            "width": 31,
+            "height": 31,
+            "css": {
+              "border": "3px solid black"
+            }
+          },
+          {
+            "type": "text",
+            "x": 6,
+            "y": 5,
+            "fontSize": 20,
+            "textAlign": "center",
+            "width": 20,
+            "height": 31,
+            "dynamicProperties": {
+              "value": "bidType"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "card131": {
+    "deck": "deck9",
+    "type": "card",
+    "cardType": "a1",
+    "id": "card131",
+    "z": 11689,
+    "parent": "jgbi"
+  },
+  "card132": {
+    "deck": "deck9",
+    "type": "card",
+    "cardType": "a2",
+    "id": "card132",
+    "z": 11691,
+    "parent": "jgbi"
+  },
+  "card133": {
+    "deck": "deck9",
+    "type": "card",
+    "cardType": "a3",
+    "id": "card133",
+    "z": 11692,
+    "parent": "jgbi"
+  },
+  "card134": {
+    "deck": "deck9",
+    "type": "card",
+    "cardType": "b1",
+    "id": "card134",
+    "z": 11697,
+    "parent": "jgbi"
+  },
+  "card135": {
+    "deck": "deck9",
+    "type": "card",
+    "cardType": "b2",
+    "id": "card135",
+    "z": 11694,
+    "parent": "jgbi"
+  },
+  "card136": {
+    "deck": "deck9",
+    "type": "card",
+    "cardType": "b3",
+    "id": "card136",
+    "z": 11698,
+    "parent": "jgbi"
+  },
+  "card137": {
+    "deck": "deck9",
+    "type": "card",
+    "cardType": "c1",
+    "id": "card137",
+    "z": 11695,
+    "parent": "jgbi"
+  },
+  "card138": {
+    "deck": "deck9",
+    "type": "card",
+    "cardType": "c2",
+    "id": "card138",
+    "z": 11693,
+    "parent": "jgbi"
+  },
+  "card139": {
+    "deck": "deck9",
+    "type": "card",
+    "cardType": "c3",
+    "id": "card139",
+    "z": 11696,
+    "parent": "jgbi"
+  },
+  "card140": {
+    "deck": "deck9",
+    "type": "card",
+    "cardType": "d1",
+    "id": "card140",
+    "z": 11686,
+    "parent": "jgbi"
+  },
+  "card141": {
+    "deck": "deck9",
+    "type": "card",
+    "cardType": "d2",
+    "id": "card141",
+    "z": 11690,
+    "parent": "jgbi"
+  },
+  "card142": {
+    "deck": "deck9",
+    "type": "card",
+    "cardType": "d3",
+    "id": "card142",
+    "z": 11699,
+    "parent": "jgbi"
+  },
+  "card143": {
+    "deck": "deck9",
+    "type": "card",
+    "cardType": "e1",
+    "id": "card143",
+    "z": 11688,
+    "parent": "jgbi"
+  },
+  "card144": {
+    "deck": "deck9",
+    "type": "card",
+    "cardType": "e2",
+    "id": "card144",
+    "z": 11687,
+    "parent": "jgbi"
+  },
+  "card145": {
+    "deck": "deck9",
+    "type": "card",
+    "cardType": "e3",
+    "id": "card145",
+    "z": 11684,
+    "parent": "jgbi"
+  },
+  "card146": {
+    "deck": "deck9",
+    "type": "card",
+    "cardType": "e4",
+    "id": "card146",
+    "z": 11685,
+    "parent": "jgbi"
+  },
+  "card147": {
+    "deck": "refDeck",
+    "type": "card",
+    "cardType": "type1",
+    "id": "card147",
+    "z": 2,
+    "image1": "/assets/-1097893039_68112",
+    "image2": "/assets/254232110_94013",
+    "image3": "/assets/-1042414735_76768",
+    "image4": "/assets/2093246374_47046",
+    "image5": "/assets/1493928296_78816",
+    "image6": "/assets/737933840_44988",
+    "parent": "refDisplay",
+    "x": 4,
+    "y": 29
+  },
+  "card148": {
+    "deck": "refDeck",
+    "type": "card",
+    "cardType": "type2",
+    "id": "card148",
+    "z": 3,
+    "parent": "refDisplay",
+    "image1": "/assets/-1964627710_7706",
+    "image2": "/assets/1540780759_7146",
+    "image3": "/assets/759316816_6980",
+    "image4": "/assets/-1737869855_14680",
+    "image5": "/assets/1516973541_12204",
+    "image6": "/assets/227454104_51974",
+    "x": 4,
+    "y": 29
+  },
+  "card149": {
+    "deck": "refDeck",
+    "type": "card",
+    "cardType": "type3",
+    "id": "card149",
+    "z": 4,
+    "image1": "/assets/963245670_4815",
+    "image2": "/assets/1852646365_4849",
+    "image3": "/assets/1347229168_449590",
+    "image4": "/assets/-2021531551_25753",
+    "image5": "/assets/-2098718490_6943",
+    "image6": "/assets/2135326639_741700",
+    "parent": "refDisplay",
+    "x": 4,
+    "y": 29
+  },
+  "card150": {
+    "deck": "refDeck",
+    "type": "card",
+    "cardType": "type4",
+    "id": "card150",
+    "z": 5,
+    "parent": "refDisplay",
+    "image1": "/assets/-921281096_89664",
+    "image2": "/assets/-675522772_133614",
+    "image3": "/assets/476746425_181700",
+    "image4": "/assets/-2068907344_125758",
+    "image5": "/assets/1784460475_133176",
+    "image6": "/assets/-637066812_154320",
+    "x": 4,
+    "y": 29
+  },
+  "card151": {
+    "deck": "refDeck",
+    "type": "card",
+    "cardType": "type5",
+    "id": "card151",
+    "z": 6,
+    "image1": "/assets/-532447061_163110",
+    "image5": "/assets/2140944349_95636",
+    "image6": "/assets/1389538034_57004",
+    "image4": "/assets/225128265_47012",
+    "image3": "/assets/886149844_124772",
+    "image2": "/assets/-1992153009_29930",
+    "parent": "refDisplay",
+    "x": 4,
+    "y": 29
+  },
+  "card152": {
+    "deck": "refDeck",
+    "type": "card",
+    "cardType": "type6",
+    "id": "card152",
+    "z": 7,
+    "parent": "refDisplay",
+    "image1": "/assets/-1535366333_127188",
+    "image2": "/assets/1913017432_101828",
+    "image3": "/assets/1175242865_170580",
+    "image4": "/assets/-600346729_156502",
+    "image5": "/assets/-444703186_127250",
+    "image6": "/assets/-283915920_279112",
+    "x": 4,
+    "y": 29
+  },
+  "card153": {
+    "deck": "refDeck",
+    "type": "card",
+    "cardType": "type7",
+    "id": "card153",
+    "z": 8,
+    "parent": "refDisplay",
+    "image1": "/assets/1943235039_432592",
+    "image2": "/assets/-908913338_674264",
+    "image3": "/assets/-509900885_613558",
+    "image4": "/assets/1907503894_793794",
+    "image5": "/assets/1940351269_836870",
+    "image6": "/assets/1514716477_604294",
+    "x": 4,
+    "y": 29
+  },
+  "card154": {
+    "deck": "refDeck",
+    "type": "card",
+    "cardType": "type8",
+    "id": "card154",
+    "z": 5715,
+    "image1": "",
+    "image2": "",
+    "image3": "",
+    "image4": "",
+    "image5": "",
+    "image6": "",
+    "parent": "refDeckHolder",
+    "x": 4,
+    "y": 4
+  },
+  "refDisplay": {
+    "type": "holder",
+    "id": "refDisplay",
+    "x": 200,
+    "y": 486,
+    "width": 1185,
+    "z": 9,
+    "dropTarget": {
+      "width": 168
+    },
+    "height": 256,
+    "css": {
+      "default": {
+        "display": "flex",
+        "flex-wrap": "wrap",
+        "align-content": "top",
+        "justify-content": "left",
+        "padding-left": "${PROPERTY paddingLR}",
+        "padding-right": "${PROPERTY paddingLR}",
+        "padding-top": "${PROPERTY paddingT}"
+      },
+      " .widget": {
+        "position": "relative",
+        "order": "${PROPERTY z}",
+        "margin-left": "${PROPERTY marginL}",
+        "margin-top": "${PROPERTY marginT}"
+      }
+    },
+    "hidePlayerCursors": true,
+    "onEnter": {
+      "activeFace": 0
+    },
+    "onLeave": {
+      "activeFace": 0
+    },
+    "preventPiles": true,
+    "marginL": "0px",
+    "marginT": "-25px",
+    "paddingLR": "0px",
+    "paddingT": "0px",
+    "enterRoutine": [
+      {
+        "func": "COUNT",
+        "holder": "${PROPERTY id}"
+      },
+      {
+        "func": "GET",
+        "collection": "child",
+        "property": "css"
+      },
+      "var css.position = 'relative'",
+      "var css.order = '${PROPERTY z}'",
+      {
+        "func": "SET",
+        "collection": "child",
+        "property": "css",
+        "value": "${css}"
+      },
+      {
+        "func": "SORT",
+        "holder": "${PROPERTY id}",
+        "key": "cardType"
+      }
+    ],
+    "leaveRoutine": [
+      {
+        "func": "GET",
+        "collection": "child",
+        "property": "css"
+      },
+      "var css.position = null",
+      "var css.order = null",
+      {
+        "func": "SET",
+        "collection": "child",
+        "property": "css",
+        "value": "${css}"
+      }
+    ],
+    "dropOffsetY": 29
+  },
+  "easel1": {
+    "type": "holder",
+    "id": "easel1",
+    "x": 1456,
+    "y": 131,
+    "width": 127,
+    "z": 9,
+    "dropTarget": {
+      "width": 120
+    },
+    "dropOffsetX": 0,
+    "dropOffsetY": 0,
+    "css": {
+      "background": "transparent",
+      "border": "transparent"
+    },
+    "onEnter": {
+      "activeFace": 1
+    },
+    "dropLimit": 1
+  },
+  "easelImage1": {
+    "id": "easelImage1",
+    "x": 1434,
+    "y": 83,
+    "width": 161,
+    "height": 315,
+    "layer": -3,
+    "movable": false,
+    "image": "/assets/-1352766849_10636",
+    "display": false
+  },
+  "label1": {
+    "type": "label",
+    "css": {
+      "justify-content": "center",
+      "align-items": "center",
+      "text-align": "center",
+      "display": "flex",
+      "font-size": "30px",
+      "color": "black",
+      "border": "3px solid black"
+    },
+    "height": 42,
+    "width": 128,
+    "z": 1,
+    "id": "label1",
+    "y": 838,
+    "clickRoutine": [
+      {
+        "func": "SELECT",
+        "property": "parent",
+        "value": "easel"
+      },
+      {
+        "func": "GET",
+        "property": "bidType"
+      },
+      {
+        "func": "IF",
+        "operand1": "${bidType}",
+        "relation": "==",
+        "operand2": "x2",
+        "thenRoutine": [
+          {
+            "func": "SELECT",
+            "property": "parent",
+            "value": "easel1"
+          },
+          {
+            "func": "GET",
+            "property": "bidType"
+          }
+        ]
+      },
+      {
+        "func": "INPUT",
+        "header": "Make a bid",
+        "fields": [
+          {
+            "type": "string",
+            "variable": "bid"
+          }
+        ]
+      },
+      {
+        "func": "SET",
+        "property": "bid",
+        "collection": "thisButton",
+        "value": "${bid}"
+      },
+      {
+        "func": "IF",
+        "operand1": "${bidType}",
+        "relation": "==",
+        "operand2": "S",
+        "thenRoutine": [
+          {
+            "func": "SELECT",
+            "property": "linkedToSeat",
+            "value": "${PROPERTY linkedToSeat}",
+            "type": "basic"
+          },
+          {
+            "func": "SET",
+            "property": "display",
+            "value": true,
+            "collection": "DEFAULT"
+          },
+          {
+            "func": "SET",
+            "property": "activeFace",
+            "value": 1,
+            "collection": "DEFAULT"
+          },
+          {
+            "func": "SET",
+            "property": "display",
+            "value": true,
+            "collection": [
+              "revealBids"
+            ]
+          }
+        ],
+        "elseRoutine": [
+          {
+            "func": "SET",
+            "property": "text",
+            "value": "${bid}",
+            "collection": "thisButton"
+          }
+        ]
+      }
+    ],
+    "clickable": true,
+    "x": 263,
+    "linkedToSeat": "seat1",
+    "bid": "",
+    "text": "Bid here",
+    "display": false
+  },
+  "label2": {
+    "type": "label",
+    "id": "label2",
+    "text": "Bid here",
+    "linkedToSeat": "seat2",
+    "inheritFrom": "label1",
+    "x": 558,
+    "y": 838,
+    "bid": "10",
+    "display": false
+  },
+  "label3": {
+    "type": "label",
+    "id": "label3",
+    "text": "Bid here",
+    "inheritFrom": "label1",
+    "x": 854,
+    "y": 838,
+    "linkedToSeat": "seat3",
+    "bid": "2",
+    "display": false
+  },
+  "label4": {
+    "type": "label",
+    "id": "label4",
+    "text": "Bid here",
+    "inheritFrom": "label1",
+    "linkedToSeat": "seat4",
+    "x": 1149,
+    "y": 838,
+    "bid": "",
+    "display": false
+  },
+  "label5": {
+    "type": "label",
+    "id": "label5",
+    "text": "Bid here",
+    "inheritFrom": "label1",
+    "linkedToSeat": "seat5",
+    "x": 1445,
+    "y": 838,
+    "bid": "",
+    "display": false
+  },
+  "ready-p1": {
+    "type": "basic",
+    "id": "ready-p1",
+    "x": 407,
+    "y": 845,
+    "width": 30,
+    "height": 30,
+    "z": 2,
+    "movable": false,
+    "movableInEdit": false,
+    "faces": [
+      {
+        "css": {
+          "background": "#ff0000",
+          "border-color": "black",
+          "border-radius": "8px",
+          "border-style": "solid",
+          "border-width": "2px",
+          "color": "white",
+          "font-size": "30px",
+          "line-height": "30px",
+          "text-align": "center"
+        },
+        "text": "✗"
+      },
+      {
+        "css": {
+          "background": "#00ff00",
+          "border-color": "black",
+          "border-radius": "8px",
+          "border-style": "solid",
+          "border-width": "2px",
+          "color": "black",
+          "font-size": "30px",
+          "line-height": "30px",
+          "text-align": "center"
+        },
+        "text": "✓"
+      }
+    ],
+    "linkedToSeat": "seat1",
+    "display": false
+  },
+  "ready-p2": {
+    "type": "basic",
+    "id": "ready-p2",
+    "x": 703,
+    "y": 845,
+    "activeFace": 0,
+    "display": false,
+    "inheritFrom": "ready-p1",
+    "linkedToSeat": "seat2"
+  },
+  "ready-p3": {
+    "type": "basic",
+    "id": "ready-p3",
+    "x": 998,
+    "y": 845,
+    "activeFace": 0,
+    "display": false,
+    "inheritFrom": "ready-p1",
+    "linkedToSeat": "seat3"
+  },
+  "ready-p4": {
+    "type": "basic",
+    "id": "ready-p4",
+    "x": 1294,
+    "y": 845,
+    "activeFace": 0,
+    "display": false,
+    "inheritFrom": "ready-p1",
+    "linkedToSeat": "seat4"
+  },
+  "ready-p5": {
+    "type": "basic",
+    "id": "ready-p5",
+    "x": 1405,
+    "y": 845,
+    "activeFace": 0,
+    "display": false,
+    "inheritFrom": "ready-p1",
+    "linkedToSeat": "seat5"
+  },
+  "revealBids": {
+    "type": "button",
+    "id": "revealBids",
+    "x": 1277,
+    "y": 409,
+    "width": 150,
+    "height": 40,
+    "z": 84,
+    "movableInEdit": false,
+    "css": {
+      "default": {
+        "background-color": "#C19051",
+        "border-color": "#7E2521",
+        "color": "black"
+      },
+      ":hover": {
+        "background-color": "#7E2521",
+        "border-color": "#C19051"
+      }
+    },
+    "text": "Reveal secret bids",
+    "clickRoutine": [
+      {
+        "func": "SELECT",
+        "property": "id",
+        "value": [
+          "label1",
+          "label2",
+          "label3",
+          "label4",
+          "label5"
+        ],
+        "relation": "in"
+      },
+      {
+        "func": "FOREACH",
+        "collection": "DEFAULT",
+        "loopRoutine": [
+          {
+            "func": "GET",
+            "property": "bid"
+          },
+          {
+            "func": "SET",
+            "property": "text",
+            "value": "${bid}"
+          }
+        ]
+      }
+    ],
+    "display": false
+  },
+  "l2": {
+    "id": "l2",
+    "parent": "seat2",
+    "x": 42,
+    "y": 50,
+    "text": 0,
+    "scoreLabel": "seat2",
+    "inheritFrom": "l1",
+    "onlyVisibleForSeat": "seat2"
+  },
+  "seat2": {
+    "type": "seat",
+    "id": "seat2",
+    "index": 2,
+    "x": 542,
+    "y": 894,
+    "inheritFrom": {
+      "seat1": [
+        "!color",
+        "!display"
+      ]
+    },
+    "player": "",
+    "turn": false,
+    "textColor": "#000000",
+    "mainColor": "#dddddd",
+    "height": 40,
+    "width": 150,
+    "css": {
+      ".seated": {
+        "background": "${PROPERTY color}",
+        "border": "5px solid #000000"
+      },
+      ".seated.turn": {
+        "border": "5px dotted #000000"
+      },
+      "default": {
+        "color": "black"
+      }
+    }
+  },
+  "seat5": {
+    "type": "seat",
+    "id": "seat5",
+    "index": 5,
+    "x": 1429,
+    "y": 894,
+    "mainColor": "#dddddd",
+    "textColor": "#000000",
+    "inheritFrom": {
+      "seat1": [
+        "!color",
+        "!display"
+      ]
+    },
+    "width": 150,
+    "height": 40,
+    "player": "",
+    "turn": false,
+    "css": {
+      ".seated": {
+        "background": "${PROPERTY color}",
+        "border": "5px solid #000000"
+      },
+      ".seated.turn": {
+        "border": "5px dotted #000000"
+      },
+      "default": {
+        "color": "black"
+      }
+    }
+  },
+  "l1": {
+    "type": "basic",
+    "id": "l1",
+    "x": 42,
+    "y": 50,
+    "width": 65,
+    "height": 40,
+    "css": {
+      ".seated": {
+        "background": "${PROPERTY color}",
+        "border": "5px solid #000000"
+      },
+      ".seated.turn": {
+        "border": "5px dotted #000000"
+      },
+      "default": {
+        "color": "black",
+        "font-size": "30px"
+      }
+    },
+    "text": 0,
+    "scoreLabel": "seat1",
+    "parent": "seat1",
+    "movable": false,
+    "onlyVisibleForSeat": "seat1"
+  },
+  "l3": {
+    "id": "l3",
+    "parent": "seat3",
+    "x": 42,
+    "y": 50,
+    "text": 0,
+    "scoreLabel": "seat3",
+    "onlyVisibleForSeat": "seat3",
+    "inheritFrom": "l1"
+  },
+  "seat4": {
+    "type": "seat",
+    "id": "seat4",
+    "index": 4,
+    "x": 1133,
+    "y": 894,
+    "mainColor": "#dddddd",
+    "textColor": "#000000",
+    "inheritFrom": {
+      "seat1": [
+        "!color",
+        "!display"
+      ]
+    },
+    "width": 150,
+    "height": 40,
+    "player": "",
+    "turn": false,
+    "css": {
+      ".seated": {
+        "background": "${PROPERTY color}",
+        "border": "5px solid #000000"
+      },
+      ".seated.turn": {
+        "border": "5px dotted #000000"
+      },
+      "default": {
+        "color": "black"
+      }
+    }
+  },
+  "seat3": {
+    "type": "seat",
+    "id": "seat3",
+    "index": 3,
+    "x": 838,
+    "y": 894,
+    "textColor": "#000000",
+    "mainColor": "#dddddd",
+    "inheritFrom": {
+      "seat1": [
+        "!color",
+        "!display"
+      ]
+    },
+    "width": 150,
+    "height": 40,
+    "player": "",
+    "turn": false,
+    "css": {
+      ".seated": {
+        "background": "${PROPERTY color}",
+        "border": "5px solid #000000"
+      },
+      ".seated.turn": {
+        "border": "5px dotted #000000"
+      },
+      "default": {
+        "color": "black"
+      }
+    }
+  },
+  "l4": {
+    "id": "l4",
+    "parent": "seat4",
+    "x": 40,
+    "y": 51,
+    "text": 0,
+    "scoreLabel": "seat4",
+    "onlyVisibleForSeat": "seat4",
+    "inheritFrom": "l1"
+  },
+  "l5": {
+    "id": "l5",
+    "parent": "seat5",
+    "x": 42,
+    "y": 50,
+    "text": 0,
+    "scoreLabel": "seat5",
+    "onlyVisibleForSeat": "seat5",
+    "inheritFrom": "l1"
+  },
+  "2D": {
+    "type": "button",
+    "id": "2D",
+    "parent": "l2",
+    "inheritFrom": {
+      "seat2": "color",
+      "1D": "*"
+    },
+    "display": true
+  },
+  "1D": {
+    "type": "button",
+    "id": "1D",
+    "parent": "l1",
+    "fixedParent": true,
+    "x": -38,
+    "y": 1,
+    "width": 36,
+    "height": 36,
+    "movableInEdit": false,
+    "classes": "symbols",
+    "css": {
+      "default": {
+        "font-size": "28px",
+        "background": "${PROPERTY color}",
+        "color": "black",
+        "border": "4px solid black"
+      },
+      ":hover": {
+        "border": "4px solid dimgrey"
+      }
+    },
+    "text": "remove",
+    "clickRoutine": [
+      {
+        "func": "SELECT",
+        "property": "id",
+        "value": "${PROPERTY parent}"
+      },
+      {
+        "func": "GET",
+        "property": "text"
+      },
+      {
+        "func": "INPUT",
+        "fields": [
+          {
+            "type": "number",
+            "variable": "number",
+            "min": 0
+          }
+        ],
+        "header": "Decrease amount"
+      },
+      {
+        "func": "LABEL",
+        "label": "${PROPERTY parent}",
+        "mode": "dec",
+        "value": "${number}"
+      },
+      {
+        "func": "GET",
+        "property": "parent",
+        "collection": "thisButton"
+      },
+      {
+        "func": "SELECT",
+        "property": "id",
+        "value": "${parent}"
+      },
+      {
+        "func": "GET",
+        "property": "onlyVisibleForSeat"
+      },
+      {
+        "func": "SELECT",
+        "property": "id",
+        "value": "${onlyVisibleForSeat}"
+      },
+      {
+        "func": "GET",
+        "property": "id"
+      },
+      {
+        "func": "GET",
+        "property": "css",
+        "variable": "originalCSS"
+      },
+      {
+        "func": "SET",
+        "property": "display",
+        "value": "-${number}",
+        "collection": [
+          "${id}"
+        ]
+      },
+      "var newCSS = {}",
+      "var newProps = {}",
+      "var newProps = ${PROPERTY css OF $id}",
+      "var newProps = ${newProps.default}",
+      "var newProps.color = 'red'",
+      "var newProps.font-size = '30px'",
+      "var newCSS.default  = ${newProps}",
+      {
+        "func": "SET",
+        "collection": [
+          "${id}"
+        ],
+        "property": "css",
+        "value": "${newCSS}"
+      },
+      {
+        "func": "DELAY",
+        "milliseconds": 2000
+      },
+      {
+        "func": "SET",
+        "collection": [
+          "${id}"
+        ],
+        "property": "css",
+        "value": "${originalCSS}"
+      },
+      {
+        "func": "SET",
+        "property": "display",
+        "value": null,
+        "collection": [
+          "${id}"
+        ]
+      }
+    ],
+    "inheritFrom": {
+      "seat1": "color"
+    }
+  },
+  "2U": {
+    "type": "button",
+    "id": "2U",
+    "parent": "l2",
+    "fixedParent": true,
+    "inheritFrom": {
+      "seat2": "color",
+      "1U": "*"
+    },
+    "display": true
+  },
+  "1U": {
+    "type": "button",
+    "id": "1U",
+    "parent": "l1",
+    "fixedParent": true,
+    "x": 68,
+    "y": 1,
+    "width": 36,
+    "height": 36,
+    "movableInEdit": false,
+    "classes": "symbols",
+    "css": {
+      "default": {
+        "font-size": "28px",
+        "background": "${PROPERTY color}",
+        "color": "black",
+        "border": "4px solid black"
+      },
+      ":hover": {
+        "border": "4px solid dimgrey"
+      }
+    },
+    "text": "add",
+    "clickRoutine": [
+      {
+        "func": "INPUT",
+        "fields": [
+          {
+            "type": "number",
+            "variable": "number",
+            "min": 0
+          }
+        ],
+        "header": "Increase amount"
+      },
+      {
+        "func": "LABEL",
+        "label": "${PROPERTY parent}",
+        "mode": "inc",
+        "value": "${number}"
+      },
+      {
+        "func": "GET",
+        "property": "parent",
+        "collection": "thisButton"
+      },
+      {
+        "func": "SELECT",
+        "property": "id",
+        "value": "${parent}"
+      },
+      {
+        "func": "GET",
+        "property": "onlyVisibleForSeat"
+      },
+      {
+        "func": "SELECT",
+        "property": "id",
+        "value": "${onlyVisibleForSeat}"
+      },
+      {
+        "func": "GET",
+        "property": "id"
+      },
+      {
+        "func": "GET",
+        "property": "css",
+        "variable": "originalCSS"
+      },
+      {
+        "func": "SET",
+        "property": "display",
+        "value": "+${number}",
+        "collection": [
+          "${id}"
+        ]
+      },
+      "var newCSS = {}",
+      "var newProps = {}",
+      "var newProps = ${PROPERTY css OF $id}",
+      "var newProps = ${newProps.default}",
+      "var newProps.color = 'green'",
+      "var newProps.font-size = '30px'",
+      "var newCSS.default  = ${newProps}",
+      {
+        "func": "SET",
+        "collection": [
+          "${id}"
+        ],
+        "property": "css",
+        "value": "${newCSS}"
+      },
+      {
+        "func": "DELAY",
+        "milliseconds": 2000
+      },
+      {
+        "func": "SET",
+        "collection": [
+          "${id}"
+        ],
+        "property": "css",
+        "value": "${originalCSS}"
+      },
+      {
+        "func": "SET",
+        "property": "display",
+        "value": null,
+        "collection": [
+          "${id}"
+        ]
+      }
+    ],
+    "inheritFrom": {
+      "seat1": "color"
+    }
+  },
+  "3D": {
+    "type": "button",
+    "id": "3D",
+    "parent": "l3",
+    "inheritFrom": {
+      "seat3": "color",
+      "1D": "*"
+    },
+    "display": true
+  },
+  "4D": {
+    "type": "button",
+    "id": "4D",
+    "parent": "l4",
+    "inheritFrom": {
+      "seat4": "color",
+      "1D": "*"
+    },
+    "display": true
+  },
+  "5D": {
+    "type": "button",
+    "id": "5D",
+    "parent": "l5",
+    "inheritFrom": {
+      "seat5": "color",
+      "1D": "*"
+    },
+    "display": true
+  },
+  "3U": {
+    "type": "button",
+    "id": "3U",
+    "parent": "l3",
+    "fixedParent": true,
+    "inheritFrom": {
+      "seat3": "color",
+      "1U": "*"
+    },
+    "display": true
+  },
+  "4U": {
+    "type": "button",
+    "id": "4U",
+    "parent": "l4",
+    "fixedParent": true,
+    "inheritFrom": {
+      "seat4": "color",
+      "1U": "*"
+    },
+    "display": true
+  },
+  "5U": {
+    "type": "button",
+    "id": "5U",
+    "parent": "l5",
+    "fixedParent": true,
+    "inheritFrom": {
+      "seat5": "color",
+      "1U": "*"
+    },
+    "display": true
+  },
+  "hand": {
+    "type": "holder",
+    "id": "hand",
+    "x": 25,
+    "y": 208,
+    "width": 127,
+    "z": 9,
+    "dropTarget": {
+      "width": 120
+    },
+    "onEnter": {
+      "activeFace": 1
+    },
+    "onLeave": {
+      "activeFace": 0
+    },
+    "preventPiles": true,
+    "stackOffsetY": 170,
+    "childrenPerOwner": true,
+    "height": 780,
+    "text": "Hand",
+    "enterRoutine": [
+      {
+        "func": "CALL",
+        "routine": "offSetRoutine"
+      }
+    ],
+    "leaveRoutine": [
+      {
+        "func": "CALL",
+        "routine": "offSetRoutine"
+      }
+    ],
+    "offSetRoutine": [
+      "var normalOffset = ${PROPERTY stackOffsetY}",
+      "var owners = []",
+      {
+        "func": "SELECT",
+        "property": "parent",
+        "value": "${PROPERTY id}"
+      },
+      {
+        "func": "GET",
+        "property": "owner",
+        "aggregation": "array",
+        "variable": "ownersArray"
+      },
+      {
+        "func": "FOREACH",
+        "in": "${ownersArray}",
+        "loopRoutine": [
+          "var firstIndex = ${ownersArray} indexOf ${value}",
+          {
+            "func": "IF",
+            "operand1": "${key}",
+            "relation": "==",
+            "operand2": "${firstIndex}",
+            "thenRoutine": [
+              "var owners = push ${value}"
+            ]
+          }
+        ]
+      },
+      {
+        "func": "FOREACH",
+        "in": "${owners}",
+        "loopRoutine": [
+          {
+            "func": "SELECT",
+            "source": "DEFAULT",
+            "property": "owner",
+            "value": "${value}",
+            "collection": "ownedCards",
+            "sortBy": {
+              "key": "z"
+            }
+          },
+          {
+            "func": "GET",
+            "property": "height",
+            "variable": "cardHeight"
+          },
+          {
+            "func": "COUNT",
+            "collection": "ownedCards"
+          },
+          "var modCount = ${COUNT} - 1",
+          "var available = ${PROPERTY height} - ${cardHeight}",
+          "var dropOffset = ${PROPERTY dropOffsetY} * 2",
+          "var available = ${available} - ${dropOffset}",
+          "var perCard = ${available} / ${modCount}",
+          "var offset = ${perCard} min ${normalOffset}",
+          "var newY = ${PROPERTY dropOffsetY}",
+          {
+            "func": "FOREACH",
+            "collection": "ownedCards",
+            "loopRoutine": [
+              {
+                "func": "SET",
+                "collection": "DEFAULT",
+                "property": "y",
+                "value": "${newY}"
+              },
+              "var newY = ${newY} + ${offset}"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "VPDeck": {
+    "type": "deck",
+    "id": "VPDeck",
+    "x": 2,
+    "y": 2,
+    "z": 6,
+    "cardTypes": {
+      "10": {
+        "text": "10",
+        "color": "slategrey"
+      },
+      "20": {
+        "text": "20",
+        "color": "grey"
+      },
+      "30": {
+        "text": "30",
+        "color": "lightgrey"
+      }
+    },
+    "faceTemplates": [
+      {
+        "border": 4,
+        "radius": 0,
+        "objects": [
+          {
+            "type": "image",
+            "x": 0,
+            "y": 0,
+            "width": 55,
+            "height": 55,
+            "dynamicProperties": {
+              "color": "color"
+            }
+          },
+          {
+            "type": "text",
+            "x": 0,
+            "y": 12,
+            "fontSize": 30,
+            "textAlign": "center",
+            "width": 55,
+            "height": 55,
+            "dynamicProperties": {
+              "value": "text"
+            },
+            "css": {
+              "font-weight": "bold"
+            }
+          }
+        ]
+      }
+    ],
+    "cardDefaults": {
+      "height": 55,
+      "width": 55
+    },
+    "parent": "VPDeckHolder"
+  },
+  "VPDeckHolder": {
+    "type": "holder",
+    "id": "VPDeckHolder",
+    "x": -306,
+    "y": 187,
+    "width": 60,
+    "height": 60,
+    "dropTarget": {
+      "type": "card"
+    },
+    "dropOffsetX": 2,
+    "dropOffsetY": 2
+  },
+  "VPDeckHolderB": {
+    "type": "button",
+    "id": "VPDeckHolderB",
+    "parent": "VPDeckHolder",
+    "fixedParent": true,
+    "x": -24,
+    "y": 87,
+    "width": 111,
+    "height": 40,
+    "movableInEdit": false,
+    "text": "Recall & Shuffle",
+    "clickRoutine": [
+      {
+        "func": "RECALL",
+        "holder": "${PROPERTY parent}"
+      },
+      {
+        "func": "FLIP",
+        "holder": "${PROPERTY parent}",
+        "face": 0
+      },
+      {
+        "func": "SHUFFLE",
+        "holder": "${PROPERTY parent}"
+      }
+    ]
+  },
+  "card130": {
+    "deck": "VPDeck",
+    "type": "card",
+    "cardType": "10",
+    "id": "card130",
+    "z": 5738,
+    "parent": "yfzi"
+  },
+  "card156": {
+    "deck": "VPDeck",
+    "type": "card",
+    "cardType": "10",
+    "id": "card156",
+    "z": 5747,
+    "parent": "yfzi"
+  },
+  "card157": {
+    "deck": "VPDeck",
+    "type": "card",
+    "cardType": "20",
+    "id": "card157",
+    "z": 5742,
+    "parent": "yfzi"
+  },
+  "card158": {
+    "deck": "VPDeck",
+    "type": "card",
+    "cardType": "30",
+    "id": "card158",
+    "z": 5740,
+    "parent": "yfzi"
+  },
+  "card159": {
+    "deck": "VPDeck",
+    "type": "card",
+    "cardType": "10",
+    "id": "card159",
+    "z": 5745,
+    "parent": "yfzi"
+  },
+  "card160": {
+    "deck": "VPDeck",
+    "type": "card",
+    "cardType": "20",
+    "id": "card160",
+    "z": 5741,
+    "parent": "yfzi"
+  },
+  "card161": {
+    "deck": "VPDeck",
+    "type": "card",
+    "cardType": "30",
+    "id": "card161",
+    "z": 5743,
+    "parent": "yfzi"
+  },
+  "card162": {
+    "deck": "VPDeck",
+    "type": "card",
+    "cardType": "20",
+    "id": "card162",
+    "z": 5744,
+    "parent": "yfzi"
+  },
+  "card163": {
+    "deck": "VPDeck",
+    "type": "card",
+    "cardType": "30",
+    "id": "card163",
+    "z": 5746,
+    "parent": "yfzi"
+  },
+  "VPDeckHolder1": {
+    "type": "holder",
+    "id": "VPDeckHolder1",
+    "x": 266,
+    "y": 205,
+    "width": 120,
+    "height": 60,
+    "dropTarget": {
+      "width": 55
+    },
+    "dropOffsetX": 3,
+    "dropOffsetY": 2,
+    "stackOffsetX": 30,
+    "dropLimit": 3,
+    "display": false
+  },
+  "card164": {
+    "deck": "VPDeck",
+    "type": "card",
+    "cardType": "10",
+    "id": "card164",
+    "z": 5737,
+    "parent": "yfzi"
+  },
+  "card165": {
+    "deck": "VPDeck",
+    "type": "card",
+    "cardType": "20",
+    "id": "card165",
+    "z": 5736,
+    "parent": "yfzi"
+  },
+  "card166": {
+    "deck": "VPDeck",
+    "type": "card",
+    "cardType": "30",
+    "id": "card166",
+    "z": 5739,
+    "parent": "yfzi"
+  },
+  "nextRound": {
+    "type": "button",
+    "id": "nextRound",
+    "x": 285,
+    "y": 296,
+    "borderRadius": 5,
+    "z": 1,
+    "css": {
+      "default": {
+        "font-size": "22px",
+        "color": "black",
+        "background": "pink",
+        "border-color": "black",
+        "clip-path": "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)",
+        "border": "5px solid black"
+      },
+      ":hover": {
+        "background": "hotpink"
+      }
+    },
+    "text": "Next round",
+    "roundNo": 1,
+    "clickRoutine": [
+      {
+        "func": "SELECT",
+        "property": "parent",
+        "value": "VPDeckHolder1",
+        "type": "card"
+      },
+      {
+        "func": "COUNT"
+      },
+      {
+        "func": "IF",
+        "operand1": "${COUNT}",
+        "relation": ">",
+        "operand2": 0,
+        "thenRoutine": [
+          {
+            "func": "INPUT",
+            "header": "The current round is incomplete",
+            "fields": [
+              {
+                "type": "subtitle",
+                "text": "Please move the VP counters to their appropriate artists, or to the discard are if they are not to be distributed."
+              }
+            ],
+            "confirmButtonText": "OK",
+            "block": true,
+            "cancelButtonIcon": null,
+            "cancelButtonText": null
+          }
+        ],
+        "elseRoutine": [
+          {
+            "func": "GET",
+            "property": "roundNo",
+            "collection": "thisButton"
+          },
+          {
+            "func": "IF",
+            "operand1": "${roundNo}",
+            "relation": ">",
+            "operand2": 3,
+            "thenRoutine": [
+              {
+                "func": "CALL",
+                "routine": "scoreRoutine"
+              }
+            ],
+            "elseRoutine": [
+              {
+                "func": "CALL",
+                "routine": "1nextRoundRoutine"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "2nextRoundRoutine": [
+      {
+        "func": "SELECT",
+        "property": "parent",
+        "value": "VPDeckHolder",
+        "collection": "VP",
+        "type": "card"
+      },
+      {
+        "func": "SELECT",
+        "source": "VP",
+        "property": "cardType",
+        "value": "10",
+        "max": 1
+      },
+      {
+        "func": "MOVE",
+        "to": "VPDeckHolder1"
+      },
+      {
+        "func": "SELECT",
+        "source": "VP",
+        "property": "cardType",
+        "value": "20",
+        "max": 1
+      },
+      {
+        "func": "MOVE",
+        "to": "VPDeckHolder1"
+      },
+      {
+        "func": "SELECT",
+        "source": "VP",
+        "property": "cardType",
+        "value": "30",
+        "max": 1
+      },
+      {
+        "func": "MOVE",
+        "to": "VPDeckHolder1"
+      },
+      {
+        "func": "COUNT",
+        "collection": "activeSeats"
+      },
+      {
+        "func": "IF",
+        "operand1": "${roundNo}",
+        "relation": "!=",
+        "operand2": 4,
+        "thenRoutine": [
+          {
+            "func": "IF",
+            "operand1": "${COUNT}",
+            "relation": "==",
+            "operand2": 3,
+            "thenRoutine": [
+              "var x = 6"
+            ]
+          },
+          {
+            "func": "IF",
+            "operand1": "${COUNT}",
+            "relation": "==",
+            "operand2": 4,
+            "thenRoutine": [
+              "var x = 4"
+            ]
+          },
+          {
+            "func": "IF",
+            "operand1": "${COUNT}",
+            "relation": "==",
+            "operand2": 5,
+            "thenRoutine": [
+              "var x = 3"
+            ]
+          }
+        ],
+        "elseRoutine": [
+          "var x = 0"
+        ]
+      },
+      {
+        "func": "FOREACH",
+        "collection": "activeSeats",
+        "loopRoutine": [
+          {
+            "func": "MOVE",
+            "from": "gameHolder",
+            "to": "${widgetID}",
+            "count": "${x}"
+          },
+          {
+            "func": "SORT",
+            "holder": "hand",
+            "key": "deck"
+          }
+        ]
+      },
+      {
+        "func": "CALL",
+        "routine": "offSetRoutine",
+        "widget": "hand"
+      },
+      {
+        "func": "MOVE",
+        "from": "easel",
+        "to": "discard",
+        "count": "all",
+        "face": 1
+      },
+      {
+        "func": "MOVE",
+        "from": "easel1",
+        "to": "discard",
+        "count": "all",
+        "face": 1
+      },
+      "var x = 1",
+      {
+        "func": "FOREACH",
+        "range": 5,
+        "loopRoutine": [
+          {
+            "func": "MOVE",
+            "from": "wonCards${x}",
+            "to": "discard",
+            "face": 1,
+            "count": "all"
+          },
+          "var x = ${x} + 1"
+        ]
+      }
+    ],
+    "1nextRoundRoutine": [
+      {
+        "func": "SET",
+        "property": "roundNo",
+        "value": 1,
+        "relation": "+",
+        "collection": "thisButton"
+      },
+      {
+        "func": "GET",
+        "property": "roundNo",
+        "collection": "thisButton"
+      },
+      {
+        "func": "IF",
+        "operand1": "${roundNo}",
+        "relation": ">",
+        "operand2": 3,
+        "thenRoutine": [
+          {
+            "func": "SET",
+            "property": "text",
+            "value": "Reveal scores",
+            "collection": "thisButton"
+          },
+          {
+            "func": "CALL",
+            "routine": "2nextRoundRoutine"
+          }
+        ],
+        "elseRoutine": [
+          {
+            "func": "CALL",
+            "routine": "2nextRoundRoutine"
+          }
+        ]
+      }
+    ],
+    "scoreRoutine": [
+      {
+        "func": "INPUT",
+        "header": "Reveal scores?"
+      },
+      {
+        "func": "FOREACH",
+        "collection": "activeSeats",
+        "loopRoutine": [
+          {
+            "func": "GET",
+            "property": "id"
+          },
+          {
+            "func": "SELECT",
+            "property": "scoreLabel",
+            "value": "${id}"
+          },
+          {
+            "func": "SET",
+            "property": "onlyVisibleForSeat",
+            "value": null
+          }
+        ]
+      }
+    ],
+    "display": false
+  },
+  "shuffleAllDecks": {
+    "type": "button",
+    "id": "shuffleAllDecks",
+    "x": 777,
+    "y": 1401,
+    "z": 85,
+    "clickRoutine": [
+      "var x = 1",
+      {
+        "func": "FOREACH",
+        "range": 10,
+        "loopRoutine": [
+          {
+            "func": "CLICK",
+            "collection": [
+              "deck${x}HolderB"
+            ]
+          },
+          "var x = ${x} + 1"
+        ]
+      }
+    ],
+    "text": "ShuffleAllDecks"
+  },
+  "deck1HolderB": {
+    "type": "button",
+    "id": "deck1HolderB",
+    "parent": "deck1Holder",
+    "fixedParent": true,
+    "y": 171.36,
+    "width": 111,
+    "height": 40,
+    "movableInEdit": false,
+    "text": "Recall & Shuffle",
+    "clickRoutine": [
+      {
+        "func": "RECALL",
+        "holder": "${PROPERTY parent}"
+      },
+      {
+        "func": "FLIP",
+        "holder": "${PROPERTY parent}",
+        "face": 0
+      },
+      {
+        "func": "SHUFFLE",
+        "holder": "${PROPERTY parent}"
+      }
+    ]
+  },
+  "deck2HolderB": {
+    "type": "button",
+    "id": "deck2HolderB",
+    "parent": "deck2Holder",
+    "fixedParent": true,
+    "y": 171.36,
+    "width": 111,
+    "height": 40,
+    "movableInEdit": false,
+    "text": "Recall & Shuffle",
+    "clickRoutine": [
+      {
+        "func": "RECALL",
+        "holder": "${PROPERTY parent}"
+      },
+      {
+        "func": "FLIP",
+        "holder": "${PROPERTY parent}",
+        "face": 0
+      },
+      {
+        "func": "SHUFFLE",
+        "holder": "${PROPERTY parent}"
+      }
+    ]
+  },
+  "deck3HolderB": {
+    "type": "button",
+    "id": "deck3HolderB",
+    "parent": "deck3Holder",
+    "fixedParent": true,
+    "y": 171.36,
+    "width": 111,
+    "height": 40,
+    "movableInEdit": false,
+    "text": "Recall & Shuffle",
+    "clickRoutine": [
+      {
+        "func": "RECALL",
+        "holder": "${PROPERTY parent}"
+      },
+      {
+        "func": "FLIP",
+        "holder": "${PROPERTY parent}",
+        "face": 0
+      },
+      {
+        "func": "SHUFFLE",
+        "holder": "${PROPERTY parent}"
+      }
+    ]
+  },
+  "deck4HolderB": {
+    "type": "button",
+    "id": "deck4HolderB",
+    "parent": "deck4Holder",
+    "fixedParent": true,
+    "y": 171.36,
+    "width": 111,
+    "height": 40,
+    "movableInEdit": false,
+    "text": "Recall & Shuffle",
+    "clickRoutine": [
+      {
+        "func": "RECALL",
+        "holder": "${PROPERTY parent}"
+      },
+      {
+        "func": "FLIP",
+        "holder": "${PROPERTY parent}",
+        "face": 0
+      },
+      {
+        "func": "SHUFFLE",
+        "holder": "${PROPERTY parent}"
+      }
+    ]
+  },
+  "deck5HolderB": {
+    "type": "button",
+    "id": "deck5HolderB",
+    "parent": "deck5Holder",
+    "fixedParent": true,
+    "y": 171.36,
+    "width": 111,
+    "height": 40,
+    "movableInEdit": false,
+    "text": "Recall & Shuffle",
+    "clickRoutine": [
+      {
+        "func": "RECALL",
+        "holder": "${PROPERTY parent}"
+      },
+      {
+        "func": "FLIP",
+        "holder": "${PROPERTY parent}",
+        "face": 0
+      },
+      {
+        "func": "SHUFFLE",
+        "holder": "${PROPERTY parent}"
+      }
+    ]
+  },
+  "deck6HolderB": {
+    "type": "button",
+    "id": "deck6HolderB",
+    "parent": "deck6Holder",
+    "fixedParent": true,
+    "y": 171.36,
+    "width": 111,
+    "height": 40,
+    "movableInEdit": false,
+    "text": "Recall & Shuffle",
+    "clickRoutine": [
+      {
+        "func": "RECALL",
+        "holder": "${PROPERTY parent}"
+      },
+      {
+        "func": "FLIP",
+        "holder": "${PROPERTY parent}",
+        "face": 0
+      },
+      {
+        "func": "SHUFFLE",
+        "holder": "${PROPERTY parent}"
+      }
+    ]
+  },
+  "deck7HolderB": {
+    "type": "button",
+    "id": "deck7HolderB",
+    "parent": "deck7Holder",
+    "fixedParent": true,
+    "y": 171.36,
+    "width": 111,
+    "height": 40,
+    "movableInEdit": false,
+    "text": "Recall & Shuffle",
+    "clickRoutine": [
+      {
+        "func": "RECALL",
+        "holder": "${PROPERTY parent}"
+      },
+      {
+        "func": "FLIP",
+        "holder": "${PROPERTY parent}",
+        "face": 0
+      },
+      {
+        "func": "SHUFFLE",
+        "holder": "${PROPERTY parent}"
+      }
+    ]
+  },
+  "deck8HolderB": {
+    "type": "button",
+    "id": "deck8HolderB",
+    "parent": "deck8Holder",
+    "fixedParent": true,
+    "y": 171.36,
+    "width": 111,
+    "height": 40,
+    "movableInEdit": false,
+    "text": "Recall & Shuffle",
+    "clickRoutine": [
+      {
+        "func": "RECALL",
+        "holder": "${PROPERTY parent}"
+      },
+      {
+        "func": "FLIP",
+        "holder": "${PROPERTY parent}",
+        "face": 0
+      },
+      {
+        "func": "SHUFFLE",
+        "holder": "${PROPERTY parent}"
+      }
+    ]
+  },
+  "deck9HolderB": {
+    "type": "button",
+    "id": "deck9HolderB",
+    "parent": "deck9Holder",
+    "fixedParent": true,
+    "y": 171.36,
+    "width": 111,
+    "height": 40,
+    "movableInEdit": false,
+    "text": "Recall & Shuffle",
+    "clickRoutine": [
+      {
+        "func": "RECALL",
+        "holder": "${PROPERTY parent}"
+      },
+      {
+        "func": "FLIP",
+        "holder": "${PROPERTY parent}",
+        "face": 0
+      },
+      {
+        "func": "SHUFFLE",
+        "holder": "${PROPERTY parent}"
+      }
+    ]
+  },
+  "gameHolder": {
+    "type": "holder",
+    "id": "gameHolder",
+    "x": 117,
+    "y": 13,
+    "width": 127,
+    "height": 175,
+    "z": 9,
+    "dropTarget": {
+      "width": 120
+    },
+    "display": false
+  },
+  "bin": {
+    "type": "holder",
+    "id": "bin",
+    "x": 1787,
+    "y": 79,
+    "width": 157,
+    "height": 209,
+    "z": 10,
+    "text": "BIN"
+  },
+  "aidAnchor": {
+    "id": "aidAnchor",
+    "x": 1588,
+    "y": -356,
+    "width": 35,
+    "height": 40,
+    "z": 83305,
+    "movable": false,
+    "color": "#f1ff29",
+    "css": "border-radius: 80% 80% 40% 110%",
+    "image": "/i/game-pieces/3D/Pin-3D.svg",
+    "svgReplaces": {
+      "#borderWidth": "borderWidth",
+      "#borderColor": "borderColor",
+      "#primaryColor": "color"
+    },
+    "borderColor": "black",
+    "borderWidth": "1"
+  },
+  "aidDeck": {
+    "type": "deck",
+    "id": "aidDeck",
+    "fixedParent": true,
+    "x": 1275,
+    "y": -366,
+    "z": 7,
+    "cardDefaults": {
+      "parent": "aidAnchor",
+      "fixedParent": true,
+      "movable": true,
+      "movableInEdit": true,
+      "clickable": false,
+      "width": 100,
+      "height": 40,
+      "layer": 100,
+      "enlargeWidth": 900,
+      "enlargeY": 50,
+      "enlargeX": -1,
+      "css": {
+        "default": {
+          "overflow": "visible !important",
+          "white-space": "collapse"
+        },
+        " .frontFont": {
+          "font-size": "14px"
+        },
+        "#enlarged": {
+          "top": "calc(var(--roomTop) + ${PROPERTY enlargeY}px * var(--scale))",
+          "left": "calc(var(--roomLeft) + (max(${PROPERTY enlargeX}px, 0px) + min(1px, max(0px, (0px - ${PROPERTY enlargeX}px))) * (800 - ${PROPERTY enlargeWidth} / 2) + min(1px, max(0px, (-1px - ${PROPERTY enlargeX}px))) * ((1600 - ${PROPERTY enlargeWidth}) - (800 - ${PROPERTY enlargeWidth} / 2))) * var(--scale))",
+          "right": "unset",
+          "bottom": "unset",
+          "transform-origin": "top left"
+        },
+        "#enlarged > .active": {
+          "display": "none"
+        },
+        "#enlarged > .cardFace:nth-child(2)": {
+          "display": "block"
+        },
+        " .aidWrap": {
+          "font-size": "1.275em",
+          "border": "0.1875em solid black",
+          "border-radius": "0.5em",
+          "overflow": "hidden",
+          "background": "#e7e2d7"
+        },
+        " .aidHeader": {
+          "border-top": "0.125em solid black",
+          "border-bottom": "0.125em solid black",
+          "background": "#d8d2c4",
+          "margin": "0 -0.4em 0.4em -0.4em",
+          "padding": "0.3em 0.4em"
+        },
+        " .aidBody > * + .aidHeader": {
+          "margin-top": "0.4em"
+        },
+        " .aidHeaderMain": {
+          "font-size": "1.5em",
+          "font-weight": "bold",
+          "text-align": "center"
+        },
+        " .aidBody": {
+          "padding": "0.5em"
+        },
+        " .aidBody p": {
+          "margin": "0 0 0.5em 0"
+        },
+        " .aidBody p:last-child": {
+          "margin-bottom": "0"
+        },
+        " .aidEmphasis": {
+          "font-weight": "bold"
+        },
+        " .aidColumns": {
+          "column-count": "3",
+          "column-gap": "1em"
+        },
+        " .aidIndent1": {
+          "display": "block",
+          "padding-left": "0.75em"
+        },
+        " .aidIndent2": {
+          "display": "block",
+          "padding-left": "1.5em"
+        },
+        " .aidIndent3": {
+          "display": "block",
+          "padding-left": "2.25em"
+        },
+        " .aidTable": {
+          "width": "100%",
+          "border-collapse": "separate",
+          "border-spacing": "0 0.25em"
+        },
+        " .aidTable th": {
+          "text-align": "left",
+          "padding": "0.15em 0.4em",
+          "font-weight": "bold",
+          "opacity": "0.7"
+        },
+        " .aidTable td": {
+          "padding": "0.2em 0.4em",
+          "background": "rgba(0,0,0,0.05)",
+          "border-radius": "0.4em",
+          "text-align": "left"
+        },
+        " .aidTable tr": {
+          "vertical-align": "middle"
+        },
+        " .aidTable tr:nth-child(even) td": {
+          "background": "rgba(0,0,0,0.08)"
+        },
+        " .aidIcon": {
+          "display": "inline-block",
+          "width": "8em",
+          "height": "1em",
+          "vertical-align": "middle",
+          "background-color": "var(--iconColor, currentColor)",
+          "mask": "var(--icon) no-repeat center / contain",
+          "-webkit-mask": "var(--icon) no-repeat center / contain",
+          "transform": "translateY(-0.1em)",
+          "margin": "0 0.15em"
+        },
+        " .aidList": {
+          "list-style": "decimal",
+          "padding-left": "1.25em",
+          "margin": "0 0 0.5em 0"
+        },
+        " .aidList li": {
+          "padding": "0.25em 0.5em",
+          "margin-bottom": "0.25em",
+          "background": "rgba(0,0,0,0.05)",
+          "border-radius": "0.5em",
+          "font-size": "0.85em",
+          "line-height": "1.2"
+        },
+        " .aidTable th:first-child, .aidTable td:first-child": {
+          "width": "20%"
+        },
+        " .aidList li:last-child": {
+          "margin-bottom": "0"
+        }
+      }
+    },
+    "cardTypes": {
+      "aidDemo": {
+        "hintText": "<span class='frontFont'>Hover for auction info</span>",
+        "detail": "\n      <div class='aidWrap'>\n        <div class='aidHeader'>\n          <div class='aidHeaderMain'>Auction types</div>\n        </div>\n        <div class='aidBody' >\n          <table class='aidTable'>\n            <tr>\n            </tr>\n            <tr>\n              <td><b>O - Open</b>\n              </td>\n              <td>All players bid in any order.</td>\n            </tr>\n            <tr>\n              <td><b>\n                1 - One offer\n              </b></td>\n              <td>In turn order, everyone gets one bid. Auctioneer bids last.</td>\n            </tr>\n            <tr>\n              <td><b>S - Secret</b>\n              </td>\n              <td>Everyone makes a bid. Once everyone has bid, click &quot;Reveal secret bids&quot;. <br>Tiebreaker: Player closest to Auctioneer (including the Auctioneer).</td>\n            </tr>\n            <tr>\n              <td><b>Fx - Fixed price</b>\n              </td>\n              <td>Auctioneer sets a price. In turn order, players may buy or pass. <br>If everyone passes, the Auctioneer must buy it. </td>\n            </tr>\n            <tr>\n              <td><b>x2 - Double</b>\n              </td>\n              <td>Add another artpiece of the same artist to the new easel. Second artpiece determines auction type.\n\n            <br>\n            If you do not offer a second piece (optional), the opportunity passes around the table. Whoever plays the second piece becomes the Auctioneer.</td>\n            </tr>\n          </table>\n      </div>\n    "
+      }
+    },
+    "faceTemplates": [
+      {
+        "border": 2,
+        "radius": 8,
+        "properties": {
+          "enlarge": 1
+        },
+        "objects": [
+          {
+            "type": "html",
+            "x": 0,
+            "y": 0,
+            "css": "background-color:#deb887;text-align: center; padding:0 2px",
+            "dynamicProperties": {
+              "value": "hintText"
+            },
+            "width": 100,
+            "height": 40
+          }
+        ]
+      },
+      {
+        "border": false,
+        "radius": false,
+        "objects": [
+          {
+            "type": "html",
+            "dynamicProperties": {
+              "value": "detail",
+              "width": "enlargeWidth",
+              "height": "enlargeHeight"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "card167": {
+    "deck": "aidDeck",
+    "type": "card",
+    "cardType": "aidDemo",
+    "id": "card167",
+    "z": 1,
+    "x": -286,
+    "y": 373
+  },
+  "expandHand": {
+    "type": "button",
+    "id": "expandHand",
+    "x": 26,
+    "y": 152,
+    "width": 82,
+    "height": 48,
+    "borderRadius": 5,
+    "z": 86,
+    "css": {
+      "default": {
+        "background": "white",
+        "color": "black",
+        "border": "3px solid grey"
+      },
+      ":hover": {
+        "background": "grey",
+        "border": "3px solid black"
+      }
+    },
+    "text": "Expanded hand view",
+    "clickRoutine": [
+      {
+        "func": "SELECT",
+        "property": "owner",
+        "value": "${PROPERTY player OF $seatID}",
+        "collection": "handCards",
+        "sortBy": {
+          "key": "z",
+          "reverse": false
+        }
+      },
+      {
+        "func": "COUNT",
+        "collection": "handCards"
+      },
+      {
+        "func": "IF",
+        "operand1": "${COUNT}",
+        "relation": ">",
+        "operand2": 200,
+        "thenRoutine": [
+          {
+            "func": "INPUT",
+            "header": "Error :(",
+            "fields": [
+              {
+                "type": "text",
+                "text": "Please take a seat for this button to work."
+              }
+            ]
+          }
+        ],
+        "elseRoutine": [
+          {
+            "func": "INPUT",
+            "fields": [
+              {
+                "type": "title",
+                "text": "Artwork in your hand"
+              },
+              {
+                "type": "choose",
+                "collection": "thisCollection",
+                "source": "handCards",
+                "variable": "chosenCard",
+                "max": 1
+              },
+              {
+                "type": "text",
+                "text": "If you select an artpiece via this menu, the piece will go up for auction."
+              }
+            ],
+            "confirmButtonText": "Finished"
+          },
+          {
+            "func": "COUNT",
+            "holder": "easel"
+          },
+          {
+            "func": "IF",
+            "operand1": "${COUNT}",
+            "relation": "==",
+            "operand2": 0,
+            "thenRoutine": [
+              {
+                "func": "MOVE",
+                "collection": [
+                  "${chosenCard}"
+                ],
+                "to": "easel"
+              }
+            ],
+            "elseRoutine": [
+              {
+                "func": "COUNT",
+                "holder": "easel1"
+              },
+              {
+                "func": "GET",
+                "property": "display",
+                "collection": [
+                  "easel1"
+                ]
+              },
+              {
+                "func": "IF",
+                "operand1": "${display}",
+                "relation": "==",
+                "operand2": true,
+                "thenRoutine": [
+                  {
+                    "func": "IF",
+                    "operand1": "${COUNT}",
+                    "relation": "==",
+                    "operand2": 0,
+                    "thenRoutine": [
+                      {
+                        "func": "MOVE",
+                        "collection": [
+                          "${chosenCard}"
+                        ],
+                        "to": "easel1"
+                      }
+                    ],
+                    "elseRoutine": [
+                      {
+                        "func": "INPUT",
+                        "header": "The easels are already occupied."
+                      }
+                    ]
+                  }
+                ],
+                "elseRoutine": [
+                  {
+                    "func": "INPUT",
+                    "header": "The easel is already occupied."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "yfzi": {
+    "type": "pile",
+    "parent": "VPDeckHolder",
+    "x": 2,
+    "y": 2,
+    "width": 55,
+    "height": 55,
+    "id": "yfzi"
+  },
+  "onLoad": {
+    "type": "button",
+    "id": "onLoad",
+    "x": 1819,
+    "y": 909,
+    "z": 87,
+    "text": "onLoad preview",
+    "gameStartRoutine": [
+      {
+        "func": "CLICK",
+        "collection": [
+          "shuffleAllDecks"
+        ]
+      },
+      "var x = 1",
+      {
+        "func": "FOREACH",
+        "range": 10,
+        "loopRoutine": [
+          "var y = 1",
+          {
+            "func": "FOREACH",
+            "range": 6,
+            "loopRoutine": [
+              {
+                "func": "SHUFFLE",
+                "holder": "deck${x}Holder"
+              },
+              {
+                "func": "SELECT",
+                "property": "parent",
+                "value": "deck${x}Holder",
+                "type": "card",
+                "max": 1
+              },
+              {
+                "func": "GET",
+                "property": "image"
+              },
+              {
+                "func": "GET",
+                "property": "deck"
+              },
+              {
+                "func": "MOVE",
+                "to": "bin",
+                "count": 1,
+                "face": 1
+              },
+              {
+                "func": "SELECT",
+                "property": "ref",
+                "value": "${deck}"
+              },
+              {
+                "func": "SET",
+                "property": "image${y}",
+                "value": "${image}"
+              },
+              "var y = ${y} + 1"
+            ]
+          },
+          "var x = ${x} + 1"
+        ]
+      },
+      {
+        "func": "CLICK",
+        "collection": [
+          "shuffleAllDecks"
+        ]
+      }
+    ],
+    "clickRoutine": [
+      {
+        "func": "CALL",
+        "routine": "gameStartRoutine"
+      }
+    ]
+  },
+  "timer": {
+    "type": "timer",
+    "id": "timer",
+    "x": -320,
+    "y": -228,
+    "precision": 500
+  },
+  "timerR": {
+    "type": "button",
+    "id": "timerR",
+    "parent": "timer",
+    "fixedParent": true,
+    "x": 80,
+    "y": -3,
+    "width": 36,
+    "height": 36,
+    "movableInEdit": false,
+    "classes": "symbols",
+    "css": "font-size: 28px",
+    "text": "reload",
+    "clickRoutine": [
+      {
+        "func": "TIMER",
+        "timer": "${PROPERTY parent}",
+        "mode": "reset"
+      }
+    ]
+  },
+  "timerP": {
+    "type": "button",
+    "id": "timerP",
+    "parent": "timer",
+    "fixedParent": true,
+    "x": 120,
+    "y": -3,
+    "width": 36,
+    "height": 36,
+    "movableInEdit": false,
+    "classes": "symbols",
+    "css": "font-size: 28px",
+    "text": "play_pause",
+    "clickRoutine": [
+      {
+        "func": "TIMER",
+        "timer": "${PROPERTY parent}"
+      }
+    ]
+  },
+  "marker1": {
+    "width": 1600,
+    "id": "marker1",
+    "z": 83310,
+    "height": 1000,
+    "type": "basic",
+    "image": "/assets/1905720694_56026",
+    "movable": false,
+    "movableInEdit": false,
+    "x": 4000
+  },
+  "xfq3": {
+    "type": "pile",
+    "parent": "deck7Holder",
+    "x": 4,
+    "y": 4,
+    "width": 120,
+    "height": 168,
+    "id": "xfq3"
+  },
+  "card168": {
+    "deck": "refDeck",
+    "type": "card",
+    "cardType": "type9",
+    "id": "card168",
+    "z": 9,
+    "parent": "refDisplay",
+    "image1": "/assets/-1590601323_84094",
+    "image2": "/assets/-1234285150_94182",
+    "image3": "/assets/-1303679229_31082",
+    "image4": "/assets/540063891_25986",
+    "image5": "/assets/1988747659_26662",
+    "image6": "/assets/1498070934_56606",
+    "x": 4,
+    "y": 29
+  },
+  "deck10Holder": {
+    "type": "holder",
+    "id": "deck10Holder",
+    "x": 1338,
+    "y": 1135,
+    "dropTarget": {
+      "type": "card"
+    }
+  },
+  "deck10": {
+    "type": "deck",
+    "id": "deck10",
+    "parent": "deck10Holder",
+    "x": 12,
+    "y": 41,
+    "cardDefaults": {
+      "width": 120,
+      "height": 168
+    },
+    "cardTypes": {
+      "a1": {
+        "image": "/assets/358119439_21134",
+        "bidType": "1"
+      },
+      "a2": {
+        "image": "/assets/-127191840_28978",
+        "bidType": "1"
+      },
+      "a3": {
+        "image": "/assets/-1033467082_23298",
+        "bidType": "1"
+      },
+      "b1": {
+        "image": "/assets/1988747659_26662",
+        "bidType": "x2"
+      },
+      "b2": {
+        "image": "/assets/305617774_7044",
+        "bidType": "x2"
+      },
+      "b3": {
+        "image": "/assets/-1303679229_31082",
+        "bidType": "x2"
+      },
+      "c1": {
+        "image": "/assets/360095968_16248",
+        "bidType": "S"
+      },
+      "c2": {
+        "image": "/assets/-1611270463_10712",
+        "bidType": "S"
+      },
+      "c3": {
+        "image": "/assets/1498070934_56606",
+        "bidType": "S"
+      },
+      "d1": {
+        "image": "/assets/-892773927_43704",
+        "bidType": "Fx"
+      },
+      "d2": {
+        "image": "/assets/-233987953_24290",
+        "bidType": "Fx"
+      },
+      "d3": {
+        "image": "/assets/-1234285150_94182",
+        "bidType": "Fx"
+      },
+      "e1": {
+        "image": "/assets/-293245295_36388",
+        "bidType": "O"
+      },
+      "e2": {
+        "image": "/assets/1586838884_6624",
+        "bidType": "O"
+      },
+      "e3": {
+        "image": "/assets/540063891_25986",
+        "bidType": "O"
+      },
+      "e4": {
+        "image": "/assets/-1590601323_84094",
+        "bidType": "O"
+      }
+    },
+    "faceTemplates": [
+      {
+        "objects": [
+          {
+            "type": "image",
+            "x": 0,
+            "y": 0,
+            "color": "orange",
+            "width": 120,
+            "height": 168
+          },
+          {
+            "type": "image",
+            "x": 0,
+            "y": 59,
+            "color": "coral",
+            "width": 120,
+            "height": 50,
+            "css": {
+              "border": "2px solid black"
+            }
+          },
+          {
+            "type": "text",
+            "x": 0,
+            "y": 59,
+            "fontSize": 20,
+            "textAlign": "center",
+            "width": 120,
+            "height": 50,
+            "value": "Art deck",
+            "css": {
+              "justify-content": "center",
+              "align-items": "center",
+              "text-align": "center",
+              "display": "flex",
+              "font-size": "30px"
+            }
+          }
+        ],
+        "border": 2,
+        "radius": 8
+      },
+      {
+        "border": 4,
+        "radius": 8,
+        "properties": {
+          "enlarge": 3
+        },
+        "objects": [
+          {
+            "type": "image",
+            "x": 0,
+            "y": 36,
+            "width": 120,
+            "height": 132,
+            "color": "white",
+            "dynamicProperties": {
+              "value": "image"
+            }
+          },
+          {
+            "type": "image",
+            "x": 0,
+            "y": 0,
+            "color": "#4363d8",
+            "width": 120,
+            "height": 36,
+            "css": {
+              "border": "3px solid black"
+            }
+          },
+          {
+            "type": "text",
+            "x": 14,
+            "y": 6,
+            "fontSize": 20,
+            "textAlign": "center",
+            "width": 120,
+            "value": "Robin"
+          },
+          {
+            "type": "image",
+            "x": 0,
+            "y": 0,
+            "color": "white",
+            "width": 31,
+            "height": 31,
+            "css": {
+              "border": "3px solid black"
+            }
+          },
+          {
+            "type": "text",
+            "x": 6,
+            "y": 5,
+            "fontSize": 20,
+            "textAlign": "center",
+            "width": 20,
+            "height": 31,
+            "dynamicProperties": {
+              "value": "bidType"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "deck10HolderB": {
+    "type": "button",
+    "id": "deck10HolderB",
+    "parent": "deck10Holder",
+    "fixedParent": true,
+    "y": 171.36,
+    "width": 111,
+    "height": 40,
+    "movableInEdit": false,
+    "text": "Recall & Shuffle",
+    "clickRoutine": [
+      {
+        "func": "RECALL",
+        "holder": "${PROPERTY parent}"
+      },
+      {
+        "func": "FLIP",
+        "holder": "${PROPERTY parent}",
+        "face": 0
+      },
+      {
+        "func": "SHUFFLE",
+        "holder": "${PROPERTY parent}"
+      }
+    ]
+  },
+  "u8dn": {
+    "type": "pile",
+    "parent": "deck6Holder",
+    "x": 4,
+    "y": 4,
+    "width": 120,
+    "height": 168,
+    "id": "u8dn"
+  },
+  "card155": {
+    "deck": "deck10",
+    "type": "card",
+    "cardType": "a1",
+    "id": "card155",
+    "z": 11727,
+    "parent": "0p7a"
+  },
+  "card169": {
+    "deck": "deck10",
+    "type": "card",
+    "cardType": "a2",
+    "id": "card169",
+    "z": 11729,
+    "parent": "0p7a"
+  },
+  "card170": {
+    "deck": "deck10",
+    "type": "card",
+    "cardType": "a3",
+    "id": "card170",
+    "z": 11735,
+    "parent": "0p7a"
+  },
+  "card171": {
+    "deck": "deck10",
+    "type": "card",
+    "cardType": "b1",
+    "id": "card171",
+    "z": 11736,
+    "parent": "0p7a"
+  },
+  "card172": {
+    "deck": "deck10",
+    "type": "card",
+    "cardType": "b2",
+    "id": "card172",
+    "z": 11726,
+    "parent": "0p7a"
+  },
+  "card173": {
+    "deck": "deck10",
+    "type": "card",
+    "cardType": "b3",
+    "id": "card173",
+    "z": 11737,
+    "parent": "0p7a"
+  },
+  "card174": {
+    "deck": "deck10",
+    "type": "card",
+    "cardType": "c1",
+    "id": "card174",
+    "z": 11734,
+    "parent": "0p7a"
+  },
+  "card175": {
+    "deck": "deck10",
+    "type": "card",
+    "cardType": "c2",
+    "id": "card175",
+    "z": 11723,
+    "parent": "0p7a"
+  },
+  "card176": {
+    "deck": "deck10",
+    "type": "card",
+    "cardType": "c3",
+    "id": "card176",
+    "z": 11731,
+    "parent": "0p7a"
+  },
+  "card177": {
+    "deck": "deck10",
+    "type": "card",
+    "cardType": "d1",
+    "id": "card177",
+    "z": 11732,
+    "parent": "0p7a"
+  },
+  "card178": {
+    "deck": "deck10",
+    "type": "card",
+    "cardType": "d2",
+    "id": "card178",
+    "z": 11730,
+    "parent": "0p7a"
+  },
+  "card179": {
+    "deck": "deck10",
+    "type": "card",
+    "cardType": "d3",
+    "id": "card179",
+    "z": 11724,
+    "parent": "0p7a"
+  },
+  "card180": {
+    "deck": "deck10",
+    "type": "card",
+    "cardType": "e1",
+    "id": "card180",
+    "z": 11725,
+    "parent": "0p7a"
+  },
+  "card181": {
+    "deck": "deck10",
+    "type": "card",
+    "cardType": "e2",
+    "id": "card181",
+    "z": 11728,
+    "parent": "0p7a"
+  },
+  "card182": {
+    "deck": "deck10",
+    "type": "card",
+    "cardType": "e3",
+    "id": "card182",
+    "z": 11733,
+    "parent": "0p7a"
+  },
+  "card183": {
+    "deck": "deck10",
+    "type": "card",
+    "cardType": "e4",
+    "id": "card183",
+    "z": 11722,
+    "parent": "0p7a"
+  },
+  "injx": {
+    "type": "pile",
+    "parent": "deck3Holder",
+    "x": 4,
+    "y": 4,
+    "width": 120,
+    "height": 168,
+    "id": "injx"
+  },
+  "0ony": {
+    "type": "pile",
+    "parent": "deck4Holder",
+    "x": 4,
+    "y": 4,
+    "width": 120,
+    "height": 168,
+    "id": "0ony"
+  },
+  "0p7a": {
+    "type": "pile",
+    "parent": "deck10Holder",
+    "x": 4,
+    "y": 4,
+    "width": 120,
+    "height": 168,
+    "id": "0p7a"
+  },
+  "c3z3": {
+    "type": "pile",
+    "parent": "deck1Holder",
+    "x": 4,
+    "y": 4,
+    "width": 120,
+    "height": 168,
+    "id": "c3z3"
+  },
+  "oi7n": {
+    "type": "pile",
+    "parent": "deck2Holder",
+    "x": 4,
+    "y": 4,
+    "width": 120,
+    "height": 168,
+    "id": "oi7n"
+  },
+  "q3kv": {
+    "type": "pile",
+    "parent": "deck5Holder",
+    "x": 4,
+    "y": 4,
+    "width": 120,
+    "height": 168,
+    "id": "q3kv"
+  },
+  "wrhj": {
+    "type": "pile",
+    "parent": "deck8Holder",
+    "x": 4,
+    "y": 4,
+    "width": 120,
+    "height": 168,
+    "id": "wrhj"
+  },
+  "jgbi": {
+    "type": "pile",
+    "parent": "deck9Holder",
+    "x": 4,
+    "y": 4,
+    "width": 120,
+    "height": 168,
+    "id": "jgbi"
+  }
+}
