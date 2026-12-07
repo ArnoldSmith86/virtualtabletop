@@ -36,23 +36,30 @@ const isForeign = ClientFunction(id => document.getElementById('w_' + id).classN
 
 const visibleOverlays = ClientFunction(_=>Array.prototype.map.call(document.querySelectorAll('.overlay'), o=>o.style.display != 'none' ? o.id : '').filter(id=>id).join(' '));
 
-// The name a client joins under comes from localStorage, so it is put there before the room is
-// loaded rather than typed into the Players table: renaming there is a round trip per keystroke,
-// and with two clients in the room both of them work through every meta update that follows.
-const storePlayerName = ClientFunction(name => localStorage.setItem('playerName', name));
+// Join through the URL so each window's identity is independent of shared localStorage.
+function playerURL(name) {
+  return roomURL() + '#' + encodeURIComponent(JSON.stringify({ player: name }));
+}
 
-// Load (or reload) the room in the current window as the named player.
-async function openClient(t, name) {
-  await storePlayerName(name);
-  await t.navigateTo(roomURL());
+const currentPlayer = Selector('.mySessionPlayer .playerName');
+
+async function prepareNamedClient(t, name) {
+  await t.expect(Selector('#loadingRoomIndicator').exists).notOk();
+  await t.expect(currentPlayer.value).eql(name, 'the window connected as the intended player');
   await ClientFunction(prepareClient)();
   await t.click('#activeGameButton');
 }
 
-// A second browser window on the same room, prepared the same way the first one is.
+// A fresh document is needed to read URL parameters, even when only the hash differs.
+async function openClient(t, name) {
+  await t.navigateTo('about:blank');
+  await t.navigateTo(playerURL(name));
+  await prepareNamedClient(t, name);
+}
+
 async function openSecondClient(t, name) {
-  const second = await t.openWindow(roomURL());
-  await openClient(t, name);
+  const second = await t.openWindow(playerURL(name));
+  await prepareNamedClient(t, name);
   return second;
 }
 
@@ -128,10 +135,12 @@ test('onlyVisibleForSeat hides the widget from the other player, not from its ow
     secret: { type: 'basic', x: 900, y: 700, width: 100, height: 100, onlyVisibleForSeat: 'seatA' }
   }));
   await t.expect(Selector('#w_secret').exists).ok();
+  await t.expect(currentPlayer.value).eql('Alice');
   await t.expect(isForeign('secret')).eql(false, 'Alice, who sits in seatA, sees it');
 
   await t.switchToWindow(second);
   await t.expect(Selector('#w_secret').exists).ok();
+  await t.expect(currentPlayer.value).eql('Bob');
   await t.expect(isForeign('secret')).eql(true, 'Bob does not');
 
   await t.closeWindow(second);
@@ -148,10 +157,12 @@ test('A card owned by one player is foreign to the other', async t => {
     deck:  { type: 'deck', cardTypes: { plain: {} }, x: 1450, y: 20 },
     mine:  { type: 'card', deck: 'deck', cardType: 'plain', x: 500, y: 700, owner: 'Alice' }
   }));
+  await t.expect(currentPlayer.value).eql('Alice');
   await t.expect(isForeign('mine')).eql(false, 'the owner sees her own card');
 
   await t.switchToWindow(second);
   await t.expect(Selector('#w_mine').exists).ok();
+  await t.expect(currentPlayer.value).eql('Bob');
   await t.expect(isForeign('mine')).eql(true, 'the other player does not');
 
   await t.closeWindow(second);
