@@ -14,13 +14,14 @@ jobs:
   build:
     name: Production Environment
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
     - name: Checkout repository
       uses: actions/checkout@v2
-    - name: Install Node.js 18.x
+    - name: Install Node.js 22.x
       uses: actions/setup-node@v1
       with:
-        node-version: 18.x
+        node-version: 22.x
     - name: Install dependencies
       run: npm ci
     - name: Start virtualtabletop server with production settings
@@ -35,5 +36,5 @@ jobs:
     - name: Run TestCafe tests against the minified client
       uses: DevExpress/testcafe-action@latest
       with:
-        version: "3.7.3"
+        version: "3.7.8"
         args: "chrome:headless tests/testcafe/editor.js tests/testcafe/routines.js"
