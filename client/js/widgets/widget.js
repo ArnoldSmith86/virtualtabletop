@@ -1113,7 +1113,7 @@ export class Widget extends StateManaged {
     const collections = {};
     if(go) {
       for(const field of o.fields || []) {
-        const dom = $('#INPUT_' + escapeID(this.get('id')) + '\\;' + field.variable);
+        const dom = document.getElementById('INPUT_' + escapeID(this.get('id')) + ';' + field.variable);
         const isSingleWidget = field.source && Array.isArray(field.source) && field.source.length == 1;
         if(field.type == 'checkbox') {
           variables[field.variable] = dom.checked;
@@ -1122,10 +1122,10 @@ export class Widget extends StateManaged {
         } else if(field.type == 'palette') {
           variables[field.variable] = $(':checked', dom) ? $(':checked', dom).value : null;
         } else if(field.type == 'choose') {
-          variables[field.variable] = [...$a('.selected .widget', dom)].map(w=>w.dataset.source);
+          variables[field.variable] = [...$a('.selected > .widget', dom)].map(w=>w.dataset.source);
           collections[field.collection || 'DEFAULT'] = variables[field.variable].map(w=>widgets.get(w));
           if(field.mode == 'faces')
-            variables[field.variable] = [...$a('.selected .widget', dom)].map(w=>(isSingleWidget?w.dataset.face:{ widget: w.dataset.source, face: w.dataset.face }));
+            variables[field.variable] = [...$a('.selected > .widget', dom)].map(w=>(isSingleWidget?w.dataset.face:{ widget: w.dataset.source, face: w.dataset.face }));
           if(variables[field.variable].length == 1 && (field.max || 1) === 1)
             variables[field.variable] = Object.values(variables[field.variable]).length ? Object.values(variables[field.variable])[0] : null;
         } else if(field.type == 'number') {
@@ -1161,7 +1161,7 @@ export class Widget extends StateManaged {
     let isValid = true;
 
     const displayError = (field, error) => {
-      const dom = $('#INPUT_' + escapeID(this.get('id')) + '\\;' + field.variable);
+      const dom = document.getElementById('INPUT_' + escapeID(this.get('id')) + ';' + field.variable);
       // the message carries what the field defines (regexHint, min, max, regex),
       // so it goes into the DOM as text and not as HTML
       div(dom.parentElement, 'inputError').textContent = error;
@@ -2905,8 +2905,10 @@ export class Widget extends StateManaged {
     // Get the bounding rect of the element relative to the viewport
     const rect = this.domElement.getBoundingClientRect();
 
-    // Get the bounding rect of the #room element
-    const roomRect = $('#roomArea').getBoundingClientRect();
+    // The zoomed out edit view also renders widgets outside the board.
+    const roomRect = $('body').matches('.edit.zoomedOut')
+      ? new DOMRect(0, 0, document.documentElement.clientWidth, document.documentElement.clientHeight)
+      : $('#roomArea').getBoundingClientRect();
 
     // Check if the element is within the viewport of the room
     return (

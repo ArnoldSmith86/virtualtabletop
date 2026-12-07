@@ -1,6 +1,6 @@
 import { ClientFunction, Selector } from 'testcafe';
 
-import { compareState, prepareClient, setName, setRoomState, setupTestEnvironment } from './test-util.js';
+import { compareState, expectEventually, getStateObject, prepareClient, setName, setRoomState, setupTestEnvironment } from './test-util.js';
 
 setupTestEnvironment();
 
@@ -427,6 +427,44 @@ test('Renaming a widget keeps its color controls clear and it movable', async t 
   await t.expect(result.y).notEql(200);
 });
 
+test('Renaming a widget only changes the widget id in PROPERTY references', async t => {
+  await t.resizeWindow(1280, 800);
+  await setRoomState({
+    loadstagebutton: { id: 'loadstagebutton', type: 'button', x: 200, y: 200, crocstage: 7 },
+    reader: { id: 'reader', type: 'button', x: 400, y: 200, clickRoutine: [
+      'var crocstage = ${PROPERTY crocstage OF loadstagebutton}',
+      'var both = ${PROPERTY loadstagebutton OF loadstagebutton} + ${PROPERTY crocstage OF loadstagebutton}',
+      { func: 'IF', condition: true, thenRoutine: [ 'var nested = ${PROPERTY crocstage OF loadstagebutton}' ] },
+      'var other = ${PROPERTY crocstage OF anotherloadstagebutton}',
+      'var local = ${PROPERTY loadstagebutton}',
+      'var literal = "loadstagebutton"'
+    ] }
+  });
+  await ClientFunction(prepareClient)();
+  await setEditorState(propertiesModuleOpen);
+  await setName(t);
+  await t
+    .click('#editButton')
+    .expect(propertiesModule.exists).ok()
+    .click('#w_loadstagebutton');
+
+  for(const id of [ 'st', 'stage', 'OF', 'target' ]) {
+    await t
+      .typeText('[aria-label="Widget id"]', id, { replace: true })
+      .pressKey('enter')
+      .expect(Selector(`#w_${id}`).exists).ok();
+    await expectEventually(t, async () => (await getStateObject()).reader.clickRoutine, [
+      `var crocstage = \${PROPERTY crocstage OF ${id}}`,
+      `var both = \${PROPERTY loadstagebutton OF ${id}} + \${PROPERTY crocstage OF ${id}}`,
+      { func: 'IF', condition: true, thenRoutine: [ `var nested = \${PROPERTY crocstage OF ${id}}` ] },
+      'var other = ${PROPERTY crocstage OF anotherloadstagebutton}',
+      'var local = ${PROPERTY loadstagebutton}',
+      'var literal = "loadstagebutton"'
+    ]);
+  }
+  await setEditorState(null);
+});
+
 test('A rename that the browser commits twice does not claim the new id is taken', async t => {
   await t.resizeWindow(1280, 800);
   await setRoomState({
@@ -462,6 +500,186 @@ test('A rename that the browser commits twice does not claim the new id is taken
   })();
 
   await t.expect(result).eql({ alerts: [], renamed: true, gone: true });
+});
+
+// Committing a widget id and then blurring the input can hand the same change event to the client twice -
+// Chrome does that once the rename has replaced the widget under the input. The second one must not be read
+// as an attempt to take the id that the first one just created, whether it arrives after the rename or while
+// it is still running. The waiter widget's id routine holds every rename open long enough for the latter.
+const idRenameDelay = 1500;
+const idRenameWaiter = { id: 'waiter', type: 'basic', x: 600, y: 200, idGlobalUpdateRoutine: [ { func: 'DELAY', milliseconds: idRenameDelay } ] };
+
+// Commit a new id through the input and hand the same change event over a second time while the rename is
+// still running, the way the browser does on the blur that follows the commit.
+const commitIdTwice = ClientFunction((selector, newID, delay) => {
+  const input = document.querySelector(selector);
+  input.value = newID;
+  input.dispatchEvent(new Event('change', { bubbles: true }));
+  setTimeout(() => input.dispatchEvent(new Event('change', { bubbles: true })), delay);
+});
+
+test('The id input renaming a widget does not claim the id is taken when its change event repeats', async t => {
+  await t.setNativeDialogHandler(() => true);
+  await t.resizeWindow(1280, 800);
+  await setRoomState({
+    old: { id: 'old', type: 'basic', x: 200, y: 200 },
+    other: { id: 'other', type: 'basic', x: 400, y: 200 },
+    waiter: idRenameWaiter
+  });
+  await ClientFunction(prepareClient)();
+  await setEditorState(null);
+  await setName(t);
+  await t
+    .click('#editButton')
+    .expect(propertiesModule.exists).ok()
+    .click('#w_old')
+    .expect(Selector('[aria-label="Widget id"]').exists).ok();
+
+  // the input the rename is typed into: the panel draws a new one for the renamed widget, so a repeated
+  // change event is one this element sends after the widget it was drawn for is gone
+  await ClientFunction(() => { window.renamedIdInput = document.querySelector('[aria-label="Widget id"]'); })();
+
+  await t
+    .typeText('[aria-label="Widget id"]', 'new', { replace: true })
+    .pressKey('enter')
+    .expect(Selector('#w_new').exists).ok({ timeout: 10000 })
+    .expect(Selector('[aria-label="Widget id"]').value).eql('new');
+
+  await ClientFunction(() => window.renamedIdInput.dispatchEvent(new Event('change', { bubbles: true })))();
+  await t.wait(500);
+
+  const widgetIDs = ClientFunction(()=>Array.from(widgets.keys()).sort());
+  await t.expect(await t.getNativeDialogHistory()).eql([]);
+  await t.expect(await widgetIDs()).eql([ 'new', 'other', 'waiter' ]);
+
+  // Escape restores the id the input stands for now, not the one the widget carried when the panel was drawn.
+  // Dispatched without bubbling so the editor's own Escape handling doesn't drop the selection along with it.
+  const escapeIdInput = ClientFunction(() => {
+    const input = document.querySelector('[aria-label="Widget id"]');
+    input.value = 'discarded';
+    input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+    return input.value;
+  });
+  await t.expect(await escapeIdInput()).eql('new');
+
+  // an id that really is taken still says so and puts the input back
+  await t
+    .typeText('[aria-label="Widget id"]', 'other', { replace: true })
+    .pressKey('enter');
+  await t.expect((await t.getNativeDialogHistory())[0].text).eql('A widget with the id "other" already exists. Please choose a different id.');
+  await t
+    .expect(Selector('[aria-label="Widget id"]').value).eql('new')
+    .expect(await widgetIDs()).eql([ 'new', 'other', 'waiter' ]);
+
+  // the repeat arriving mid-rename: the new id exists at that point, so it is the one that used to alert
+  await commitIdTwice('[aria-label="Widget id"]', 'renamed', Math.round(idRenameDelay / 3));
+  // the widget is out of the room while the rename runs, so the panel says what it is waiting for instead of
+  // falling back to the module that offers to add a widget
+  await t
+    .expect(Selector('.renameInProgress').innerText).eql('Renaming new to renamed…')
+    .expect(Selector('.noSelectionButton').exists).notOk()
+    .expect(Selector('#w_renamed').exists).ok({ timeout: 10000 })
+    .wait(1000)
+    .expect((await t.getNativeDialogHistory()).length).eql(1) // still only the one the taken id put there
+    .expect(await widgetIDs()).eql([ 'other', 'renamed', 'waiter' ]);
+});
+
+// The deck editor's inline deck-id field commits the same way and renames through the same helper, so the
+// repeated change event reaches it too.
+test('The deck editor id field does not start a second rename when its change event repeats', async t => {
+  await t.setNativeDialogHandler(() => true);
+  await t.resizeWindow(1280, 800);
+  await setRoomState({ waiter: idRenameWaiter });
+  await ClientFunction(prepareClient)();
+  await setEditorState(null);
+  await setName(t);
+
+  await t
+    .click('#editButton')
+    .click('#editorToolbar > div > [icon=add]')
+    .click('#add-empty-deck')
+    .expect(Selector('#editorModuleTopLeft.tune').exists).ok();
+  const currentDeckID = ClientFunction(() => {
+    let id = null;
+    widgets.forEach(w => { if(w.get('type') == 'deck') id = w.get('id'); });
+    return id;
+  });
+  await t.expect(currentDeckID()).notEql(null, { timeout: 10000 }); // every widget added waits for the id routine
+  const deckID = await currentDeckID();
+
+  await t
+    .click(`#w_${deckID}`)
+    .click('#propertiesOpenDeckEditor')
+    .expect(Selector('.deckEditorTreeDeckId').exists).ok()
+    .click('.deckEditorTreeDeckId') // also selects the deck node, which redraws the tree and the field
+    .wait(300);
+
+  await commitIdTwice('.deckEditorTreeDeckId', 'renamedDeck', Math.round(idRenameDelay / 3));
+  await t
+    .expect(ClientFunction(()=>widgets.has('renamedDeck'))()).ok({ timeout: 10000 })
+    .wait(1000)
+    .expect(await t.getNativeDialogHistory()).eql([])
+    .expect(ClientFunction(deckID=>widgets.has(deckID))(deckID)).notOk()
+    .expect(Selector('.deckEditorTreeDeckId').value).eql('renamedDeck');
+  await t.pressKey('esc');
+});
+
+// updateWidgetId runs game-authored id routines, so it can throw halfway through a rename. What it must not
+// leave behind is the state the rename put up for its own duration: the editor ignores every delta while a
+// rename of its deck runs, and the delta batch it opened swallows every later edit until it is closed.
+test('A deck rename that throws leaves neither the deck editor nor its deltas stuck', async t => {
+  await t.setNativeDialogHandler(() => true);
+  await t.resizeWindow(1280, 800);
+  await setRoomState({});
+  await ClientFunction(prepareClient)();
+  await setEditorState(null);
+  await setName(t);
+
+  await t
+    .click('#editButton')
+    .click('#editorToolbar > div > [icon=add]')
+    .click('#add-empty-deck')
+    .expect(Selector('#editorModuleTopLeft.tune').exists).ok();
+  const currentDeckID = ClientFunction(() => {
+    let id = null;
+    widgets.forEach(w => { if(w.get('type') == 'deck') id = w.get('id'); });
+    return id;
+  });
+  await t.expect(currentDeckID()).notEql(null, { timeout: 10000 });
+  const deckID = await currentDeckID();
+
+  await t
+    .click(`#w_${deckID}`)
+    .click('#propertiesOpenDeckEditor')
+    .expect(Selector('.deckEditorTreeDeckId').exists).ok()
+    .click('.deckEditorTreeDeckId')
+    .wait(300);
+
+  // fail the rename where it hurts: after the batch was opened and with the deck already taken apart
+  await ClientFunction(() => {
+    window.originalUpdateWidgetId = window.updateWidgetId;
+    window.updateWidgetId = _=>Promise.reject(new Error('rename failed'));
+  })();
+  await t
+    .typeText('.deckEditorTreeDeckId', 'failedRename', { replace: true })
+    .pressKey('enter')
+    .wait(500);
+  await t.expect((await t.getNativeDialogHistory())[0].text).eql('Could not rename deck: Error: rename failed');
+  await t
+    .expect(Selector('.deckEditorTreeDeckId').value).eql(deckID)
+    .expect(Selector('.deckEditorTreeDeckId').hasAttribute('disabled')).notOk();
+
+  await ClientFunction(() => { window.updateWidgetId = window.originalUpdateWidgetId; })();
+  await t
+    .click('.deckEditorTreeDeckId') // the tree was redrawn, so let the click settle before typing into it
+    .wait(300)
+    .typeText('.deckEditorTreeDeckId', 'workingRename', { replace: true })
+    .pressKey('enter')
+    .expect(ClientFunction(()=>widgets.has('workingRename'))()).ok({ timeout: 10000 });
+  // the server seeing it is what tells an open batch from a closed one - a leaked one keeps the delta local
+  await expectEventually(t, async _=>Object.keys(await getStateObject()).includes('workingRename'), true,
+    'the rename after the failed one reaches the server');
+  await t.pressKey('esc');
 });
 
 test('Dice faces have their own icon, image scale and CSS controls', async t => {
@@ -598,6 +816,60 @@ test('Space does not interrupt an active edit-mode widget drag', async t => {
 
   await t.expect(result).eql({ panDelta: 0, spacePanArmed: false, spacePanActive: false, wasDraggingBeforeSpace: true, widgetDragging: null, widgetMoved: true });
 });
+
+for(const type of [ 'holder', 'line' ]) {
+  test(`A ${type} outside the board takes a drop only in the zoomed out edit view`, async t => {
+    await t.resizeWindow(1280, 800);
+    await setRoomState({
+      deck: { id: 'deck', type: 'deck', cardTypes: { a: {} }, faceTemplates: [ { objects: [] } ] },
+      card: { id: 'card', type: 'card', deck: 'deck', cardType: 'a', x: 700, y: 400 },
+      offBoard: {
+        id: 'offBoard', type, x: 1750, y: 340, width: 220, height: 120, dropTarget: { type: 'card' },
+        ...(type == 'line' ? { lineStart: { x: 0, y: 60 }, lineEnd: { x: 220, y: 60 }, lineWidth: 10 } : {})
+      }
+    });
+    await ClientFunction(prepareClient)();
+    await setEditorState(null);
+    await setName(t);
+
+    // Synthetic coordinates can reach the clipped target; edit mode uses right-drag to move widgets.
+    const drag = ClientFunction((button, highlight) => {
+      const card = document.getElementById('w_card'), target = document.getElementById('w_offBoard');
+      const from = card.getBoundingClientRect(), to = target.getBoundingClientRect();
+      const buttons = button == 2 ? 2 : 1;
+      const clientX = to.left + to.width/2, clientY = to.top + to.height/2;
+      card.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, button, buttons, clientX: from.left + from.width/2, clientY: from.top + from.height/2 }));
+      document.body.dispatchEvent(new MouseEvent('mousemove', { bubbles: true, buttons, clientX, clientY }));
+      return new Promise(resolve => setTimeout(() => {
+        const highlighted = target.classList.contains(highlight);
+        document.body.dispatchEvent(new MouseEvent('mouseup', { bubbles: true, button, clientX, clientY }));
+        setTimeout(() => resolve(highlighted), 300);
+      }, 300));
+    });
+    const dropState = async () => {
+      const state = await getStateObject();
+      return {
+        parent: state.card.parent || null,
+        moved: state.card.x != 700,
+        stops: (state.offBoard.stops || []).map(stop=>stop.widget)
+      };
+    };
+    const highlight = type == 'line' ? 'lineDropTarget' : 'droppable';
+    const refused = { parent: null, moved: true, stops: [] };
+
+    await t.expect(drag(0, highlight)).notOk('no off-board drop target during play');
+    await expectEventually(t, dropState, refused);
+
+    await t.click('#editButton');
+    await t.expect(Selector('#editorSelection').exists).ok();
+    await t.expect(drag(2, highlight)).notOk('no off-board drop target in the clipped edit view');
+    await expectEventually(t, dropState, refused);
+
+    await t.click('#editorToolbar [icon=zoom_out]');
+    await t.expect(drag(2, highlight)).ok('off-board drop target in the zoomed out edit view');
+    await expectEventually(t, dropState, { parent: 'offBoard', moved: true, stops: type == 'line' ? [ 'card' ] : [] });
+  });
+}
 
 test('A holder picks what it accepts in the dropTarget editor', async t => {
   await t.resizeWindow(1280, 800);
@@ -3554,7 +3826,7 @@ test('Line widget in edit mode', async t => {
     .click('#editorToolbar > div > [icon=delete_forever]');
   // the added stop's id is derived from the existing stops instead of being
   // random, so the compared state no longer depends on the seeded rand() stream
-  await compareState(t, '39dac10e30820bf231f3d4a10fc70572');
+  await compareState(t, '36ca86d9cfcb0719b790feb13c387f65');
 });
 
 // A stop does not have to be a child of the line, and one that is not gets
@@ -4450,6 +4722,567 @@ test('The keyboard walks an open dropdown and Escape closes it', async t => {
     // and with no dropdown left to close, Escape closes the module again
     .pressKey('esc')
     .expect(propertiesModule.exists).notOk();
+  await setEditorState(null);
+});
+
+// The list is a click away and takes the stack where the pointer came to rest,
+// which the panel it replaces did not: that one stood permanently in the JSON
+// editor and followed every mouse move. Holding Ctrl is that panel back.
+// testcafe cannot hold a key down across other actions, so the two events the
+// peek is built on are dispatched by hand - together with the modifier state a
+// real browser would carry into whatever is pressed in between.
+const holdPeekKey = ClientFunction(down => {
+  window.dispatchEvent(new KeyboardEvent(down ? 'keydown' : 'keyup', { key: 'Control', ctrlKey: down, bubbles: true, cancelable: true }));
+});
+// A real browser carries the modifier state into the mouse events as well, which
+// is what opens the list when the key went down before the pointer ever reached
+// the room. The move is dispatched on the element it lands on, since testcafe
+// cannot hold a key down across a hover either. Given several selectors the
+// pointer travels over them one frame at a time: the list takes the stack of
+// every spot on the way, and no spot is held long enough to count as the pointer
+// having come to rest on it - which is the trip to a row of the list, and which
+// a hover cannot do either since it moves at a speed of its own.
+const movePointerWithPeekKey = ClientFunction(selectors => {
+  const move = selector => {
+    const rect = document.querySelector(selector).getBoundingClientRect();
+    const x = Math.round(rect.left + rect.width/2), y = Math.round(rect.top + rect.height/2);
+    document.elementFromPoint(x, y).dispatchEvent(new MouseEvent('mousemove', { clientX: x, clientY: y, ctrlKey: true, bubbles: true }));
+  };
+  const frame = _=>new Promise(resolve=>requestAnimationFrame(_=>requestAnimationFrame(resolve)));
+  return [].concat(selectors).reduce((chain, selector)=>chain.then(_=>{ move(selector); return frame(); }), Promise.resolve());
+});
+const pressKeyWithoutPeekKey = ClientFunction(key => {
+  const event = new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true });
+  window.dispatchEvent(event);
+  return event.defaultPrevented;
+});
+const pressKeyWithPeekKey = ClientFunction(key => {
+  const event = new KeyboardEvent('keydown', { key, ctrlKey: true, bubbles: true, cancelable: true });
+  window.dispatchEvent(event);
+  return event.defaultPrevented;
+});
+// The list must not be there in the same tick the key goes down: a chord starts
+// with the same key, and a dropdown the width of the panel flashing over it for
+// the length of a keystroke is what the hold has to be told apart from.
+const peekKeyDownOpensListAtOnce = ClientFunction(_=>{
+  window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Control', ctrlKey: true, bubbles: true, cancelable: true }));
+  return document.querySelector('#editorModuleTopLeft .selectionBar').classList.contains('stackVisible');
+});
+const pressEscapeWithPeekKey = ClientFunction(_=>{
+  window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', ctrlKey: true, bubbles: true, cancelable: true }));
+});
+const pressFunctionKeyWithPeekKey = ClientFunction((key, shift) => {
+  const event = new KeyboardEvent('keydown', { key, ctrlKey: true, shiftKey: !!shift, bubbles: true, cancelable: true });
+  window.dispatchEvent(event);
+  return event.defaultPrevented;
+});
+// A turn of the wheel where the pointer is, dispatched on the element under it
+// so it travels the same way a real one does - the room's zoom-to-cursor listens
+// on #roomArea on the way back up. Returns whether the event was used up.
+const turnWheel = ClientFunction((selector, deltaY, withPeekKey) => {
+  const rect = document.querySelector(selector).getBoundingClientRect();
+  const x = Math.round(rect.left + rect.width/2), y = Math.round(rect.top + rect.height/2);
+  const event = new WheelEvent('wheel', { deltaY, ctrlKey: withPeekKey, clientX: x, clientY: y, bubbles: true, cancelable: true });
+  document.elementFromPoint(x, y).dispatchEvent(event);
+  return event.defaultPrevented;
+});
+// A click of the middle button where the pointer is, dispatched on the element
+// under it the way the wheel turn above is. The release goes with it, or a press
+// the room did get to see would leave the widget latched into a drag. Returns
+// whether the list took the press: the room's own input handling listens on the
+// window on the way back up, so a press the list used up never gets there - and
+// the room preventDefault()s everything it does see, which makes the default the
+// wrong thing to ask about here.
+const pressMiddleButton = ClientFunction((selector, withPeekKey, shift) => {
+  const rect = document.querySelector(selector).getBoundingClientRect();
+  const x = Math.round(rect.left + rect.width/2), y = Math.round(rect.top + rect.height/2);
+  const options = { button: 1, buttons: 4, ctrlKey: withPeekKey, shiftKey: !!shift, clientX: x, clientY: y, bubbles: true, cancelable: true };
+  const target = document.elementFromPoint(x, y);
+  let reachedRoom = false;
+  const spy = _=>{ reachedRoom = true; };
+  window.addEventListener('mousedown', spy);
+  target.dispatchEvent(new MouseEvent('mousedown', options));
+  window.removeEventListener('mousedown', spy);
+  target.dispatchEvent(new MouseEvent('mouseup', Object.assign({}, options, { buttons: 0 })));
+  return !reachedRoom;
+});
+const roomZoom = ClientFunction(_=>getComputedStyle(document.documentElement).getPropertyValue('--zoom').trim());
+const storedStackOpen = ClientFunction(_=>{
+  const state = JSON.parse(localStorage.getItem('editorState') || '{}');
+  return !!(state.selectionBar || {}).stackOpen;
+});
+const storedTreeOpen = ClientFunction(_=>{
+  const state = JSON.parse(localStorage.getItem('editorState') || '{}');
+  return !!(state.selectionBar || {}).treeOpen;
+});
+
+test('Holding Ctrl opens the stack list and has it follow the pointer', async t => {
+  await t.resizeWindow(1280, 800);
+  await setRoomState({
+    board:   { id: 'board',   type: 'basic',  x: 0,   y: 0,   width: 1600, height: 1000, layer: -4, movableInEdit: false },
+    point:   { id: 'point',   type: 'holder', x: 300, y: 200, width: 200,  height: 400, classes: 'transparent' },
+    checker: { id: 'checker', type: 'basic',  x: 40,  y: 60,  width: 100,  height: 100, parent: 'point' }
+  });
+  await ClientFunction(prepareClient)();
+  await setEditorState(propertiesModuleOpen);
+  await setName(t);
+
+  const bar = Selector('#editorModuleTopLeft .selectionBar');
+  const stackRows = bar.find('.selectionBarStackRow');
+  const tree = Selector('#editorModuleTopLeft .selectionBarTree #jeTree');
+
+  await t
+    .click('#editButton')
+    .expect(propertiesModule.exists).ok()
+    .click('#w_checker')
+    .expect(bar.hasClass('stackVisible')).notOk()
+    // the key says "what is under the pointer", so it does nothing while the
+    // pointer is not in the room - a dropdown covers the panel it hangs in, and
+    // a Ctrl+click in the sidebar must not have the list drop onto it
+    .hover(bar.find('.selectionBarCrumbs'));
+  await holdPeekKey(true);
+  await t.expect(bar.hasClass('stackVisible')).notOk();
+  await holdPeekKey(false);
+
+  // the same key starts Ctrl+Z, Ctrl+J and every other chord of the editor, so
+  // it has to be held to mean the list: nothing drops over the panel in the tick
+  // the key goes down
+  await t.hover('#w_checker');
+  await t
+    .expect(peekKeyDownOpensListAtOnce()).notOk()
+    .expect(bar.hasClass('stackVisible')).ok()
+    .expect(stackRows.count).eql(3)
+    // nothing else holds the keyboard here, so the arrows and Enter reach the
+    // list and the help line offers them
+    .expect(bar.find('.selectionBarStackHelp').textContent).contains('step through the list')
+    // and it follows the pointer while the key is down instead of standing on
+    // the spot the pointer last came to rest on
+    .hover('#w_board', { offsetX: 20, offsetY: 20 })
+    .expect(stackRows.count).eql(1)
+    .expect(stackRows.nth(0).textContent).contains('board')
+    .hover('#w_checker')
+    .expect(stackRows.count).eql(3)
+    // the key that holds the list open is not read as a modifier while it does,
+    // so the keys of the rows mean what the rows say they mean: the key of a row
+    // selects it, and Shift with that key adds it to the selection
+    .expect(pressFunctionKeyWithPeekKey('F3')).ok()
+    .expect(Selector('#w_board').hasClass('selectedInEdit')).ok()
+    .expect(Selector('#w_checker').hasClass('selectedInEdit')).notOk()
+    .expect(pressFunctionKeyWithPeekKey('F1', true)).ok()
+    .expect(Selector('#w_board').hasClass('selectedInEdit')).ok()
+    .expect(Selector('#w_checker').hasClass('selectedInEdit')).ok();
+
+  await holdPeekKey(false);
+  await t
+    .expect(bar.hasClass('stackVisible')).notOk()
+    // a list that only stood while the key was down is not the dropdown that
+    // comes back with the module the next time it is opened
+    .expect(storedStackOpen()).notOk();
+
+  // a chord is the key plus a key the list knows nothing about, and it leaves
+  // the list away for the rest of the hold rather than opening it once the chord
+  // is over. The letter stands for Ctrl+Z, Ctrl+J and the rest of them - it is
+  // one the editor has no shortcut on, so the room it is typed over is left
+  // exactly as it was.
+  await t.hover('#w_checker');
+  await holdPeekKey(true);
+  await pressKeyWithPeekKey('q');
+  await t
+    .wait(600)
+    .expect(bar.hasClass('stackVisible')).notOk();
+  // the list stays away, but the stack behind it goes on being taken where the
+  // pointer rests: the count on the button and the widget an F key addresses are
+  // the ones under the pointer now, not the ones it was over when the chord was
+  // typed. The move carries the key that is still held, the way a real one does.
+  await movePointerWithPeekKey('#w_board');
+  await t
+    .expect(bar.find('.selectionBarStackCount').textContent).eql('1')
+    .expect(pressFunctionKeyWithPeekKey('F1')).ok()
+    .expect(Selector('#w_board').hasClass('selectedInEdit')).ok()
+    .expect(Selector('#w_checker').hasClass('selectedInEdit')).notOk()
+    .expect(bar.hasClass('stackVisible')).notOk();
+  await holdPeekKey(false);
+  // pressed again, on its own, it opens as before
+  await holdPeekKey(true);
+  await t.expect(bar.hasClass('stackVisible')).ok();
+
+  // Escape puts a peeked list away like any other, and the key that is still
+  // held must not bring it straight back
+  await pressEscapeWithPeekKey();
+  await t.expect(bar.hasClass('stackVisible')).notOk();
+  await movePointerWithPeekKey('#w_checker');
+  await t
+    .wait(600)
+    .expect(bar.hasClass('stackVisible')).notOk();
+  await holdPeekKey(false);
+
+  // an OS-level menu or shortcut can take the keyup without ever blurring the
+  // window, which would leave the list latched open and scanning every frame -
+  // the next keystroke says the key is not down after all
+  await t.hover('#w_checker');
+  await holdPeekKey(true);
+  await t.expect(bar.hasClass('stackVisible')).ok();
+  await pressKeyWithoutPeekKey('Control');
+  await t.expect(bar.hasClass('stackVisible')).notOk();
+
+  // a list somebody opened themselves is only made live by the key, and stays
+  // open when it is let go
+  await t
+    .click(bar.find('button[icon=layers]'))
+    .hover('#w_checker')
+    .expect(stackRows.count).eql(3);
+  await holdPeekKey(true);
+  await holdPeekKey(false);
+  await t
+    .expect(bar.hasClass('stackVisible')).ok()
+    .expect(storedStackOpen()).ok()
+    .click(bar.find('button[icon=layers]'));
+
+  // the tree is the other dropdown and they share the space below the bar, so
+  // showing the list where the tree is would mean taking the tree down - which
+  // is somebody's filter box, keyboard and scroll position. The key leaves it
+  // standing and only makes the stack follow the pointer.
+  await t
+    .click(bar.find('button[icon=account_tree]'))
+    .expect(tree.exists).ok()
+    .expect(activeElementID()).eql('jeWidgetSearchBox')
+    .hover('#w_checker');
+  await holdPeekKey(true);
+  await t
+    // with no list on screen the button the stack belongs to is what says the
+    // key is doing anything
+    .expect(bar.find('button[icon=layers]').hasClass('peeking')).ok()
+    .expect(tree.exists).ok()
+    .expect(bar.hasClass('stackVisible')).notOk()
+    // so a capital typed into the filter box still goes into it
+    .expect(activeElementID()).eql('jeWidgetSearchBox')
+    .expect(storedTreeOpen()).ok();
+  await holdPeekKey(false);
+  await t
+    .expect(bar.find('button[icon=layers]').hasClass('peeking')).notOk()
+    .expect(tree.exists).ok()
+    .expect(storedTreeOpen()).ok()
+    .click(bar.find('button[icon=account_tree]'));
+  await setEditorState(null);
+});
+
+// Reading a widget's name off the room while the caret sits in the JSON text
+// area is what the panel this list replaces was there for, so the key works
+// with the keyboard in a text field - it takes nothing away from it.
+test('The peek key works with the caret in the JSON text area', async t => {
+  await t.resizeWindow(1280, 800);
+  await setRoomState({
+    board:   { id: 'board',   type: 'basic', x: 0,  y: 0,  width: 1600, height: 1000, layer: -4, movableInEdit: false },
+    checker: { id: 'checker', type: 'basic', x: 40, y: 60, width: 100,  height: 100 }
+  });
+  await ClientFunction(prepareClient)();
+  await setEditorState({ modules: { JSON: 'editorModuleTopLeft' } });
+  await setName(t);
+
+  const bar = Selector('#editorModuleTopLeft .selectionBar');
+  const stackRows = bar.find('.selectionBarStackRow');
+
+  await t
+    .click('#editButton')
+    .expect(Selector('#editorModuleTopLeft.data_object').exists).ok()
+    .click('#w_checker')
+    .click('#jeText')
+    .expect(activeElementID()).eql('jeText')
+    .hover('#w_checker');
+  await holdPeekKey(true);
+  await t
+    .expect(bar.hasClass('stackVisible')).ok()
+    .expect(stackRows.count).eql(2)
+    // the caret stays where it was: the list is a dropdown of the bar, not
+    // something that takes the keyboard off what is being typed in
+    .expect(activeElementID()).eql('jeText')
+    // ... and the keys of the list reach it all the same while the key holds it
+    // open, which is the whole posture: caret in a line of JSON, pointer on a
+    // widget. The arrows step the rows and the caret stays where it is.
+    .expect(bar.find('.selectionBarStackHelp').textContent).contains('or the wheel step through the list');
+  await t.expect(await pressKeyWithPeekKey('ArrowDown')).ok();
+  await t
+    .expect(stackRows.nth(0).hasClass('selectionBarKeyRow')).ok()
+    .expect(activeElementID()).eql('jeText');
+  await pressKeyWithPeekKey('ArrowDown');
+  await t.expect(stackRows.nth(1).hasClass('selectionBarKeyRow')).ok();
+  await pressKeyWithPeekKey('ArrowUp');
+  await t
+    .expect(stackRows.nth(0).hasClass('selectionBarKeyRow')).ok()
+    .expect(activeElementID()).eql('jeText')
+    .hover('#w_board', { offsetX: 20, offsetY: 20 })
+    .expect(stackRows.count).eql(1);
+  await holdPeekKey(false);
+  await t
+    .expect(bar.hasClass('stackVisible')).notOk()
+    .expect(activeElementID()).eql('jeText')
+    .expect(storedStackOpen()).notOk();
+
+  // Putting the caret on a line leaves the pointer over the editor, so in this
+  // module the key is normally down before the pointer gets anywhere near the
+  // room: the pointer arriving there has to open the list just as the key going
+  // down does.
+  await t.hover(bar.find('.selectionBarCrumbs'));
+  await holdPeekKey(true);
+  await t.expect(bar.hasClass('stackVisible')).notOk();
+  await movePointerWithPeekKey('#w_checker');
+  await t
+    .expect(bar.hasClass('stackVisible')).ok()
+    .expect(stackRows.count).eql(2)
+    .expect(activeElementID()).eql('jeText');
+  await holdPeekKey(false);
+  await t.expect(bar.hasClass('stackVisible')).notOk();
+  await setEditorState(null);
+});
+
+// Getting to a row of the list means taking the pointer off the widget it was
+// read on and across the rest of the room, and a list that followed it all the
+// way out would be showing whatever it crossed by the time the pointer arrived -
+// the row that was aimed at gone from under the click.
+test('The peeked list stops on the stack the pointer last rested on', async t => {
+  await t.resizeWindow(1280, 800);
+  await setRoomState({
+    board:   { id: 'board',   type: 'basic', x: 0,  y: 0,  width: 1600, height: 1000, layer: -4, movableInEdit: false },
+    checker: { id: 'checker', type: 'basic', x: 40, y: 60, width: 100,  height: 100 }
+  });
+  await ClientFunction(prepareClient)();
+  await setEditorState(propertiesModuleOpen);
+  await setName(t);
+
+  const bar = Selector('#editorModuleTopLeft .selectionBar');
+  const stackRows = bar.find('.selectionBarStackRow');
+
+  await t
+    .click('#editButton')
+    .expect(propertiesModule.exists).ok()
+    .hover('#w_checker');
+  await holdPeekKey(true);
+  await t
+    .expect(stackRows.count).eql(2)
+    .expect(stackRows.nth(0).find('.selectionBarStackId').textContent).eql('checker');
+
+  // the trip to a row: across the middle of the board, where the checker is not,
+  // and out of the room. The list takes the board on the way, and is back on the
+  // stack it was read at by the time the pointer is out
+  await movePointerWithPeekKey([ '#w_board', '#editorModuleTopLeft .selectionBarCrumbs' ]);
+  await t
+    .expect(stackRows.count).eql(2)
+    .expect(stackRows.nth(0).find('.selectionBarStackId').textContent).eql('checker')
+    .expect(bar.find('.selectionBarStackHelp').textContent).notContains('Following the pointer');
+  await holdPeekKey(false);
+  await setEditorState(null);
+});
+
+// The hand that holds the key is on the mouse, so the wheel walks the list the
+// way the arrow keys do - and the room's zoom-to-cursor, which is what a turn of
+// the wheel means there otherwise, gives way for as long as the key is held.
+test('The wheel steps the peeked list instead of zooming the room', async t => {
+  await t.resizeWindow(1280, 800);
+  await setRoomState({
+    board:   { id: 'board',   type: 'basic',  x: 0,   y: 0,   width: 1600, height: 1000, layer: -4, movableInEdit: false },
+    point:   { id: 'point',   type: 'holder', x: 300, y: 200, width: 200,  height: 400, classes: 'transparent' },
+    checker: { id: 'checker', type: 'basic',  x: 40,  y: 60,  width: 100,  height: 100, parent: 'point' }
+  });
+  await ClientFunction(prepareClient)();
+  await setEditorState(propertiesModuleOpen);
+  await setName(t);
+
+  const bar = Selector('#editorModuleTopLeft .selectionBar');
+  const stackRows = bar.find('.selectionBarStackRow');
+
+  await t
+    .click('#editButton')
+    .expect(propertiesModule.exists).ok()
+    .hover('#w_checker');
+  const zoom = await roomZoom();
+  await holdPeekKey(true);
+  await t
+    .expect(bar.hasClass('stackVisible')).ok()
+    .expect(stackRows.count).eql(3);
+
+  await t.expect(await turnWheel('#w_checker', 120, true)).ok();
+  await t
+    .expect(stackRows.nth(0).hasClass('selectionBarKeyRow')).ok()
+    // the row the wheel is on is outlined in the room, the way the arrows do it
+    .expect(Selector('#w_checker').hasClass('selectionBarHover')).ok()
+    .expect(roomZoom()).eql(zoom);
+  await turnWheel('#w_checker', 120, true);
+  await turnWheel('#w_checker', 120, true);
+  await t.expect(stackRows.nth(2).hasClass('selectionBarKeyRow')).ok();
+  // it wraps at the end of the list and turns back the other way
+  await turnWheel('#w_checker', 120, true);
+  await t.expect(stackRows.nth(0).hasClass('selectionBarKeyRow')).ok();
+  await turnWheel('#w_checker', -120, true);
+  await t.expect(stackRows.nth(2).hasClass('selectionBarKeyRow')).ok();
+  await holdPeekKey(false);
+
+  // with the list gone the wheel is the room zoom again
+  await t.expect(bar.hasClass('stackVisible')).notOk();
+  await t.expect(await turnWheel('#w_checker', -120, false)).ok();
+  await t.expect(roomZoom()).notEql(zoom);
+  await setEditorState(null);
+});
+
+// Stepping the list with the wheel leaves the hand on the mouse, so the middle
+// button takes the row it landed on - the same thing Enter does on it, and the
+// half of the gesture that keeps the pointer on the widget being read.
+test('The middle mouse button takes the row the wheel stepped to', async t => {
+  await t.resizeWindow(1280, 800);
+  await setRoomState({
+    board:   { id: 'board',   type: 'basic',  x: 0,   y: 0,   width: 1600, height: 1000, layer: -4, movableInEdit: false },
+    point:   { id: 'point',   type: 'holder', x: 300, y: 200, width: 200,  height: 400, classes: 'transparent' },
+    checker: { id: 'checker', type: 'basic',  x: 40,  y: 60,  width: 100,  height: 100, parent: 'point' }
+  });
+  await ClientFunction(prepareClient)();
+  await setEditorState(propertiesModuleOpen);
+  await setName(t);
+
+  const bar = Selector('#editorModuleTopLeft .selectionBar');
+  const stackRows = bar.find('.selectionBarStackRow');
+
+  await t
+    .click('#editButton')
+    .expect(propertiesModule.exists).ok()
+    .click('#w_board')
+    .hover('#w_checker');
+  await holdPeekKey(true);
+  await t
+    .expect(bar.hasClass('stackVisible')).ok()
+    .expect(stackRows.count).eql(3)
+    // the help line names the button next to the key that does the same thing
+    .expect(bar.find('.selectionBarStackHelp').textContent).contains('Enter or the middle mouse button selects');
+
+  // a press that no key and no wheel has aimed at a row is left where it was:
+  // in edit mode the middle button is what plays a widget
+  await t.expect(await pressMiddleButton('#w_checker', true)).notOk();
+  await t.expect(Selector('#w_checker').hasClass('selectedInEdit')).notOk();
+
+  await turnWheel('#w_checker', 120, true);
+  await turnWheel('#w_checker', 120, true);
+  await t.expect(stackRows.nth(1).hasClass('selectionBarKeyRow')).ok();
+  await t.expect(await pressMiddleButton('#w_checker', true)).ok();
+  await t
+    .expect(Selector('#w_point').hasClass('selectedInEdit')).ok()
+    .expect(Selector('#w_board').hasClass('selectedInEdit')).notOk();
+
+  // Shift with it adds the row to the selection, the way it does with Enter
+  await turnWheel('#w_checker', 120, true);
+  await t.expect(stackRows.nth(2).hasClass('selectionBarKeyRow')).ok();
+  await t.expect(await pressMiddleButton('#w_checker', true, true)).ok();
+  await t
+    .expect(Selector('#w_board').hasClass('selectedInEdit')).ok()
+    .expect(Selector('#w_point').hasClass('selectedInEdit')).ok();
+
+  // out on a row of the list the pointer has a row of its own to click, so the
+  // button is left to whatever it means in the editor
+  await movePointerWithPeekKey([ '#editorModuleTopLeft .selectionBarCrumbs' ]);
+  await t.expect(await pressMiddleButton('#editorModuleTopLeft .selectionBarStackRow', true)).notOk();
+  await holdPeekKey(false);
+
+  // and with nothing holding the list open the button is the room's again
+  await t
+    .expect(bar.hasClass('stackVisible')).notOk()
+    .hover('#w_checker');
+  await t.expect(await pressMiddleButton('#w_checker', false)).notOk();
+  await setEditorState(null);
+});
+
+// The list only has the arrow keys for as long as the key is held: they belong
+// to whatever owns the keyboard, and with the caret in a line of JSON that is
+// the text area. A keystroke that reports the key as up hands them back - which
+// is also what puts a list away whose keyup went to an OS-level shortcut.
+test('The arrow keys go back to the caret when the peek key is let go of', async t => {
+  await t.resizeWindow(1280, 800);
+  await setRoomState({
+    board:   { id: 'board',   type: 'basic', x: 0,  y: 0,  width: 1600, height: 1000, layer: -4, movableInEdit: false },
+    checker: { id: 'checker', type: 'basic', x: 40, y: 60, width: 100,  height: 100 }
+  });
+  await ClientFunction(prepareClient)();
+  await setEditorState({ modules: { JSON: 'editorModuleTopLeft' } });
+  await setName(t);
+
+  const bar = Selector('#editorModuleTopLeft .selectionBar');
+  const stackRows = bar.find('.selectionBarStackRow');
+
+  await t
+    .click('#editButton')
+    .expect(Selector('#editorModuleTopLeft.data_object').exists).ok()
+    .click('#w_checker')
+    .click('#jeText')
+    .hover('#w_checker');
+  await holdPeekKey(true);
+  await t.expect(bar.hasClass('stackVisible')).ok();
+  await t.expect(await pressKeyWithPeekKey('ArrowDown')).ok();
+  await t.expect(stackRows.nth(0).hasClass('selectionBarKeyRow')).ok();
+
+  await t.expect(await pressKeyWithoutPeekKey('ArrowDown')).notOk();
+  await t
+    .expect(bar.hasClass('stackVisible')).notOk()
+    .expect(activeElementID()).eql('jeText');
+  await setEditorState(null);
+});
+
+// Pasting the id of a row into the JSON text is what Ctrl has always meant here,
+// and it is now also the key that holds the peeked list open. Which of the two it
+// is is decided by where the pointer is: from a row of the list - or anywhere
+// else outside the room - it is the modifier, whether the list was opened by hand
+// or is being held open by the key.
+test('Ctrl pastes the id of a row into the JSON text from outside the room', async t => {
+  await t.resizeWindow(1280, 800);
+  await setRoomState({
+    board:   { id: 'board',   type: 'basic', x: 0,  y: 0,  width: 1600, height: 1000, layer: -4, movableInEdit: false },
+    checker: { id: 'checker', type: 'basic', x: 40, y: 60, width: 100,  height: 100 }
+  });
+  await ClientFunction(prepareClient)();
+  await setEditorState({ modules: { JSON: 'editorModuleTopLeft' } });
+  await setName(t);
+
+  const bar = Selector('#editorModuleTopLeft .selectionBar');
+  const stackRows = bar.find('.selectionBarStackRow');
+
+  await t
+    .click('#editButton')
+    .expect(Selector('#editorModuleTopLeft.data_object').exists).ok()
+    .click('#w_checker')
+    .click(bar.find('button[icon=layers]'))
+    .hover('#w_checker')
+    .expect(stackRows.count).eql(2)
+    // the rows say so themselves while the JSON editor is what an id would go into
+    .expect(stackRows.nth(1).getAttribute('title')).contains('Ctrl+click pastes the id')
+    // travelling to the list takes the pointer out of the room, which is where
+    // the key goes back to being the modifier
+    .hover(stackRows.nth(1));
+  await putCursorBehind('"width": 100');
+  await t
+    .expect(pressFunctionKeyWithPeekKey('F2')).ok()
+    .expect(jsonEditorText()).contains('"width": 100board')
+    // the row the key names pastes the same id when it is clicked with Ctrl
+    .expect(Selector('#w_board').hasClass('selectedInEdit')).notOk();
+  await putCursorBehind('"width": 100');
+  await t
+    .click(stackRows.nth(0), { modifiers: { ctrl: true } })
+    .expect(jsonEditorText()).contains('"width": 100checker')
+    .expect(Selector('#w_checker').hasClass('selectedInEdit')).ok();
+
+  // a list the key is holding open is no different once the pointer is on one of
+  // its rows: it stopped following the pointer when that left the room, and it
+  // says so rather than going on claiming to follow it
+  await t.hover('#w_checker');
+  await holdPeekKey(true);
+  await t
+    .expect(bar.hasClass('stackVisible')).ok()
+    .expect(bar.find('.selectionBarStackHelp').textContent).contains('Following the pointer')
+    .hover(stackRows.nth(0))
+    .expect(bar.find('.selectionBarStackHelp').textContent).notContains('Following the pointer');
+  // the list stops on the stack the pointer set out from, but a hover travels at
+  // a speed of its own and can come to rest again on the way, so which widget the
+  // top row names is read off the list rather than assumed
+  const rowID = await stackRows.nth(0).find('.selectionBarStackId').textContent;
+  await putCursorBehind('"width": 100');
+  await t
+    .click(stackRows.nth(0), { modifiers: { ctrl: true } })
+    .expect(jsonEditorText()).contains(`"width": 100${rowID}`);
+  await holdPeekKey(false);
   await setEditorState(null);
 });
 
