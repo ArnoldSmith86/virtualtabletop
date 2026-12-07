@@ -26,7 +26,7 @@ jobs:
     - uses: actions/checkout@v4
     - uses: actions/setup-node@v4
       with:
-        node-version: 18.x
+        node-version: 22.x
         cache: npm
     - run: npm ci
     # what the library looks like after the file updater has run, which is the only version of
@@ -46,7 +46,7 @@ jobs:
         submodules: recursive
     - uses: actions/setup-node@v4
       with:
-        node-version: 18.x
+        node-version: 22.x
         cache: npm
     - run: npm ci
     - name: Start virtualtabletop server
@@ -60,7 +60,7 @@ jobs:
         CORPUS_FLAGS_OFF: '1'
       uses: DevExpress/testcafe-action@latest
       with:
-        version: "3.7.3"
+        version: "3.7.8"
         args: "chrome:headless tests/testcafe/corpusreplay.js"
     - name: Upload the per game reports
       if: always()
