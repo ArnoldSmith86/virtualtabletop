@@ -1,0 +1,7550 @@
+{
+  "hand": {
+    "type": "holder",
+    "onEnter": {
+      "activeFace": 1
+    },
+    "onLeave": {
+      "activeFace": 0
+    },
+    "childrenPerOwner": true,
+    "dropShadow": true,
+    "hidePlayerCursors": true,
+    "x": 404,
+    "y": 750,
+    "width": 800,
+    "height": 140,
+    "id": "hand",
+    "stackOffsetX": 63,
+    "z": 62405,
+    "dropOffsetX": 0,
+    "dropOffsetY": 0,
+    "scale": 1.2
+  },
+  "roles-p1": {
+    "type": "deck",
+    "id": "roles-p1",
+    "cardDefaults": {
+      "classes": "transition",
+      "class": "rolecard",
+      "width": 100,
+      "height": 140,
+      "enlarge": 3,
+      "onPileCreation": {
+        "handleCSS": {
+          "background": "#000000bb",
+          "color": "#ffffff",
+          "font-weight": "bold"
+        },
+        "handlePosition": "bottom center"
+      }
+    },
+    "cardTypes": {
+      "alchemist": {
+        "image": "/assets/-1554307925_25404",
+        "sortingOrder": 1
+      },
+      "assistant": {
+        "image": "/assets/95366642_26380",
+        "sortingOrder": 2
+      },
+      "beggingmonk": {
+        "image": "/assets/1281212952_27600",
+        "sortingOrder": 3
+      },
+      "cutpurse": {
+        "image": "/assets/-8406733_25006",
+        "sortingOrder": 4
+      },
+      "druid": {
+        "image": "/assets/-1353998902_30978",
+        "sortingOrder": 5
+      },
+      "fortuneteller": {
+        "image": "/assets/-26442953_21580",
+        "sortingOrder": 6
+      },
+      "goopcollector": {
+        "image": "/assets/-1625542523_19072",
+        "sortingOrder": 7
+      },
+      "snakehunter": {
+        "image": "/assets/143208060_18524",
+        "sortingOrder": 8
+      },
+      "warlock": {
+        "image": "/assets/-58658510_20172",
+        "sortingOrder": 9
+      },
+      "witch": {
+        "image": "/assets/489530750_30756",
+        "sortingOrder": 10
+      },
+      "wizard": {
+        "image": "/assets/-1051883901_33146",
+        "sortingOrder": 11
+      },
+      "wolfkeeper": {
+        "image": "/assets/-47747669_17828",
+        "sortingOrder": 12
+      }
+    },
+    "faceTemplates": [
+      {
+        "objects": [
+          {
+            "type": "image",
+            "color": "transparent",
+            "value": "/assets/642692773_720",
+            "dynamicProperties": {
+              "height": "height",
+              "width": "width"
+            }
+          },
+          {
+            "type": "image",
+            "x": 0,
+            "y": 0,
+            "color": "dimgray",
+            "value": "/i/game-icons.net/lorc/witch-flight.svg",
+            "width": 100,
+            "height": 140
+          }
+        ],
+        "border": 1,
+        "radius": 8
+      },
+      {
+        "objects": [
+          {
+            "type": "image",
+            "color": "transparent",
+            "dynamicProperties": {
+              "value": "image",
+              "height": "height",
+              "width": "width"
+            }
+          }
+        ],
+        "border": 1,
+        "radius": 8
+      }
+    ],
+    "z": 22,
+    "x": 4,
+    "y": 4,
+    "parent": "holder-roles-seat-p1"
+  },
+  "button-reset": {
+    "type": "button",
+    "id": "button-reset",
+    "x": 1443,
+    "y": 24,
+    "height": 60,
+    "z": 43952,
+    "classes": "symbols",
+    "css": {
+      "font-size": "36px",
+      "font-weight": "bold",
+      "border-radius": "7px"
+    },
+    "text": "skip_next",
+    "clickRoutine": [
+      {
+        "func": "INPUT",
+        "header": "Reset Game",
+        "fields": [
+          {
+            "type": "text",
+            "text": "You're about to reset the game. Are you sure?"
+          }
+        ]
+      },
+      {
+        "func": "CALL",
+        "routine": "gameStartRoutine"
+      }
+    ],
+    "gameStartRoutine": [
+      {
+        "func": "RESET",
+        "property": "button-resetReset"
+      },
+      {
+        "func": "RECALL",
+        "holder": [
+          "holder-roles-seat-p1",
+          "holder-roles-seat-p2",
+          "holder-roles-seat-p3",
+          "holder-roles-seat-p4",
+          "holder-roles-seat-p5",
+          "holder-roles-seat-p6",
+          "holder-shelf-a",
+          "holder-shelf-b",
+          "holder-shelf-c",
+          "holder-shelf-d",
+          "holder-shelf-e",
+          "holder-shelf-f",
+          "holder-general-r",
+          "holder-general-b",
+          "holder-general-g",
+          "holder-general-v",
+          "holder-general-gold"
+        ]
+      },
+      {
+        "func": "SHUFFLE",
+        "holder": [
+          "holder-shelf-a"
+        ]
+      },
+      {
+        "func": "FLIP",
+        "holder": [
+          "holder-shelf-a",
+          "holder-shelf-b",
+          "holder-shelf-c",
+          "holder-shelf-d",
+          "holder-shelf-e",
+          "holder-shelf-f"
+        ],
+        "face": 1
+      },
+      {
+        "note": "Count seated players",
+        "func": "COUNT",
+        "collection": "activeSeats",
+        "variable": "playerCount"
+      },
+      {
+        "note": "6 players: game ends at 6 ravens. Fewer than 6: game ends at 4 ravens.",
+        "func": "IF",
+        "operand1": "${playerCount}",
+        "relation": "==",
+        "operand2": 6,
+        "thenRoutine": [
+          {
+            "func": "SET",
+            "collection": [
+              "timer-raven"
+            ],
+            "property": "ravenGoal",
+            "value": 6
+          },
+          {
+            "func": "SET",
+            "collection": [
+              "timer-raven"
+            ],
+            "property": "faceOffset",
+            "value": 5
+          }
+        ],
+        "elseRoutine": [
+          {
+            "func": "SET",
+            "collection": [
+              "timer-raven"
+            ],
+            "property": "ravenGoal",
+            "value": 4
+          },
+          {
+            "func": "SET",
+            "collection": [
+              "timer-raven"
+            ],
+            "property": "faceOffset",
+            "value": 0
+          }
+        ]
+      },
+      {
+        "func": "CALL",
+        "routine": "calculateRoutine",
+        "widget": "button-code"
+      },
+      {
+        "func": "FOREACH",
+        "collection": "activeSeats",
+        "loopRoutine": [
+          {
+            "note": "Deal each player 1 red",
+            "func": "MOVE",
+            "from": "holder-general-r",
+            "to": "holder-r-${widgetID}",
+            "count": 1
+          },
+          {
+            "note": "Deal each player 1 blue",
+            "func": "MOVE",
+            "from": "holder-general-b",
+            "to": "holder-b-${widgetID}",
+            "count": 1
+          },
+          {
+            "note": "Deal each player 1 green",
+            "func": "MOVE",
+            "from": "holder-general-g",
+            "to": "holder-g-${widgetID}",
+            "count": 1
+          },
+          {
+            "note": "Deal each player 2 gold",
+            "func": "MOVE",
+            "from": "holder-general-gold",
+            "to": "holder-gold-${widgetID}",
+            "count": 2
+          },
+          {
+            "note": "Deal each player their deck",
+            "func": "MOVE",
+            "from": "holder-roles-${widgetID}",
+            "to": "${widgetID}",
+            "face": 1,
+            "count": 12
+          }
+        ]
+      },
+      {
+        "note": "Select a random start player",
+        "func": "TURN",
+        "turnCycle": "random"
+      },
+      {
+        "func": "CALL",
+        "routine": "sortRoutine",
+        "widget": "button-reset"
+      },
+      {
+        "func": "SET",
+        "property": "activeFace",
+        "value": 1,
+        "collection": [
+          "pass-toggle-seat-p1",
+          "pass-toggle-seat-p2",
+          "pass-toggle-seat-p3",
+          "pass-toggle-seat-p4",
+          "pass-toggle-seat-p5",
+          "pass-toggle-seat-p6",
+          "pass-cards-seat-p1",
+          "pass-cards-seat-p2",
+          "pass-cards-seat-p3",
+          "pass-cards-seat-p4",
+          "pass-cards-seat-p5",
+          "pass-cards-seat-p6"
+        ]
+      }
+    ],
+    "sortRoutine": [
+      {
+        "func": "SORT",
+        "holder": [
+          "holder-shelf-b",
+          "holder-shelf-c",
+          "holder-shelf-d",
+          "holder-shelf-e",
+          "holder-shelf-f"
+        ],
+        "key": "sortingOrder",
+        "reverse": true
+      }
+    ]
+  },
+  "card1": {
+    "deck": "roles-p1",
+    "type": "card",
+    "cardType": "alchemist",
+    "id": "card1",
+    "z": 47470,
+    "parent": "psvp"
+  },
+  "card2": {
+    "deck": "roles-p1",
+    "type": "card",
+    "cardType": "assistant",
+    "id": "card2",
+    "z": 47471,
+    "parent": "psvp"
+  },
+  "card3": {
+    "deck": "roles-p1",
+    "type": "card",
+    "cardType": "beggingmonk",
+    "id": "card3",
+    "z": 47472,
+    "parent": "psvp"
+  },
+  "card4": {
+    "deck": "roles-p1",
+    "type": "card",
+    "cardType": "cutpurse",
+    "id": "card4",
+    "z": 47473,
+    "parent": "psvp"
+  },
+  "card5": {
+    "deck": "roles-p1",
+    "type": "card",
+    "cardType": "druid",
+    "id": "card5",
+    "z": 47474,
+    "parent": "psvp"
+  },
+  "card6": {
+    "deck": "roles-p1",
+    "type": "card",
+    "cardType": "fortuneteller",
+    "id": "card6",
+    "z": 47475,
+    "parent": "psvp"
+  },
+  "card7": {
+    "deck": "roles-p1",
+    "type": "card",
+    "cardType": "goopcollector",
+    "id": "card7",
+    "z": 47476,
+    "parent": "psvp"
+  },
+  "card8": {
+    "deck": "roles-p1",
+    "type": "card",
+    "cardType": "snakehunter",
+    "id": "card8",
+    "z": 47477,
+    "parent": "psvp"
+  },
+  "card9": {
+    "deck": "roles-p1",
+    "type": "card",
+    "cardType": "warlock",
+    "id": "card9",
+    "z": 47478,
+    "parent": "psvp"
+  },
+  "card10": {
+    "deck": "roles-p1",
+    "type": "card",
+    "cardType": "witch",
+    "id": "card10",
+    "z": 47479,
+    "parent": "psvp"
+  },
+  "holder-roles-seat-p1": {
+    "type": "holder",
+    "id": "holder-roles-seat-p1",
+    "x": 17,
+    "y": 1031,
+    "width": 100,
+    "height": 140,
+    "z": 62402,
+    "onEnter": {
+      "activeFace": 0
+    },
+    "dropOffsetX": 0,
+    "dropOffsetY": 0
+  },
+  "box-seat-p1": {
+    "id": "box-seat-p1",
+    "y": 345,
+    "width": 250,
+    "height": 345,
+    "layer": -9,
+    "z": 47,
+    "movable": false,
+    "css": {
+      "border": "1px solid black",
+      "background": "dimgray",
+      "box-shadow": "1px 1px 1px black"
+    },
+    "x": 15,
+    "linkedToSeat": "seat-p1"
+  },
+  "seat-p1": {
+    "type": "seat",
+    "id": "seat-p1",
+    "parent": "box-seat-p1",
+    "css": {
+      "default": {
+        "border": "5px solid #999999",
+        "box-shadow": "0 2px 5px #00000066",
+        "color": "#000000",
+        "font-size": "30px"
+      },
+      ".seated": {
+        "background": "${PROPERTY color}",
+        "border": "5px solid #000000",
+        "color": "${PROPERTY foreground}"
+      },
+      ".seated.turn": {
+        "border": "5px dotted ${PROPERTY foreground}"
+      }
+    },
+    "height": 35,
+    "z": 43884,
+    "y": 5,
+    "x": 7,
+    "width": 220,
+    "foreground": "#000000",
+    "clickRoutine": [
+      {
+        "func": "CLICK",
+        "collection": "thisButton",
+        "mode": "ignoreClickRoutine"
+      },
+      {
+        "func": "SELECT",
+        "source": "DEFAULT",
+        "property": "playerIndex",
+        "value": "${PROPERTY index}"
+      },
+      {
+        "func": "SET",
+        "property": "background",
+        "value": "${PROPERTY color}"
+      },
+      "var foreground = colorContrast ${PROPERTY color}",
+      {
+        "func": "SET",
+        "property": "color",
+        "value": "${foreground}"
+      },
+      {
+        "func": "SET",
+        "collection": [
+          "${PROPERTY id}"
+        ],
+        "property": "foreground",
+        "value": "${foreground}"
+      },
+      {
+        "func": "SELECT",
+        "property": "id",
+        "value": "button-turn-seat-p1"
+      },
+      {
+        "func": "SET",
+        "property": "css",
+        "value": "color:${PROPERTY foreground};font-size:18px;font-weight:900;border-radius:10px;background-color:${PROPERTY color}"
+      }
+    ]
+  },
+  "score-p1": {
+    "type": "label",
+    "id": "score-p1",
+    "parent": "seat-p1",
+    "y": 65,
+    "width": 55,
+    "height": 45,
+    "css": {
+      "color": "black",
+      "font-size": "36px",
+      "line-height": "36px"
+    },
+    "editable": true,
+    "linkedToSeat": "seat-p1",
+    "z": 63,
+    "text": 0,
+    "x": 88
+  },
+  "hand-counter-p1": {
+    "id": "hand-counter-p1",
+    "parent": "seat-p1",
+    "fixedParent": true,
+    "width": 35,
+    "height": 35,
+    "borderRadius": 100,
+    "z": 3377,
+    "movable": false,
+    "clickable": false,
+    "css": {
+      "border": "2px solid black",
+      "font-size": "24px",
+      "color": "white",
+      "font-weight": "bold",
+      "text-align": "center",
+      "line-height": "34px",
+      "background-color": "gray",
+      "text-shadow": "2px 2px 3px black",
+      "background-image": "url('/i/game-icons.net/lorc/poker-hand.svg')"
+    },
+    "hoverParent": "seat-p1",
+    "text": 0,
+    "ownerGlobalUpdateRoutine": [
+      "var parent = ${PROPERTY parent}",
+      "var COUNT = 0",
+      {
+        "func": "SELECT",
+        "property": "_ancestor",
+        "value": "${PROPERTY hand OF $parent}"
+      },
+      {
+        "func": "COUNT",
+        "owner": "${PROPERTY player OF $parent}"
+      },
+      {
+        "func": "SET",
+        "collection": "thisButton",
+        "property": "text",
+        "value": "${COUNT}"
+      }
+    ],
+    "playerGlobalUpdateRoutine": [
+      {
+        "func": "CALL",
+        "routine": "ownerGlobalUpdateRoutine",
+        "widget": "${PROPERTY id}"
+      }
+    ],
+    "x": 200,
+    "y": -1
+  },
+  "button-recall-p1": {
+    "type": "button",
+    "id": "button-recall-p1",
+    "parent": "holder-roles-seat-p1",
+    "fixedParent": true,
+    "y": 140,
+    "width": 100,
+    "height": 40,
+    "z": 43855,
+    "movableInEdit": false,
+    "text": "Recall & Shuffle",
+    "clickRoutine": [
+      {
+        "func": "RECALL",
+        "holder": "${PROPERTY parent}"
+      },
+      {
+        "func": "FLIP",
+        "holder": "${PROPERTY parent}",
+        "face": 0
+      },
+      {
+        "func": "SHUFFLE",
+        "holder": "${PROPERTY parent}"
+      }
+    ]
+  },
+  "box-seat-p4": {
+    "id": "box-seat-p4",
+    "x": 804,
+    "inheritFrom": "box-seat-p1",
+    "activeFace": 0,
+    "linkedToSeat": "seat-p4"
+  },
+  "seat-p4": {
+    "type": "seat",
+    "id": "seat-p4",
+    "parent": "box-seat-p4",
+    "css": {
+      "default": {
+        "border": "5px solid #999999",
+        "box-shadow": "0 2px 5px #00000066",
+        "color": "#000000",
+        "font-size": "30px"
+      },
+      ".seated": {
+        "background": "${PROPERTY color}",
+        "border": "5px solid #000000",
+        "color": "${PROPERTY foreground}"
+      },
+      ".seated.turn": {
+        "border": "5px dotted ${PROPERTY foreground}"
+      }
+    },
+    "height": 35,
+    "z": 43884,
+    "x": 7,
+    "width": 220,
+    "index": 4,
+    "y": 5,
+    "foreground": "#000000",
+    "clickRoutine": [
+      {
+        "func": "CLICK",
+        "collection": "thisButton",
+        "mode": "ignoreClickRoutine"
+      },
+      {
+        "func": "SELECT",
+        "source": "DEFAULT",
+        "property": "playerIndex",
+        "value": "${PROPERTY index}"
+      },
+      {
+        "func": "SET",
+        "property": "background",
+        "value": "${PROPERTY color}"
+      },
+      "var foreground = colorContrast ${PROPERTY color}",
+      {
+        "func": "SET",
+        "property": "color",
+        "value": "${foreground}"
+      },
+      {
+        "func": "SET",
+        "collection": [
+          "${PROPERTY id}"
+        ],
+        "property": "foreground",
+        "value": "${foreground}"
+      },
+      {
+        "func": "SELECT",
+        "property": "id",
+        "value": "button-turn-seat-p4"
+      },
+      {
+        "func": "SET",
+        "property": "css",
+        "value": "color:${PROPERTY foreground};font-size:18px;font-weight:900;border-radius:10px;background-color:${PROPERTY color}"
+      }
+    ]
+  },
+  "score-p4": {
+    "type": "label",
+    "id": "score-p4",
+    "parent": "seat-p4",
+    "y": 65,
+    "width": 55,
+    "height": 45,
+    "css": {
+      "color": "black",
+      "font-size": "36px",
+      "line-height": "36px"
+    },
+    "editable": true,
+    "linkedToSeat": "seat-p4",
+    "z": 63,
+    "text": 0,
+    "x": 88
+  },
+  "hand-counter-p4": {
+    "id": "hand-counter-p4",
+    "parent": "seat-p4",
+    "fixedParent": true,
+    "width": 35,
+    "height": 35,
+    "borderRadius": 100,
+    "z": 3377,
+    "movable": false,
+    "clickable": false,
+    "css": {
+      "border": "2px solid black",
+      "font-size": "24px",
+      "color": "white",
+      "font-weight": "bold",
+      "text-align": "center",
+      "line-height": "34px",
+      "background-color": "gray",
+      "text-shadow": "2px 2px 3px black",
+      "background-image": "url('/i/game-icons.net/lorc/poker-hand.svg')"
+    },
+    "hoverParent": "seat-p1",
+    "text": 0,
+    "ownerGlobalUpdateRoutine": [
+      "var parent = ${PROPERTY parent}",
+      "var COUNT = 0",
+      {
+        "func": "SELECT",
+        "property": "_ancestor",
+        "value": "${PROPERTY hand OF $parent}"
+      },
+      {
+        "func": "COUNT",
+        "owner": "${PROPERTY player OF $parent}"
+      },
+      {
+        "func": "SET",
+        "collection": "thisButton",
+        "property": "text",
+        "value": "${COUNT}"
+      }
+    ],
+    "playerGlobalUpdateRoutine": [
+      {
+        "func": "CALL",
+        "routine": "ownerGlobalUpdateRoutine",
+        "widget": "${PROPERTY id}"
+      }
+    ],
+    "x": 200,
+    "y": -1
+  },
+  "box-seat-p5": {
+    "id": "box-seat-p5",
+    "x": 1067,
+    "inheritFrom": "box-seat-p1",
+    "activeFace": 0,
+    "linkedToSeat": "seat-p5"
+  },
+  "seat-p5": {
+    "type": "seat",
+    "id": "seat-p5",
+    "parent": "box-seat-p5",
+    "css": {
+      "default": {
+        "border": "5px solid #999999",
+        "box-shadow": "0 2px 5px #00000066",
+        "color": "#000000",
+        "font-size": "30px"
+      },
+      ".seated": {
+        "background": "${PROPERTY color}",
+        "border": "5px solid #000000",
+        "color": "${PROPERTY foreground}"
+      },
+      ".seated.turn": {
+        "border": "5px dotted ${PROPERTY foreground}"
+      }
+    },
+    "height": 35,
+    "z": 43884,
+    "y": 5,
+    "x": 7,
+    "width": 220,
+    "index": 5,
+    "foreground": "#000000",
+    "clickRoutine": [
+      {
+        "func": "CLICK",
+        "collection": "thisButton",
+        "mode": "ignoreClickRoutine"
+      },
+      {
+        "func": "SELECT",
+        "source": "DEFAULT",
+        "property": "playerIndex",
+        "value": "${PROPERTY index}"
+      },
+      {
+        "func": "SET",
+        "property": "background",
+        "value": "${PROPERTY color}"
+      },
+      "var foreground = colorContrast ${PROPERTY color}",
+      {
+        "func": "SET",
+        "property": "color",
+        "value": "${foreground}"
+      },
+      {
+        "func": "SET",
+        "collection": [
+          "${PROPERTY id}"
+        ],
+        "property": "foreground",
+        "value": "${foreground}"
+      },
+      {
+        "func": "SELECT",
+        "property": "id",
+        "value": "button-turn-seat-p5"
+      },
+      {
+        "func": "SET",
+        "property": "css",
+        "value": "color:${PROPERTY foreground};font-size:18px;font-weight:900;border-radius:10px;background-color:${PROPERTY color}"
+      }
+    ]
+  },
+  "score-p5": {
+    "type": "label",
+    "id": "score-p5",
+    "parent": "seat-p5",
+    "y": 65,
+    "width": 55,
+    "height": 45,
+    "css": {
+      "color": "black",
+      "font-size": "36px",
+      "line-height": "36px"
+    },
+    "editable": true,
+    "linkedToSeat": "seat-p5",
+    "z": 63,
+    "text": 0,
+    "x": 88
+  },
+  "hand-counter-p5": {
+    "id": "hand-counter-p5",
+    "parent": "seat-p5",
+    "fixedParent": true,
+    "width": 35,
+    "height": 35,
+    "borderRadius": 100,
+    "z": 3377,
+    "movable": false,
+    "clickable": false,
+    "css": {
+      "border": "2px solid black",
+      "font-size": "24px",
+      "color": "white",
+      "font-weight": "bold",
+      "text-align": "center",
+      "line-height": "34px",
+      "background-color": "gray",
+      "text-shadow": "2px 2px 3px black",
+      "background-image": "url('/i/game-icons.net/lorc/poker-hand.svg')"
+    },
+    "hoverParent": "seat-p1",
+    "text": 0,
+    "ownerGlobalUpdateRoutine": [
+      "var parent = ${PROPERTY parent}",
+      "var COUNT = 0",
+      {
+        "func": "SELECT",
+        "property": "_ancestor",
+        "value": "${PROPERTY hand OF $parent}"
+      },
+      {
+        "func": "COUNT",
+        "owner": "${PROPERTY player OF $parent}"
+      },
+      {
+        "func": "SET",
+        "collection": "thisButton",
+        "property": "text",
+        "value": "${COUNT}"
+      }
+    ],
+    "playerGlobalUpdateRoutine": [
+      {
+        "func": "CALL",
+        "routine": "ownerGlobalUpdateRoutine",
+        "widget": "${PROPERTY id}"
+      }
+    ],
+    "x": 200,
+    "y": -1
+  },
+  "score-p3": {
+    "type": "label",
+    "id": "score-p3",
+    "parent": "seat-p3",
+    "y": 65,
+    "width": 55,
+    "height": 45,
+    "css": {
+      "color": "black",
+      "font-size": "36px",
+      "line-height": "36px"
+    },
+    "editable": true,
+    "linkedToSeat": "seat-p3",
+    "z": 63,
+    "x": 88,
+    "text": 0
+  },
+  "hand-counter-p3": {
+    "id": "hand-counter-p3",
+    "parent": "seat-p3",
+    "fixedParent": true,
+    "width": 35,
+    "height": 35,
+    "borderRadius": 100,
+    "z": 3377,
+    "movable": false,
+    "clickable": false,
+    "css": {
+      "border": "2px solid black",
+      "font-size": "24px",
+      "color": "white",
+      "font-weight": "bold",
+      "text-align": "center",
+      "line-height": "34px",
+      "background-color": "gray",
+      "text-shadow": "2px 2px 3px black",
+      "background-image": "url('/i/game-icons.net/lorc/poker-hand.svg')"
+    },
+    "hoverParent": "seat-p1",
+    "text": 0,
+    "ownerGlobalUpdateRoutine": [
+      "var parent = ${PROPERTY parent}",
+      "var COUNT = 0",
+      {
+        "func": "SELECT",
+        "property": "_ancestor",
+        "value": "${PROPERTY hand OF $parent}"
+      },
+      {
+        "func": "COUNT",
+        "owner": "${PROPERTY player OF $parent}"
+      },
+      {
+        "func": "SET",
+        "collection": "thisButton",
+        "property": "text",
+        "value": "${COUNT}"
+      }
+    ],
+    "playerGlobalUpdateRoutine": [
+      {
+        "func": "CALL",
+        "routine": "ownerGlobalUpdateRoutine",
+        "widget": "${PROPERTY id}"
+      }
+    ],
+    "x": 200,
+    "y": -1
+  },
+  "seat-p3": {
+    "type": "seat",
+    "id": "seat-p3",
+    "parent": "box-seat-p3",
+    "css": {
+      "default": {
+        "border": "5px solid #999999",
+        "box-shadow": "0 2px 5px #00000066",
+        "color": "#000000",
+        "font-size": "30px"
+      },
+      ".seated": {
+        "background": "${PROPERTY color}",
+        "border": "5px solid #000000",
+        "color": "${PROPERTY foreground}"
+      },
+      ".seated.turn": {
+        "border": "5px dotted ${PROPERTY foreground}"
+      }
+    },
+    "height": 35,
+    "z": 43884,
+    "y": 5,
+    "x": 7,
+    "width": 220,
+    "index": 3,
+    "foreground": "#000000",
+    "clickRoutine": [
+      {
+        "func": "CLICK",
+        "collection": "thisButton",
+        "mode": "ignoreClickRoutine"
+      },
+      {
+        "func": "SELECT",
+        "source": "DEFAULT",
+        "property": "playerIndex",
+        "value": "${PROPERTY index}"
+      },
+      {
+        "func": "SET",
+        "property": "background",
+        "value": "${PROPERTY color}"
+      },
+      "var foreground = colorContrast ${PROPERTY color}",
+      {
+        "func": "SET",
+        "property": "color",
+        "value": "${foreground}"
+      },
+      {
+        "func": "SET",
+        "collection": [
+          "${PROPERTY id}"
+        ],
+        "property": "foreground",
+        "value": "${foreground}"
+      },
+      {
+        "func": "SELECT",
+        "property": "id",
+        "value": "button-turn-seat-p3"
+      },
+      {
+        "func": "SET",
+        "property": "css",
+        "value": "color:${PROPERTY foreground};font-size:18px;font-weight:900;border-radius:10px;background-color:${PROPERTY color}"
+      }
+    ],
+    "turn": true
+  },
+  "box-seat-p3": {
+    "id": "box-seat-p3",
+    "x": 541,
+    "inheritFrom": "box-seat-p1",
+    "activeFace": 0,
+    "linkedToSeat": "seat-p3"
+  },
+  "score-p2": {
+    "type": "label",
+    "id": "score-p2",
+    "parent": "seat-p2",
+    "y": 65,
+    "width": 55,
+    "height": 45,
+    "css": {
+      "color": "black",
+      "font-size": "36px",
+      "line-height": "36px"
+    },
+    "editable": true,
+    "linkedToSeat": "seat-p2",
+    "z": 63,
+    "text": 0,
+    "x": 88
+  },
+  "hand-counter-p2": {
+    "id": "hand-counter-p2",
+    "parent": "seat-p2",
+    "fixedParent": true,
+    "width": 35,
+    "height": 35,
+    "borderRadius": 100,
+    "z": 3377,
+    "movable": false,
+    "clickable": false,
+    "css": {
+      "border": "2px solid black",
+      "font-size": "24px",
+      "color": "white",
+      "font-weight": "bold",
+      "text-align": "center",
+      "line-height": "34px",
+      "background-color": "gray",
+      "text-shadow": "2px 2px 3px black",
+      "background-image": "url('/i/game-icons.net/lorc/poker-hand.svg')"
+    },
+    "hoverParent": "seat-p1",
+    "text": 0,
+    "ownerGlobalUpdateRoutine": [
+      "var parent = ${PROPERTY parent}",
+      "var COUNT = 0",
+      {
+        "func": "SELECT",
+        "property": "_ancestor",
+        "value": "${PROPERTY hand OF $parent}"
+      },
+      {
+        "func": "COUNT",
+        "owner": "${PROPERTY player OF $parent}"
+      },
+      {
+        "func": "SET",
+        "collection": "thisButton",
+        "property": "text",
+        "value": "${COUNT}"
+      }
+    ],
+    "playerGlobalUpdateRoutine": [
+      {
+        "func": "CALL",
+        "routine": "ownerGlobalUpdateRoutine",
+        "widget": "${PROPERTY id}"
+      }
+    ],
+    "x": 200,
+    "y": -1
+  },
+  "seat-p2": {
+    "type": "seat",
+    "id": "seat-p2",
+    "parent": "box-seat-p2",
+    "css": {
+      "default": {
+        "border": "5px solid #999999",
+        "box-shadow": "0 2px 5px #00000066",
+        "color": "#000000",
+        "font-size": "30px"
+      },
+      ".seated": {
+        "background": "${PROPERTY color}",
+        "border": "5px solid #000000",
+        "color": "${PROPERTY foreground}"
+      },
+      ".seated.turn": {
+        "border": "5px dotted ${PROPERTY foreground}"
+      }
+    },
+    "height": 35,
+    "z": 43884,
+    "y": 5,
+    "x": 7,
+    "width": 220,
+    "index": 2,
+    "foreground": "#000000",
+    "clickRoutine": [
+      {
+        "func": "CLICK",
+        "collection": "thisButton",
+        "mode": "ignoreClickRoutine"
+      },
+      {
+        "func": "SELECT",
+        "source": "DEFAULT",
+        "property": "playerIndex",
+        "value": "${PROPERTY index}"
+      },
+      {
+        "func": "SET",
+        "property": "background",
+        "value": "${PROPERTY color}"
+      },
+      "var foreground = colorContrast ${PROPERTY color}",
+      {
+        "func": "SET",
+        "property": "color",
+        "value": "${foreground}"
+      },
+      {
+        "func": "SET",
+        "collection": [
+          "${PROPERTY id}"
+        ],
+        "property": "foreground",
+        "value": "${foreground}"
+      },
+      {
+        "func": "SELECT",
+        "property": "id",
+        "value": "button-turn-seat-p2"
+      },
+      {
+        "func": "SET",
+        "property": "css",
+        "value": "color:${PROPERTY foreground};font-size:18px;font-weight:900;border-radius:10px;background-color:${PROPERTY color}"
+      }
+    ]
+  },
+  "box-seat-p2": {
+    "id": "box-seat-p2",
+    "inheritFrom": "box-seat-p1",
+    "x": 278,
+    "activeFace": 0,
+    "linkedToSeat": "seat-p2"
+  },
+  "holder-general-r": {
+    "type": "holder",
+    "id": "holder-general-r",
+    "x": 629,
+    "y": 286,
+    "width": 50,
+    "height": 50,
+    "z": 62328,
+    "dropOffsetX": 2,
+    "dropOffsetY": 2,
+    "dropTarget": {
+      "deck": "deck-item-r"
+    },
+    "image": "/i/game-icons.net/sbed/water-drop.svg"
+  },
+  "holder-general-b": {
+    "type": "holder",
+    "id": "holder-general-b",
+    "x": 702,
+    "y": 286,
+    "width": 50,
+    "height": 50,
+    "z": 62327,
+    "dropOffsetX": 2,
+    "dropOffsetY": 2,
+    "dropTarget": {
+      "deck": "deck-item-b"
+    },
+    "image": "/i/game-icons.net/sbed/water-drop.svg"
+  },
+  "holder-general-v": {
+    "type": "holder",
+    "id": "holder-general-v",
+    "x": 847,
+    "y": 286,
+    "width": 50,
+    "height": 50,
+    "z": 62330,
+    "dropOffsetX": 2,
+    "dropOffsetY": 2,
+    "dropTarget": {
+      "deck": "deck-item-v"
+    },
+    "image": "/i/game-icons.net/sbed/vial.svg"
+  },
+  "holder-gold-seat-p1": {
+    "type": "holder",
+    "id": "holder-gold-seat-p1",
+    "parent": "seat-p1",
+    "x": 186,
+    "y": 138,
+    "width": 50,
+    "height": 50,
+    "scale": 0.9,
+    "z": 62353,
+    "linkedToSeat": "seat-p1",
+    "image": "/i/game-icons.net/lorc/metal-bar.svg",
+    "dropOffsetX": 2,
+    "dropOffsetY": 2,
+    "dropTarget": {
+      "class": "resource"
+    }
+  },
+  "holder-gold-seat-p2": {
+    "type": "holder",
+    "id": "holder-gold-seat-p2",
+    "parent": "seat-p2",
+    "linkedToSeat": "seat-p2",
+    "inheritFrom": "holder-gold-seat-p1"
+  },
+  "holder-gold-seat-p3": {
+    "type": "holder",
+    "id": "holder-gold-seat-p3",
+    "parent": "seat-p3",
+    "linkedToSeat": "seat-p3",
+    "inheritFrom": "holder-gold-seat-p1"
+  },
+  "holder-gold-seat-p4": {
+    "type": "holder",
+    "id": "holder-gold-seat-p4",
+    "parent": "seat-p4",
+    "linkedToSeat": "seat-p4",
+    "inheritFrom": "holder-gold-seat-p1"
+  },
+  "holder-gold-seat-p5": {
+    "type": "holder",
+    "id": "holder-gold-seat-p5",
+    "parent": "seat-p5",
+    "linkedToSeat": "seat-p5",
+    "inheritFrom": "holder-gold-seat-p1"
+  },
+  "card42": {
+    "deck": "deck-item-v",
+    "type": "card",
+    "cardType": "vial",
+    "id": "card42",
+    "z": 47675,
+    "parent": "ki64"
+  },
+  "card43": {
+    "deck": "deck-item-v",
+    "type": "card",
+    "cardType": "vial",
+    "id": "card43",
+    "z": 47676,
+    "parent": "ki64"
+  },
+  "card48": {
+    "deck": "deck-item-g",
+    "type": "card",
+    "cardType": "g",
+    "id": "card48",
+    "z": 47649,
+    "parent": "lajy"
+  },
+  "holder-general-gold": {
+    "type": "holder",
+    "id": "holder-general-gold",
+    "x": 919,
+    "y": 286,
+    "width": 50,
+    "height": 50,
+    "z": 62331,
+    "dropOffsetX": 2,
+    "dropOffsetY": 2,
+    "dropTarget": {
+      "deck": "deck-item-gold"
+    },
+    "image": "/i/game-icons.net/lorc/metal-bar.svg"
+  },
+  "deck-item-v": {
+    "type": "deck",
+    "id": "deck-item-v",
+    "parent": "holder-general-v",
+    "x": 4,
+    "y": 4,
+    "width": 56,
+    "height": 56,
+    "z": 27,
+    "cardDefaults": {
+      "class": "resource",
+      "width": 48,
+      "height": 48,
+      "cssText": {
+        "color": "white",
+        "font-weight": "bold",
+        "text-shadow": "2px 1px 1px black"
+      },
+      "onPileCreation": {
+        "handleCSS": {
+          "background": "#000000bb",
+          "color": "#ffffff",
+          "font-weight": "bold"
+        },
+        "handlePosition": "top center"
+      }
+    },
+    "cardTypes": {
+      "vial": {
+        "suit": "sbed/vial",
+        "suitColor": "darkorange",
+        "rank": "vial",
+        "rankImage": "/i/game-icons.net/sbed/vial.svg",
+        "image": "/i/game-icons.net/sbed/vial.svg"
+      }
+    },
+    "faceTemplates": [
+      {
+        "radius": 16,
+        "objects": [
+          {
+            "type": "icon",
+            "value": "delapouite/plain-circle",
+            "x": 0,
+            "y": 0,
+            "size": 48,
+            "rotation": 0,
+            "color": "white",
+            "strokeColor": "",
+            "strokeWidth": 0
+          },
+          {
+            "type": "icon",
+            "size": 48,
+            "dynamicProperties": {
+              "value": "suit",
+              "color": "suitColor"
+            }
+          },
+          {
+            "type": "text",
+            "x": 0,
+            "y": 20,
+            "fontSize": 16,
+            "textAlign": "center",
+            "width": 48,
+            "dynamicProperties": {
+              "value": "text",
+              "css": "cssText"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "deck-item-gold": {
+    "type": "deck",
+    "id": "deck-item-gold",
+    "parent": "holder-general-gold",
+    "x": 4,
+    "y": 4,
+    "width": 56,
+    "height": 56,
+    "z": 28,
+    "cardDefaults": {
+      "class": "resource",
+      "width": 48,
+      "height": 48,
+      "cssText": {
+        "color": "white",
+        "font-weight": "bold",
+        "text-shadow": "2px 1px 1px black"
+      },
+      "onPileCreation": {
+        "handleCSS": {
+          "background": "#000000bb",
+          "color": "#ffffff",
+          "font-weight": "bold"
+        },
+        "handlePosition": "top center"
+      }
+    },
+    "cardTypes": {
+      "gold": {
+        "suit": "lorc/metal-bar",
+        "suitColor": "goldenrod",
+        "rank": "gold",
+        "rankImage": "/i/game-icons.net/lorc/metal-bar.svg",
+        "image": "/i/game-icons.net/lorc/metal-bar.svg"
+      }
+    },
+    "faceTemplates": [
+      {
+        "radius": 16,
+        "objects": [
+          {
+            "type": "icon",
+            "value": "delapouite/plain-circle",
+            "x": 0,
+            "y": 0,
+            "size": 48,
+            "rotation": 0,
+            "color": "white",
+            "strokeColor": "",
+            "strokeWidth": 0
+          },
+          {
+            "type": "icon",
+            "size": 48,
+            "dynamicProperties": {
+              "value": "suit",
+              "color": "suitColor"
+            }
+          },
+          {
+            "type": "text",
+            "x": 0,
+            "y": 20,
+            "fontSize": 16,
+            "textAlign": "center",
+            "width": 48,
+            "dynamicProperties": {
+              "value": "text",
+              "css": "cssText"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "deck-item-g": {
+    "type": "deck",
+    "id": "deck-item-g",
+    "parent": "holder-general-g",
+    "x": 4,
+    "y": 4,
+    "width": 56,
+    "height": 56,
+    "z": 29,
+    "cardDefaults": {
+      "class": "resource",
+      "width": 48,
+      "height": 48,
+      "cssText": {
+        "color": "white",
+        "font-weight": "bold",
+        "text-shadow": "2px 1px 1px black"
+      },
+      "onPileCreation": {
+        "handleCSS": {
+          "background": "#000000bb",
+          "color": "#ffffff",
+          "font-weight": "bold"
+        },
+        "handlePosition": "top center"
+      }
+    },
+    "cardTypes": {
+      "g": {
+        "suit": "sbed/water-drop",
+        "suitColor": "#5cc23a",
+        "text": "G",
+        "rankImage": "/i/game-icons.net/sbed/water-drop.svg",
+        "image": "/i/game-icons.net/sbed/water-drop.svg"
+      }
+    },
+    "faceTemplates": [
+      {
+        "radius": 16,
+        "objects": [
+          {
+            "type": "icon",
+            "value": "delapouite/plain-circle",
+            "x": 0,
+            "y": 0,
+            "size": 48,
+            "rotation": 0,
+            "color": "white",
+            "strokeColor": "",
+            "strokeWidth": 0
+          },
+          {
+            "type": "icon",
+            "size": 48,
+            "dynamicProperties": {
+              "value": "suit",
+              "color": "suitColor"
+            }
+          },
+          {
+            "type": "text",
+            "x": 0,
+            "y": 20,
+            "fontSize": 16,
+            "textAlign": "center",
+            "width": 48,
+            "dynamicProperties": {
+              "value": "text",
+              "css": "cssText"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "holder-general-g": {
+    "type": "holder",
+    "id": "holder-general-g",
+    "x": 774,
+    "y": 286,
+    "width": 50,
+    "height": 50,
+    "z": 62329,
+    "dropOffsetX": 2,
+    "dropOffsetY": 2,
+    "dropTarget": {
+      "deck": "deck-item-g"
+    },
+    "image": "/i/game-icons.net/sbed/water-drop.svg"
+  },
+  "deck-item-b": {
+    "type": "deck",
+    "id": "deck-item-b",
+    "parent": "holder-general-b",
+    "x": 4,
+    "y": 4,
+    "width": 56,
+    "height": 56,
+    "z": 30,
+    "cardDefaults": {
+      "class": "resource",
+      "width": 48,
+      "height": 48,
+      "cssText": {
+        "color": "white",
+        "font-weight": "bold",
+        "text-shadow": "2px 1px 1px black"
+      },
+      "onPileCreation": {
+        "handleCSS": {
+          "background": "#000000bb",
+          "color": "#ffffff",
+          "font-weight": "bold"
+        },
+        "handlePosition": "top center"
+      }
+    },
+    "cardTypes": {
+      "b": {
+        "suit": "sbed/water-drop",
+        "suitColor": "#1a73d9",
+        "text": "B",
+        "rankImage": "/i/game-icons.net/sbed/water-drop.svg",
+        "image": "/i/game-icons.net/sbed/water-drop.svg"
+      }
+    },
+    "faceTemplates": [
+      {
+        "radius": 16,
+        "objects": [
+          {
+            "type": "icon",
+            "value": "delapouite/plain-circle",
+            "x": 0,
+            "y": 0,
+            "size": 48,
+            "rotation": 0,
+            "color": "white",
+            "strokeColor": "",
+            "strokeWidth": 0
+          },
+          {
+            "type": "icon",
+            "size": 48,
+            "dynamicProperties": {
+              "value": "suit",
+              "color": "suitColor"
+            }
+          },
+          {
+            "type": "text",
+            "x": 0,
+            "y": 20,
+            "fontSize": 16,
+            "textAlign": "center",
+            "width": 48,
+            "dynamicProperties": {
+              "value": "text",
+              "css": "cssText"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "deck-item-r": {
+    "type": "deck",
+    "id": "deck-item-r",
+    "parent": "holder-general-r",
+    "x": 4,
+    "y": 4,
+    "width": 56,
+    "height": 56,
+    "z": 31,
+    "cardDefaults": {
+      "class": "resource",
+      "width": 48,
+      "height": 48,
+      "cssText": {
+        "color": "white",
+        "font-weight": "bold",
+        "text-shadow": "2px 1px 1px black"
+      },
+      "onPileCreation": {
+        "handleCSS": {
+          "background": "#000000bb",
+          "color": "#ffffff",
+          "font-weight": "bold"
+        },
+        "handlePosition": "top center"
+      }
+    },
+    "cardTypes": {
+      "r": {
+        "suit": "sbed/water-drop",
+        "suitColor": "#b3122e",
+        "text": "R",
+        "rankImage": "/i/game-icons.net/sbed/water-drop.svg",
+        "image": "/i/game-icons.net/sbed/water-drop.svg"
+      }
+    },
+    "faceTemplates": [
+      {
+        "radius": 16,
+        "objects": [
+          {
+            "type": "icon",
+            "value": "delapouite/plain-circle",
+            "x": 0,
+            "y": 0,
+            "size": 48,
+            "rotation": 0,
+            "color": "white",
+            "strokeColor": "",
+            "strokeWidth": 0
+          },
+          {
+            "type": "icon",
+            "size": 48,
+            "dynamicProperties": {
+              "value": "suit",
+              "color": "suitColor"
+            }
+          },
+          {
+            "type": "text",
+            "x": 0,
+            "y": 20,
+            "fontSize": 16,
+            "textAlign": "center",
+            "width": 48,
+            "dynamicProperties": {
+              "value": "text",
+              "css": "cssText"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "card53": {
+    "deck": "roles-p1",
+    "type": "card",
+    "cardType": "wizard",
+    "id": "card53",
+    "z": 47480,
+    "parent": "psvp"
+  },
+  "card54": {
+    "deck": "roles-p1",
+    "type": "card",
+    "cardType": "wolfkeeper",
+    "id": "card54",
+    "z": 47481,
+    "parent": "psvp"
+  },
+  "holder-shelf-b": {
+    "type": "holder",
+    "id": "holder-shelf-b",
+    "x": 544,
+    "y": 21,
+    "inheritFrom": "holder-shelf-a",
+    "dropTarget": {
+      "deck": "deck-shelf-b"
+    }
+  },
+  "deck-shelf-b": {
+    "type": "deck",
+    "id": "deck-shelf-b",
+    "z": 32,
+    "cardDefaults": {
+      "class": "contracts",
+      "width": 100,
+      "height": 140,
+      "enlarge": 3,
+      "onPileCreation": {
+        "handleCSS": {
+          "background": "#000000bb",
+          "color": "#ffffff",
+          "font-weight": "bold"
+        },
+        "handlePosition": "right"
+      }
+    },
+    "cardTypes": {
+      "3a": {
+        "image": "/assets/-1501558643_16666",
+        "sortingOrder": 1,
+        "pointsVP": 2
+      },
+      "3b": {
+        "image": "/assets/-1501558643_16666",
+        "sortingOrder": 2,
+        "pointsVP": 2
+      },
+      "4a": {
+        "image": "/assets/1115396955_19100",
+        "sortingOrder": 3,
+        "ravenCount": 1,
+        "pointsVP": 3
+      },
+      "5a": {
+        "image": "/assets/-1240198410_19082",
+        "sortingOrder": 4,
+        "pointsVP": 4
+      },
+      "6a": {
+        "image": "/assets/584602228_21924",
+        "sortingOrder": 5,
+        "ravenCount": 1,
+        "pointsVP": 5
+      },
+      "6b": {
+        "image": "/assets/584602228_21924",
+        "sortingOrder": 6,
+        "ravenCount": 1,
+        "pointsVP": 5
+      }
+    },
+    "faceTemplates": [
+      {
+        "objects": [
+          {
+            "type": "image",
+            "color": "transparent",
+            "value": "/assets/642692773_720",
+            "dynamicProperties": {
+              "height": "height",
+              "width": "width"
+            }
+          },
+          {
+            "type": "image",
+            "x": 0,
+            "y": 0,
+            "color": "dimgray",
+            "value": "/i/game-icons.net/cathelineau/witch-face.svg",
+            "width": 100,
+            "height": 140
+          }
+        ],
+        "border": 1,
+        "radius": 8
+      },
+      {
+        "objects": [
+          {
+            "type": "image",
+            "color": "transparent",
+            "dynamicProperties": {
+              "value": "image",
+              "height": "height",
+              "width": "width"
+            }
+          }
+        ],
+        "border": 1,
+        "radius": 8
+      }
+    ],
+    "hoverParent": "holder-shelf-b",
+    "parent": "holder-shelf-b"
+  },
+  "button-recall-shelf-b": {
+    "type": "button",
+    "id": "button-recall-shelf-b",
+    "parent": "holder-shelf-b",
+    "fixedParent": true,
+    "y": -140,
+    "width": 100,
+    "height": 35,
+    "movableInEdit": false,
+    "text": "Recall",
+    "clickRoutine": [
+      {
+        "func": "RECALL",
+        "holder": "${PROPERTY parent}"
+      },
+      {
+        "func": "FLIP",
+        "holder": "${PROPERTY parent}",
+        "face": 1
+      },
+      {
+        "func": "CALL",
+        "routine": "sortRoutine",
+        "widget": "button-reset"
+      }
+    ]
+  },
+  "deck-shelf-c": {
+    "type": "deck",
+    "id": "deck-shelf-c",
+    "parent": "holder-shelf-c",
+    "z": 33,
+    "cardDefaults": {
+      "class": "contracts",
+      "width": 100,
+      "height": 140,
+      "enlarge": 3,
+      "onPileCreation": {
+        "handleCSS": {
+          "background": "#000000bb",
+          "color": "#ffffff",
+          "font-weight": "bold"
+        },
+        "handlePosition": "right"
+      }
+    },
+    "cardTypes": {
+      "3a": {
+        "image": "/assets/1379648394_17608",
+        "sortingOrder": 1,
+        "pointsVP": 2
+      },
+      "3b": {
+        "image": "/assets/1379648394_17608",
+        "sortingOrder": 2,
+        "pointsVP": 2
+      },
+      "4a": {
+        "image": "/assets/1357094465_20062",
+        "sortingOrder": 3,
+        "ravenCount": 1,
+        "pointsVP": 3
+      },
+      "5a": {
+        "image": "/assets/203618504_20236",
+        "sortingOrder": 4,
+        "pointsVP": 4
+      },
+      "6a": {
+        "image": "/assets/-1399186035_22986",
+        "sortingOrder": 5,
+        "ravenCount": 1,
+        "pointsVP": 5
+      },
+      "6b": {
+        "image": "/assets/-1399186035_22986",
+        "sortingOrder": 6,
+        "ravenCount": 1,
+        "pointsVP": 5
+      }
+    },
+    "faceTemplates": [
+      {
+        "objects": [
+          {
+            "type": "image",
+            "color": "transparent",
+            "value": "/assets/642692773_720",
+            "dynamicProperties": {
+              "height": "height",
+              "width": "width"
+            }
+          },
+          {
+            "type": "image",
+            "x": 0,
+            "y": 0,
+            "color": "dimgray",
+            "value": "/i/game-icons.net/cathelineau/witch-face.svg",
+            "width": 100,
+            "height": 140
+          }
+        ],
+        "border": 1,
+        "radius": 8
+      },
+      {
+        "objects": [
+          {
+            "type": "image",
+            "color": "transparent",
+            "dynamicProperties": {
+              "value": "image",
+              "height": "height",
+              "width": "width"
+            }
+          }
+        ],
+        "border": 1,
+        "radius": 8
+      }
+    ],
+    "hoverParent": "holder-shelf-b"
+  },
+  "holder-shelf-c": {
+    "type": "holder",
+    "id": "holder-shelf-c",
+    "x": 683,
+    "y": 21,
+    "z": 62380,
+    "inheritFrom": "holder-shelf-a",
+    "dropTarget": {
+      "deck": "deck-shelf-c"
+    }
+  },
+  "holder-shelf-d": {
+    "type": "holder",
+    "id": "holder-shelf-d",
+    "x": 822,
+    "y": 21,
+    "z": 62379,
+    "inheritFrom": "holder-shelf-a",
+    "dropTarget": {
+      "deck": "deck-shelf-d"
+    }
+  },
+  "deck-shelf-d": {
+    "type": "deck",
+    "id": "deck-shelf-d",
+    "z": 36,
+    "cardDefaults": {
+      "class": "contracts",
+      "width": 100,
+      "height": 140,
+      "enlarge": 3,
+      "onPileCreation": {
+        "handleCSS": {
+          "background": "#000000bb",
+          "color": "#ffffff",
+          "font-weight": "bold"
+        },
+        "handlePosition": "right"
+      }
+    },
+    "cardTypes": {
+      "1a": {
+        "image": "/assets/-684665551_10368",
+        "sortingOrder": 1,
+        "pointsVP": 2
+      },
+      "1b": {
+        "image": "/assets/-684665551_10368",
+        "sortingOrder": 2,
+        "pointsVP": 2
+      },
+      "2a": {
+        "image": "/assets/-719536428_12102",
+        "sortingOrder": 3,
+        "pointsVP": 3
+      },
+      "2b": {
+        "image": "/assets/-719536428_12102",
+        "sortingOrder": 4,
+        "pointsVP": 3
+      },
+      "3a": {
+        "image": "/assets/270726324_14422",
+        "sortingOrder": 5,
+        "ravenCount": 1,
+        "pointsVP": 4
+      },
+      "4a": {
+        "image": "/assets/-1308250025_14582",
+        "sortingOrder": 6,
+        "pointsVP": 5
+      },
+      "5a": {
+        "image": "/assets/-1560445632_16658",
+        "sortingOrder": 7,
+        "ravenCount": 1,
+        "pointsVP": 6
+      },
+      "5b": {
+        "image": "/assets/-1560445632_16658",
+        "sortingOrder": 8,
+        "ravenCount": 1,
+        "pointsVP": 6
+      }
+    },
+    "faceTemplates": [
+      {
+        "objects": [
+          {
+            "type": "image",
+            "color": "transparent",
+            "value": "/assets/642692773_720",
+            "dynamicProperties": {
+              "height": "height",
+              "width": "width"
+            }
+          },
+          {
+            "type": "image",
+            "x": 0,
+            "y": 0,
+            "color": "dimgray",
+            "value": "/i/game-icons.net/cathelineau/witch-face.svg",
+            "width": 100,
+            "height": 140
+          }
+        ],
+        "border": 1,
+        "radius": 8
+      },
+      {
+        "objects": [
+          {
+            "type": "image",
+            "color": "transparent",
+            "dynamicProperties": {
+              "value": "image",
+              "height": "height",
+              "width": "width"
+            }
+          }
+        ],
+        "border": 1,
+        "radius": 8
+      }
+    ],
+    "hoverParent": "holder-shelf-d",
+    "parent": "holder-shelf-d"
+  },
+  "button-recall-shelf-c": {
+    "type": "button",
+    "id": "button-recall-shelf-c",
+    "parent": "holder-shelf-c",
+    "fixedParent": true,
+    "y": -140,
+    "width": 100,
+    "height": 35,
+    "movableInEdit": false,
+    "text": "Recall",
+    "clickRoutine": [
+      {
+        "func": "RECALL",
+        "holder": "${PROPERTY parent}"
+      },
+      {
+        "func": "FLIP",
+        "holder": "${PROPERTY parent}",
+        "face": 1
+      },
+      {
+        "func": "CALL",
+        "routine": "sortRoutine",
+        "widget": "button-reset"
+      }
+    ]
+  },
+  "button-recall-shelf-d": {
+    "type": "button",
+    "id": "button-recall-shelf-d",
+    "parent": "holder-shelf-d",
+    "fixedParent": true,
+    "y": -140,
+    "width": 100,
+    "height": 35,
+    "movableInEdit": false,
+    "text": "Recall",
+    "clickRoutine": [
+      {
+        "func": "RECALL",
+        "holder": "${PROPERTY parent}"
+      },
+      {
+        "func": "FLIP",
+        "holder": "${PROPERTY parent}",
+        "face": 1
+      },
+      {
+        "func": "CALL",
+        "routine": "sortRoutine",
+        "widget": "button-reset"
+      }
+    ]
+  },
+  "holder-shelf-e": {
+    "type": "holder",
+    "id": "holder-shelf-e",
+    "x": 961,
+    "y": 21,
+    "z": 62377,
+    "inheritFrom": "holder-shelf-a",
+    "dropTarget": {
+      "deck": "deck-shelf-e"
+    }
+  },
+  "deck-shelf-e": {
+    "type": "deck",
+    "id": "deck-shelf-e",
+    "parent": "holder-shelf-e",
+    "z": 34,
+    "cardDefaults": {
+      "class": "contracts",
+      "width": 100,
+      "height": 140,
+      "enlarge": 3,
+      "onPileCreation": {
+        "handleCSS": {
+          "background": "#000000bb",
+          "color": "#ffffff",
+          "font-weight": "bold"
+        },
+        "handlePosition": "right"
+      }
+    },
+    "cardTypes": {
+      "1a": {
+        "image": "/assets/438029352_10424",
+        "sortingOrder": 1,
+        "pointsVP": 2
+      },
+      "1b": {
+        "image": "/assets/438029352_10424",
+        "sortingOrder": 2,
+        "pointsVP": 2
+      },
+      "2a": {
+        "image": "/assets/-442642572_12190",
+        "sortingOrder": 3,
+        "pointsVP": 3
+      },
+      "2b": {
+        "image": "/assets/-442642572_12190",
+        "sortingOrder": 4,
+        "pointsVP": 3
+      },
+      "3a": {
+        "image": "/assets/1882442658_14394",
+        "sortingOrder": 5,
+        "ravenCount": 1,
+        "pointsVP": 4
+      },
+      "4a": {
+        "image": "/assets/18839755_14400",
+        "sortingOrder": 6,
+        "pointsVP": 5
+      },
+      "5a": {
+        "image": "/assets/-2017828843_16544",
+        "sortingOrder": 7,
+        "ravenCount": 1,
+        "pointsVP": 6
+      },
+      "5b": {
+        "image": "/assets/-2017828843_16544",
+        "sortingOrder": 8,
+        "ravenCount": 1,
+        "pointsVP": 6
+      }
+    },
+    "faceTemplates": [
+      {
+        "objects": [
+          {
+            "type": "image",
+            "color": "transparent",
+            "value": "/assets/642692773_720",
+            "dynamicProperties": {
+              "height": "height",
+              "width": "width"
+            }
+          },
+          {
+            "type": "image",
+            "x": 0,
+            "y": 0,
+            "color": "dimgray",
+            "value": "/i/game-icons.net/cathelineau/witch-face.svg",
+            "width": 100,
+            "height": 140
+          }
+        ],
+        "border": 1,
+        "radius": 8
+      },
+      {
+        "objects": [
+          {
+            "type": "image",
+            "color": "transparent",
+            "dynamicProperties": {
+              "value": "image",
+              "height": "height",
+              "width": "width"
+            }
+          }
+        ],
+        "border": 1,
+        "radius": 8
+      }
+    ],
+    "hoverParent": "holder-shelf-b"
+  },
+  "holder-shelf-f": {
+    "type": "holder",
+    "id": "holder-shelf-f",
+    "x": 1100,
+    "y": 21,
+    "z": 62378,
+    "inheritFrom": "holder-shelf-a",
+    "dropTarget": {
+      "deck": "deck-shelf-f"
+    }
+  },
+  "deck-shelf-f": {
+    "type": "deck",
+    "id": "deck-shelf-f",
+    "z": 37,
+    "cardDefaults": {
+      "class": "contracts",
+      "width": 100,
+      "height": 140,
+      "enlarge": 3,
+      "onPileCreation": {
+        "handleCSS": {
+          "background": "#000000bb",
+          "color": "#ffffff",
+          "font-weight": "bold"
+        },
+        "handlePosition": "right"
+      }
+    },
+    "cardTypes": {
+      "1a": {
+        "image": "/assets/1663672001_10760",
+        "sortingOrder": 1,
+        "pointsVP": 2
+      },
+      "1b": {
+        "image": "/assets/1663672001_10760",
+        "sortingOrder": 2,
+        "pointsVP": 2
+      },
+      "2a": {
+        "image": "/assets/-1514914096_12426",
+        "sortingOrder": 3,
+        "pointsVP": 3
+      },
+      "2b": {
+        "image": "/assets/-1514914096_12426",
+        "sortingOrder": 4,
+        "pointsVP": 3
+      },
+      "3a": {
+        "image": "/assets/1752199017_14908",
+        "sortingOrder": 5,
+        "ravenCount": 1,
+        "pointsVP": 4
+      },
+      "4a": {
+        "image": "/assets/-1197373862_14960",
+        "sortingOrder": 6,
+        "pointsVP": 5
+      },
+      "5a": {
+        "image": "/assets/-1058144136_17112",
+        "sortingOrder": 7,
+        "ravenCount": 1,
+        "pointsVP": 6
+      },
+      "5b": {
+        "image": "/assets/-1058144136_17112",
+        "sortingOrder": 8,
+        "ravenCount": 1,
+        "pointsVP": 6
+      }
+    },
+    "faceTemplates": [
+      {
+        "objects": [
+          {
+            "type": "image",
+            "color": "transparent",
+            "value": "/assets/642692773_720",
+            "dynamicProperties": {
+              "height": "height",
+              "width": "width"
+            }
+          },
+          {
+            "type": "image",
+            "x": 0,
+            "y": 0,
+            "color": "dimgray",
+            "value": "/i/game-icons.net/cathelineau/witch-face.svg",
+            "width": 100,
+            "height": 140
+          }
+        ],
+        "border": 1,
+        "radius": 8
+      },
+      {
+        "objects": [
+          {
+            "type": "image",
+            "color": "transparent",
+            "dynamicProperties": {
+              "value": "image",
+              "height": "height",
+              "width": "width"
+            }
+          }
+        ],
+        "border": 1,
+        "radius": 8
+      }
+    ],
+    "parent": "holder-shelf-f"
+  },
+  "card107": {
+    "deck": "deck-shelf-f",
+    "type": "card",
+    "cardType": "1a",
+    "id": "card107",
+    "z": 9,
+    "activeFace": 1,
+    "parent": "bi1k"
+  },
+  "card108": {
+    "deck": "deck-shelf-f",
+    "type": "card",
+    "cardType": "1b",
+    "id": "card108",
+    "z": 8,
+    "activeFace": 1,
+    "parent": "bi1k"
+  },
+  "card109": {
+    "deck": "deck-shelf-f",
+    "type": "card",
+    "cardType": "2a",
+    "id": "card109",
+    "z": 7,
+    "activeFace": 1,
+    "parent": "bi1k"
+  },
+  "card110": {
+    "deck": "deck-shelf-f",
+    "type": "card",
+    "cardType": "2b",
+    "id": "card110",
+    "z": 6,
+    "activeFace": 1,
+    "parent": "bi1k"
+  },
+  "card111": {
+    "deck": "deck-shelf-f",
+    "type": "card",
+    "cardType": "3a",
+    "id": "card111",
+    "z": 5,
+    "activeFace": 1,
+    "parent": "bi1k"
+  },
+  "card112": {
+    "deck": "deck-shelf-f",
+    "type": "card",
+    "cardType": "4a",
+    "id": "card112",
+    "z": 4,
+    "activeFace": 1,
+    "parent": "bi1k"
+  },
+  "card113": {
+    "deck": "deck-shelf-f",
+    "type": "card",
+    "cardType": "5a",
+    "id": "card113",
+    "z": 3,
+    "activeFace": 1,
+    "parent": "bi1k"
+  },
+  "button-recall-shelf-e": {
+    "type": "button",
+    "id": "button-recall-shelf-e",
+    "parent": "holder-shelf-e",
+    "fixedParent": true,
+    "y": -140,
+    "width": 100,
+    "height": 35,
+    "movableInEdit": false,
+    "text": "Recall",
+    "clickRoutine": [
+      {
+        "func": "RECALL",
+        "holder": "${PROPERTY parent}"
+      },
+      {
+        "func": "FLIP",
+        "holder": "${PROPERTY parent}",
+        "face": 1
+      },
+      {
+        "func": "CALL",
+        "routine": "sortRoutine",
+        "widget": "button-reset"
+      }
+    ]
+  },
+  "button-recall-shelf-f": {
+    "type": "button",
+    "id": "button-recall-shelf-f",
+    "parent": "holder-shelf-f",
+    "fixedParent": true,
+    "y": -140,
+    "width": 100,
+    "height": 35,
+    "movableInEdit": false,
+    "text": "Recall",
+    "clickRoutine": [
+      {
+        "func": "RECALL",
+        "holder": "${PROPERTY parent}"
+      },
+      {
+        "func": "FLIP",
+        "holder": "${PROPERTY parent}",
+        "face": 1
+      },
+      {
+        "func": "CALL",
+        "routine": "sortRoutine",
+        "widget": "button-reset"
+      }
+    ]
+  },
+  "button-recall-shelf-a": {
+    "type": "button",
+    "id": "button-recall-shelf-a",
+    "parent": "holder-shelf-a",
+    "fixedParent": true,
+    "y": -140,
+    "width": 100,
+    "height": 35,
+    "movableInEdit": false,
+    "text": "Recall & Shuffle",
+    "clickRoutine": [
+      {
+        "func": "RECALL",
+        "holder": "${PROPERTY parent}"
+      },
+      {
+        "func": "FLIP",
+        "holder": "${PROPERTY parent}",
+        "face": 1
+      },
+      {
+        "func": "SHUFFLE",
+        "holder": "${PROPERTY parent}"
+      }
+    ]
+  },
+  "card64": {
+    "deck": "deck-shelf-d",
+    "type": "card",
+    "cardType": "1a",
+    "id": "card64",
+    "z": 47790,
+    "activeFace": "1",
+    "parent": "71su"
+  },
+  "card74": {
+    "deck": "deck-shelf-d",
+    "type": "card",
+    "cardType": "1b",
+    "id": "card74",
+    "z": 8,
+    "activeFace": 1,
+    "parent": "71su"
+  },
+  "card75": {
+    "deck": "deck-shelf-d",
+    "type": "card",
+    "cardType": "2a",
+    "id": "card75",
+    "z": 7,
+    "activeFace": 1,
+    "parent": "71su"
+  },
+  "card76": {
+    "deck": "deck-shelf-d",
+    "type": "card",
+    "cardType": "2b",
+    "id": "card76",
+    "z": 6,
+    "activeFace": 1,
+    "parent": "71su"
+  },
+  "card77": {
+    "deck": "deck-shelf-d",
+    "type": "card",
+    "cardType": "3a",
+    "id": "card77",
+    "z": 5,
+    "activeFace": 1,
+    "parent": "71su"
+  },
+  "card78": {
+    "deck": "deck-shelf-d",
+    "type": "card",
+    "cardType": "4a",
+    "id": "card78",
+    "z": 4,
+    "activeFace": 1,
+    "parent": "71su"
+  },
+  "card79": {
+    "deck": "deck-shelf-d",
+    "type": "card",
+    "cardType": "5a",
+    "id": "card79",
+    "z": 3,
+    "activeFace": 1,
+    "parent": "71su"
+  },
+  "card55": {
+    "deck": "deck-shelf-a",
+    "type": "card",
+    "cardType": "copia",
+    "id": "card55",
+    "z": 47779,
+    "activeFace": 1,
+    "parent": "v8r4"
+  },
+  "card56": {
+    "deck": "deck-shelf-a",
+    "type": "card",
+    "cardType": "herba",
+    "id": "card56",
+    "z": 47781,
+    "activeFace": 1,
+    "parent": "v8r4"
+  },
+  "card57": {
+    "deck": "deck-shelf-a",
+    "type": "card",
+    "cardType": "lupus",
+    "id": "card57",
+    "z": 47777,
+    "activeFace": 1,
+    "parent": "v8r4"
+  },
+  "card58": {
+    "deck": "deck-shelf-a",
+    "type": "card",
+    "cardType": "magus",
+    "id": "card58",
+    "z": 47783,
+    "activeFace": 1,
+    "parent": "v8r4"
+  },
+  "card65": {
+    "deck": "deck-shelf-a",
+    "type": "card",
+    "cardType": "optio",
+    "id": "card65",
+    "z": 47784,
+    "activeFace": 1,
+    "parent": "v8r4"
+  },
+  "card66": {
+    "deck": "deck-shelf-a",
+    "type": "card",
+    "cardType": "sanatio",
+    "id": "card66",
+    "z": 47780,
+    "activeFace": 1,
+    "parent": "v8r4"
+  },
+  "card67": {
+    "deck": "deck-shelf-a",
+    "type": "card",
+    "cardType": "serpens",
+    "id": "card67",
+    "z": 47782,
+    "activeFace": 1,
+    "parent": "v8r4"
+  },
+  "card68": {
+    "deck": "deck-shelf-a",
+    "type": "card",
+    "cardType": "strix",
+    "id": "card68",
+    "z": 47778,
+    "activeFace": 1,
+    "parent": "v8r4"
+  },
+  "circle-score-seat-p1": {
+    "id": "circle-score-seat-p1",
+    "x": 78,
+    "y": 50,
+    "width": 70,
+    "height": 70,
+    "layer": -8,
+    "z": 39,
+    "movable": false,
+    "css": {
+      "border-radius": "100%",
+      "border": "2px solid black",
+      "background": "white",
+      "color": "black",
+      "font-size": "16px",
+      "text-align": "center",
+      "line-height": "116px"
+    },
+    "parent": "seat-p1",
+    "text": "VP"
+  },
+  "circle-score-seat-p2": {
+    "id": "circle-score-seat-p2",
+    "parent": "seat-p2",
+    "inheritFrom": "circle-score-seat-p1"
+  },
+  "circle-score-seat-p3": {
+    "id": "circle-score-seat-p3",
+    "parent": "seat-p3",
+    "inheritFrom": "circle-score-seat-p1",
+    "activeFace": 0
+  },
+  "circle-score-seat-p4": {
+    "id": "circle-score-seat-p4",
+    "parent": "seat-p4",
+    "inheritFrom": "circle-score-seat-p1",
+    "activeFace": 0
+  },
+  "circle-score-seat-p5": {
+    "id": "circle-score-seat-p5",
+    "parent": "seat-p5",
+    "inheritFrom": "circle-score-seat-p1",
+    "activeFace": 0
+  },
+  "button-code": {
+    "type": "button",
+    "id": "button-code",
+    "x": 1629,
+    "y": 850,
+    "z": 43945,
+    "text": "Code",
+    "clickRoutine": [],
+    "css": {
+      "_, .transition": {
+        "transition": "transform 500ms"
+      },
+      "_, .transition.dragging": {
+        "transition": "none"
+      }
+    },
+    "height": 50,
+    "parentGlobalUpdateRoutine": [
+      {
+        "func": "CALL",
+        "routine": "calculateRoutine"
+      }
+    ],
+    "calculateRoutine": [
+      "var ravenTotal = 0",
+      {
+        "note": "For each player: VP from collected cards + 1 per vial, and add their ravens to the running total",
+        "func": "FOREACH",
+        "in": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "loopRoutine": [
+          {
+            "func": "SELECT",
+            "type": "card",
+            "property": "parent",
+            "value": "holder-points-seat-p${value}",
+            "collection": "pointCards"
+          },
+          {
+            "func": "GET",
+            "collection": "pointCards",
+            "property": "pointsVP",
+            "aggregation": "sum",
+            "variable": "vpTotal"
+          },
+          {
+            "func": "GET",
+            "collection": "pointCards",
+            "property": "ravenCount",
+            "aggregation": "sum",
+            "variable": "seatRavens"
+          },
+          "var ravenTotal = ${ravenTotal} + ${seatRavens}",
+          {
+            "func": "SELECT",
+            "type": "card",
+            "property": "parent",
+            "value": "holder-v-seat-p${value}",
+            "collection": "vials"
+          },
+          {
+            "func": "COUNT",
+            "collection": "vials",
+            "variable": "vialCount"
+          },
+          "var vpTotal = ${vpTotal} + ${vialCount}",
+          {
+            "func": "SET",
+            "collection": [
+              "score-p${value}"
+            ],
+            "property": "text",
+            "value": "${vpTotal}"
+          }
+        ]
+      },
+      {
+        "func": "SET",
+        "collection": [
+          "counter-ravens"
+        ],
+        "property": "text",
+        "value": "${ravenTotal}"
+      },
+      "var ravenGoal = ${PROPERTY ravenGoal OF timer-raven}",
+      "var faceOffset = ${PROPERTY faceOffset OF timer-raven}",
+      "var timerFace = min ${ravenTotal} ${ravenGoal}",
+      "var timerFace = ${timerFace} + ${faceOffset}",
+      {
+        "func": "SET",
+        "collection": [
+          "timer-raven"
+        ],
+        "property": "activeFace",
+        "value": "${timerFace}"
+      }
+    ],
+    "newTrickRoutine": [
+      {
+        "func": "FOREACH",
+        "collection": "activeSeats",
+        "loopRoutine": [
+          {
+            "note": "Discard the previously played cards",
+            "func": "MOVE",
+            "from": "holder-cards-${widgetID}",
+            "to": "holder-trash-${widgetID}",
+            "count": 1
+          },
+          {
+            "note": "Clear manual passes from the last trick",
+            "func": "SET",
+            "collection": [
+              "pass-toggle-${widgetID}",
+              "pass-cards-${widgetID}"
+            ],
+            "property": "activeFace",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "note": "Players who are out of cards stay passed until the next round",
+        "func": "CALL",
+        "routine": "passCheckRoutine"
+      }
+    ],
+    "passCheckRoutine": [
+      {
+        "func": "FOREACH",
+        "collection": "activeSeats",
+        "loopRoutine": [
+          {
+            "func": "GET",
+            "property": "player",
+            "variable": "player"
+          },
+          {
+            "func": "SELECT",
+            "type": "card",
+            "property": "parent",
+            "value": "hand",
+            "collection": "inHand"
+          },
+          {
+            "func": "SELECT",
+            "source": "inHand",
+            "property": "owner",
+            "value": "${player}",
+            "collection": "inHand"
+          },
+          {
+            "func": "COUNT",
+            "collection": "inHand",
+            "variable": "cardsLeft"
+          },
+          {
+            "func": "IF",
+            "operand1": "${cardsLeft}",
+            "relation": "==",
+            "operand2": 0,
+            "thenRoutine": [
+              {
+                "func": "SET",
+                "collection": [
+                  "pass-toggle-${widgetID}",
+                  "pass-cards-${widgetID}"
+                ],
+                "property": "activeFace",
+                "value": 0
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "counter-ravens": {
+    "type": "label",
+    "id": "counter-ravens",
+    "y": 150,
+    "width": 53,
+    "height": 53,
+    "z": 115,
+    "css": {
+      "font-weight": "bold",
+      "font-size": "40px",
+      "color": "black",
+      "text-shadow": "3px 1px 1px gray"
+    },
+    "editable": true,
+    "text": 0,
+    "x": 35,
+    "parent": "timer-raven",
+    "fixedParent": true,
+    "movableInEdit": false
+  },
+  "label-ravens": {
+    "type": "label",
+    "id": "label-ravens",
+    "z": 80,
+    "text": "Ravens Collected",
+    "height": 30,
+    "width": 170,
+    "parent": "counter-ravens",
+    "x": -60,
+    "y": -25,
+    "css": {
+      "font-weight": "bold",
+      "font-size": "18px",
+      "color": "black",
+      "text-shadow": "3px 1px 1px gray"
+    }
+  },
+  "holder-discard": {
+    "type": "holder",
+    "id": "holder-discard",
+    "x": 1300,
+    "y": 22,
+    "width": 100,
+    "height": 140,
+    "z": 62426,
+    "image": "/i/game-icons.net/delapouite/trash-can.svg",
+    "preventPiles": true,
+    "dropOffsetX": 0,
+    "dropOffsetY": 0
+  },
+  "holder-g-seat-p1": {
+    "type": "holder",
+    "id": "holder-g-seat-p1",
+    "parent": "seat-p1",
+    "x": 87,
+    "y": 138,
+    "width": 50,
+    "height": 50,
+    "scale": 0.9,
+    "z": 62351,
+    "linkedToSeat": "seat-p1",
+    "image": "/i/game-icons.net/sbed/water-drop.svg",
+    "dropOffsetX": 2,
+    "dropOffsetY": 2,
+    "dropTarget": {
+      "class": "resource"
+    }
+  },
+  "holder-r-seat-p1": {
+    "type": "holder",
+    "id": "holder-r-seat-p1",
+    "parent": "seat-p1",
+    "x": -12,
+    "y": 138,
+    "width": 50,
+    "height": 50,
+    "scale": 0.9,
+    "z": 62345,
+    "linkedToSeat": "seat-p1",
+    "image": "/i/game-icons.net/sbed/water-drop.svg",
+    "dropOffsetX": 2,
+    "dropOffsetY": 2,
+    "dropTarget": {
+      "class": "resource"
+    }
+  },
+  "holder-b-seat-p1": {
+    "type": "holder",
+    "id": "holder-b-seat-p1",
+    "parent": "seat-p1",
+    "x": 38,
+    "y": 138,
+    "width": 50,
+    "height": 50,
+    "scale": 0.9,
+    "z": 62350,
+    "linkedToSeat": "seat-p1",
+    "image": "/i/game-icons.net/sbed/water-drop.svg",
+    "dropOffsetX": 2,
+    "dropOffsetY": 2,
+    "dropTarget": {
+      "class": "resource"
+    }
+  },
+  "holder-v-seat-p1": {
+    "type": "holder",
+    "id": "holder-v-seat-p1",
+    "parent": "seat-p1",
+    "x": 136,
+    "y": 138,
+    "width": 50,
+    "height": 50,
+    "scale": 0.9,
+    "z": 62352,
+    "linkedToSeat": "seat-p1",
+    "image": "/i/game-icons.net/sbed/vial.svg",
+    "dropOffsetX": 2,
+    "dropOffsetY": 2,
+    "dropTarget": {
+      "class": "resource"
+    }
+  },
+  "holder-r-seat-p2": {
+    "type": "holder",
+    "id": "holder-r-seat-p2",
+    "parent": "seat-p2",
+    "inheritFrom": "holder-r-seat-p1",
+    "linkedToSeat": "seat-p2"
+  },
+  "holder-r-seat-p3": {
+    "type": "holder",
+    "id": "holder-r-seat-p3",
+    "parent": "seat-p3",
+    "inheritFrom": "holder-r-seat-p1",
+    "linkedToSeat": "seat-p3"
+  },
+  "holder-r-seat-p4": {
+    "type": "holder",
+    "id": "holder-r-seat-p4",
+    "parent": "seat-p4",
+    "inheritFrom": "holder-r-seat-p1",
+    "linkedToSeat": "seat-p4"
+  },
+  "holder-r-seat-p5": {
+    "type": "holder",
+    "id": "holder-r-seat-p5",
+    "parent": "seat-p5",
+    "inheritFrom": "holder-r-seat-p1",
+    "linkedToSeat": "seat-p5"
+  },
+  "holder-b-seat-p2": {
+    "type": "holder",
+    "id": "holder-b-seat-p2",
+    "parent": "seat-p2",
+    "inheritFrom": "holder-b-seat-p1",
+    "linkedToSeat": "seat-p2"
+  },
+  "holder-b-seat-p3": {
+    "type": "holder",
+    "id": "holder-b-seat-p3",
+    "parent": "seat-p3",
+    "inheritFrom": "holder-b-seat-p1",
+    "linkedToSeat": "seat-p3"
+  },
+  "holder-b-seat-p4": {
+    "type": "holder",
+    "id": "holder-b-seat-p4",
+    "parent": "seat-p4",
+    "inheritFrom": "holder-b-seat-p1",
+    "linkedToSeat": "seat-p4"
+  },
+  "holder-b-seat-p5": {
+    "type": "holder",
+    "id": "holder-b-seat-p5",
+    "parent": "seat-p5",
+    "inheritFrom": "holder-b-seat-p1",
+    "linkedToSeat": "seat-p5"
+  },
+  "holder-g-seat-p2": {
+    "type": "holder",
+    "id": "holder-g-seat-p2",
+    "parent": "seat-p2",
+    "inheritFrom": "holder-g-seat-p1",
+    "linkedToSeat": "seat-p2"
+  },
+  "holder-g-seat-p3": {
+    "type": "holder",
+    "id": "holder-g-seat-p3",
+    "parent": "seat-p3",
+    "inheritFrom": "holder-g-seat-p1",
+    "linkedToSeat": "seat-p3"
+  },
+  "holder-g-seat-p4": {
+    "type": "holder",
+    "id": "holder-g-seat-p4",
+    "parent": "seat-p4",
+    "inheritFrom": "holder-g-seat-p1",
+    "linkedToSeat": "seat-p4"
+  },
+  "holder-g-seat-p5": {
+    "type": "holder",
+    "id": "holder-g-seat-p5",
+    "parent": "seat-p5",
+    "inheritFrom": "holder-g-seat-p1",
+    "linkedToSeat": "seat-p5"
+  },
+  "holder-v-seat-p2": {
+    "type": "holder",
+    "id": "holder-v-seat-p2",
+    "parent": "seat-p2",
+    "inheritFrom": "holder-v-seat-p1",
+    "linkedToSeat": "seat-p2"
+  },
+  "holder-v-seat-p3": {
+    "type": "holder",
+    "id": "holder-v-seat-p3",
+    "parent": "seat-p3",
+    "inheritFrom": "holder-v-seat-p1",
+    "linkedToSeat": "seat-p3"
+  },
+  "holder-v-seat-p4": {
+    "type": "holder",
+    "id": "holder-v-seat-p4",
+    "parent": "seat-p4",
+    "inheritFrom": "holder-v-seat-p1",
+    "linkedToSeat": "seat-p4"
+  },
+  "holder-v-seat-p5": {
+    "type": "holder",
+    "id": "holder-v-seat-p5",
+    "parent": "seat-p5",
+    "inheritFrom": "holder-v-seat-p1",
+    "linkedToSeat": "seat-p5"
+  },
+  "card149": {
+    "deck": "deck-item-g",
+    "type": "card",
+    "cardType": "g",
+    "id": "card149",
+    "z": 47650,
+    "parent": "lajy"
+  },
+  "card150": {
+    "deck": "deck-item-g",
+    "type": "card",
+    "cardType": "g",
+    "id": "card150",
+    "z": 47651,
+    "parent": "lajy"
+  },
+  "card151": {
+    "deck": "deck-item-g",
+    "type": "card",
+    "cardType": "g",
+    "id": "card151",
+    "z": 47652,
+    "parent": "lajy"
+  },
+  "card152": {
+    "deck": "deck-item-g",
+    "type": "card",
+    "cardType": "g",
+    "id": "card152",
+    "z": 47653,
+    "parent": "lajy"
+  },
+  "card153": {
+    "deck": "deck-item-g",
+    "type": "card",
+    "cardType": "g",
+    "id": "card153",
+    "z": 47654,
+    "parent": "lajy"
+  },
+  "card154": {
+    "deck": "deck-item-g",
+    "type": "card",
+    "cardType": "g",
+    "id": "card154",
+    "z": 47655,
+    "parent": "lajy"
+  },
+  "card155": {
+    "deck": "deck-item-g",
+    "type": "card",
+    "cardType": "g",
+    "id": "card155",
+    "z": 47656,
+    "parent": "lajy"
+  },
+  "card156": {
+    "deck": "deck-item-g",
+    "type": "card",
+    "cardType": "g",
+    "id": "card156",
+    "z": 47657,
+    "parent": "lajy"
+  },
+  "card157": {
+    "deck": "deck-item-g",
+    "type": "card",
+    "cardType": "g",
+    "id": "card157",
+    "z": 47658,
+    "parent": "lajy"
+  },
+  "card158": {
+    "deck": "deck-item-g",
+    "type": "card",
+    "cardType": "g",
+    "id": "card158",
+    "z": 47659,
+    "parent": "lajy"
+  },
+  "card159": {
+    "deck": "deck-item-g",
+    "type": "card",
+    "cardType": "g",
+    "id": "card159",
+    "z": 47660,
+    "parent": "lajy"
+  },
+  "card160": {
+    "deck": "deck-item-g",
+    "type": "card",
+    "cardType": "g",
+    "id": "card160",
+    "z": 47661,
+    "parent": "lajy"
+  },
+  "card161": {
+    "deck": "deck-item-g",
+    "type": "card",
+    "cardType": "g",
+    "id": "card161",
+    "z": 47662,
+    "parent": "lajy"
+  },
+  "card162": {
+    "deck": "deck-item-g",
+    "type": "card",
+    "cardType": "g",
+    "id": "card162",
+    "z": 47663,
+    "parent": "lajy"
+  },
+  "card163": {
+    "deck": "deck-item-g",
+    "type": "card",
+    "cardType": "g",
+    "id": "card163",
+    "z": 47664,
+    "parent": "lajy"
+  },
+  "card164": {
+    "deck": "deck-item-g",
+    "type": "card",
+    "cardType": "g",
+    "id": "card164",
+    "z": 47665,
+    "parent": "lajy"
+  },
+  "card165": {
+    "deck": "deck-item-g",
+    "type": "card",
+    "cardType": "g",
+    "id": "card165",
+    "z": 47666,
+    "parent": "lajy"
+  },
+  "card166": {
+    "deck": "deck-item-g",
+    "type": "card",
+    "cardType": "g",
+    "id": "card166",
+    "z": 47667,
+    "parent": "lajy"
+  },
+  "card47": {
+    "deck": "deck-item-g",
+    "type": "card",
+    "cardType": "g",
+    "id": "card47",
+    "z": 47668,
+    "parent": "lajy"
+  },
+  "card49": {
+    "deck": "deck-item-v",
+    "type": "card",
+    "cardType": "vial",
+    "id": "card49",
+    "z": 47677,
+    "parent": "ki64"
+  },
+  "card50": {
+    "deck": "deck-item-v",
+    "type": "card",
+    "cardType": "vial",
+    "id": "card50",
+    "z": 47678,
+    "parent": "ki64"
+  },
+  "card51": {
+    "deck": "deck-item-v",
+    "type": "card",
+    "cardType": "vial",
+    "id": "card51",
+    "z": 47679,
+    "parent": "ki64"
+  },
+  "card52": {
+    "deck": "deck-item-v",
+    "type": "card",
+    "cardType": "vial",
+    "id": "card52",
+    "z": 47680,
+    "parent": "ki64"
+  },
+  "card69": {
+    "deck": "deck-item-v",
+    "type": "card",
+    "cardType": "vial",
+    "id": "card69",
+    "z": 47681,
+    "parent": "ki64"
+  },
+  "card70": {
+    "deck": "deck-item-v",
+    "type": "card",
+    "cardType": "vial",
+    "id": "card70",
+    "z": 47682,
+    "parent": "ki64"
+  },
+  "card71": {
+    "deck": "deck-item-v",
+    "type": "card",
+    "cardType": "vial",
+    "id": "card71",
+    "z": 47683,
+    "parent": "ki64"
+  },
+  "card72": {
+    "deck": "deck-item-v",
+    "type": "card",
+    "cardType": "vial",
+    "id": "card72",
+    "z": 47684,
+    "parent": "ki64"
+  },
+  "card73": {
+    "deck": "deck-item-v",
+    "type": "card",
+    "cardType": "vial",
+    "id": "card73",
+    "z": 47685,
+    "parent": "ki64"
+  },
+  "card83": {
+    "deck": "deck-item-v",
+    "type": "card",
+    "cardType": "vial",
+    "id": "card83",
+    "z": 47686,
+    "parent": "ki64"
+  },
+  "card84": {
+    "deck": "deck-item-v",
+    "type": "card",
+    "cardType": "vial",
+    "id": "card84",
+    "z": 47687,
+    "parent": "ki64"
+  },
+  "card85": {
+    "deck": "deck-item-v",
+    "type": "card",
+    "cardType": "vial",
+    "id": "card85",
+    "z": 47688,
+    "parent": "ki64"
+  },
+  "card86": {
+    "deck": "deck-item-v",
+    "type": "card",
+    "cardType": "vial",
+    "id": "card86",
+    "z": 47689,
+    "parent": "ki64"
+  },
+  "card87": {
+    "deck": "deck-item-v",
+    "type": "card",
+    "cardType": "vial",
+    "id": "card87",
+    "z": 47690,
+    "parent": "ki64"
+  },
+  "card88": {
+    "deck": "deck-item-v",
+    "type": "card",
+    "cardType": "vial",
+    "id": "card88",
+    "z": 47691,
+    "parent": "ki64"
+  },
+  "card89": {
+    "deck": "deck-item-v",
+    "type": "card",
+    "cardType": "vial",
+    "id": "card89",
+    "z": 47692,
+    "parent": "ki64"
+  },
+  "card90": {
+    "deck": "deck-item-v",
+    "type": "card",
+    "cardType": "vial",
+    "id": "card90",
+    "z": 47693,
+    "parent": "ki64"
+  },
+  "card91": {
+    "deck": "deck-item-v",
+    "type": "card",
+    "cardType": "vial",
+    "id": "card91",
+    "z": 47694,
+    "parent": "ki64"
+  },
+  "card92": {
+    "deck": "deck-item-v",
+    "type": "card",
+    "cardType": "vial",
+    "id": "card92",
+    "z": 47695,
+    "parent": "ki64"
+  },
+  "card93": {
+    "deck": "deck-item-v",
+    "type": "card",
+    "cardType": "vial",
+    "id": "card93",
+    "z": 47696,
+    "parent": "ki64"
+  },
+  "card94": {
+    "deck": "deck-item-v",
+    "type": "card",
+    "cardType": "vial",
+    "id": "card94",
+    "z": 47697,
+    "parent": "ki64"
+  },
+  "card95": {
+    "deck": "deck-item-v",
+    "type": "card",
+    "cardType": "vial",
+    "id": "card95",
+    "z": 47698,
+    "parent": "ki64"
+  },
+  "card96": {
+    "deck": "deck-item-v",
+    "type": "card",
+    "cardType": "vial",
+    "id": "card96",
+    "z": 47699,
+    "parent": "ki64"
+  },
+  "card98": {
+    "deck": "deck-item-v",
+    "type": "card",
+    "cardType": "vial",
+    "id": "card98",
+    "z": 47700,
+    "parent": "ki64"
+  },
+  "card132": {
+    "deck": "deck-item-v",
+    "type": "card",
+    "cardType": "vial",
+    "id": "card132",
+    "z": 47701,
+    "parent": "ki64"
+  },
+  "card133": {
+    "deck": "deck-item-v",
+    "type": "card",
+    "cardType": "vial",
+    "id": "card133",
+    "z": 47702,
+    "parent": "ki64"
+  },
+  "card134": {
+    "deck": "deck-item-v",
+    "type": "card",
+    "cardType": "vial",
+    "id": "card134",
+    "z": 47703,
+    "parent": "ki64"
+  },
+  "card135": {
+    "deck": "deck-item-v",
+    "type": "card",
+    "cardType": "vial",
+    "id": "card135",
+    "z": 47704,
+    "parent": "ki64"
+  },
+  "card136": {
+    "deck": "deck-item-v",
+    "type": "card",
+    "cardType": "vial",
+    "id": "card136",
+    "z": 47705,
+    "parent": "ki64"
+  },
+  "card137": {
+    "deck": "deck-item-v",
+    "type": "card",
+    "cardType": "vial",
+    "id": "card137",
+    "z": 47706,
+    "parent": "ki64"
+  },
+  "card138": {
+    "deck": "deck-item-v",
+    "type": "card",
+    "cardType": "vial",
+    "id": "card138",
+    "z": 47707,
+    "parent": "ki64"
+  },
+  "card139": {
+    "deck": "deck-item-v",
+    "type": "card",
+    "cardType": "vial",
+    "id": "card139",
+    "z": 47708,
+    "parent": "ki64"
+  },
+  "card140": {
+    "deck": "deck-item-v",
+    "type": "card",
+    "cardType": "vial",
+    "id": "card140",
+    "z": 47709,
+    "parent": "ki64"
+  },
+  "card141": {
+    "deck": "deck-item-v",
+    "type": "card",
+    "cardType": "vial",
+    "id": "card141",
+    "z": 47710,
+    "parent": "ki64"
+  },
+  "card142": {
+    "deck": "deck-item-v",
+    "type": "card",
+    "cardType": "vial",
+    "id": "card142",
+    "z": 47711,
+    "parent": "ki64"
+  },
+  "card143": {
+    "deck": "deck-item-v",
+    "type": "card",
+    "cardType": "vial",
+    "id": "card143",
+    "z": 47712,
+    "parent": "ki64"
+  },
+  "card144": {
+    "deck": "deck-item-v",
+    "type": "card",
+    "cardType": "vial",
+    "id": "card144",
+    "z": 47713,
+    "parent": "ki64"
+  },
+  "card145": {
+    "deck": "deck-item-v",
+    "type": "card",
+    "cardType": "vial",
+    "id": "card145",
+    "z": 47714,
+    "parent": "ki64"
+  },
+  "card147": {
+    "deck": "deck-item-gold",
+    "type": "card",
+    "cardType": "gold",
+    "id": "card147",
+    "z": 47725,
+    "parent": "sh32"
+  },
+  "card148": {
+    "deck": "deck-item-gold",
+    "type": "card",
+    "cardType": "gold",
+    "id": "card148",
+    "z": 47726,
+    "parent": "sh32"
+  },
+  "card167": {
+    "deck": "deck-item-gold",
+    "type": "card",
+    "cardType": "gold",
+    "id": "card167",
+    "z": 47727,
+    "parent": "sh32"
+  },
+  "card168": {
+    "deck": "deck-item-gold",
+    "type": "card",
+    "cardType": "gold",
+    "id": "card168",
+    "z": 47728,
+    "parent": "sh32"
+  },
+  "card169": {
+    "deck": "deck-item-gold",
+    "type": "card",
+    "cardType": "gold",
+    "id": "card169",
+    "z": 47729,
+    "parent": "sh32"
+  },
+  "card170": {
+    "deck": "deck-item-gold",
+    "type": "card",
+    "cardType": "gold",
+    "id": "card170",
+    "z": 47730,
+    "parent": "sh32"
+  },
+  "card171": {
+    "deck": "deck-item-gold",
+    "type": "card",
+    "cardType": "gold",
+    "id": "card171",
+    "z": 47731,
+    "parent": "sh32"
+  },
+  "card172": {
+    "deck": "deck-item-gold",
+    "type": "card",
+    "cardType": "gold",
+    "id": "card172",
+    "z": 47732,
+    "parent": "sh32"
+  },
+  "card173": {
+    "deck": "deck-item-gold",
+    "type": "card",
+    "cardType": "gold",
+    "id": "card173",
+    "z": 47733,
+    "parent": "sh32"
+  },
+  "card174": {
+    "deck": "deck-item-gold",
+    "type": "card",
+    "cardType": "gold",
+    "id": "card174",
+    "z": 47734,
+    "parent": "sh32"
+  },
+  "card175": {
+    "deck": "deck-item-gold",
+    "type": "card",
+    "cardType": "gold",
+    "id": "card175",
+    "z": 47735,
+    "parent": "sh32"
+  },
+  "card176": {
+    "deck": "deck-item-gold",
+    "type": "card",
+    "cardType": "gold",
+    "id": "card176",
+    "z": 47736,
+    "parent": "sh32"
+  },
+  "card177": {
+    "deck": "deck-item-gold",
+    "type": "card",
+    "cardType": "gold",
+    "id": "card177",
+    "z": 47737,
+    "parent": "sh32"
+  },
+  "card178": {
+    "deck": "deck-item-gold",
+    "type": "card",
+    "cardType": "gold",
+    "id": "card178",
+    "z": 47738,
+    "parent": "sh32"
+  },
+  "card179": {
+    "deck": "deck-item-gold",
+    "type": "card",
+    "cardType": "gold",
+    "id": "card179",
+    "z": 47739,
+    "parent": "sh32"
+  },
+  "card180": {
+    "deck": "deck-item-gold",
+    "type": "card",
+    "cardType": "gold",
+    "id": "card180",
+    "z": 47740,
+    "parent": "sh32"
+  },
+  "card181": {
+    "deck": "deck-item-gold",
+    "type": "card",
+    "cardType": "gold",
+    "id": "card181",
+    "z": 47741,
+    "parent": "sh32"
+  },
+  "card182": {
+    "deck": "deck-item-gold",
+    "type": "card",
+    "cardType": "gold",
+    "id": "card182",
+    "z": 47742,
+    "parent": "sh32"
+  },
+  "card183": {
+    "deck": "deck-item-gold",
+    "type": "card",
+    "cardType": "gold",
+    "id": "card183",
+    "z": 47743,
+    "activeFace": "1",
+    "parent": "sh32"
+  },
+  "card184": {
+    "deck": "deck-item-gold",
+    "type": "card",
+    "cardType": "gold",
+    "id": "card184",
+    "z": 47744,
+    "parent": "sh32"
+  },
+  "card185": {
+    "deck": "deck-item-gold",
+    "type": "card",
+    "cardType": "gold",
+    "id": "card185",
+    "z": 47745,
+    "parent": "sh32"
+  },
+  "card186": {
+    "deck": "deck-item-gold",
+    "type": "card",
+    "cardType": "gold",
+    "id": "card186",
+    "z": 47746,
+    "activeFace": "1",
+    "parent": "sh32"
+  },
+  "card187": {
+    "deck": "deck-item-gold",
+    "type": "card",
+    "cardType": "gold",
+    "id": "card187",
+    "z": 47747,
+    "activeFace": "1",
+    "parent": "sh32"
+  },
+  "card188": {
+    "deck": "deck-item-gold",
+    "type": "card",
+    "cardType": "gold",
+    "id": "card188",
+    "z": 47748,
+    "activeFace": "1",
+    "parent": "sh32"
+  },
+  "card189": {
+    "deck": "deck-item-gold",
+    "type": "card",
+    "cardType": "gold",
+    "id": "card189",
+    "z": 47749,
+    "parent": "sh32"
+  },
+  "card190": {
+    "deck": "deck-item-b",
+    "type": "card",
+    "cardType": "b",
+    "id": "card190",
+    "z": 47623,
+    "parent": "0g9h"
+  },
+  "card191": {
+    "deck": "deck-item-b",
+    "type": "card",
+    "cardType": "b",
+    "id": "card191",
+    "z": 47624,
+    "parent": "0g9h"
+  },
+  "card192": {
+    "deck": "deck-item-b",
+    "type": "card",
+    "cardType": "b",
+    "id": "card192",
+    "z": 47625,
+    "parent": "0g9h"
+  },
+  "card193": {
+    "deck": "deck-item-b",
+    "type": "card",
+    "cardType": "b",
+    "id": "card193",
+    "z": 47626,
+    "parent": "0g9h"
+  },
+  "card194": {
+    "deck": "deck-item-b",
+    "type": "card",
+    "cardType": "b",
+    "id": "card194",
+    "z": 47627,
+    "parent": "0g9h"
+  },
+  "card195": {
+    "deck": "deck-item-b",
+    "type": "card",
+    "cardType": "b",
+    "id": "card195",
+    "z": 47628,
+    "parent": "0g9h"
+  },
+  "card196": {
+    "deck": "deck-item-b",
+    "type": "card",
+    "cardType": "b",
+    "id": "card196",
+    "z": 47629,
+    "parent": "0g9h"
+  },
+  "card197": {
+    "deck": "deck-item-b",
+    "type": "card",
+    "cardType": "b",
+    "id": "card197",
+    "z": 47630,
+    "parent": "0g9h"
+  },
+  "card198": {
+    "deck": "deck-item-b",
+    "type": "card",
+    "cardType": "b",
+    "id": "card198",
+    "z": 47631,
+    "parent": "0g9h"
+  },
+  "card199": {
+    "deck": "deck-item-b",
+    "type": "card",
+    "cardType": "b",
+    "id": "card199",
+    "z": 47632,
+    "parent": "0g9h"
+  },
+  "card200": {
+    "deck": "deck-item-b",
+    "type": "card",
+    "cardType": "b",
+    "id": "card200",
+    "z": 47633,
+    "parent": "0g9h"
+  },
+  "card201": {
+    "deck": "deck-item-b",
+    "type": "card",
+    "cardType": "b",
+    "id": "card201",
+    "z": 47634,
+    "parent": "0g9h"
+  },
+  "card202": {
+    "deck": "deck-item-b",
+    "type": "card",
+    "cardType": "b",
+    "id": "card202",
+    "z": 47635,
+    "parent": "0g9h"
+  },
+  "card203": {
+    "deck": "deck-item-b",
+    "type": "card",
+    "cardType": "b",
+    "id": "card203",
+    "z": 47636,
+    "activeFace": 1,
+    "parent": "0g9h"
+  },
+  "card204": {
+    "deck": "deck-item-b",
+    "type": "card",
+    "cardType": "b",
+    "id": "card204",
+    "z": 47637,
+    "parent": "0g9h"
+  },
+  "card205": {
+    "deck": "deck-item-b",
+    "type": "card",
+    "cardType": "b",
+    "id": "card205",
+    "z": 47638,
+    "parent": "0g9h"
+  },
+  "card206": {
+    "deck": "deck-item-b",
+    "type": "card",
+    "cardType": "b",
+    "id": "card206",
+    "z": 47639,
+    "parent": "0g9h"
+  },
+  "card207": {
+    "deck": "deck-item-b",
+    "type": "card",
+    "cardType": "b",
+    "id": "card207",
+    "z": 47640,
+    "parent": "0g9h"
+  },
+  "card208": {
+    "deck": "deck-item-b",
+    "type": "card",
+    "cardType": "b",
+    "id": "card208",
+    "z": 47641,
+    "parent": "0g9h"
+  },
+  "card209": {
+    "deck": "deck-item-b",
+    "type": "card",
+    "cardType": "b",
+    "id": "card209",
+    "z": 47642,
+    "parent": "0g9h"
+  },
+  "card210": {
+    "deck": "deck-item-r",
+    "type": "card",
+    "cardType": "r",
+    "id": "card210",
+    "z": 47597,
+    "parent": "fl8f"
+  },
+  "card211": {
+    "deck": "deck-item-r",
+    "type": "card",
+    "cardType": "r",
+    "id": "card211",
+    "z": 47598,
+    "parent": "fl8f"
+  },
+  "card212": {
+    "deck": "deck-item-r",
+    "type": "card",
+    "cardType": "r",
+    "id": "card212",
+    "z": 47599,
+    "parent": "fl8f"
+  },
+  "card213": {
+    "deck": "deck-item-r",
+    "type": "card",
+    "cardType": "r",
+    "id": "card213",
+    "z": 47600,
+    "parent": "fl8f"
+  },
+  "card214": {
+    "deck": "deck-item-r",
+    "type": "card",
+    "cardType": "r",
+    "id": "card214",
+    "z": 47601,
+    "parent": "fl8f"
+  },
+  "card215": {
+    "deck": "deck-item-r",
+    "type": "card",
+    "cardType": "r",
+    "id": "card215",
+    "z": 47602,
+    "parent": "fl8f"
+  },
+  "card216": {
+    "deck": "deck-item-r",
+    "type": "card",
+    "cardType": "r",
+    "id": "card216",
+    "z": 47603,
+    "parent": "fl8f"
+  },
+  "card217": {
+    "deck": "deck-item-r",
+    "type": "card",
+    "cardType": "r",
+    "id": "card217",
+    "z": 47604,
+    "parent": "fl8f"
+  },
+  "card218": {
+    "deck": "deck-item-r",
+    "type": "card",
+    "cardType": "r",
+    "id": "card218",
+    "z": 47605,
+    "parent": "fl8f"
+  },
+  "card219": {
+    "deck": "deck-item-r",
+    "type": "card",
+    "cardType": "r",
+    "id": "card219",
+    "z": 47606,
+    "parent": "fl8f"
+  },
+  "card220": {
+    "deck": "deck-item-r",
+    "type": "card",
+    "cardType": "r",
+    "id": "card220",
+    "z": 47607,
+    "parent": "fl8f"
+  },
+  "card221": {
+    "deck": "deck-item-r",
+    "type": "card",
+    "cardType": "r",
+    "id": "card221",
+    "z": 47608,
+    "parent": "fl8f"
+  },
+  "card222": {
+    "deck": "deck-item-r",
+    "type": "card",
+    "cardType": "r",
+    "id": "card222",
+    "z": 47609,
+    "parent": "fl8f"
+  },
+  "card223": {
+    "deck": "deck-item-r",
+    "type": "card",
+    "cardType": "r",
+    "id": "card223",
+    "z": 47610,
+    "parent": "fl8f"
+  },
+  "card224": {
+    "deck": "deck-item-r",
+    "type": "card",
+    "cardType": "r",
+    "id": "card224",
+    "z": 47611,
+    "parent": "fl8f"
+  },
+  "card225": {
+    "deck": "deck-item-r",
+    "type": "card",
+    "cardType": "r",
+    "id": "card225",
+    "z": 47612,
+    "parent": "fl8f"
+  },
+  "card226": {
+    "deck": "deck-item-r",
+    "type": "card",
+    "cardType": "r",
+    "id": "card226",
+    "z": 47613,
+    "parent": "fl8f"
+  },
+  "card227": {
+    "deck": "deck-item-r",
+    "type": "card",
+    "cardType": "r",
+    "id": "card227",
+    "z": 47614,
+    "parent": "fl8f"
+  },
+  "card228": {
+    "deck": "deck-item-r",
+    "type": "card",
+    "cardType": "r",
+    "id": "card228",
+    "z": 47615,
+    "parent": "fl8f"
+  },
+  "card229": {
+    "deck": "deck-item-r",
+    "type": "card",
+    "cardType": "r",
+    "id": "card229",
+    "z": 47616,
+    "parent": "fl8f"
+  },
+  "_meta": {
+    "version": 24,
+    "info": {
+      "name": "Brave Brewing",
+      "image": "/assets/1958320404_11682",
+      "rules": "https://boardgamegeek.com/filepage/32556/english-language-rules-for-wie-verhext-witchs-brew",
+      "bgg": "https://boardgamegeek.com/boardgame/34084/witchs-brew",
+      "year": "2008",
+      "mode": "vs",
+      "time": "60",
+      "attribution": "<div>Game layout, library image, card assets, raven icons, and scripting by Robin Harn, released to the Public Domain under CC0.</div><div><br></div><div>The potion, vial, gold, pot, cauldron, book, snatch, shield, trash can, witch face, and witch broom icons are all from&nbsp;https://game-icons.net and are used under CC BY 3.0.</div><div><br></div><div>The following graphics are from http://www.magnific.com and are used under the Magnific license:</div>* https://www.magnific.com/free-vector/flat-background-halloween-celebration_30591086.htm",
+      "lastUpdate": 1794537330446,
+      "skill": "",
+      "description": "Collect ingredients and brew valuable potions, in brave or cowardly fashion!",
+      "similarImage": "",
+      "similarName": "Witch's Brew",
+      "similarDesigner": "Andreas Pelikan",
+      "similarAwards": "2009 JoTa Best Card Game Nominee\n2009 Golden Geek Best Card Game Nominee\n2009 Boardgames Australia Awards Best International Game Nominee\n2008 Spiel des Jahres Nominee\n2008 Spiel der Spiele Hit mit Freunden Recommended\n2008 Japan Boardgame Prize Voters' Selection Winner\n2008 Japan Boardgame Prize Voters' Selection Nominee\n2008 Fairplay À la carte Runner-up",
+      "ruleText": "(see rules overview link)",
+      "helpText": "",
+      "usesAIImagery": false,
+      "usesAILayout": false,
+      "showName": true,
+      "variantImage": "",
+      "variant": "",
+      "language": "en-US",
+      "players": "3-6"
+    },
+    "gameSettings": {
+      "legacyModes": {}
+    }
+  },
+  "button-newround": {
+    "type": "button",
+    "id": "button-newround",
+    "x": 1443,
+    "y": 100,
+    "height": 60,
+    "z": 43956,
+    "css": {
+      "font-size": "16px",
+      "font-weight": "bold",
+      "border-radius": "7px"
+    },
+    "text": "New Round",
+    "clickRoutine": [
+      {
+        "func": "INPUT",
+        "header": "Are you sure you want to start a new round?"
+      },
+      {
+        "func": "RECALL",
+        "holder": [
+          "holder-roles-seat-p1",
+          "holder-roles-seat-p2",
+          "holder-roles-seat-p3",
+          "holder-roles-seat-p4",
+          "holder-roles-seat-p5",
+          "holder-roles-seat-p6"
+        ]
+      },
+      {
+        "func": "MOVE",
+        "from": "holder-shelf-a",
+        "to": "holder-discard",
+        "count": 1
+      },
+      {
+        "func": "SHUFFLE",
+        "holder": "holder-shelf-a"
+      },
+      {
+        "func": "COUNT",
+        "collection": "activeSeats"
+      },
+      {
+        "func": "FOREACH",
+        "collection": "activeSeats",
+        "loopRoutine": [
+          {
+            "func": "GET",
+            "property": "index",
+            "variable": "id"
+          },
+          {
+            "func": "SELECT",
+            "property": "deck",
+            "value": "roles-p${id}"
+          },
+          {
+            "func": "MOVE",
+            "collection": "DEFAULT",
+            "to": "${widgetID}"
+          }
+        ]
+      },
+      {
+        "func": "SET",
+        "property": "activeFace",
+        "value": 1,
+        "collection": [
+          "pass-toggle-seat-p1",
+          "pass-toggle-seat-p2",
+          "pass-toggle-seat-p3",
+          "pass-toggle-seat-p4",
+          "pass-toggle-seat-p5",
+          "pass-toggle-seat-p6",
+          "pass-cards-seat-p1",
+          "pass-cards-seat-p2",
+          "pass-cards-seat-p3",
+          "pass-cards-seat-p4",
+          "pass-cards-seat-p5",
+          "pass-cards-seat-p6"
+        ]
+      }
+    ]
+  },
+  "holder-trash-seat-p4": {
+    "type": "holder",
+    "id": "holder-trash-seat-p4",
+    "parent": "seat-p4",
+    "inheritFrom": "holder-trash-seat-p1",
+    "linkedToSeat": "seat-p4"
+  },
+  "holder-trash-seat-p5": {
+    "type": "holder",
+    "id": "holder-trash-seat-p5",
+    "parent": "seat-p5",
+    "inheritFrom": "holder-trash-seat-p1",
+    "linkedToSeat": "seat-p5"
+  },
+  "holder-trash-seat-p3": {
+    "type": "holder",
+    "id": "holder-trash-seat-p3",
+    "parent": "seat-p3",
+    "inheritFrom": "holder-trash-seat-p1",
+    "linkedToSeat": "seat-p3"
+  },
+  "holder-trash-seat-p2": {
+    "type": "holder",
+    "id": "holder-trash-seat-p2",
+    "parent": "seat-p2",
+    "inheritFrom": "holder-trash-seat-p1",
+    "linkedToSeat": "seat-p2"
+  },
+  "holder-trash-seat-p1": {
+    "type": "holder",
+    "id": "holder-trash-seat-p1",
+    "parent": "seat-p1",
+    "y": 192,
+    "width": 100,
+    "height": 140,
+    "z": 62436,
+    "dropOffsetX": 0,
+    "dropOffsetY": 0,
+    "image": "/i/game-icons.net/delapouite/trash-can.svg",
+    "linkedToSeat": "seat-p1",
+    "onEnter": {
+      "activeFace": 0
+    },
+    "dropTarget": {
+      "class": "rolecard"
+    },
+    "x": 7
+  },
+  "box-shelf": {
+    "id": "box-shelf",
+    "x": 350,
+    "width": 900,
+    "height": 210,
+    "layer": -9,
+    "z": 36,
+    "movable": false,
+    "css": {
+      "border": "1px solid black",
+      "background": "rgba(90,70,130,1)",
+      "box-shadow": "1px 1px 1px black"
+    },
+    "y": -1
+  },
+  "card59": {
+    "deck": "deck-shelf-b",
+    "type": "card",
+    "cardType": "3a",
+    "id": "card59",
+    "z": 7,
+    "activeFace": 1,
+    "hoverParent": "holder-shelf-b",
+    "parent": "vjb8"
+  },
+  "card60": {
+    "deck": "deck-shelf-b",
+    "type": "card",
+    "cardType": "3b",
+    "id": "card60",
+    "z": 6,
+    "activeFace": 1,
+    "parent": "vjb8"
+  },
+  "card61": {
+    "deck": "deck-shelf-b",
+    "type": "card",
+    "cardType": "4a",
+    "id": "card61",
+    "z": 5,
+    "activeFace": 1,
+    "parent": "vjb8"
+  },
+  "card62": {
+    "deck": "deck-shelf-b",
+    "type": "card",
+    "cardType": "5a",
+    "id": "card62",
+    "z": 4,
+    "activeFace": 1,
+    "parent": "vjb8"
+  },
+  "card63": {
+    "deck": "deck-shelf-b",
+    "type": "card",
+    "cardType": "6a",
+    "id": "card63",
+    "z": 3,
+    "activeFace": 1,
+    "parent": "vjb8"
+  },
+  "card80": {
+    "deck": "deck-shelf-c",
+    "type": "card",
+    "cardType": "3a",
+    "id": "card80",
+    "z": 7,
+    "activeFace": 1,
+    "hoverParent": "holder-shelf-c",
+    "parent": "sy99"
+  },
+  "card81": {
+    "deck": "deck-shelf-c",
+    "type": "card",
+    "cardType": "3b",
+    "id": "card81",
+    "z": 6,
+    "activeFace": 1,
+    "parent": "sy99"
+  },
+  "card82": {
+    "deck": "deck-shelf-c",
+    "type": "card",
+    "cardType": "4a",
+    "id": "card82",
+    "z": 5,
+    "activeFace": 1,
+    "parent": "sy99"
+  },
+  "card97": {
+    "deck": "deck-shelf-c",
+    "type": "card",
+    "cardType": "5a",
+    "id": "card97",
+    "z": 4,
+    "activeFace": 1,
+    "parent": "sy99"
+  },
+  "card99": {
+    "deck": "deck-shelf-c",
+    "type": "card",
+    "cardType": "6a",
+    "id": "card99",
+    "z": 3,
+    "activeFace": 1,
+    "parent": "sy99"
+  },
+  "card100": {
+    "deck": "deck-shelf-e",
+    "type": "card",
+    "cardType": "1a",
+    "id": "card100",
+    "z": 9,
+    "activeFace": 1,
+    "parent": "z5k3"
+  },
+  "card101": {
+    "deck": "deck-shelf-e",
+    "type": "card",
+    "cardType": "1b",
+    "id": "card101",
+    "z": 8,
+    "activeFace": 1,
+    "parent": "z5k3"
+  },
+  "card102": {
+    "deck": "deck-shelf-e",
+    "type": "card",
+    "cardType": "2a",
+    "id": "card102",
+    "z": 7,
+    "activeFace": 1,
+    "parent": "z5k3"
+  },
+  "card103": {
+    "deck": "deck-shelf-e",
+    "type": "card",
+    "cardType": "2b",
+    "id": "card103",
+    "z": 6,
+    "activeFace": 1,
+    "parent": "z5k3"
+  },
+  "card104": {
+    "deck": "deck-shelf-e",
+    "type": "card",
+    "cardType": "3a",
+    "id": "card104",
+    "z": 5,
+    "activeFace": 1,
+    "parent": "z5k3"
+  },
+  "card105": {
+    "deck": "deck-shelf-e",
+    "type": "card",
+    "cardType": "4a",
+    "id": "card105",
+    "z": 4,
+    "parent": "z5k3",
+    "activeFace": 1
+  },
+  "card106": {
+    "deck": "deck-shelf-e",
+    "type": "card",
+    "cardType": "5a",
+    "id": "card106",
+    "z": 3,
+    "parent": "z5k3",
+    "activeFace": 1
+  },
+  "button-cycleturn": {
+    "type": "button",
+    "id": "button-cycleturn",
+    "x": 1632,
+    "y": 770,
+    "height": 50,
+    "z": 43944,
+    "css": {
+      "font-size": "16px",
+      "font-weight": "bold",
+      "border-radius": "7px"
+    },
+    "text": "Cycle Turn",
+    "clickRoutine": [
+      {
+        "func": "TURN"
+      }
+    ]
+  },
+  "button-choose-cards": {
+    "type": "button",
+    "id": "button-choose-cards",
+    "x": 1294,
+    "y": 738,
+    "height": 165,
+    "z": 43926,
+    "css": {
+      "font-size": "16px",
+      "font-weight": "bold",
+      "border-radius": "7px"
+    },
+    "text": "Choose Cards",
+    "clickRoutine": [
+      {
+        "note": "Find the seat of the player who clicked",
+        "func": "SELECT",
+        "type": "seat",
+        "property": "player",
+        "value": "${playerName}",
+        "collection": "mySeat"
+      },
+      {
+        "func": "COUNT",
+        "collection": "mySeat",
+        "variable": "seated"
+      },
+      {
+        "func": "IF",
+        "operand1": "${seated}",
+        "relation": "==",
+        "operand2": 0,
+        "thenRoutine": [
+          {
+            "func": "INPUT",
+            "header": "Take a seat first",
+            "confirmButtonText": "OK",
+            "fields": [
+              {
+                "type": "text",
+                "text": "Click an empty seat to join the game, then press Choose Cards again."
+              }
+            ]
+          }
+        ],
+        "elseRoutine": [
+          {
+            "func": "GET",
+            "collection": "mySeat",
+            "property": "index",
+            "variable": "seatIndex"
+          },
+          {
+            "note": "Only this player's own cards in the shared hand",
+            "func": "SELECT",
+            "type": "card",
+            "property": "parent",
+            "value": "hand",
+            "collection": "myHand"
+          },
+          {
+            "func": "SELECT",
+            "source": "myHand",
+            "property": "owner",
+            "value": "${playerName}",
+            "collection": "myHand"
+          },
+          {
+            "func": "COUNT",
+            "collection": "myHand",
+            "variable": "inHand"
+          },
+          "var toDiscard = ${inHand} - 5",
+          {
+            "func": "IF",
+            "operand1": "${toDiscard}",
+            "relation": "<=",
+            "operand2": 0,
+            "thenRoutine": [
+              {
+                "func": "INPUT",
+                "header": "Nothing to choose",
+                "confirmButtonText": "OK",
+                "fields": [
+                  {
+                    "type": "text",
+                    "text": "You already have 5 or fewer cards in your hand."
+                  }
+                ]
+              }
+            ],
+            "elseRoutine": [
+              {
+                "func": "INPUT",
+                "header": "Choose 5 cards to keep (the other ${toDiscard} are discarded)",
+                "note": "One row of up to 12 cards pinned to the bottom of the screen (card width 100 x picker scale 0.95, at the player's zoom)",
+                "css": "margin-top: auto; max-width: 98vw; width: calc(12 * (95px * var(--scale) + 6px) + 26px);",
+                "confirmButtonText": "Keep these 5",
+                "cancelButtonText": "Cancel",
+                "fields": [
+                  {
+                    "type": "choose",
+                    "source": "myHand",
+                    "collection": "keep",
+                    "variable": "picked",
+                    "min": 5,
+                    "max": 5,
+                    "scale": 0.95
+                  }
+                ]
+              },
+              {
+                "note": "Mark the 5 chosen cards so the rest of the hand can be selected",
+                "func": "SET",
+                "collection": "keep",
+                "property": "keepThisRound",
+                "value": true
+              },
+              {
+                "func": "SELECT",
+                "source": "myHand",
+                "property": "keepThisRound",
+                "relation": "!=",
+                "value": true,
+                "collection": "discards"
+              },
+              {
+                "note": "Unchosen cards go face down into this player's trash holder",
+                "func": "MOVE",
+                "collection": "discards",
+                "to": "holder-trash-seat-p${seatIndex}",
+                "face": 0
+              },
+              {
+                "note": "Clear the temporary marker",
+                "func": "SET",
+                "collection": "keep",
+                "property": "keepThisRound",
+                "value": null
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "box-seat-p6": {
+    "id": "box-seat-p6",
+    "x": 1330,
+    "inheritFrom": "box-seat-p1",
+    "linkedToSeat": "seat-p6"
+  },
+  "seat-p6": {
+    "type": "seat",
+    "id": "seat-p6",
+    "parent": "box-seat-p6",
+    "css": {
+      "default": {
+        "border": "5px solid #999999",
+        "box-shadow": "0 2px 5px #00000066",
+        "color": "#000000",
+        "font-size": "30px"
+      },
+      ".seated": {
+        "background": "${PROPERTY color}",
+        "border": "5px solid #000000",
+        "color": "${PROPERTY foreground}"
+      },
+      ".seated.turn": {
+        "border": "5px dotted ${PROPERTY foreground}"
+      }
+    },
+    "height": 35,
+    "z": 43884,
+    "y": 5,
+    "x": 7,
+    "width": 220,
+    "index": 6,
+    "foreground": "#000000",
+    "clickRoutine": [
+      {
+        "func": "CLICK",
+        "collection": "thisButton",
+        "mode": "ignoreClickRoutine"
+      },
+      {
+        "func": "SELECT",
+        "source": "DEFAULT",
+        "property": "playerIndex",
+        "value": "${PROPERTY index}"
+      },
+      {
+        "func": "SET",
+        "property": "background",
+        "value": "${PROPERTY color}"
+      },
+      "var foreground = colorContrast ${PROPERTY color}",
+      {
+        "func": "SET",
+        "property": "color",
+        "value": "${foreground}"
+      },
+      {
+        "func": "SET",
+        "collection": [
+          "${PROPERTY id}"
+        ],
+        "property": "foreground",
+        "value": "${foreground}"
+      },
+      {
+        "func": "SELECT",
+        "property": "id",
+        "value": "button-turn-seat-p6"
+      },
+      {
+        "func": "SET",
+        "property": "css",
+        "value": "color:${PROPERTY foreground};font-size:18px;font-weight:900;border-radius:10px;background-color:${PROPERTY color}"
+      }
+    ]
+  },
+  "score-p6": {
+    "type": "label",
+    "id": "score-p6",
+    "parent": "seat-p6",
+    "y": 65,
+    "width": 55,
+    "height": 45,
+    "css": {
+      "color": "black",
+      "font-size": "36px",
+      "line-height": "36px"
+    },
+    "editable": true,
+    "linkedToSeat": "seat-p6",
+    "z": 63,
+    "text": 0,
+    "x": 88
+  },
+  "hand-counter-p6": {
+    "id": "hand-counter-p6",
+    "parent": "seat-p6",
+    "fixedParent": true,
+    "width": 35,
+    "height": 35,
+    "borderRadius": 100,
+    "z": 3377,
+    "movable": false,
+    "clickable": false,
+    "css": {
+      "border": "2px solid black",
+      "font-size": "24px",
+      "color": "white",
+      "font-weight": "bold",
+      "text-align": "center",
+      "line-height": "34px",
+      "background-color": "gray",
+      "text-shadow": "2px 2px 3px black",
+      "background-image": "url('/i/game-icons.net/lorc/poker-hand.svg')"
+    },
+    "hoverParent": "seat-p1",
+    "text": 0,
+    "ownerGlobalUpdateRoutine": [
+      "var parent = ${PROPERTY parent}",
+      "var COUNT = 0",
+      {
+        "func": "SELECT",
+        "property": "_ancestor",
+        "value": "${PROPERTY hand OF $parent}"
+      },
+      {
+        "func": "COUNT",
+        "owner": "${PROPERTY player OF $parent}"
+      },
+      {
+        "func": "SET",
+        "collection": "thisButton",
+        "property": "text",
+        "value": "${COUNT}"
+      }
+    ],
+    "playerGlobalUpdateRoutine": [
+      {
+        "func": "CALL",
+        "routine": "ownerGlobalUpdateRoutine",
+        "widget": "${PROPERTY id}"
+      }
+    ],
+    "x": 200,
+    "y": -1
+  },
+  "holder-gold-seat-p6": {
+    "type": "holder",
+    "id": "holder-gold-seat-p6",
+    "parent": "seat-p6",
+    "linkedToSeat": "seat-p6",
+    "inheritFrom": "holder-gold-seat-p1"
+  },
+  "circle-score-seat-p6": {
+    "id": "circle-score-seat-p6",
+    "parent": "seat-p6",
+    "inheritFrom": "circle-score-seat-p1",
+    "activeFace": 0
+  },
+  "holder-r-seat-p6": {
+    "type": "holder",
+    "id": "holder-r-seat-p6",
+    "parent": "seat-p6",
+    "inheritFrom": "holder-r-seat-p1",
+    "linkedToSeat": "seat-p6"
+  },
+  "holder-b-seat-p6": {
+    "type": "holder",
+    "id": "holder-b-seat-p6",
+    "parent": "seat-p6",
+    "inheritFrom": "holder-b-seat-p1",
+    "linkedToSeat": "seat-p6"
+  },
+  "holder-g-seat-p6": {
+    "type": "holder",
+    "id": "holder-g-seat-p6",
+    "parent": "seat-p6",
+    "inheritFrom": "holder-g-seat-p1",
+    "linkedToSeat": "seat-p6"
+  },
+  "holder-v-seat-p6": {
+    "type": "holder",
+    "id": "holder-v-seat-p6",
+    "parent": "seat-p6",
+    "inheritFrom": "holder-v-seat-p1",
+    "linkedToSeat": "seat-p6"
+  },
+  "holder-trash-seat-p6": {
+    "type": "holder",
+    "id": "holder-trash-seat-p6",
+    "parent": "seat-p6",
+    "inheritFrom": "holder-trash-seat-p1",
+    "linkedToSeat": "seat-p6"
+  },
+  "card242": {
+    "deck": "deck-shelf-b",
+    "type": "card",
+    "cardType": "6b",
+    "id": "card242",
+    "z": 2,
+    "activeFace": 1,
+    "parent": "vjb8"
+  },
+  "card243": {
+    "deck": "deck-shelf-c",
+    "type": "card",
+    "cardType": "6b",
+    "id": "card243",
+    "z": 2,
+    "activeFace": 1,
+    "hoverParent": "holder-shelf-c",
+    "parent": "sy99"
+  },
+  "card244": {
+    "deck": "deck-shelf-d",
+    "type": "card",
+    "cardType": "5b",
+    "id": "card244",
+    "z": 2,
+    "activeFace": 1,
+    "parent": "71su"
+  },
+  "holder-roles-seat-p2": {
+    "type": "holder",
+    "id": "holder-roles-seat-p2",
+    "x": 117,
+    "y": 1031,
+    "width": 100,
+    "height": 140,
+    "z": 62402,
+    "onEnter": {
+      "activeFace": 0
+    },
+    "dropOffsetX": 0,
+    "dropOffsetY": 0
+  },
+  "roles-p2": {
+    "type": "deck",
+    "id": "roles-p2",
+    "cardDefaults": {
+      "classes": "transition",
+      "class": "rolecard",
+      "width": 100,
+      "height": 140,
+      "enlarge": 3,
+      "onPileCreation": {
+        "handleCSS": {
+          "background": "#000000bb",
+          "color": "#ffffff",
+          "font-weight": "bold"
+        },
+        "handlePosition": "bottom center"
+      }
+    },
+    "cardTypes": {
+      "alchemist": {
+        "image": "/assets/-1554307925_25404",
+        "sortingOrder": 1
+      },
+      "assistant": {
+        "image": "/assets/95366642_26380",
+        "sortingOrder": 2
+      },
+      "beggingmonk": {
+        "image": "/assets/1281212952_27600",
+        "sortingOrder": 3
+      },
+      "cutpurse": {
+        "image": "/assets/-8406733_25006",
+        "sortingOrder": 4
+      },
+      "druid": {
+        "image": "/assets/-1353998902_30978",
+        "sortingOrder": 5
+      },
+      "fortuneteller": {
+        "image": "/assets/-26442953_21580",
+        "sortingOrder": 6
+      },
+      "goopcollector": {
+        "image": "/assets/-1625542523_19072",
+        "sortingOrder": 7
+      },
+      "snakehunter": {
+        "image": "/assets/143208060_18524",
+        "sortingOrder": 8
+      },
+      "warlock": {
+        "image": "/assets/-58658510_20172",
+        "sortingOrder": 9
+      },
+      "witch": {
+        "image": "/assets/489530750_30756",
+        "sortingOrder": 10
+      },
+      "wizard": {
+        "image": "/assets/-1051883901_33146",
+        "sortingOrder": 11
+      },
+      "wolfkeeper": {
+        "image": "/assets/-47747669_17828",
+        "sortingOrder": 12
+      }
+    },
+    "faceTemplates": [
+      {
+        "objects": [
+          {
+            "type": "image",
+            "color": "transparent",
+            "value": "/assets/642692773_720",
+            "dynamicProperties": {
+              "height": "height",
+              "width": "width"
+            }
+          },
+          {
+            "type": "image",
+            "x": 0,
+            "y": 0,
+            "color": "dimgray",
+            "value": "/i/game-icons.net/lorc/witch-flight.svg",
+            "width": 100,
+            "height": 140
+          }
+        ],
+        "border": 1,
+        "radius": 8
+      },
+      {
+        "objects": [
+          {
+            "type": "image",
+            "color": "transparent",
+            "dynamicProperties": {
+              "value": "image",
+              "height": "height",
+              "width": "width"
+            }
+          }
+        ],
+        "border": 1,
+        "radius": 8
+      }
+    ],
+    "z": 22,
+    "x": 4,
+    "y": 4,
+    "parent": "holder-roles-seat-p2"
+  },
+  "button-recall-p2": {
+    "type": "button",
+    "id": "button-recall-p2",
+    "parent": "holder-roles-seat-p2",
+    "fixedParent": true,
+    "y": 140,
+    "width": 100,
+    "height": 40,
+    "z": 43855,
+    "movableInEdit": false,
+    "text": "Recall & Shuffle",
+    "clickRoutine": [
+      {
+        "func": "RECALL",
+        "holder": "${PROPERTY parent}"
+      },
+      {
+        "func": "FLIP",
+        "holder": "${PROPERTY parent}",
+        "face": 0
+      },
+      {
+        "func": "SHUFFLE",
+        "holder": "${PROPERTY parent}"
+      }
+    ]
+  },
+  "holder-roles-seat-p3": {
+    "type": "holder",
+    "id": "holder-roles-seat-p3",
+    "x": 217,
+    "y": 1031,
+    "width": 100,
+    "height": 140,
+    "z": 62402,
+    "onEnter": {
+      "activeFace": 0
+    },
+    "dropOffsetX": 0,
+    "dropOffsetY": 0
+  },
+  "roles-p3": {
+    "type": "deck",
+    "id": "roles-p3",
+    "cardDefaults": {
+      "classes": "transition",
+      "class": "rolecard",
+      "width": 100,
+      "height": 140,
+      "enlarge": 3,
+      "onPileCreation": {
+        "handleCSS": {
+          "background": "#000000bb",
+          "color": "#ffffff",
+          "font-weight": "bold"
+        },
+        "handlePosition": "bottom center"
+      }
+    },
+    "cardTypes": {
+      "alchemist": {
+        "image": "/assets/-1554307925_25404",
+        "sortingOrder": 1
+      },
+      "assistant": {
+        "image": "/assets/95366642_26380",
+        "sortingOrder": 2
+      },
+      "beggingmonk": {
+        "image": "/assets/1281212952_27600",
+        "sortingOrder": 3
+      },
+      "cutpurse": {
+        "image": "/assets/-8406733_25006",
+        "sortingOrder": 4
+      },
+      "druid": {
+        "image": "/assets/-1353998902_30978",
+        "sortingOrder": 5
+      },
+      "fortuneteller": {
+        "image": "/assets/-26442953_21580",
+        "sortingOrder": 6
+      },
+      "goopcollector": {
+        "image": "/assets/-1625542523_19072",
+        "sortingOrder": 7
+      },
+      "snakehunter": {
+        "image": "/assets/143208060_18524",
+        "sortingOrder": 8
+      },
+      "warlock": {
+        "image": "/assets/-58658510_20172",
+        "sortingOrder": 9
+      },
+      "witch": {
+        "image": "/assets/489530750_30756",
+        "sortingOrder": 10
+      },
+      "wizard": {
+        "image": "/assets/-1051883901_33146",
+        "sortingOrder": 11
+      },
+      "wolfkeeper": {
+        "image": "/assets/-47747669_17828",
+        "sortingOrder": 12
+      }
+    },
+    "faceTemplates": [
+      {
+        "objects": [
+          {
+            "type": "image",
+            "color": "transparent",
+            "value": "/assets/642692773_720",
+            "dynamicProperties": {
+              "height": "height",
+              "width": "width"
+            }
+          },
+          {
+            "type": "image",
+            "x": 0,
+            "y": 0,
+            "color": "dimgray",
+            "value": "/i/game-icons.net/lorc/witch-flight.svg",
+            "width": 100,
+            "height": 140
+          }
+        ],
+        "border": 1,
+        "radius": 8
+      },
+      {
+        "objects": [
+          {
+            "type": "image",
+            "color": "transparent",
+            "dynamicProperties": {
+              "value": "image",
+              "height": "height",
+              "width": "width"
+            }
+          }
+        ],
+        "border": 1,
+        "radius": 8
+      }
+    ],
+    "z": 22,
+    "x": 4,
+    "y": 4,
+    "parent": "holder-roles-seat-p3"
+  },
+  "button-recall-p3": {
+    "type": "button",
+    "id": "button-recall-p3",
+    "parent": "holder-roles-seat-p3",
+    "fixedParent": true,
+    "y": 140,
+    "width": 100,
+    "height": 40,
+    "z": 43855,
+    "movableInEdit": false,
+    "text": "Recall & Shuffle",
+    "clickRoutine": [
+      {
+        "func": "RECALL",
+        "holder": "${PROPERTY parent}"
+      },
+      {
+        "func": "FLIP",
+        "holder": "${PROPERTY parent}",
+        "face": 0
+      },
+      {
+        "func": "SHUFFLE",
+        "holder": "${PROPERTY parent}"
+      }
+    ]
+  },
+  "holder-roles-seat-p4": {
+    "type": "holder",
+    "id": "holder-roles-seat-p4",
+    "x": 317,
+    "y": 1031,
+    "width": 100,
+    "height": 140,
+    "z": 62402,
+    "onEnter": {
+      "activeFace": 0
+    },
+    "dropOffsetX": 0,
+    "dropOffsetY": 0
+  },
+  "roles-p4": {
+    "type": "deck",
+    "id": "roles-p4",
+    "cardDefaults": {
+      "classes": "transition",
+      "class": "rolecard",
+      "width": 100,
+      "height": 140,
+      "enlarge": 3,
+      "onPileCreation": {
+        "handleCSS": {
+          "background": "#000000bb",
+          "color": "#ffffff",
+          "font-weight": "bold"
+        },
+        "handlePosition": "bottom center"
+      }
+    },
+    "cardTypes": {
+      "alchemist": {
+        "image": "/assets/-1554307925_25404",
+        "sortingOrder": 1
+      },
+      "assistant": {
+        "image": "/assets/95366642_26380",
+        "sortingOrder": 2
+      },
+      "beggingmonk": {
+        "image": "/assets/1281212952_27600",
+        "sortingOrder": 3
+      },
+      "cutpurse": {
+        "image": "/assets/-8406733_25006",
+        "sortingOrder": 4
+      },
+      "druid": {
+        "image": "/assets/-1353998902_30978",
+        "sortingOrder": 5
+      },
+      "fortuneteller": {
+        "image": "/assets/-26442953_21580",
+        "sortingOrder": 6
+      },
+      "goopcollector": {
+        "image": "/assets/-1625542523_19072",
+        "sortingOrder": 7
+      },
+      "snakehunter": {
+        "image": "/assets/143208060_18524",
+        "sortingOrder": 8
+      },
+      "warlock": {
+        "image": "/assets/-58658510_20172",
+        "sortingOrder": 9
+      },
+      "witch": {
+        "image": "/assets/489530750_30756",
+        "sortingOrder": 10
+      },
+      "wizard": {
+        "image": "/assets/-1051883901_33146",
+        "sortingOrder": 11
+      },
+      "wolfkeeper": {
+        "image": "/assets/-47747669_17828",
+        "sortingOrder": 12
+      }
+    },
+    "faceTemplates": [
+      {
+        "objects": [
+          {
+            "type": "image",
+            "color": "transparent",
+            "value": "/assets/642692773_720",
+            "dynamicProperties": {
+              "height": "height",
+              "width": "width"
+            }
+          },
+          {
+            "type": "image",
+            "x": 0,
+            "y": 0,
+            "color": "dimgray",
+            "value": "/i/game-icons.net/lorc/witch-flight.svg",
+            "width": 100,
+            "height": 140
+          }
+        ],
+        "border": 1,
+        "radius": 8
+      },
+      {
+        "objects": [
+          {
+            "type": "image",
+            "color": "transparent",
+            "dynamicProperties": {
+              "value": "image",
+              "height": "height",
+              "width": "width"
+            }
+          }
+        ],
+        "border": 1,
+        "radius": 8
+      }
+    ],
+    "z": 22,
+    "x": 4,
+    "y": 4,
+    "parent": "holder-roles-seat-p4"
+  },
+  "button-recall-p4": {
+    "type": "button",
+    "id": "button-recall-p4",
+    "parent": "holder-roles-seat-p4",
+    "fixedParent": true,
+    "y": 140,
+    "width": 100,
+    "height": 40,
+    "z": 43855,
+    "movableInEdit": false,
+    "text": "Recall & Shuffle",
+    "clickRoutine": [
+      {
+        "func": "RECALL",
+        "holder": "${PROPERTY parent}"
+      },
+      {
+        "func": "FLIP",
+        "holder": "${PROPERTY parent}",
+        "face": 0
+      },
+      {
+        "func": "SHUFFLE",
+        "holder": "${PROPERTY parent}"
+      }
+    ]
+  },
+  "holder-roles-seat-p5": {
+    "type": "holder",
+    "id": "holder-roles-seat-p5",
+    "x": 417,
+    "y": 1031,
+    "width": 100,
+    "height": 140,
+    "z": 62402,
+    "onEnter": {
+      "activeFace": 0
+    },
+    "dropOffsetX": 0,
+    "dropOffsetY": 0
+  },
+  "roles-p5": {
+    "type": "deck",
+    "id": "roles-p5",
+    "cardDefaults": {
+      "classes": "transition",
+      "class": "rolecard",
+      "width": 100,
+      "height": 140,
+      "enlarge": 3,
+      "onPileCreation": {
+        "handleCSS": {
+          "background": "#000000bb",
+          "color": "#ffffff",
+          "font-weight": "bold"
+        },
+        "handlePosition": "bottom center"
+      }
+    },
+    "cardTypes": {
+      "alchemist": {
+        "image": "/assets/-1554307925_25404",
+        "sortingOrder": 1
+      },
+      "assistant": {
+        "image": "/assets/95366642_26380",
+        "sortingOrder": 2
+      },
+      "beggingmonk": {
+        "image": "/assets/1281212952_27600",
+        "sortingOrder": 3
+      },
+      "cutpurse": {
+        "image": "/assets/-8406733_25006",
+        "sortingOrder": 4
+      },
+      "druid": {
+        "image": "/assets/-1353998902_30978",
+        "sortingOrder": 5
+      },
+      "fortuneteller": {
+        "image": "/assets/-26442953_21580",
+        "sortingOrder": 6
+      },
+      "goopcollector": {
+        "image": "/assets/-1625542523_19072",
+        "sortingOrder": 7
+      },
+      "snakehunter": {
+        "image": "/assets/143208060_18524",
+        "sortingOrder": 8
+      },
+      "warlock": {
+        "image": "/assets/-58658510_20172",
+        "sortingOrder": 9
+      },
+      "witch": {
+        "image": "/assets/489530750_30756",
+        "sortingOrder": 10
+      },
+      "wizard": {
+        "image": "/assets/-1051883901_33146",
+        "sortingOrder": 11
+      },
+      "wolfkeeper": {
+        "image": "/assets/-47747669_17828",
+        "sortingOrder": 12
+      }
+    },
+    "faceTemplates": [
+      {
+        "objects": [
+          {
+            "type": "image",
+            "color": "transparent",
+            "value": "/assets/642692773_720",
+            "dynamicProperties": {
+              "height": "height",
+              "width": "width"
+            }
+          },
+          {
+            "type": "image",
+            "x": 0,
+            "y": 0,
+            "color": "dimgray",
+            "value": "/i/game-icons.net/lorc/witch-flight.svg",
+            "width": 100,
+            "height": 140
+          }
+        ],
+        "border": 1,
+        "radius": 8
+      },
+      {
+        "objects": [
+          {
+            "type": "image",
+            "color": "transparent",
+            "dynamicProperties": {
+              "value": "image",
+              "height": "height",
+              "width": "width"
+            }
+          }
+        ],
+        "border": 1,
+        "radius": 8
+      }
+    ],
+    "z": 22,
+    "x": 4,
+    "y": 4,
+    "parent": "holder-roles-seat-p5"
+  },
+  "button-recall-p5": {
+    "type": "button",
+    "id": "button-recall-p5",
+    "parent": "holder-roles-seat-p5",
+    "fixedParent": true,
+    "y": 140,
+    "width": 100,
+    "height": 40,
+    "z": 43855,
+    "movableInEdit": false,
+    "text": "Recall & Shuffle",
+    "clickRoutine": [
+      {
+        "func": "RECALL",
+        "holder": "${PROPERTY parent}"
+      },
+      {
+        "func": "FLIP",
+        "holder": "${PROPERTY parent}",
+        "face": 0
+      },
+      {
+        "func": "SHUFFLE",
+        "holder": "${PROPERTY parent}"
+      }
+    ]
+  },
+  "holder-roles-seat-p6": {
+    "type": "holder",
+    "id": "holder-roles-seat-p6",
+    "x": 517,
+    "y": 1031,
+    "width": 100,
+    "height": 140,
+    "z": 62402,
+    "onEnter": {
+      "activeFace": 0
+    },
+    "dropOffsetX": 0,
+    "dropOffsetY": 0
+  },
+  "roles-p6": {
+    "type": "deck",
+    "id": "roles-p6",
+    "cardDefaults": {
+      "classes": "transition",
+      "class": "rolecard",
+      "width": 100,
+      "height": 140,
+      "enlarge": 3,
+      "onPileCreation": {
+        "handleCSS": {
+          "background": "#000000bb",
+          "color": "#ffffff",
+          "font-weight": "bold"
+        },
+        "handlePosition": "bottom center"
+      }
+    },
+    "cardTypes": {
+      "alchemist": {
+        "image": "/assets/-1554307925_25404",
+        "sortingOrder": 1
+      },
+      "assistant": {
+        "image": "/assets/95366642_26380",
+        "sortingOrder": 2
+      },
+      "beggingmonk": {
+        "image": "/assets/1281212952_27600",
+        "sortingOrder": 3
+      },
+      "cutpurse": {
+        "image": "/assets/-8406733_25006",
+        "sortingOrder": 4
+      },
+      "druid": {
+        "image": "/assets/-1353998902_30978",
+        "sortingOrder": 5
+      },
+      "fortuneteller": {
+        "image": "/assets/-26442953_21580",
+        "sortingOrder": 6
+      },
+      "goopcollector": {
+        "image": "/assets/-1625542523_19072",
+        "sortingOrder": 7
+      },
+      "snakehunter": {
+        "image": "/assets/143208060_18524",
+        "sortingOrder": 8
+      },
+      "warlock": {
+        "image": "/assets/-58658510_20172",
+        "sortingOrder": 9
+      },
+      "witch": {
+        "image": "/assets/489530750_30756",
+        "sortingOrder": 10
+      },
+      "wizard": {
+        "image": "/assets/-1051883901_33146",
+        "sortingOrder": 11
+      },
+      "wolfkeeper": {
+        "image": "/assets/-47747669_17828",
+        "sortingOrder": 12
+      }
+    },
+    "faceTemplates": [
+      {
+        "objects": [
+          {
+            "type": "image",
+            "color": "transparent",
+            "value": "/assets/642692773_720",
+            "dynamicProperties": {
+              "height": "height",
+              "width": "width"
+            }
+          },
+          {
+            "type": "image",
+            "x": 0,
+            "y": 0,
+            "color": "dimgray",
+            "value": "/i/game-icons.net/lorc/witch-flight.svg",
+            "width": 100,
+            "height": 140
+          }
+        ],
+        "border": 1,
+        "radius": 8
+      },
+      {
+        "objects": [
+          {
+            "type": "image",
+            "color": "transparent",
+            "dynamicProperties": {
+              "value": "image",
+              "height": "height",
+              "width": "width"
+            }
+          }
+        ],
+        "border": 1,
+        "radius": 8
+      }
+    ],
+    "z": 22,
+    "x": 4,
+    "y": 4,
+    "parent": "holder-roles-seat-p6"
+  },
+  "button-recall-p6": {
+    "type": "button",
+    "id": "button-recall-p6",
+    "parent": "holder-roles-seat-p6",
+    "fixedParent": true,
+    "y": 140,
+    "width": 100,
+    "height": 40,
+    "z": 43855,
+    "movableInEdit": false,
+    "text": "Recall & Shuffle",
+    "clickRoutine": [
+      {
+        "func": "RECALL",
+        "holder": "${PROPERTY parent}"
+      },
+      {
+        "func": "FLIP",
+        "holder": "${PROPERTY parent}",
+        "face": 0
+      },
+      {
+        "func": "SHUFFLE",
+        "holder": "${PROPERTY parent}"
+      }
+    ]
+  },
+  "card11": {
+    "deck": "roles-p2",
+    "type": "card",
+    "cardType": "alchemist",
+    "id": "card11",
+    "z": 47482,
+    "parent": "qpen"
+  },
+  "card12": {
+    "deck": "roles-p2",
+    "type": "card",
+    "cardType": "assistant",
+    "id": "card12",
+    "z": 47483,
+    "parent": "qpen"
+  },
+  "card13": {
+    "deck": "roles-p2",
+    "type": "card",
+    "cardType": "beggingmonk",
+    "id": "card13",
+    "z": 47484,
+    "parent": "qpen"
+  },
+  "card14": {
+    "deck": "roles-p2",
+    "type": "card",
+    "cardType": "cutpurse",
+    "id": "card14",
+    "z": 47485,
+    "parent": "qpen"
+  },
+  "card15": {
+    "deck": "roles-p2",
+    "type": "card",
+    "cardType": "druid",
+    "id": "card15",
+    "z": 47486,
+    "parent": "qpen"
+  },
+  "card16": {
+    "deck": "roles-p2",
+    "type": "card",
+    "cardType": "fortuneteller",
+    "id": "card16",
+    "z": 47487,
+    "parent": "qpen"
+  },
+  "card17": {
+    "deck": "roles-p2",
+    "type": "card",
+    "cardType": "goopcollector",
+    "id": "card17",
+    "z": 47488,
+    "parent": "qpen"
+  },
+  "card18": {
+    "deck": "roles-p2",
+    "type": "card",
+    "cardType": "snakehunter",
+    "id": "card18",
+    "z": 47489,
+    "parent": "qpen"
+  },
+  "card19": {
+    "deck": "roles-p2",
+    "type": "card",
+    "cardType": "warlock",
+    "id": "card19",
+    "z": 47490,
+    "parent": "qpen"
+  },
+  "card20": {
+    "deck": "roles-p2",
+    "type": "card",
+    "cardType": "witch",
+    "id": "card20",
+    "z": 47491,
+    "parent": "qpen"
+  },
+  "card21": {
+    "deck": "roles-p2",
+    "type": "card",
+    "cardType": "wizard",
+    "id": "card21",
+    "z": 47492,
+    "parent": "qpen"
+  },
+  "card22": {
+    "deck": "roles-p2",
+    "type": "card",
+    "cardType": "wolfkeeper",
+    "id": "card22",
+    "z": 47493,
+    "parent": "qpen"
+  },
+  "card23": {
+    "deck": "roles-p3",
+    "type": "card",
+    "cardType": "alchemist",
+    "id": "card23",
+    "z": 47494,
+    "parent": "tf6o"
+  },
+  "card24": {
+    "deck": "roles-p3",
+    "type": "card",
+    "cardType": "assistant",
+    "id": "card24",
+    "z": 47495,
+    "parent": "tf6o"
+  },
+  "card25": {
+    "deck": "roles-p3",
+    "type": "card",
+    "cardType": "beggingmonk",
+    "id": "card25",
+    "z": 47496,
+    "parent": "tf6o"
+  },
+  "card26": {
+    "deck": "roles-p3",
+    "type": "card",
+    "cardType": "cutpurse",
+    "id": "card26",
+    "z": 47497,
+    "parent": "tf6o"
+  },
+  "card27": {
+    "deck": "roles-p3",
+    "type": "card",
+    "cardType": "druid",
+    "id": "card27",
+    "z": 47498,
+    "parent": "tf6o"
+  },
+  "card28": {
+    "deck": "roles-p3",
+    "type": "card",
+    "cardType": "fortuneteller",
+    "id": "card28",
+    "z": 47499,
+    "parent": "tf6o"
+  },
+  "card29": {
+    "deck": "roles-p3",
+    "type": "card",
+    "cardType": "goopcollector",
+    "id": "card29",
+    "z": 47500,
+    "parent": "tf6o"
+  },
+  "card30": {
+    "deck": "roles-p3",
+    "type": "card",
+    "cardType": "snakehunter",
+    "id": "card30",
+    "z": 47501,
+    "parent": "tf6o"
+  },
+  "card31": {
+    "deck": "roles-p3",
+    "type": "card",
+    "cardType": "warlock",
+    "id": "card31",
+    "z": 47502,
+    "parent": "tf6o"
+  },
+  "card32": {
+    "deck": "roles-p3",
+    "type": "card",
+    "cardType": "witch",
+    "id": "card32",
+    "z": 47503,
+    "parent": "tf6o"
+  },
+  "card33": {
+    "deck": "roles-p3",
+    "type": "card",
+    "cardType": "wizard",
+    "id": "card33",
+    "z": 47504,
+    "parent": "tf6o"
+  },
+  "card34": {
+    "deck": "roles-p3",
+    "type": "card",
+    "cardType": "wolfkeeper",
+    "id": "card34",
+    "z": 47505,
+    "parent": "tf6o"
+  },
+  "card35": {
+    "deck": "roles-p4",
+    "type": "card",
+    "cardType": "alchemist",
+    "id": "card35",
+    "z": 47506,
+    "parent": "y4tv"
+  },
+  "card36": {
+    "deck": "roles-p4",
+    "type": "card",
+    "cardType": "assistant",
+    "id": "card36",
+    "z": 47508,
+    "parent": "y4tv"
+  },
+  "card37": {
+    "deck": "roles-p4",
+    "type": "card",
+    "cardType": "beggingmonk",
+    "id": "card37",
+    "z": 47510,
+    "parent": "y4tv"
+  },
+  "card38": {
+    "deck": "roles-p4",
+    "type": "card",
+    "cardType": "cutpurse",
+    "id": "card38",
+    "z": 47512,
+    "parent": "y4tv"
+  },
+  "card39": {
+    "deck": "roles-p4",
+    "type": "card",
+    "cardType": "druid",
+    "id": "card39",
+    "z": 47514,
+    "parent": "y4tv"
+  },
+  "card40": {
+    "deck": "roles-p4",
+    "type": "card",
+    "cardType": "fortuneteller",
+    "id": "card40",
+    "z": 47516,
+    "parent": "y4tv"
+  },
+  "card114": {
+    "deck": "roles-p4",
+    "type": "card",
+    "cardType": "goopcollector",
+    "id": "card114",
+    "z": 47518,
+    "parent": "y4tv"
+  },
+  "card115": {
+    "deck": "roles-p4",
+    "type": "card",
+    "cardType": "snakehunter",
+    "id": "card115",
+    "z": 47520,
+    "parent": "y4tv"
+  },
+  "card116": {
+    "deck": "roles-p4",
+    "type": "card",
+    "cardType": "warlock",
+    "id": "card116",
+    "z": 47522,
+    "parent": "y4tv"
+  },
+  "card117": {
+    "deck": "roles-p4",
+    "type": "card",
+    "cardType": "witch",
+    "id": "card117",
+    "z": 47524,
+    "parent": "y4tv"
+  },
+  "card118": {
+    "deck": "roles-p4",
+    "type": "card",
+    "cardType": "wizard",
+    "id": "card118",
+    "z": 47526,
+    "parent": "y4tv"
+  },
+  "card119": {
+    "deck": "roles-p4",
+    "type": "card",
+    "cardType": "wolfkeeper",
+    "id": "card119",
+    "z": 47528,
+    "parent": "y4tv"
+  },
+  "card120": {
+    "deck": "roles-p5",
+    "type": "card",
+    "cardType": "alchemist",
+    "id": "card120",
+    "z": 47529,
+    "parent": "llze"
+  },
+  "card121": {
+    "deck": "roles-p5",
+    "type": "card",
+    "cardType": "assistant",
+    "id": "card121",
+    "z": 47530,
+    "parent": "llze"
+  },
+  "card122": {
+    "deck": "roles-p5",
+    "type": "card",
+    "cardType": "beggingmonk",
+    "id": "card122",
+    "z": 47531,
+    "parent": "llze"
+  },
+  "card123": {
+    "deck": "roles-p5",
+    "type": "card",
+    "cardType": "cutpurse",
+    "id": "card123",
+    "z": 47532,
+    "parent": "llze"
+  },
+  "card124": {
+    "deck": "roles-p5",
+    "type": "card",
+    "cardType": "druid",
+    "id": "card124",
+    "z": 47533,
+    "parent": "llze"
+  },
+  "card125": {
+    "deck": "roles-p5",
+    "type": "card",
+    "cardType": "fortuneteller",
+    "id": "card125",
+    "z": 47534,
+    "parent": "llze"
+  },
+  "card126": {
+    "deck": "roles-p5",
+    "type": "card",
+    "cardType": "goopcollector",
+    "id": "card126",
+    "z": 47535,
+    "parent": "llze"
+  },
+  "card127": {
+    "deck": "roles-p5",
+    "type": "card",
+    "cardType": "snakehunter",
+    "id": "card127",
+    "z": 47536,
+    "parent": "llze"
+  },
+  "card128": {
+    "deck": "roles-p5",
+    "type": "card",
+    "cardType": "warlock",
+    "id": "card128",
+    "z": 47537,
+    "parent": "llze"
+  },
+  "card129": {
+    "deck": "roles-p5",
+    "type": "card",
+    "cardType": "witch",
+    "id": "card129",
+    "z": 47538,
+    "parent": "llze"
+  },
+  "card130": {
+    "deck": "roles-p5",
+    "type": "card",
+    "cardType": "wizard",
+    "id": "card130",
+    "z": 47539,
+    "parent": "llze"
+  },
+  "card131": {
+    "deck": "roles-p5",
+    "type": "card",
+    "cardType": "wolfkeeper",
+    "id": "card131",
+    "z": 47540,
+    "parent": "llze"
+  },
+  "card230": {
+    "deck": "roles-p6",
+    "type": "card",
+    "cardType": "alchemist",
+    "id": "card230",
+    "z": 47541,
+    "parent": "0bcq"
+  },
+  "card231": {
+    "deck": "roles-p6",
+    "type": "card",
+    "cardType": "assistant",
+    "id": "card231",
+    "z": 47542,
+    "parent": "0bcq"
+  },
+  "card232": {
+    "deck": "roles-p6",
+    "type": "card",
+    "cardType": "beggingmonk",
+    "id": "card232",
+    "z": 47543,
+    "parent": "0bcq"
+  },
+  "card233": {
+    "deck": "roles-p6",
+    "type": "card",
+    "cardType": "cutpurse",
+    "id": "card233",
+    "z": 47544,
+    "parent": "0bcq"
+  },
+  "card234": {
+    "deck": "roles-p6",
+    "type": "card",
+    "cardType": "druid",
+    "id": "card234",
+    "z": 47545,
+    "parent": "0bcq"
+  },
+  "card235": {
+    "deck": "roles-p6",
+    "type": "card",
+    "cardType": "fortuneteller",
+    "id": "card235",
+    "z": 47546,
+    "parent": "0bcq"
+  },
+  "card236": {
+    "deck": "roles-p6",
+    "type": "card",
+    "cardType": "goopcollector",
+    "id": "card236",
+    "z": 47547,
+    "parent": "0bcq"
+  },
+  "card237": {
+    "deck": "roles-p6",
+    "type": "card",
+    "cardType": "snakehunter",
+    "id": "card237",
+    "z": 47548,
+    "parent": "0bcq"
+  },
+  "card238": {
+    "deck": "roles-p6",
+    "type": "card",
+    "cardType": "warlock",
+    "id": "card238",
+    "z": 47549,
+    "parent": "0bcq"
+  },
+  "card239": {
+    "deck": "roles-p6",
+    "type": "card",
+    "cardType": "witch",
+    "id": "card239",
+    "z": 47550,
+    "parent": "0bcq"
+  },
+  "card240": {
+    "deck": "roles-p6",
+    "type": "card",
+    "cardType": "wizard",
+    "id": "card240",
+    "z": 47551,
+    "parent": "0bcq"
+  },
+  "card241": {
+    "deck": "roles-p6",
+    "type": "card",
+    "cardType": "wolfkeeper",
+    "id": "card241",
+    "z": 47552,
+    "parent": "0bcq"
+  },
+  "card245": {
+    "deck": "deck-item-v",
+    "type": "card",
+    "cardType": "vial",
+    "id": "card245",
+    "z": 47715,
+    "parent": "ki64"
+  },
+  "card246": {
+    "deck": "deck-item-v",
+    "type": "card",
+    "cardType": "vial",
+    "id": "card246",
+    "z": 47716,
+    "parent": "ki64"
+  },
+  "card247": {
+    "deck": "deck-item-v",
+    "type": "card",
+    "cardType": "vial",
+    "id": "card247",
+    "z": 47717,
+    "parent": "ki64"
+  },
+  "card248": {
+    "deck": "deck-item-v",
+    "type": "card",
+    "cardType": "vial",
+    "id": "card248",
+    "z": 47718,
+    "parent": "ki64"
+  },
+  "card249": {
+    "deck": "deck-item-v",
+    "type": "card",
+    "cardType": "vial",
+    "id": "card249",
+    "z": 47719,
+    "parent": "ki64"
+  },
+  "card250": {
+    "deck": "deck-shelf-e",
+    "type": "card",
+    "cardType": "5b",
+    "id": "card250",
+    "z": 2,
+    "parent": "z5k3",
+    "activeFace": 1
+  },
+  "card251": {
+    "deck": "deck-shelf-f",
+    "type": "card",
+    "cardType": "5b",
+    "id": "card251",
+    "z": 2,
+    "activeFace": 1,
+    "parent": "bi1k"
+  },
+  "holder-points-seat-p1": {
+    "type": "holder",
+    "id": "holder-points-seat-p1",
+    "parent": "seat-p1",
+    "x": -11,
+    "y": 18,
+    "z": 62423,
+    "width": 100,
+    "height": 140,
+    "scale": 0.55,
+    "dropOffsetX": 0,
+    "dropOffsetY": 0,
+    "dropTarget": {
+      "class": "contracts"
+    },
+    "preventPiles": true,
+    "image": "/i/game-icons.net/cathelineau/witch-face.svg",
+    "onEnter": {
+      "activeFace": 1
+    }
+  },
+  "button-turn-seat-p1": {
+    "type": "button",
+    "id": "button-turn-seat-p1",
+    "x": 164,
+    "y": 48,
+    "z": 43942,
+    "css": "color:#000000;font-size:18px;font-weight:900;border-radius:10px;background-color:#999999",
+    "text": "Set Turn",
+    "clickRoutine": [
+      {
+        "func": "TURN"
+      },
+      {
+        "func": "CALL",
+        "routine": "newTrickRoutine",
+        "widget": "button-code"
+      }
+    ],
+    "width": 55,
+    "parent": "seat-p1"
+  },
+  "timer-raven": {
+    "type": "basic",
+    "id": "timer-raven",
+    "x": 183,
+    "y": 13,
+    "width": 120,
+    "height": 120,
+    "z": 62425,
+    "movable": false,
+    "faces": [
+      {
+        "image": "/assets/1489119481_4616"
+      },
+      {
+        "image": "/assets/250268241_4680"
+      },
+      {
+        "image": "/assets/-2079578852_4838"
+      },
+      {
+        "image": "/assets/1679403564_5006"
+      },
+      {
+        "image": "/assets/1490523956_6752"
+      },
+      {
+        "image": "/assets/1823254944_5548"
+      },
+      {
+        "image": "/assets/-1183918922_5552"
+      },
+      {
+        "image": "/assets/-1811890277_5710"
+      },
+      {
+        "image": "/assets/451504172_5684"
+      },
+      {
+        "image": "/assets/-1600711107_5742"
+      },
+      {
+        "image": "/assets/285024347_5724"
+      },
+      {
+        "image": "/assets/-922810035_7488"
+      }
+    ],
+    "layer": -3,
+    "ravenGoal": 4,
+    "faceOffset": 0
+  },
+  "holder-points-seat-p2": {
+    "type": "holder",
+    "id": "holder-points-seat-p2",
+    "parent": "seat-p2",
+    "inheritFrom": "holder-points-seat-p1"
+  },
+  "holder-points-seat-p3": {
+    "type": "holder",
+    "id": "holder-points-seat-p3",
+    "parent": "seat-p3",
+    "inheritFrom": "holder-points-seat-p1"
+  },
+  "holder-points-seat-p4": {
+    "type": "holder",
+    "id": "holder-points-seat-p4",
+    "parent": "seat-p4",
+    "inheritFrom": "holder-points-seat-p1"
+  },
+  "holder-points-seat-p5": {
+    "type": "holder",
+    "id": "holder-points-seat-p5",
+    "parent": "seat-p5",
+    "inheritFrom": "holder-points-seat-p1"
+  },
+  "holder-points-seat-p6": {
+    "type": "holder",
+    "id": "holder-points-seat-p6",
+    "parent": "seat-p6",
+    "inheritFrom": "holder-points-seat-p1"
+  },
+  "button-turn-seat-p2": {
+    "type": "button",
+    "id": "button-turn-seat-p2",
+    "clickRoutine": [
+      {
+        "func": "TURN"
+      },
+      {
+        "func": "CALL",
+        "routine": "newTrickRoutine",
+        "widget": "button-code"
+      }
+    ],
+    "inheritFrom": "button-turn-seat-p1",
+    "parent": "seat-p2",
+    "css": "color:#000000;font-size:18px;font-weight:900;border-radius:10px;background-color:#999999"
+  },
+  "button-turn-seat-p3": {
+    "type": "button",
+    "id": "button-turn-seat-p3",
+    "clickRoutine": [
+      {
+        "func": "TURN"
+      },
+      {
+        "func": "CALL",
+        "routine": "newTrickRoutine",
+        "widget": "button-code"
+      }
+    ],
+    "inheritFrom": "button-turn-seat-p1",
+    "parent": "seat-p3",
+    "css": "color:#000000;font-size:18px;font-weight:900;border-radius:10px;background-color:#999999"
+  },
+  "button-turn-seat-p4": {
+    "type": "button",
+    "id": "button-turn-seat-p4",
+    "clickRoutine": [
+      {
+        "func": "TURN"
+      },
+      {
+        "func": "CALL",
+        "routine": "newTrickRoutine",
+        "widget": "button-code"
+      }
+    ],
+    "inheritFrom": "button-turn-seat-p1",
+    "parent": "seat-p4",
+    "css": "color:#000000;font-size:18px;font-weight:900;border-radius:10px;background-color:#999999"
+  },
+  "button-turn-seat-p5": {
+    "type": "button",
+    "id": "button-turn-seat-p5",
+    "clickRoutine": [
+      {
+        "func": "TURN"
+      },
+      {
+        "func": "CALL",
+        "routine": "newTrickRoutine",
+        "widget": "button-code"
+      }
+    ],
+    "inheritFrom": "button-turn-seat-p1",
+    "parent": "seat-p5",
+    "css": "color:#000000;font-size:18px;font-weight:900;border-radius:10px;background-color:#999999"
+  },
+  "button-turn-seat-p6": {
+    "type": "button",
+    "id": "button-turn-seat-p6",
+    "clickRoutine": [
+      {
+        "func": "TURN"
+      },
+      {
+        "func": "CALL",
+        "routine": "newTrickRoutine",
+        "widget": "button-code"
+      }
+    ],
+    "inheritFrom": "button-turn-seat-p1",
+    "parent": "seat-p6",
+    "css": "color:#000000;font-size:18px;font-weight:900;border-radius:10px;background-color:#999999"
+  },
+  "label-shelf-b": {
+    "type": "label",
+    "id": "label-shelf-b",
+    "parent": "holder-shelf-b",
+    "x": -16,
+    "text": "begging monk",
+    "inheritFrom": "label-shelf-spells"
+  },
+  "label-shelf-c": {
+    "type": "label",
+    "id": "label-shelf-c",
+    "parent": "holder-shelf-c",
+    "x": -16,
+    "text": "cut purse",
+    "inheritFrom": "label-shelf-spells"
+  },
+  "label-shelf-spells": {
+    "type": "label",
+    "id": "label-shelf-spells",
+    "parent": "holder-shelf-a",
+    "x": -16,
+    "y": 148,
+    "width": 130,
+    "height": 30,
+    "z": 105,
+    "css": {
+      "color": "white",
+      "font-weight": "bold",
+      "font-size": "18px",
+      "text-shadow": "3px 1px 1px gray"
+    },
+    "text": "current spell"
+  },
+  "label-shelf-d": {
+    "type": "label",
+    "id": "label-shelf-d",
+    "parent": "holder-shelf-d",
+    "x": -16,
+    "text": "witch potion",
+    "inheritFrom": "label-shelf-spells"
+  },
+  "label-shelf-e": {
+    "type": "label",
+    "id": "label-shelf-e",
+    "parent": "holder-shelf-e",
+    "x": -16,
+    "text": "wizard potion",
+    "inheritFrom": "label-shelf-spells"
+  },
+  "label-shelf-f": {
+    "type": "label",
+    "id": "label-shelf-f",
+    "parent": "holder-shelf-f",
+    "x": -16,
+    "text": "druid potion",
+    "inheritFrom": "label-shelf-spells"
+  },
+  "71su": {
+    "type": "pile",
+    "x": 0,
+    "y": 0,
+    "width": 100,
+    "height": 140,
+    "handleCSS": {
+      "background": "#000000bb",
+      "color": "#ffffff",
+      "font-weight": "bold"
+    },
+    "handlePosition": "right",
+    "id": "71su",
+    "z": 43474,
+    "parent": "holder-shelf-d"
+  },
+  "card252": {
+    "deck": "deck-item-gold",
+    "type": "card",
+    "cardType": "gold",
+    "id": "card252",
+    "z": 47750,
+    "parent": "sh32"
+  },
+  "card253": {
+    "deck": "deck-item-gold",
+    "type": "card",
+    "cardType": "gold",
+    "id": "card253",
+    "z": 47751,
+    "parent": "sh32"
+  },
+  "card254": {
+    "deck": "deck-item-gold",
+    "type": "card",
+    "cardType": "gold",
+    "id": "card254",
+    "z": 47752,
+    "parent": "sh32"
+  },
+  "card255": {
+    "deck": "deck-item-gold",
+    "type": "card",
+    "cardType": "gold",
+    "id": "card255",
+    "z": 47753,
+    "parent": "sh32"
+  },
+  "card256": {
+    "deck": "deck-item-gold",
+    "type": "card",
+    "cardType": "gold",
+    "id": "card256",
+    "z": 47754,
+    "parent": "sh32"
+  },
+  "card257": {
+    "deck": "deck-item-gold",
+    "type": "card",
+    "cardType": "gold",
+    "id": "card257",
+    "z": 47755,
+    "parent": "sh32"
+  },
+  "card258": {
+    "deck": "deck-item-gold",
+    "type": "card",
+    "cardType": "gold",
+    "id": "card258",
+    "z": 47756,
+    "parent": "sh32"
+  },
+  "card259": {
+    "deck": "deck-item-gold",
+    "type": "card",
+    "cardType": "gold",
+    "id": "card259",
+    "z": 47757,
+    "parent": "sh32"
+  },
+  "card260": {
+    "deck": "deck-item-gold",
+    "type": "card",
+    "cardType": "gold",
+    "id": "card260",
+    "z": 47758,
+    "hoverParent": "holder-general-gold",
+    "parent": "sh32"
+  },
+  "bi1k": {
+    "type": "pile",
+    "parent": "holder-shelf-f",
+    "x": 0,
+    "y": 0,
+    "width": 100,
+    "height": 140,
+    "handleCSS": {
+      "background": "#000000bb",
+      "color": "#ffffff",
+      "font-weight": "bold"
+    },
+    "handlePosition": "right",
+    "id": "bi1k"
+  },
+  "holder-cards-seat-p1": {
+    "type": "holder",
+    "id": "holder-cards-seat-p1",
+    "parent": "seat-p1",
+    "x": 118,
+    "y": 192,
+    "width": 100,
+    "height": 140,
+    "z": 62437,
+    "dropOffsetX": 0,
+    "dropOffsetY": 0,
+    "dropTarget": {
+      "class": "rolecard"
+    },
+    "linkedToSeat": "seat-p1",
+    "onEnter": {
+      "activeFace": 1
+    },
+    "preventPiles": true,
+    "enterRoutine": [
+      {
+        "note": "If a card was played here: put the pass strip behind the holder so the card covers it",
+        "func": "SET",
+        "collection": [
+          "pass-toggle-${PROPERTY linkedToSeat}"
+        ],
+        "property": "layer",
+        "value": -5
+      }
+    ],
+    "leaveRoutine": [
+      {
+        "func": "SELECT",
+        "type": "card",
+        "property": "parent",
+        "value": "${PROPERTY id}",
+        "collection": "stillHere"
+      },
+      {
+        "func": "COUNT",
+        "collection": "stillHere",
+        "variable": "cardsHere"
+      },
+      {
+        "func": "IF",
+        "operand1": "${cardsHere}",
+        "relation": "==",
+        "operand2": 0,
+        "thenRoutine": [
+          {
+            "note": "If holder is empty again: bring the pass strip back on top",
+            "func": "SET",
+            "collection": [
+              "pass-toggle-${PROPERTY linkedToSeat}"
+            ],
+            "property": "layer",
+            "value": null
+          }
+        ]
+      }
+    ]
+  },
+  "holder-cards-seat-p2": {
+    "type": "holder",
+    "id": "holder-cards-seat-p2",
+    "parent": "seat-p2",
+    "inheritFrom": "holder-cards-seat-p1",
+    "linkedToSeat": "seat-p2"
+  },
+  "holder-cards-seat-p3": {
+    "type": "holder",
+    "id": "holder-cards-seat-p3",
+    "parent": "seat-p3",
+    "inheritFrom": "holder-cards-seat-p1",
+    "linkedToSeat": "seat-p3"
+  },
+  "holder-cards-seat-p4": {
+    "type": "holder",
+    "id": "holder-cards-seat-p4",
+    "parent": "seat-p4",
+    "inheritFrom": "holder-cards-seat-p1",
+    "linkedToSeat": "seat-p4"
+  },
+  "holder-cards-seat-p6": {
+    "type": "holder",
+    "id": "holder-cards-seat-p6",
+    "parent": "seat-p6",
+    "inheritFrom": "holder-cards-seat-p1",
+    "linkedToSeat": "seat-p6"
+  },
+  "vjb8": {
+    "type": "pile",
+    "x": 0,
+    "y": 0,
+    "width": 100,
+    "height": 140,
+    "handleCSS": {
+      "background": "#000000bb",
+      "color": "#ffffff",
+      "font-weight": "bold"
+    },
+    "handlePosition": "right",
+    "id": "vjb8",
+    "z": 43454,
+    "hoverParent": "holder-shelf-b",
+    "parent": "holder-shelf-b"
+  },
+  "sy99": {
+    "type": "pile",
+    "parent": "holder-shelf-c",
+    "x": 0,
+    "y": 0,
+    "width": 100,
+    "height": 140,
+    "handleCSS": {
+      "background": "#000000bb",
+      "color": "#ffffff",
+      "font-weight": "bold"
+    },
+    "handlePosition": "right",
+    "id": "sy99"
+  },
+  "pass-cards-seat-p1": {
+    "type": "basic",
+    "id": "pass-cards-seat-p1",
+    "parent": "seat-p1",
+    "linkedToSeat": "seat-p1",
+    "x": 118,
+    "y": 191,
+    "width": 95,
+    "height": 135,
+    "z": 62440,
+    "movable": false,
+    "faces": [
+      {
+        "css": {
+          "pointer-events": "none",
+          "background": "rgba(128,0,0,0.75)",
+          "border": "3px solid black",
+          "border-radius": "8px",
+          "color": "white",
+          "font-size": "70px",
+          "line-height": "120px",
+          "text-align": "center",
+          "text-shadow": "2px 2px 2px black"
+        },
+        "text": "✗"
+      },
+      {
+        "css": {
+          "border": "0px dashed red",
+          "pointer-events": "none",
+          "opacity": 0.5
+        },
+        "text": ""
+      }
+    ],
+    "clickable": false,
+    "activeFace": 1
+  },
+  "pass-toggle-seat-p1": {
+    "type": "basic",
+    "id": "pass-toggle-seat-p1",
+    "parent": "seat-p1",
+    "linkedToSeat": "seat-p1",
+    "x": 118,
+    "y": 297,
+    "height": 35,
+    "z": 62441,
+    "movable": false,
+    "faces": [
+      {
+        "css": {
+          "font-size": "13px",
+          "font-weight": "bold",
+          "line-height": "35px",
+          "text-align": "center",
+          "white-space": "nowrap",
+          "padding": "0",
+          "box-sizing": "border-box",
+          "border-radius": "0 0 8px 8px",
+          "cursor": "pointer",
+          "color": "white",
+          "background": "rgba(0,0,0,0.65)"
+        },
+        "text": "click to unpass"
+      },
+      {
+        "css": {
+          "font-size": "13px",
+          "font-weight": "bold",
+          "line-height": "35px",
+          "text-align": "center",
+          "white-space": "nowrap",
+          "padding": "0",
+          "box-sizing": "border-box",
+          "border-radius": "0 0 8px 8px",
+          "cursor": "pointer",
+          "color": "white",
+          "background": "rgba(90,70,130,1)"
+        },
+        "text": "click to pass"
+      }
+    ],
+    "clickRoutine": [
+      "var newFace = 1 - ${PROPERTY activeFace}",
+      {
+        "func": "SET",
+        "collection": "thisButton",
+        "property": "activeFace",
+        "value": "${newFace}"
+      },
+      {
+        "func": "SET",
+        "collection": [
+          "pass-cards-${PROPERTY linkedToSeat}"
+        ],
+        "property": "activeFace",
+        "value": "${newFace}"
+      }
+    ],
+    "activeFace": 1
+  },
+  "pass-toggle-seat-p2": {
+    "type": "basic",
+    "id": "pass-toggle-seat-p2",
+    "parent": "seat-p2",
+    "linkedToSeat": "seat-p2",
+    "inheritFrom": "pass-toggle-seat-p1",
+    "activeFace": 1
+  },
+  "pass-toggle-seat-p3": {
+    "type": "basic",
+    "id": "pass-toggle-seat-p3",
+    "parent": "seat-p3",
+    "activeFace": 1,
+    "inheritFrom": "pass-toggle-seat-p1",
+    "linkedToSeat": "seat-p3"
+  },
+  "pass-toggle-seat-p4": {
+    "type": "basic",
+    "id": "pass-toggle-seat-p4",
+    "parent": "seat-p4",
+    "activeFace": 1,
+    "inheritFrom": "pass-toggle-seat-p1",
+    "linkedToSeat": "seat-p4"
+  },
+  "pass-toggle-seat-p5": {
+    "type": "basic",
+    "id": "pass-toggle-seat-p5",
+    "parent": "seat-p5",
+    "activeFace": 1,
+    "inheritFrom": "pass-toggle-seat-p1",
+    "linkedToSeat": "seat-p5"
+  },
+  "pass-toggle-seat-p6": {
+    "type": "basic",
+    "id": "pass-toggle-seat-p6",
+    "parent": "seat-p6",
+    "activeFace": 1,
+    "inheritFrom": "pass-toggle-seat-p1",
+    "linkedToSeat": "seat-p6"
+  },
+  "holder-cards-seat-p5": {
+    "type": "holder",
+    "id": "holder-cards-seat-p5",
+    "parent": "seat-p5",
+    "inheritFrom": "holder-cards-seat-p1",
+    "linkedToSeat": "seat-p5"
+  },
+  "pass-cards-seat-p2": {
+    "type": "basic",
+    "id": "pass-cards-seat-p2",
+    "parent": "seat-p2",
+    "linkedToSeat": "seat-p2",
+    "activeFace": 1,
+    "inheritFrom": "pass-cards-seat-p1"
+  },
+  "image-bg": {
+    "id": "image-bg",
+    "y": -30,
+    "width": 1600,
+    "height": 1100,
+    "layer": -10,
+    "z": 3,
+    "movable": false,
+    "movableInEdit": false,
+    "css": {
+      "opacity": 0.3
+    },
+    "image": "/assets/1790006352_97256"
+  },
+  "pass-cards-seat-p3": {
+    "type": "basic",
+    "id": "pass-cards-seat-p3",
+    "parent": "seat-p3",
+    "linkedToSeat": "seat-p3",
+    "activeFace": 1,
+    "inheritFrom": "pass-cards-seat-p1"
+  },
+  "pass-cards-seat-p4": {
+    "type": "basic",
+    "id": "pass-cards-seat-p4",
+    "parent": "seat-p4",
+    "activeFace": 1,
+    "inheritFrom": "pass-cards-seat-p1",
+    "linkedToSeat": "seat-p4"
+  },
+  "pass-cards-seat-p5": {
+    "type": "basic",
+    "id": "pass-cards-seat-p5",
+    "parent": "seat-p5",
+    "activeFace": 1,
+    "inheritFrom": "pass-cards-seat-p1",
+    "linkedToSeat": "seat-p5"
+  },
+  "pass-cards-seat-p6": {
+    "type": "basic",
+    "id": "pass-cards-seat-p6",
+    "parent": "seat-p6",
+    "activeFace": 1,
+    "inheritFrom": "pass-cards-seat-p1",
+    "linkedToSeat": "seat-p6"
+  },
+  "z5k3": {
+    "type": "pile",
+    "x": 0,
+    "y": 0,
+    "width": 100,
+    "height": 140,
+    "handleCSS": {
+      "background": "#000000bb",
+      "color": "#ffffff",
+      "font-weight": "bold"
+    },
+    "handlePosition": "right",
+    "id": "z5k3",
+    "z": 43472,
+    "parent": "holder-shelf-e"
+  },
+  "turnbar-seat-p1": {
+    "id": "turnbar-seat-p1",
+    "parent": "seat-p1",
+    "x": -12,
+    "y": 340,
+    "width": 250,
+    "height": 30,
+    "z": 1,
+    "movable": false,
+    "css": {
+      "default": {
+        "background": "inherit",
+        "border": "1px solid black",
+        "border-radius": "6px",
+        "box-shadow": "1px 1px 1px black",
+        "pointer-events": "none",
+        "visibility": "hidden",
+        "font-size": "18px",
+        "line-height": "30px"
+      },
+      ".seat.seated.turn > ${THIS}": {
+        "visibility": "visible"
+      }
+    },
+    "text": "Start Player"
+  },
+  "turnbar-seat-p2": {
+    "id": "turnbar-seat-p2",
+    "parent": "seat-p2",
+    "inheritFrom": "turnbar-seat-p1"
+  },
+  "turnbar-seat-p3": {
+    "id": "turnbar-seat-p3",
+    "parent": "seat-p3",
+    "inheritFrom": "turnbar-seat-p1"
+  },
+  "turnbar-seat-p4": {
+    "id": "turnbar-seat-p4",
+    "parent": "seat-p4",
+    "inheritFrom": "turnbar-seat-p1"
+  },
+  "turnbar-seat-p5": {
+    "id": "turnbar-seat-p5",
+    "parent": "seat-p5",
+    "inheritFrom": "turnbar-seat-p1"
+  },
+  "turnbar-seat-p6": {
+    "id": "turnbar-seat-p6",
+    "parent": "seat-p6",
+    "inheritFrom": "turnbar-seat-p1"
+  },
+  "tf6o": {
+    "type": "pile",
+    "parent": "holder-roles-seat-p3",
+    "x": 0,
+    "y": 0,
+    "width": 100,
+    "height": 140,
+    "handleCSS": {
+      "background": "#000000bb",
+      "color": "#ffffff",
+      "font-weight": "bold"
+    },
+    "handlePosition": "bottom center",
+    "id": "tf6o"
+  },
+  "holder-shelf-a": {
+    "type": "holder",
+    "id": "holder-shelf-a",
+    "x": 405,
+    "y": 21,
+    "width": 100,
+    "height": 140,
+    "z": 62416,
+    "dropOffsetX": 0,
+    "dropOffsetY": 0,
+    "dropTarget": {
+      "deck": "deck-shelf-a"
+    },
+    "onEnter": {
+      "activeFace": "1"
+    }
+  },
+  "deck-shelf-a": {
+    "type": "deck",
+    "id": "deck-shelf-a",
+    "parent": "holder-shelf-a",
+    "z": 35,
+    "cardDefaults": {
+      "classes": "transition",
+      "width": 100,
+      "height": 140,
+      "enlarge": 3,
+      "onPileCreation": {
+        "handleCSS": {
+          "background": "#000000bb",
+          "color": "#ffffff",
+          "font-weight": "bold"
+        },
+        "handlePosition": "right"
+      }
+    },
+    "cardTypes": {
+      "copia": {
+        "image": "/assets/-1044776063_21952",
+        "sortingOrder": 1
+      },
+      "herba": {
+        "image": "/assets/316226682_18312",
+        "sortingOrder": 2
+      },
+      "lupus": {
+        "image": "/assets/-1311307046_17424",
+        "sortingOrder": 3
+      },
+      "magus": {
+        "image": "/assets/-37859700_22350",
+        "sortingOrder": 4
+      },
+      "optio": {
+        "image": "/assets/-458667298_22538",
+        "sortingOrder": 5
+      },
+      "sanatio": {
+        "image": "/assets/-509506696_22776",
+        "sortingOrder": 6
+      },
+      "serpens": {
+        "image": "/assets/-628097504_18744",
+        "sortingOrder": 7
+      },
+      "strix": {
+        "image": "/assets/-663451763_22024",
+        "sortingOrder": 8
+      }
+    },
+    "faceTemplates": [
+      {
+        "objects": [
+          {
+            "type": "image",
+            "color": "transparent",
+            "value": "/assets/642692773_720",
+            "dynamicProperties": {
+              "height": "height",
+              "width": "width"
+            }
+          },
+          {
+            "type": "image",
+            "x": 0,
+            "y": 0,
+            "color": "dimgray",
+            "value": "/i/game-icons.net/cathelineau/witch-face.svg",
+            "width": 100,
+            "height": 140
+          }
+        ],
+        "border": 1,
+        "radius": 8
+      },
+      {
+        "objects": [
+          {
+            "type": "image",
+            "color": "transparent",
+            "dynamicProperties": {
+              "value": "image",
+              "height": "height",
+              "width": "width"
+            }
+          }
+        ],
+        "border": 1,
+        "radius": 8
+      }
+    ]
+  },
+  "psvp": {
+    "type": "pile",
+    "parent": "holder-roles-seat-p1",
+    "x": 0,
+    "y": 0,
+    "width": 100,
+    "height": 140,
+    "handleCSS": {
+      "background": "#000000bb",
+      "color": "#ffffff",
+      "font-weight": "bold"
+    },
+    "handlePosition": "bottom center",
+    "id": "psvp"
+  },
+  "qpen": {
+    "type": "pile",
+    "parent": "holder-roles-seat-p2",
+    "x": 0,
+    "y": 0,
+    "width": 100,
+    "height": 140,
+    "handleCSS": {
+      "background": "#000000bb",
+      "color": "#ffffff",
+      "font-weight": "bold"
+    },
+    "handlePosition": "bottom center",
+    "id": "qpen"
+  },
+  "llze": {
+    "type": "pile",
+    "parent": "holder-roles-seat-p5",
+    "x": 0,
+    "y": 0,
+    "width": 100,
+    "height": 140,
+    "handleCSS": {
+      "background": "#000000bb",
+      "color": "#ffffff",
+      "font-weight": "bold"
+    },
+    "handlePosition": "bottom center",
+    "id": "llze"
+  },
+  "0bcq": {
+    "type": "pile",
+    "parent": "holder-roles-seat-p6",
+    "x": 0,
+    "y": 0,
+    "width": 100,
+    "height": 140,
+    "handleCSS": {
+      "background": "#000000bb",
+      "color": "#ffffff",
+      "font-weight": "bold"
+    },
+    "handlePosition": "bottom center",
+    "id": "0bcq"
+  },
+  "card41": {
+    "deck": "deck-item-r",
+    "type": "card",
+    "cardType": "r",
+    "id": "card41",
+    "z": 47617,
+    "parent": "fl8f"
+  },
+  "card44": {
+    "deck": "deck-item-r",
+    "type": "card",
+    "cardType": "r",
+    "id": "card44",
+    "z": 47618,
+    "parent": "fl8f",
+    "x": null,
+    "y": null
+  },
+  "fl8f": {
+    "type": "pile",
+    "parent": "holder-general-r",
+    "x": 2,
+    "y": 2,
+    "width": 48,
+    "height": 48,
+    "handleCSS": {
+      "background": "#000000bb",
+      "color": "#ffffff",
+      "font-weight": "bold"
+    },
+    "handlePosition": "top center",
+    "id": "fl8f"
+  },
+  "card45": {
+    "deck": "deck-item-r",
+    "type": "card",
+    "cardType": "r",
+    "id": "card45",
+    "z": 47619,
+    "parent": "fl8f",
+    "x": null,
+    "y": null
+  },
+  "card46": {
+    "deck": "deck-item-r",
+    "type": "card",
+    "cardType": "r",
+    "id": "card46",
+    "z": 47620,
+    "parent": "fl8f",
+    "x": null,
+    "y": null
+  },
+  "card261": {
+    "deck": "deck-item-r",
+    "type": "card",
+    "cardType": "r",
+    "id": "card261",
+    "z": 47622,
+    "parent": "fl8f"
+  },
+  "card262": {
+    "deck": "deck-item-b",
+    "type": "card",
+    "cardType": "b",
+    "id": "card262",
+    "z": 47643,
+    "parent": "0g9h"
+  },
+  "card263": {
+    "deck": "deck-item-b",
+    "type": "card",
+    "cardType": "b",
+    "id": "card263",
+    "z": 47644,
+    "parent": "0g9h",
+    "x": null,
+    "y": null
+  },
+  "0g9h": {
+    "type": "pile",
+    "parent": "holder-general-b",
+    "x": 2,
+    "y": 2,
+    "width": 48,
+    "height": 48,
+    "handleCSS": {
+      "background": "#000000bb",
+      "color": "#ffffff",
+      "font-weight": "bold"
+    },
+    "handlePosition": "top center",
+    "id": "0g9h"
+  },
+  "card264": {
+    "deck": "deck-item-b",
+    "type": "card",
+    "cardType": "b",
+    "id": "card264",
+    "z": 47645,
+    "parent": "0g9h",
+    "x": null,
+    "y": null
+  },
+  "card265": {
+    "deck": "deck-item-b",
+    "type": "card",
+    "cardType": "b",
+    "id": "card265",
+    "z": 47646,
+    "parent": "0g9h",
+    "x": null,
+    "y": null
+  },
+  "card266": {
+    "deck": "deck-item-b",
+    "type": "card",
+    "cardType": "b",
+    "id": "card266",
+    "z": 47648,
+    "parent": "0g9h"
+  },
+  "card267": {
+    "deck": "deck-item-g",
+    "type": "card",
+    "cardType": "g",
+    "id": "card267",
+    "z": 47669,
+    "parent": "lajy"
+  },
+  "card268": {
+    "deck": "deck-item-g",
+    "type": "card",
+    "cardType": "g",
+    "id": "card268",
+    "z": 47670,
+    "parent": "lajy",
+    "x": null,
+    "y": null
+  },
+  "lajy": {
+    "type": "pile",
+    "parent": "holder-general-g",
+    "x": 2,
+    "y": 2,
+    "width": 48,
+    "height": 48,
+    "handleCSS": {
+      "background": "#000000bb",
+      "color": "#ffffff",
+      "font-weight": "bold"
+    },
+    "handlePosition": "top center",
+    "id": "lajy"
+  },
+  "card269": {
+    "deck": "deck-item-g",
+    "type": "card",
+    "cardType": "g",
+    "id": "card269",
+    "z": 47671,
+    "parent": "lajy",
+    "x": null,
+    "y": null
+  },
+  "card270": {
+    "deck": "deck-item-g",
+    "type": "card",
+    "cardType": "g",
+    "id": "card270",
+    "z": 47672,
+    "parent": "lajy"
+  },
+  "card271": {
+    "deck": "deck-item-g",
+    "type": "card",
+    "cardType": "g",
+    "id": "card271",
+    "z": 47674,
+    "parent": "lajy"
+  },
+  "card272": {
+    "deck": "deck-item-v",
+    "type": "card",
+    "cardType": "vial",
+    "id": "card272",
+    "z": 47720,
+    "parent": "ki64"
+  },
+  "card273": {
+    "deck": "deck-item-v",
+    "type": "card",
+    "cardType": "vial",
+    "id": "card273",
+    "z": 47721,
+    "parent": "ki64",
+    "x": null,
+    "y": null
+  },
+  "ki64": {
+    "type": "pile",
+    "x": 2,
+    "y": 2,
+    "width": 48,
+    "height": 48,
+    "handleCSS": {
+      "background": "#000000bb",
+      "color": "#ffffff",
+      "font-weight": "bold"
+    },
+    "handlePosition": "top center",
+    "id": "ki64",
+    "z": 46461,
+    "parent": "holder-general-v"
+  },
+  "card274": {
+    "deck": "deck-item-v",
+    "type": "card",
+    "cardType": "vial",
+    "id": "card274",
+    "z": 47722,
+    "parent": "ki64",
+    "x": null,
+    "y": null
+  },
+  "card275": {
+    "deck": "deck-item-v",
+    "type": "card",
+    "cardType": "vial",
+    "id": "card275",
+    "z": 47723,
+    "parent": "ki64",
+    "x": null,
+    "y": null
+  },
+  "card276": {
+    "deck": "deck-item-v",
+    "type": "card",
+    "cardType": "vial",
+    "id": "card276",
+    "z": 47724,
+    "parent": "ki64",
+    "x": null,
+    "y": null
+  },
+  "card277": {
+    "deck": "deck-item-gold",
+    "type": "card",
+    "cardType": "gold",
+    "id": "card277",
+    "z": 47759,
+    "parent": "sh32"
+  },
+  "card278": {
+    "deck": "deck-item-gold",
+    "type": "card",
+    "cardType": "gold",
+    "id": "card278",
+    "z": 47760,
+    "parent": "sh32",
+    "x": null,
+    "y": null
+  },
+  "sh32": {
+    "type": "pile",
+    "parent": "holder-general-gold",
+    "x": 2,
+    "y": 2,
+    "width": 48,
+    "height": 48,
+    "handleCSS": {
+      "background": "#000000bb",
+      "color": "#ffffff",
+      "font-weight": "bold"
+    },
+    "handlePosition": "top center",
+    "id": "sh32"
+  },
+  "card279": {
+    "deck": "deck-item-gold",
+    "type": "card",
+    "cardType": "gold",
+    "id": "card279",
+    "z": 47761,
+    "parent": "sh32",
+    "x": null,
+    "y": null
+  },
+  "card280": {
+    "deck": "deck-item-gold",
+    "type": "card",
+    "cardType": "gold",
+    "id": "card280",
+    "z": 47762,
+    "parent": "sh32",
+    "x": null,
+    "y": null
+  },
+  "card281": {
+    "deck": "deck-item-gold",
+    "type": "card",
+    "cardType": "gold",
+    "id": "card281",
+    "z": 47763,
+    "parent": "sh32",
+    "x": null,
+    "y": null
+  },
+  "card282": {
+    "deck": "deck-item-gold",
+    "type": "card",
+    "cardType": "gold",
+    "id": "card282",
+    "z": 47764,
+    "parent": "sh32",
+    "x": null,
+    "y": null
+  },
+  "card283": {
+    "deck": "deck-item-gold",
+    "type": "card",
+    "cardType": "gold",
+    "id": "card283",
+    "z": 47765,
+    "parent": "sh32",
+    "x": null,
+    "y": null
+  },
+  "card284": {
+    "deck": "deck-item-gold",
+    "type": "card",
+    "cardType": "gold",
+    "id": "card284",
+    "z": 47766,
+    "parent": "sh32",
+    "x": null,
+    "y": null
+  },
+  "card285": {
+    "deck": "deck-item-gold",
+    "type": "card",
+    "cardType": "gold",
+    "id": "card285",
+    "z": 47767,
+    "parent": "sh32",
+    "x": null,
+    "y": null
+  },
+  "card286": {
+    "deck": "deck-item-gold",
+    "type": "card",
+    "cardType": "gold",
+    "id": "card286",
+    "z": 47768,
+    "parent": "sh32",
+    "x": null,
+    "y": null
+  },
+  "card287": {
+    "deck": "deck-item-gold",
+    "type": "card",
+    "cardType": "gold",
+    "id": "card287",
+    "z": 47769,
+    "parent": "sh32",
+    "x": null,
+    "y": null
+  },
+  "card288": {
+    "deck": "deck-item-gold",
+    "type": "card",
+    "cardType": "gold",
+    "id": "card288",
+    "z": 47770,
+    "parent": "sh32",
+    "x": null,
+    "y": null
+  },
+  "card289": {
+    "deck": "deck-item-gold",
+    "type": "card",
+    "cardType": "gold",
+    "id": "card289",
+    "z": 47771,
+    "parent": "sh32",
+    "x": null,
+    "y": null
+  },
+  "card290": {
+    "deck": "deck-item-gold",
+    "type": "card",
+    "cardType": "gold",
+    "id": "card290",
+    "z": 47772,
+    "parent": "sh32",
+    "x": null,
+    "y": null
+  },
+  "card291": {
+    "deck": "deck-item-gold",
+    "type": "card",
+    "cardType": "gold",
+    "id": "card291",
+    "z": 47774,
+    "parent": "sh32"
+  },
+  "card292": {
+    "deck": "deck-item-gold",
+    "type": "card",
+    "cardType": "gold",
+    "id": "card292",
+    "z": 47776,
+    "parent": "sh32"
+  },
+  "v8r4": {
+    "type": "pile",
+    "parent": "holder-shelf-a",
+    "x": 0,
+    "y": 0,
+    "width": 100,
+    "height": 140,
+    "handleCSS": {
+      "background": "#000000bb",
+      "color": "#ffffff",
+      "font-weight": "bold"
+    },
+    "handlePosition": "right",
+    "id": "v8r4"
+  },
+  "y4tv": {
+    "type": "pile",
+    "parent": "holder-roles-seat-p4",
+    "x": 0,
+    "y": 0,
+    "width": 100,
+    "height": 140,
+    "handleCSS": {
+      "background": "#000000bb",
+      "color": "#ffffff",
+      "font-weight": "bold"
+    },
+    "handlePosition": "bottom center",
+    "id": "y4tv"
+  }
+}

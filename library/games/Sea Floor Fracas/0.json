@@ -1,0 +1,2531 @@
+{
+  "_meta": {
+    "version": 24,
+    "info": {
+      "name": "Sea Floor Fracas",
+      "lastUpdate": 1795017678250,
+      "image": "/assets/-864334438_13462",
+      "time": "30",
+      "mode": "vs",
+      "skill": "",
+      "description": "Restore reefs and capture fish!",
+      "variantImage": "/assets/-864334438_13462",
+      "variant": "",
+      "language": "en-US",
+      "players": "2-4",
+      "similarImage": "",
+      "similarName": "Blooming Sea",
+      "year": "2025",
+      "similarDesigner": "Reiner Knizia",
+      "similarAwards": "",
+      "bgg": "https://boardgamegeek.com/boardgame/452320/blooming-sea",
+      "rules": "https://boardgamegeek.com/filepage/310030/rules",
+      "ruleText": "(see rules overview link)",
+      "helpText": "",
+      "attribution": "<div>Game layout, library image, and scripting by Robin Harn, released to the Public Domain under CC0.</div><div><br></div><div>The following graphics are from http://www.magnific.com and are used under the Magnific license:</div><div>https://www.magnific.com/icon/reef_5032606</div><div>https://www.magnific.com/icon/coral-reef_11766162</div><div>https://www.magnific.com/icon/coral-reef_3878528</div><div>https://www.magnific.com/icon/coral_11415458<div>https://www.magnific.com/free-vector/underwater-ocean-scene-with-fish-seaweed-illustration_427449143.htm</div></div><div><br></div><div>The following graphics are from&nbsp;https://game-icons.net/ and are used&nbsp;under the CC BY 3.0 license.</div><div>https://game-icons.net/1x1/delapouite/flatfish.html</div><div>https://game-icons.net/1x1/delapouite/clownfish.html</div><div>https://game-icons.net/1x1/lorc/angler-fish.html</div><div>https://game-icons.net/1x1/delapouite/tropical-fish.html</div><br>",
+      "usesAIImagery": false,
+      "usesAILayout": false,
+      "showName": true
+    },
+    "gameSettings": {
+      "legacyModes": {}
+    }
+  },
+  "deck-fish": {
+    "type": "deck",
+    "id": "deck-fish",
+    "x": 4,
+    "y": 4,
+    "width": 60,
+    "height": 60,
+    "cardDefaults": {
+      "classes": "transition",
+      "class": "fish",
+      "width": 60,
+      "height": 60,
+      "layer": 0
+    },
+    "cardTypes": {
+      "fish-clown": {
+        "image": "/assets/1933236561_2804",
+        "label": "clownfish",
+        "sortingOrder": 1
+      },
+      "fish-tropical": {
+        "image": "/assets/-837328028_2770",
+        "label": "tropical-fish",
+        "sortingOrder": 2
+      },
+      "fish-angler": {
+        "image": "/assets/-16989730_2512",
+        "label": "angler-fish",
+        "sortingOrder": 3
+      },
+      "fish-flat": {
+        "image": "/assets/-372527440_2464",
+        "label": "flatfish",
+        "sortingOrder": 4
+      }
+    },
+    "faceTemplates": [
+      {
+        "objects": [
+          {
+            "type": "image",
+            "x": 0,
+            "y": 0,
+            "width": 60,
+            "height": 60,
+            "value": "/assets/1050383009_1506"
+          }
+        ],
+        "border": false,
+        "radius": 100
+      },
+      {
+        "objects": [
+          {
+            "type": "image",
+            "x": 0,
+            "y": 0,
+            "width": 60,
+            "height": 60,
+            "dynamicProperties": {
+              "value": "image"
+            }
+          }
+        ],
+        "border": false,
+        "radius": 100
+      }
+    ],
+    "z": 363,
+    "hoverParent": "holder-fish",
+    "parent": "holder-fish"
+  },
+  "holder-fish": {
+    "type": "holder",
+    "id": "holder-fish",
+    "x": 878,
+    "y": -209,
+    "z": 64946,
+    "dropTarget": {
+      "type": "card"
+    },
+    "onEnter": {
+      "activeFace": 1
+    },
+    "height": 120,
+    "dropOffsetX": 0,
+    "dropOffsetY": 0,
+    "width": 120
+  },
+  "card1": {
+    "deck": "deck-fish",
+    "type": "card",
+    "cardType": "fish-clown",
+    "id": "card1",
+    "z": 2,
+    "activeFace": 1,
+    "parent": "holder-fish-a-4"
+  },
+  "card2": {
+    "deck": "deck-fish",
+    "type": "card",
+    "cardType": "fish-tropical",
+    "id": "card2",
+    "z": 2,
+    "activeFace": 1,
+    "parent": "holder-fish-a-7"
+  },
+  "card3": {
+    "deck": "deck-fish",
+    "type": "card",
+    "cardType": "fish-angler",
+    "id": "card3",
+    "z": 2,
+    "activeFace": 1,
+    "parent": "holder-fish-a-6"
+  },
+  "card4": {
+    "deck": "deck-fish",
+    "type": "card",
+    "cardType": "fish-flat",
+    "id": "card4",
+    "z": 2,
+    "activeFace": 1,
+    "parent": "holder-fish-a-10"
+  },
+  "board-a": {
+    "id": "board-a",
+    "x": 500,
+    "y": 50,
+    "width": 873,
+    "height": 873,
+    "layer": -4,
+    "z": 3,
+    "movable": false,
+    "image": "/assets/-1858893917_36424",
+    "movableInEdit": false
+  },
+  "holder-fish-token-template": {
+    "type": "holder",
+    "id": "holder-fish-token-template",
+    "x": 1517,
+    "y": 978,
+    "width": 60,
+    "height": 60,
+    "z": 61756,
+    "css": {
+      "border-radius": "100%",
+      "background": "transparent",
+      "border": "0px dashed black",
+      "pointer-events": "auto"
+    },
+    "dropLimit": 2,
+    "dropOffsetX": 0,
+    "dropOffsetY": 0,
+    "dropTarget": {
+      "class": "fish"
+    },
+    "preventPiles": true,
+    "enterRoutine": [
+      {
+        "func": "SORT",
+        "holder": "${PROPERTY id}",
+        "key": [
+          "alwaysOnTop",
+          "z"
+        ]
+      }
+    ],
+    "onEnter": {
+      "activeFace": 1
+    },
+    "layer": 5
+  },
+  "holder-fish-a-1": {
+    "type": "holder",
+    "id": "holder-fish-a-1",
+    "parent": "mask-board-a",
+    "x": 69,
+    "y": 315,
+    "z": 61767,
+    "inheritFrom": "holder-fish-token-template"
+  },
+  "holder-fish-a-2": {
+    "type": "holder",
+    "id": "holder-fish-a-2",
+    "parent": "mask-board-a",
+    "x": 68,
+    "y": 499,
+    "z": 61768,
+    "inheritFrom": "holder-fish-token-template"
+  },
+  "holder-fish-a-3": {
+    "type": "holder",
+    "id": "holder-fish-a-3",
+    "parent": "mask-board-a",
+    "x": 253,
+    "y": 438,
+    "z": 61769,
+    "inheritFrom": "holder-fish-token-template"
+  },
+  "holder-fish-a-4": {
+    "type": "holder",
+    "id": "holder-fish-a-4",
+    "parent": "mask-board-a",
+    "x": 314,
+    "y": 253,
+    "z": 61770,
+    "inheritFrom": "holder-fish-token-template"
+  },
+  "holder-fish-a-5": {
+    "type": "holder",
+    "id": "holder-fish-a-5",
+    "parent": "mask-board-a",
+    "x": 314,
+    "y": 622,
+    "z": 61771,
+    "inheritFrom": "holder-fish-token-template"
+  },
+  "holder-fish-a-6": {
+    "type": "holder",
+    "id": "holder-fish-a-6",
+    "parent": "mask-board-a",
+    "x": 376,
+    "y": 69,
+    "z": 61772,
+    "inheritFrom": "holder-fish-token-template"
+  },
+  "holder-fish-a-7": {
+    "type": "holder",
+    "id": "holder-fish-a-7",
+    "parent": "mask-board-a",
+    "x": 439,
+    "y": 745,
+    "z": 61773,
+    "inheritFrom": "holder-fish-token-template"
+  },
+  "holder-fish-a-8": {
+    "type": "holder",
+    "id": "holder-fish-a-8",
+    "parent": "mask-board-a",
+    "x": 499,
+    "y": 191,
+    "z": 61774,
+    "inheritFrom": "holder-fish-token-template"
+  },
+  "holder-fish-a-9": {
+    "type": "holder",
+    "id": "holder-fish-a-9",
+    "parent": "mask-board-a",
+    "x": 499,
+    "y": 560,
+    "z": 61775,
+    "inheritFrom": "holder-fish-token-template"
+  },
+  "holder-fish-a-10": {
+    "type": "holder",
+    "id": "holder-fish-a-10",
+    "parent": "mask-board-a",
+    "x": 561,
+    "y": 377,
+    "z": 61779,
+    "inheritFrom": "holder-fish-token-template"
+  },
+  "holder-fish-a-11": {
+    "type": "holder",
+    "id": "holder-fish-a-11",
+    "parent": "mask-board-a",
+    "x": 745,
+    "y": 315,
+    "z": 61780,
+    "inheritFrom": "holder-fish-token-template"
+  },
+  "holder-fish-a-12": {
+    "type": "holder",
+    "id": "holder-fish-a-12",
+    "parent": "mask-board-a",
+    "x": 744,
+    "y": 499,
+    "z": 61781,
+    "inheritFrom": "holder-fish-token-template"
+  },
+  "box-seat-p1": {
+    "id": "box-seat-p1",
+    "x": 22,
+    "y": 53,
+    "width": 390,
+    "height": 190,
+    "layer": -3,
+    "z": 62214,
+    "movable": false,
+    "css": {
+      "border": "1px solid black",
+      "background": "dimgray",
+      "box-shadow": "1px 1px 1px black"
+    },
+    "linkedToSeat": "seat-p1"
+  },
+  "seat-p1": {
+    "type": "seat",
+    "id": "seat-p1",
+    "x": 9,
+    "y": 5,
+    "z": 15,
+    "parent": "box-seat-p1",
+    "width": 240,
+    "css": {
+      "default": {
+        "color": "black",
+        "border": "7px solid crimson",
+        "box-shadow": "0 2px 5px #00000066"
+      },
+      ".seated": {
+        "border": "7px solid crimson"
+      },
+      ".seated.turn": {
+        "border": "7px dotted crimson"
+      }
+    },
+    "turn": true,
+    "hideWhenUnused": true
+  },
+  "label-score-seat-p1": {
+    "type": "label",
+    "id": "label-score-seat-p1",
+    "parent": "seat-p1",
+    "x": 55,
+    "y": 61,
+    "width": 130,
+    "height": 35,
+    "z": 144,
+    "css": "font-size:32px;color:white",
+    "editable": true,
+    "text": 0
+  },
+  "holder-tokens-seat-p1": {
+    "type": "holder",
+    "id": "holder-tokens-seat-p1",
+    "parent": "seat-p1",
+    "y": 114,
+    "width": 380,
+    "height": 60,
+    "z": 62161,
+    "dropOffsetY": 0,
+    "image": "/i/game-icons.net/delapouite/plain-circle.svg",
+    "onEnter": {
+      "activeFace": 1
+    },
+    "onLeave": {
+      "activeFace": 1
+    },
+    "preventPiles": true,
+    "stackOffsetX": 32,
+    "enterRoutine": [
+      {
+        "func": "CALL",
+        "routine": "calculateRoutine",
+        "widget": "button-code",
+        "return": true
+      }
+    ],
+    "leaveRoutine": [
+      {
+        "func": "CALL",
+        "routine": "calculateRoutine",
+        "widget": "button-code",
+        "return": true
+      }
+    ],
+    "x": -11,
+    "dropOffsetX": 0,
+    "dropTarget": {
+      "class": "fish"
+    }
+  },
+  "button-score-dec-p1": {
+    "type": "button",
+    "id": "button-score-dec-p1",
+    "parent": "label-score-seat-p1",
+    "width": 32,
+    "height": 32,
+    "movableInEdit": false,
+    "classes": "symbols",
+    "css": "font-size: 18px; font-weight:bold",
+    "text": "remove",
+    "clickRoutine": [
+      {
+        "func": "LABEL",
+        "label": "${PROPERTY parent}",
+        "mode": "dec",
+        "value": 1
+      }
+    ],
+    "y": 2
+  },
+  "button-score-inc-p1": {
+    "type": "button",
+    "id": "button-score-inc-p1",
+    "parent": "label-score-seat-p1",
+    "x": 98,
+    "width": 32,
+    "height": 32,
+    "movableInEdit": false,
+    "css": "font-size: 18px; font-weight:bold",
+    "text": "+1",
+    "clickRoutine": [
+      {
+        "func": "LABEL",
+        "label": "${PROPERTY parent}",
+        "mode": "inc",
+        "value": 1
+      }
+    ],
+    "y": 2
+  },
+  "button-score-inc-x-p1": {
+    "type": "button",
+    "id": "button-score-inc-x-p1",
+    "parent": "label-score-seat-p1",
+    "x": 128,
+    "y": 2,
+    "inheritFrom": "button-score-inc-p1",
+    "text": "+X",
+    "clickRoutine": [
+      "var score = ${PROPERTY parent}",
+      "var area = ${PROPERTY parent OF $score}",
+      "var seat = ${PROPERTY linkedToSeat OF $area}",
+      {
+        "func": "IF",
+        "operand1": "${PROPERTY player OF $seat}",
+        "operand2": "",
+        "thenRoutine": [
+          "var playerDesc = 'Player ' + ${PROPERTY index OF $seat}"
+        ],
+        "elseRoutine": [
+          "var playerDesc = ${PROPERTY player OF $seat}"
+        ]
+      },
+      {
+        "func": "INPUT",
+        "header": "Add this many points to your score:",
+        "confirmButtonText": "Add",
+        "cancelButtonText": "Cancel",
+        "fields": [
+          {
+            "type": "number",
+            "variable": "addToScore",
+            "value": ""
+          }
+        ]
+      },
+      "var checkInt = ${addToScore} % 1",
+      {
+        "note": "Sanity check / typo avoidance 1 of 2: only add value if it is an integer",
+        "func": "IF",
+        "operand1": "${checkInt}",
+        "operand2": 0,
+        "thenRoutine": [
+          {
+            "note": "Sanity check / typo avoidance 2 of 2: only add value if it is a three-digit number",
+            "func": "IF",
+            "operand1": "${addToScore}",
+            "relation": "<",
+            "operand2": 1000,
+            "thenRoutine": [
+              {
+                "func": "IF",
+                "operand1": "${addToScore}",
+                "relation": ">",
+                "operand2": -1000,
+                "thenRoutine": [
+                  {
+                    "func": "LABEL",
+                    "label": "${score}",
+                    "mode": "inc",
+                    "value": "${addToScore}"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "button-code": {
+    "type": "button",
+    "id": "button-code",
+    "x": 1444,
+    "y": -99,
+    "z": 31,
+    "text": "Code",
+    "clickRoutine": [],
+    "css": {
+      "_, .transition": {
+        "transition": "transform 300ms"
+      },
+      "_, .transition.dragging": {
+        "transition": "none"
+      }
+    },
+    "dealFishRoutine": [
+      {
+        "func": "SELECT",
+        "type": "holder",
+        "property": "id",
+        "relation": "in",
+        "value": [
+          "holder-fish-a-1",
+          "holder-fish-a-2",
+          "holder-fish-a-3",
+          "holder-fish-a-4",
+          "holder-fish-a-5",
+          "holder-fish-a-6",
+          "holder-fish-a-7",
+          "holder-fish-a-8",
+          "holder-fish-a-9",
+          "holder-fish-a-10",
+          "holder-fish-a-11",
+          "holder-fish-a-12"
+        ],
+        "collection": "fishSpaces"
+      },
+      {
+        "notes": "Deal one fish token to each fish space",
+        "func": "FOREACH",
+        "collection": "fishSpaces",
+        "loopRoutine": [
+          {
+            "func": "MOVE",
+            "from": "holder-fish",
+            "to": "${widgetID}",
+            "count": 1
+          }
+        ]
+      }
+    ],
+    "width": 85,
+    "height": 55,
+    "setupRoutine": [
+      {
+        "note": "Set each player's score to 0, then deal them 1 tromino",
+        "func": "FOREACH",
+        "range": 4,
+        "loopRoutine": [
+          {
+            "func": "SELECT",
+            "property": "playerIndex",
+            "value": "${value}"
+          },
+          {
+            "func": "SELECT",
+            "property": "id",
+            "value": "label-score-seat-p${value}"
+          },
+          {
+            "func": "SET",
+            "property": "text",
+            "relation": "=",
+            "value": 0
+          },
+          {
+            "func": "MOVE",
+            "from": "holder-trominos",
+            "to": "holder-hand-seat-p${value}",
+            "count": 1
+          }
+        ]
+      }
+    ]
+  },
+  "button-reset": {
+    "type": "button",
+    "id": "button-reset",
+    "x": 1447,
+    "y": 52,
+    "z": 30,
+    "text": "skip_next",
+    "clickRoutine": [
+      {
+        "func": "INPUT",
+        "header": "Reset Game",
+        "fields": [
+          {
+            "type": "text",
+            "text": "You're about to reset the game. Are you sure?"
+          }
+        ]
+      },
+      {
+        "func": "CALL",
+        "routine": "gameStartRoutine"
+      }
+    ],
+    "gameStartRoutine": [
+      {
+        "func": "RECALL",
+        "holder": [
+          "holder-fish",
+          "holder-trominos",
+          "holder-fish-points"
+        ]
+      },
+      {
+        "func": "SHUFFLE",
+        "holder": [
+          "holder-fish",
+          "holder-trominos",
+          "holder-fish-points"
+        ]
+      },
+      {
+        "func": "FLIP",
+        "holder": [
+          "holder-fish",
+          "holder-trominos",
+          "holder-fish-points"
+        ],
+        "face": 0
+      },
+      {
+        "func": "CALL",
+        "routine": "setupRoutine",
+        "widget": "button-code"
+      },
+      {
+        "func": "CALL",
+        "routine": "dealFishRoutine",
+        "widget": "button-code"
+      },
+      {
+        "func": "MOVE",
+        "from": "holder-fish-points",
+        "to": "holder-fish-points-5",
+        "count": 1
+      },
+      {
+        "func": "MOVE",
+        "from": "holder-fish-points",
+        "to": "holder-fish-points-6",
+        "count": 1
+      },
+      {
+        "func": "MOVE",
+        "from": "holder-fish-points",
+        "to": "holder-fish-points-7",
+        "count": 1
+      },
+      {
+        "func": "MOVE",
+        "from": "holder-fish-points",
+        "to": "holder-fish-points-8",
+        "count": 1
+      },
+      {
+        "func": "TURN",
+        "turnCycle": "random"
+      }
+    ],
+    "classes": "symbols",
+    "css": "font-size:40px;font-weight:bold;border-radius:7px",
+    "width": 85,
+    "height": 55
+  },
+  "holder-trominos": {
+    "type": "holder",
+    "id": "holder-trominos",
+    "x": 1430,
+    "z": 65448,
+    "dropTarget": {
+      "type": "card"
+    },
+    "height": 120,
+    "width": 120,
+    "dropOffsetX": 0,
+    "dropOffsetY": 0,
+    "onEnter": {
+      "activeFace": 0
+    },
+    "y": 800
+  },
+  "holder-hand-seat-p1": {
+    "type": "holder",
+    "id": "holder-hand-seat-p1",
+    "parent": "seat-p1",
+    "x": 250,
+    "y": -11,
+    "width": 120,
+    "height": 120,
+    "scale": 0.9,
+    "z": 62218,
+    "css": {
+      "background": "transparent",
+      "border": "1px dashed white"
+    },
+    "dropOffsetX": 0,
+    "dropOffsetY": 0,
+    "onlyVisibleForSeat": "seat-p1",
+    "dropLimit": 1,
+    "onEnter": {
+      "activeFace": 1
+    }
+  },
+  "image-seat-p1": {
+    "id": "image-seat-p1",
+    "y": 60,
+    "width": 40,
+    "height": 40,
+    "z": 6,
+    "image": "/assets/1538508415_884",
+    "movable": false,
+    "parent": "seat-p1",
+    "x": -5
+  },
+  "card7": {
+    "deck": "deck-fish",
+    "type": "card",
+    "cardType": "fish-clown",
+    "id": "card7",
+    "z": 2,
+    "activeFace": 1,
+    "parent": "holder-fish-a-2"
+  },
+  "card8": {
+    "deck": "deck-fish",
+    "type": "card",
+    "cardType": "fish-tropical",
+    "id": "card8",
+    "z": 2,
+    "activeFace": 1,
+    "parent": "holder-fish-a-1"
+  },
+  "card9": {
+    "deck": "deck-fish",
+    "type": "card",
+    "cardType": "fish-angler",
+    "id": "card9",
+    "z": 2,
+    "activeFace": 1,
+    "parent": "holder-fish-a-3"
+  },
+  "card10": {
+    "deck": "deck-fish",
+    "type": "card",
+    "cardType": "fish-flat",
+    "id": "card10",
+    "z": 2,
+    "activeFace": 1,
+    "parent": "holder-fish-a-8"
+  },
+  "card11": {
+    "deck": "deck-fish",
+    "type": "card",
+    "cardType": "fish-clown",
+    "id": "card11",
+    "z": 2,
+    "activeFace": 1,
+    "parent": "holder-fish-a-12"
+  },
+  "card12": {
+    "deck": "deck-fish",
+    "type": "card",
+    "cardType": "fish-tropical",
+    "id": "card12",
+    "z": 2,
+    "activeFace": 1,
+    "parent": "holder-fish-a-9"
+  },
+  "card13": {
+    "deck": "deck-fish",
+    "type": "card",
+    "cardType": "fish-angler",
+    "id": "card13",
+    "z": 2,
+    "activeFace": 1,
+    "parent": "holder-fish-a-11"
+  },
+  "card14": {
+    "deck": "deck-fish",
+    "type": "card",
+    "cardType": "fish-flat",
+    "id": "card14",
+    "z": 2,
+    "activeFace": 1,
+    "parent": "holder-fish-a-5"
+  },
+  "button-endturn-seat-p1": {
+    "type": "button",
+    "id": "button-endturn-seat-p1",
+    "parent": "seat-p1",
+    "x": 381,
+    "width": 60,
+    "height": 195,
+    "z": 26,
+    "css": {
+      "default": {
+        "font-size": "16px",
+        "font-weight": "bold",
+        "background-color": "crimson",
+        "visibility": "hidden"
+      },
+      ".seat.turn > ${THIS}": {
+        "visibility": "visible"
+      }
+    },
+    "text": "End Turn",
+    "clickRoutine": [
+      {
+        "func": "MOVE",
+        "from": "holder-trominos",
+        "to": "holder-hand-seat-p1",
+        "count": 1
+      },
+      {
+        "func": "TURN",
+        "turnCycle": "forward"
+      }
+    ],
+    "y": -14,
+    "borderRadius": 7
+  },
+  "card5": {
+    "deck": "deck-trominos",
+    "type": "card",
+    "cardType": "tromino-red-orange-yellow",
+    "id": "card5",
+    "z": 2298,
+    "customState": 1,
+    "rotation": 90,
+    "parent": "geml"
+  },
+  "card6": {
+    "deck": "deck-trominos",
+    "type": "card",
+    "cardType": "tromino-orange-yellow-red",
+    "id": "card6",
+    "z": 2303,
+    "customState": 1,
+    "rotation": 90,
+    "parent": "geml"
+  },
+  "card15": {
+    "deck": "deck-trominos",
+    "type": "card",
+    "cardType": "tromino-yellow-red-orange",
+    "id": "card15",
+    "z": 2331,
+    "parent": "holder-hand-seat-p1",
+    "x": null,
+    "y": null,
+    "activeFace": 1
+  },
+  "card16": {
+    "deck": "deck-trominos",
+    "type": "card",
+    "cardType": "tromino-red-orange-green",
+    "id": "card16",
+    "z": 2296,
+    "customState": 1,
+    "rotation": 90,
+    "parent": "geml"
+  },
+  "card17": {
+    "deck": "deck-trominos",
+    "type": "card",
+    "cardType": "tromino-orange-green-red",
+    "id": "card17",
+    "z": 2291,
+    "parent": "geml"
+  },
+  "card18": {
+    "deck": "deck-trominos",
+    "type": "card",
+    "cardType": "tromino-green-red-orange",
+    "id": "card18",
+    "z": 2297,
+    "customState": 3,
+    "rotation": 270,
+    "parent": "geml"
+  },
+  "card19": {
+    "deck": "deck-trominos",
+    "type": "card",
+    "cardType": "tromino-red-yellow-green",
+    "id": "card19",
+    "z": 2301,
+    "customState": 2,
+    "rotation": 180,
+    "parent": "geml"
+  },
+  "card20": {
+    "deck": "deck-trominos",
+    "type": "card",
+    "cardType": "tromino-yellow-green-red",
+    "id": "card20",
+    "z": 2332,
+    "customState": 3,
+    "rotation": 270,
+    "parent": "holder-hand-seat-p2",
+    "activeFace": 1
+  },
+  "card21": {
+    "deck": "deck-trominos",
+    "type": "card",
+    "cardType": "tromino-green-red-yellow",
+    "id": "card21",
+    "z": 2310,
+    "customState": 2,
+    "rotation": 180,
+    "parent": "geml"
+  },
+  "card22": {
+    "deck": "deck-trominos",
+    "type": "card",
+    "cardType": "tromino-orange-yellow-green",
+    "id": "card22",
+    "z": 2299,
+    "customState": 3,
+    "rotation": 270,
+    "parent": "geml"
+  },
+  "card23": {
+    "deck": "deck-trominos",
+    "type": "card",
+    "cardType": "tromino-yellow-green-orange",
+    "id": "card23",
+    "z": 2318,
+    "parent": "geml"
+  },
+  "card24": {
+    "deck": "deck-trominos",
+    "type": "card",
+    "cardType": "tromino-green-orange-yellow",
+    "id": "card24",
+    "z": 2322,
+    "parent": "geml"
+  },
+  "card25": {
+    "deck": "deck-trominos",
+    "type": "card",
+    "cardType": "tromino-red-orange-yellow",
+    "id": "card25",
+    "z": 2309,
+    "parent": "geml",
+    "x": null,
+    "y": null
+  },
+  "card26": {
+    "deck": "deck-trominos",
+    "type": "card",
+    "cardType": "tromino-orange-yellow-red",
+    "id": "card26",
+    "z": 2285,
+    "customState": 1,
+    "rotation": 90,
+    "parent": "geml"
+  },
+  "card27": {
+    "deck": "deck-trominos",
+    "type": "card",
+    "cardType": "tromino-yellow-red-orange",
+    "id": "card27",
+    "z": 2304,
+    "parent": "geml"
+  },
+  "card28": {
+    "deck": "deck-trominos",
+    "type": "card",
+    "cardType": "tromino-red-orange-green",
+    "id": "card28",
+    "z": 2287,
+    "customState": 1,
+    "rotation": 90,
+    "parent": "geml"
+  },
+  "card29": {
+    "deck": "deck-trominos",
+    "type": "card",
+    "cardType": "tromino-orange-green-red",
+    "id": "card29",
+    "z": 2307,
+    "parent": "geml"
+  },
+  "card30": {
+    "deck": "deck-trominos",
+    "type": "card",
+    "cardType": "tromino-green-red-orange",
+    "id": "card30",
+    "z": 2288,
+    "customState": 2,
+    "rotation": 180,
+    "parent": "geml"
+  },
+  "card31": {
+    "deck": "deck-trominos",
+    "type": "card",
+    "cardType": "tromino-red-yellow-green",
+    "id": "card31",
+    "z": 2311,
+    "customState": 2,
+    "rotation": 180,
+    "parent": "geml"
+  },
+  "card32": {
+    "deck": "deck-trominos",
+    "type": "card",
+    "cardType": "tromino-yellow-green-red",
+    "id": "card32",
+    "z": 2324,
+    "parent": "geml"
+  },
+  "card33": {
+    "deck": "deck-trominos",
+    "type": "card",
+    "cardType": "tromino-green-red-yellow",
+    "id": "card33",
+    "z": 2312,
+    "customState": 1,
+    "rotation": 90,
+    "parent": "geml"
+  },
+  "card34": {
+    "deck": "deck-trominos",
+    "type": "card",
+    "cardType": "tromino-orange-yellow-green",
+    "id": "card34",
+    "z": 2325,
+    "customState": 3,
+    "rotation": 270,
+    "parent": "geml"
+  },
+  "card35": {
+    "deck": "deck-trominos",
+    "type": "card",
+    "cardType": "tromino-yellow-green-orange",
+    "id": "card35",
+    "z": 2306,
+    "parent": "geml"
+  },
+  "card36": {
+    "deck": "deck-trominos",
+    "type": "card",
+    "cardType": "tromino-green-orange-yellow",
+    "id": "card36",
+    "z": 2308,
+    "parent": "geml"
+  },
+  "card37": {
+    "deck": "deck-trominos",
+    "type": "card",
+    "cardType": "tromino-red-orange-yellow",
+    "id": "card37",
+    "z": 2286,
+    "customState": 2,
+    "rotation": 180,
+    "parent": "geml"
+  },
+  "card38": {
+    "deck": "deck-trominos",
+    "type": "card",
+    "cardType": "tromino-orange-yellow-red",
+    "id": "card38",
+    "z": 2302,
+    "customState": 3,
+    "rotation": 270,
+    "parent": "geml"
+  },
+  "card39": {
+    "deck": "deck-trominos",
+    "type": "card",
+    "cardType": "tromino-yellow-red-orange",
+    "id": "card39",
+    "z": 2305,
+    "parent": "geml",
+    "x": null,
+    "y": null
+  },
+  "card40": {
+    "deck": "deck-trominos",
+    "type": "card",
+    "cardType": "tromino-red-orange-green",
+    "id": "card40",
+    "z": 2317,
+    "customState": 2,
+    "rotation": 180,
+    "parent": "geml"
+  },
+  "card41": {
+    "deck": "deck-trominos",
+    "type": "card",
+    "cardType": "tromino-orange-green-red",
+    "id": "card41",
+    "z": 2290,
+    "parent": "geml"
+  },
+  "card42": {
+    "deck": "deck-trominos",
+    "type": "card",
+    "cardType": "tromino-green-red-orange",
+    "id": "card42",
+    "z": 2316,
+    "customState": 3,
+    "rotation": 270,
+    "parent": "geml"
+  },
+  "card43": {
+    "deck": "deck-trominos",
+    "type": "card",
+    "cardType": "tromino-red-yellow-green",
+    "id": "card43",
+    "z": 2326,
+    "customState": 2,
+    "rotation": 180,
+    "parent": "geml"
+  },
+  "card44": {
+    "deck": "deck-trominos",
+    "type": "card",
+    "cardType": "tromino-yellow-green-red",
+    "id": "card44",
+    "z": 2289,
+    "parent": "geml"
+  },
+  "card45": {
+    "deck": "deck-trominos",
+    "type": "card",
+    "cardType": "tromino-green-red-yellow",
+    "id": "card45",
+    "z": 2334,
+    "activeFace": 1,
+    "customState": 3,
+    "rotation": 270,
+    "parent": "holder-hand-seat-p4"
+  },
+  "card46": {
+    "deck": "deck-trominos",
+    "type": "card",
+    "cardType": "tromino-orange-yellow-green",
+    "id": "card46",
+    "z": 2300,
+    "parent": "geml"
+  },
+  "card47": {
+    "deck": "deck-trominos",
+    "type": "card",
+    "cardType": "tromino-yellow-green-orange",
+    "id": "card47",
+    "z": 2333,
+    "parent": "holder-hand-seat-p3",
+    "x": null,
+    "y": null,
+    "activeFace": 1
+  },
+  "card48": {
+    "deck": "deck-trominos",
+    "type": "card",
+    "cardType": "tromino-green-orange-yellow",
+    "id": "card48",
+    "z": 2314,
+    "parent": "geml",
+    "x": null,
+    "y": null
+  },
+  "card49": {
+    "deck": "deck-trominos",
+    "type": "card",
+    "cardType": "tromino-red-orange-yellow",
+    "id": "card49",
+    "z": 2313,
+    "customState": 1,
+    "rotation": 90,
+    "parent": "geml"
+  },
+  "card50": {
+    "deck": "deck-trominos",
+    "type": "card",
+    "cardType": "tromino-orange-yellow-red",
+    "id": "card50",
+    "z": 2293,
+    "parent": "geml"
+  },
+  "card51": {
+    "deck": "deck-trominos",
+    "type": "card",
+    "cardType": "tromino-yellow-red-orange",
+    "id": "card51",
+    "z": 2319,
+    "customState": 3,
+    "rotation": 270,
+    "parent": "geml"
+  },
+  "card52": {
+    "deck": "deck-trominos",
+    "type": "card",
+    "cardType": "tromino-red-orange-green",
+    "id": "card52",
+    "z": 2295,
+    "customState": 1,
+    "rotation": 90,
+    "parent": "geml"
+  },
+  "card53": {
+    "deck": "deck-trominos",
+    "type": "card",
+    "cardType": "tromino-orange-green-red",
+    "id": "card53",
+    "z": 2284,
+    "parent": "geml"
+  },
+  "card54": {
+    "deck": "deck-trominos",
+    "type": "card",
+    "cardType": "tromino-green-red-orange",
+    "id": "card54",
+    "z": 2321,
+    "customState": 1,
+    "rotation": 90,
+    "parent": "geml"
+  },
+  "card55": {
+    "deck": "deck-trominos",
+    "type": "card",
+    "cardType": "tromino-red-yellow-green",
+    "id": "card55",
+    "z": 2294,
+    "customState": 3,
+    "rotation": 270,
+    "parent": "geml"
+  },
+  "card56": {
+    "deck": "deck-trominos",
+    "type": "card",
+    "cardType": "tromino-yellow-green-red",
+    "id": "card56",
+    "z": 2323,
+    "parent": "geml"
+  },
+  "card57": {
+    "deck": "deck-trominos",
+    "type": "card",
+    "cardType": "tromino-green-red-yellow",
+    "id": "card57",
+    "z": 2292,
+    "customState": 3,
+    "rotation": 270,
+    "parent": "geml"
+  },
+  "card58": {
+    "deck": "deck-trominos",
+    "type": "card",
+    "cardType": "tromino-orange-yellow-green",
+    "id": "card58",
+    "z": 2315,
+    "parent": "geml"
+  },
+  "card59": {
+    "deck": "deck-trominos",
+    "type": "card",
+    "cardType": "tromino-yellow-green-orange",
+    "id": "card59",
+    "z": 2283,
+    "parent": "geml"
+  },
+  "card60": {
+    "deck": "deck-trominos",
+    "type": "card",
+    "cardType": "tromino-green-orange-yellow",
+    "id": "card60",
+    "z": 2320,
+    "customState": 2,
+    "rotation": 180,
+    "parent": "geml"
+  },
+  "box-seat-p2": {
+    "id": "box-seat-p2",
+    "x": 22,
+    "y": 277,
+    "width": 390,
+    "height": 190,
+    "layer": -3,
+    "z": 62214,
+    "movable": false,
+    "css": {
+      "border": "1px solid black",
+      "background": "dimgray",
+      "box-shadow": "1px 1px 1px black"
+    },
+    "linkedToSeat": "seat-p2"
+  },
+  "seat-p2": {
+    "type": "seat",
+    "id": "seat-p2",
+    "x": 9,
+    "y": 5,
+    "z": 15,
+    "parent": "box-seat-p2",
+    "width": 240,
+    "css": {
+      "default": {
+        "color": "black",
+        "border": "7px solid darkorange",
+        "box-shadow": "0 2px 5px #00000066"
+      },
+      ".seated": {
+        "border": "7px solid darkorange"
+      },
+      ".seated.turn": {
+        "border": "7px dotted darkorange"
+      }
+    },
+    "index": 2,
+    "hideWhenUnused": true
+  },
+  "label-score-seat-p2": {
+    "type": "label",
+    "id": "label-score-seat-p2",
+    "parent": "seat-p2",
+    "x": 55,
+    "y": 61,
+    "width": 130,
+    "height": 35,
+    "z": 144,
+    "css": "font-size:32px;color:white",
+    "editable": true,
+    "text": 0
+  },
+  "button-score-dec-p2": {
+    "type": "button",
+    "id": "button-score-dec-p2",
+    "parent": "label-score-seat-p2",
+    "width": 32,
+    "height": 32,
+    "movableInEdit": false,
+    "classes": "symbols",
+    "css": "font-size: 18px; font-weight:bold",
+    "text": "remove",
+    "clickRoutine": [
+      {
+        "func": "LABEL",
+        "label": "${PROPERTY parent}",
+        "mode": "dec",
+        "value": 1
+      }
+    ],
+    "y": 2
+  },
+  "button-score-inc-p2": {
+    "type": "button",
+    "id": "button-score-inc-p2",
+    "parent": "label-score-seat-p2",
+    "x": 98,
+    "width": 32,
+    "height": 32,
+    "movableInEdit": false,
+    "css": "font-size: 18px; font-weight:bold",
+    "text": "+1",
+    "clickRoutine": [
+      {
+        "func": "LABEL",
+        "label": "${PROPERTY parent}",
+        "mode": "inc",
+        "value": 1
+      }
+    ],
+    "y": 2
+  },
+  "button-score-inc-x-p2": {
+    "type": "button",
+    "id": "button-score-inc-x-p2",
+    "parent": "label-score-seat-p2",
+    "x": 128,
+    "y": 2,
+    "inheritFrom": "button-score-inc-p2",
+    "text": "+X",
+    "clickRoutine": [
+      "var score = ${PROPERTY parent}",
+      "var area = ${PROPERTY parent OF $score}",
+      "var seat = ${PROPERTY linkedToSeat OF $area}",
+      {
+        "func": "IF",
+        "operand1": "${PROPERTY player OF $seat}",
+        "operand2": "",
+        "thenRoutine": [
+          "var playerDesc = 'Player ' + ${PROPERTY index OF $seat}"
+        ],
+        "elseRoutine": [
+          "var playerDesc = ${PROPERTY player OF $seat}"
+        ]
+      },
+      {
+        "func": "INPUT",
+        "header": "Add this many points to your score:",
+        "confirmButtonText": "Add",
+        "cancelButtonText": "Cancel",
+        "fields": [
+          {
+            "type": "number",
+            "variable": "addToScore",
+            "value": ""
+          }
+        ]
+      },
+      "var checkInt = ${addToScore} % 1",
+      {
+        "note": "Sanity check / typo avoidance 1 of 2: only add value if it is an integer",
+        "func": "IF",
+        "operand1": "${checkInt}",
+        "operand2": 0,
+        "thenRoutine": [
+          {
+            "note": "Sanity check / typo avoidance 2 of 2: only add value if it is a three-digit number",
+            "func": "IF",
+            "operand1": "${addToScore}",
+            "relation": "<",
+            "operand2": 1000,
+            "thenRoutine": [
+              {
+                "func": "IF",
+                "operand1": "${addToScore}",
+                "relation": ">",
+                "operand2": -1000,
+                "thenRoutine": [
+                  {
+                    "func": "LABEL",
+                    "label": "${score}",
+                    "mode": "inc",
+                    "value": "${addToScore}"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "holder-tokens-seat-p2": {
+    "type": "holder",
+    "id": "holder-tokens-seat-p2",
+    "parent": "seat-p2",
+    "inheritFrom": "holder-tokens-seat-p1"
+  },
+  "holder-hand-seat-p2": {
+    "type": "holder",
+    "id": "holder-hand-seat-p2",
+    "parent": "seat-p2",
+    "x": 250,
+    "y": -11,
+    "width": 120,
+    "height": 120,
+    "scale": 0.9,
+    "z": 62218,
+    "css": {
+      "background": "transparent",
+      "border": "1px dashed white"
+    },
+    "dropOffsetX": 0,
+    "dropOffsetY": 0,
+    "onlyVisibleForSeat": "seat-p2",
+    "dropLimit": 1,
+    "onEnter": {
+      "activeFace": 1
+    }
+  },
+  "image-seat-p2": {
+    "id": "image-seat-p2",
+    "y": 60,
+    "width": 40,
+    "height": 40,
+    "z": 6,
+    "image": "/assets/1791164953_1014",
+    "movable": false,
+    "parent": "seat-p2",
+    "x": -5
+  },
+  "button-endturn-seat-p2": {
+    "type": "button",
+    "id": "button-endturn-seat-p2",
+    "parent": "seat-p2",
+    "x": 381,
+    "width": 60,
+    "height": 195,
+    "z": 26,
+    "css": {
+      "default": {
+        "font-size": "16px",
+        "font-weight": "bold",
+        "background-color": "darkorange",
+        "visibility": "hidden"
+      },
+      ".seat.turn > ${THIS}": {
+        "visibility": "visible"
+      }
+    },
+    "text": "End Turn",
+    "clickRoutine": [
+      {
+        "func": "MOVE",
+        "from": "holder-trominos",
+        "to": "holder-hand-seat-p2",
+        "count": 1
+      },
+      {
+        "func": "TURN",
+        "turnCycle": "forward"
+      }
+    ],
+    "y": -14,
+    "borderRadius": 7
+  },
+  "box-seat-p3": {
+    "id": "box-seat-p3",
+    "x": 22,
+    "y": 501,
+    "width": 390,
+    "height": 190,
+    "layer": -3,
+    "z": 62214,
+    "movable": false,
+    "css": {
+      "border": "1px solid black",
+      "background": "dimgray",
+      "box-shadow": "1px 1px 1px black"
+    },
+    "linkedToSeat": "seat-p3"
+  },
+  "seat-p3": {
+    "type": "seat",
+    "id": "seat-p3",
+    "x": 9,
+    "y": 5,
+    "z": 15,
+    "parent": "box-seat-p3",
+    "width": 240,
+    "css": {
+      "default": {
+        "color": "black",
+        "border": "7px solid gold",
+        "box-shadow": "0 2px 5px #00000066"
+      },
+      ".seated": {
+        "border": "7px solid gold"
+      },
+      ".seated.turn": {
+        "border": "7px dotted gold"
+      }
+    },
+    "index": 3,
+    "hideWhenUnused": true
+  },
+  "label-score-seat-p3": {
+    "type": "label",
+    "id": "label-score-seat-p3",
+    "parent": "seat-p3",
+    "x": 55,
+    "y": 61,
+    "width": 130,
+    "height": 35,
+    "z": 144,
+    "css": "font-size:32px;color:white",
+    "editable": true,
+    "text": 0
+  },
+  "button-score-dec-p3": {
+    "type": "button",
+    "id": "button-score-dec-p3",
+    "parent": "label-score-seat-p3",
+    "width": 32,
+    "height": 32,
+    "movableInEdit": false,
+    "classes": "symbols",
+    "css": "font-size: 18px; font-weight:bold",
+    "text": "remove",
+    "clickRoutine": [
+      {
+        "func": "LABEL",
+        "label": "${PROPERTY parent}",
+        "mode": "dec",
+        "value": 1
+      }
+    ],
+    "y": 2
+  },
+  "button-score-inc-p3": {
+    "type": "button",
+    "id": "button-score-inc-p3",
+    "parent": "label-score-seat-p3",
+    "x": 98,
+    "width": 32,
+    "height": 32,
+    "movableInEdit": false,
+    "css": "font-size: 18px; font-weight:bold",
+    "text": "+1",
+    "clickRoutine": [
+      {
+        "func": "LABEL",
+        "label": "${PROPERTY parent}",
+        "mode": "inc",
+        "value": 1
+      }
+    ],
+    "y": 2
+  },
+  "button-score-inc-x-p3": {
+    "type": "button",
+    "id": "button-score-inc-x-p3",
+    "parent": "label-score-seat-p3",
+    "x": 128,
+    "y": 2,
+    "inheritFrom": "button-score-inc-p3",
+    "text": "+X",
+    "clickRoutine": [
+      "var score = ${PROPERTY parent}",
+      "var area = ${PROPERTY parent OF $score}",
+      "var seat = ${PROPERTY linkedToSeat OF $area}",
+      {
+        "func": "IF",
+        "operand1": "${PROPERTY player OF $seat}",
+        "operand2": "",
+        "thenRoutine": [
+          "var playerDesc = 'Player ' + ${PROPERTY index OF $seat}"
+        ],
+        "elseRoutine": [
+          "var playerDesc = ${PROPERTY player OF $seat}"
+        ]
+      },
+      {
+        "func": "INPUT",
+        "header": "Add this many points to your score:",
+        "confirmButtonText": "Add",
+        "cancelButtonText": "Cancel",
+        "fields": [
+          {
+            "type": "number",
+            "variable": "addToScore",
+            "value": ""
+          }
+        ]
+      },
+      "var checkInt = ${addToScore} % 1",
+      {
+        "note": "Sanity check / typo avoidance 1 of 2: only add value if it is an integer",
+        "func": "IF",
+        "operand1": "${checkInt}",
+        "operand2": 0,
+        "thenRoutine": [
+          {
+            "note": "Sanity check / typo avoidance 2 of 2: only add value if it is a three-digit number",
+            "func": "IF",
+            "operand1": "${addToScore}",
+            "relation": "<",
+            "operand2": 1000,
+            "thenRoutine": [
+              {
+                "func": "IF",
+                "operand1": "${addToScore}",
+                "relation": ">",
+                "operand2": -1000,
+                "thenRoutine": [
+                  {
+                    "func": "LABEL",
+                    "label": "${score}",
+                    "mode": "inc",
+                    "value": "${addToScore}"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "holder-tokens-seat-p3": {
+    "type": "holder",
+    "id": "holder-tokens-seat-p3",
+    "parent": "seat-p3",
+    "inheritFrom": "holder-tokens-seat-p1"
+  },
+  "holder-hand-seat-p3": {
+    "type": "holder",
+    "id": "holder-hand-seat-p3",
+    "parent": "seat-p3",
+    "x": 250,
+    "y": -11,
+    "width": 120,
+    "height": 120,
+    "scale": 0.9,
+    "z": 62218,
+    "css": {
+      "background": "transparent",
+      "border": "1px dashed white"
+    },
+    "dropOffsetX": 0,
+    "dropOffsetY": 0,
+    "onlyVisibleForSeat": "seat-p3",
+    "dropLimit": 1,
+    "onEnter": {
+      "activeFace": 1
+    }
+  },
+  "image-seat-p3": {
+    "id": "image-seat-p3",
+    "y": 60,
+    "width": 40,
+    "height": 40,
+    "z": 6,
+    "image": "/assets/626598736_1038",
+    "movable": false,
+    "parent": "seat-p3",
+    "x": -5
+  },
+  "button-endturn-seat-p3": {
+    "type": "button",
+    "id": "button-endturn-seat-p3",
+    "parent": "seat-p3",
+    "x": 381,
+    "width": 60,
+    "height": 195,
+    "z": 26,
+    "css": {
+      "default": {
+        "font-size": "16px",
+        "font-weight": "bold",
+        "background-color": "gold",
+        "color": "black",
+        "visibility": "hidden"
+      },
+      ".seat.turn > ${THIS}": {
+        "visibility": "visible"
+      }
+    },
+    "text": "End Turn",
+    "clickRoutine": [
+      {
+        "func": "MOVE",
+        "from": "holder-trominos",
+        "to": "holder-hand-seat-p3",
+        "count": 1
+      },
+      {
+        "func": "TURN",
+        "turnCycle": "forward"
+      }
+    ],
+    "y": -14,
+    "borderRadius": 7
+  },
+  "box-seat-p4": {
+    "id": "box-seat-p4",
+    "x": 22,
+    "y": 725,
+    "width": 390,
+    "height": 190,
+    "layer": -3,
+    "z": 62214,
+    "movable": false,
+    "css": {
+      "border": "1px solid black",
+      "background": "dimgray",
+      "box-shadow": "1px 1px 1px black"
+    },
+    "linkedToSeat": "seat-p4"
+  },
+  "seat-p4": {
+    "type": "seat",
+    "id": "seat-p4",
+    "x": 9,
+    "y": 5,
+    "z": 15,
+    "parent": "box-seat-p4",
+    "width": 240,
+    "css": {
+      "default": {
+        "color": "black",
+        "border": "7px solid green",
+        "box-shadow": "0 2px 5px #00000066"
+      },
+      ".seated": {
+        "border": "7px solid green"
+      },
+      ".seated.turn": {
+        "border": "7px dotted green"
+      }
+    },
+    "index": 4,
+    "hideWhenUnused": true
+  },
+  "label-score-seat-p4": {
+    "type": "label",
+    "id": "label-score-seat-p4",
+    "parent": "seat-p4",
+    "x": 55,
+    "y": 61,
+    "width": 130,
+    "height": 35,
+    "z": 144,
+    "css": "font-size:32px;color:white",
+    "editable": true,
+    "text": 0
+  },
+  "button-score-dec-p4": {
+    "type": "button",
+    "id": "button-score-dec-p4",
+    "parent": "label-score-seat-p4",
+    "width": 32,
+    "height": 32,
+    "movableInEdit": false,
+    "classes": "symbols",
+    "css": "font-size: 18px; font-weight:bold",
+    "text": "remove",
+    "clickRoutine": [
+      {
+        "func": "LABEL",
+        "label": "${PROPERTY parent}",
+        "mode": "dec",
+        "value": 1
+      }
+    ],
+    "y": 2
+  },
+  "button-score-inc-p4": {
+    "type": "button",
+    "id": "button-score-inc-p4",
+    "parent": "label-score-seat-p4",
+    "x": 98,
+    "width": 32,
+    "height": 32,
+    "movableInEdit": false,
+    "css": "font-size: 18px; font-weight:bold",
+    "text": "+1",
+    "clickRoutine": [
+      {
+        "func": "LABEL",
+        "label": "${PROPERTY parent}",
+        "mode": "inc",
+        "value": 1
+      }
+    ],
+    "y": 2
+  },
+  "button-score-inc-x-p4": {
+    "type": "button",
+    "id": "button-score-inc-x-p4",
+    "parent": "label-score-seat-p4",
+    "x": 128,
+    "y": 2,
+    "inheritFrom": "button-score-inc-p4",
+    "text": "+X",
+    "clickRoutine": [
+      "var score = ${PROPERTY parent}",
+      "var area = ${PROPERTY parent OF $score}",
+      "var seat = ${PROPERTY linkedToSeat OF $area}",
+      {
+        "func": "IF",
+        "operand1": "${PROPERTY player OF $seat}",
+        "operand2": "",
+        "thenRoutine": [
+          "var playerDesc = 'Player ' + ${PROPERTY index OF $seat}"
+        ],
+        "elseRoutine": [
+          "var playerDesc = ${PROPERTY player OF $seat}"
+        ]
+      },
+      {
+        "func": "INPUT",
+        "header": "Add this many points to your score:",
+        "confirmButtonText": "Add",
+        "cancelButtonText": "Cancel",
+        "fields": [
+          {
+            "type": "number",
+            "variable": "addToScore",
+            "value": ""
+          }
+        ]
+      },
+      "var checkInt = ${addToScore} % 1",
+      {
+        "note": "Sanity check / typo avoidance 1 of 2: only add value if it is an integer",
+        "func": "IF",
+        "operand1": "${checkInt}",
+        "operand2": 0,
+        "thenRoutine": [
+          {
+            "note": "Sanity check / typo avoidance 2 of 2: only add value if it is a three-digit number",
+            "func": "IF",
+            "operand1": "${addToScore}",
+            "relation": "<",
+            "operand2": 1000,
+            "thenRoutine": [
+              {
+                "func": "IF",
+                "operand1": "${addToScore}",
+                "relation": ">",
+                "operand2": -1000,
+                "thenRoutine": [
+                  {
+                    "func": "LABEL",
+                    "label": "${score}",
+                    "mode": "inc",
+                    "value": "${addToScore}"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "holder-tokens-seat-p4": {
+    "type": "holder",
+    "id": "holder-tokens-seat-p4",
+    "parent": "seat-p4",
+    "inheritFrom": "holder-tokens-seat-p1"
+  },
+  "holder-hand-seat-p4": {
+    "type": "holder",
+    "id": "holder-hand-seat-p4",
+    "parent": "seat-p4",
+    "x": 250,
+    "y": -11,
+    "width": 120,
+    "height": 120,
+    "scale": 0.9,
+    "z": 62218,
+    "css": {
+      "background": "transparent",
+      "border": "1px dashed white"
+    },
+    "dropOffsetX": 0,
+    "dropOffsetY": 0,
+    "onlyVisibleForSeat": "seat-p4",
+    "dropLimit": 1,
+    "onEnter": {
+      "activeFace": 1
+    }
+  },
+  "image-seat-p4": {
+    "id": "image-seat-p4",
+    "y": 60,
+    "width": 40,
+    "height": 40,
+    "z": 6,
+    "image": "/assets/-151723701_830",
+    "movable": false,
+    "parent": "seat-p4",
+    "x": -5
+  },
+  "button-endturn-seat-p4": {
+    "type": "button",
+    "id": "button-endturn-seat-p4",
+    "parent": "seat-p4",
+    "x": 381,
+    "width": 60,
+    "height": 195,
+    "z": 26,
+    "css": {
+      "default": {
+        "font-size": "16px",
+        "font-weight": "bold",
+        "background-color": "green",
+        "visibility": "hidden"
+      },
+      ".seat.turn > ${THIS}": {
+        "visibility": "visible"
+      }
+    },
+    "text": "End Turn",
+    "clickRoutine": [
+      {
+        "func": "MOVE",
+        "from": "holder-trominos",
+        "to": "holder-hand-seat-p4",
+        "count": 1
+      },
+      {
+        "func": "TURN",
+        "turnCycle": "forward"
+      }
+    ],
+    "y": -14,
+    "borderRadius": 7
+  },
+  "button-recall-fish": {
+    "type": "button",
+    "id": "button-recall-fish",
+    "parent": "holder-fish",
+    "fixedParent": true,
+    "y": 120,
+    "width": 120,
+    "height": 40,
+    "movableInEdit": false,
+    "text": "Recall & Shuffle",
+    "clickRoutine": [
+      {
+        "func": "INPUT",
+        "header": "Recall",
+        "fields": [
+          {
+            "type": "text",
+            "text": "You're about to recall all tiles. Are you sure?"
+          }
+        ]
+      },
+      {
+        "func": "RECALL",
+        "holder": "${PROPERTY parent}"
+      },
+      {
+        "func": "FLIP",
+        "holder": "${PROPERTY parent}",
+        "face": 1
+      },
+      {
+        "func": "SHUFFLE",
+        "holder": "${PROPERTY parent}"
+      }
+    ]
+  },
+  "button-recall-trominos": {
+    "type": "button",
+    "id": "button-recall-trominos",
+    "parent": "holder-trominos",
+    "fixedParent": true,
+    "y": 420,
+    "width": 120,
+    "height": 40,
+    "movableInEdit": false,
+    "text": "Recall & Shuffle",
+    "clickRoutine": [
+      {
+        "func": "INPUT",
+        "header": "Recall",
+        "fields": [
+          {
+            "type": "text",
+            "text": "You're about to recall all tiles. Are you sure?"
+          }
+        ]
+      },
+      {
+        "func": "RECALL",
+        "holder": "${PROPERTY parent}"
+      },
+      {
+        "func": "FLIP",
+        "holder": "${PROPERTY parent}",
+        "face": 0
+      },
+      {
+        "func": "SHUFFLE",
+        "holder": "${PROPERTY parent}"
+      }
+    ]
+  },
+  "image-bg": {
+    "id": "image-bg",
+    "x": -100,
+    "y": -500,
+    "width": 2000,
+    "height": 2000,
+    "layer": -5,
+    "z": 6,
+    "movable": false,
+    "image": "/assets/711170920_406724",
+    "movableInEdit": false,
+    "css": {
+      "opacity": 0.5
+    }
+  },
+  "mask-board-a": {
+    "id": "mask-board-a",
+    "x": 500,
+    "y": 50,
+    "width": 873,
+    "height": 873,
+    "z": 1,
+    "movable": false,
+    "css": {
+      "background": "transparent",
+      "border": "none",
+      "pointer-events": "none"
+    }
+  },
+  "deck-trominos": {
+    "type": "deck",
+    "id": "deck-trominos",
+    "parent": "holder-trominos",
+    "x": 4,
+    "y": 4,
+    "width": 60,
+    "height": 60,
+    "z": 361,
+    "cardDefaults": {
+      "classes": "transition",
+      "width": 120,
+      "height": 120,
+      "customState": 0,
+      "onPileCreation": {
+        "handleCSS": {
+          "background": "#000000bb",
+          "color": "#ffffff",
+          "font-weight": "bold"
+        },
+        "handlePosition": "right"
+      },
+      "grid": [
+        {
+          "x": 61.5,
+          "y": 61.5,
+          "offsetX": 15.5,
+          "offsetY": 57.5,
+          "minX": 477,
+          "maxX": 1276,
+          "minY": 27,
+          "maxY": 826
+        }
+      ],
+      "layer": -1,
+      "playTile": true,
+      "overlap": false,
+      "ignoreOnLeave": true,
+      "clickRoutine": [
+        "var a = ${PROPERTY customState} + 1",
+        "var b = ${a} % 4",
+        "var rot = ${b} * 90",
+        {
+          "func": "SET",
+          "collection": "thisButton",
+          "property": "customState",
+          "value": "${b}"
+        },
+        {
+          "func": "SET",
+          "collection": "thisButton",
+          "property": "rotation",
+          "value": "${rot}"
+        },
+        {
+          "func": "SET",
+          "collection": "thisButton",
+          "property": "activeFace",
+          "value": 1
+        }
+      ]
+    },
+    "cardTypes": {
+      "tromino-red-orange-yellow": {
+        "image": "/assets/-1269087340_3154",
+        "label": "tromino_red-corner_orange-up_yellow-right",
+        "sortingOrder": 1
+      },
+      "tromino-orange-yellow-red": {
+        "image": "/assets/-541989139_3072",
+        "label": "tromino_orange-corner_yellow-up_red-right",
+        "sortingOrder": 2
+      },
+      "tromino-yellow-red-orange": {
+        "image": "/assets/-1393373078_3134",
+        "label": "tromino_yellow-corner_red-up_orange-right",
+        "sortingOrder": 3
+      },
+      "tromino-red-orange-green": {
+        "image": "/assets/-96483662_2934",
+        "label": "tromino_red-corner_orange-up_green-right",
+        "sortingOrder": 4
+      },
+      "tromino-orange-green-red": {
+        "image": "/assets/1991737626_2908",
+        "label": "tromino_orange-corner_green-up_red-right",
+        "sortingOrder": 5
+      },
+      "tromino-green-red-orange": {
+        "image": "/assets/316291423_2886",
+        "label": "tromino_green-corner_red-up_orange-right",
+        "sortingOrder": 6
+      },
+      "tromino-red-yellow-green": {
+        "image": "/assets/-882694580_7155",
+        "label": "tromino_red-corner_yellow-up_green-right",
+        "sortingOrder": 7
+      },
+      "tromino-yellow-green-red": {
+        "image": "/assets/5343722_3018",
+        "label": "tromino_yellow-corner_green-up_red-right",
+        "sortingOrder": 8
+      },
+      "tromino-green-red-yellow": {
+        "image": "/assets/-2145691999_2940",
+        "label": "tromino_green-corner_red-up_yellow-right",
+        "sortingOrder": 9
+      },
+      "tromino-orange-yellow-green": {
+        "image": "/assets/-798332900_3022",
+        "label": "tromino_orange-corner_yellow-up_green-right",
+        "sortingOrder": 10
+      },
+      "tromino-yellow-green-orange": {
+        "image": "/assets/1633754269_3106",
+        "label": "tromino_yellow-corner_green-up_orange-right",
+        "sortingOrder": 11
+      },
+      "tromino-green-orange-yellow": {
+        "image": "/assets/807327367_3142",
+        "label": "tromino_green-corner_orange-up_yellow-right",
+        "sortingOrder": 12
+      }
+    },
+    "faceTemplates": [
+      {
+        "objects": [
+          {
+            "type": "image",
+            "color": "transparent",
+            "x": 0,
+            "y": 0,
+            "width": 120,
+            "height": 120,
+            "value": "/assets/1400190444_860"
+          }
+        ],
+        "border": false,
+        "radius": 0
+      },
+      {
+        "objects": [
+          {
+            "type": "image",
+            "color": "transparent",
+            "x": 0,
+            "y": 0,
+            "width": 120,
+            "height": 120,
+            "dynamicProperties": {
+              "value": "image"
+            }
+          }
+        ],
+        "border": false,
+        "radius": 0
+      }
+    ],
+    "hoverParent": "holder-trominos"
+  },
+  "box-points": {
+    "id": "box-points",
+    "x": 1392,
+    "y": 140,
+    "width": 180,
+    "height": 280,
+    "layer": -3,
+    "z": 65439,
+    "movable": false,
+    "css": {
+      "border": "1px solid black",
+      "background": "dimgray",
+      "box-shadow": "1px 1px 1px black"
+    }
+  },
+  "holder-fish-points": {
+    "type": "holder",
+    "id": "holder-fish-points",
+    "x": 1625,
+    "y": 209,
+    "width": 120,
+    "height": 120,
+    "z": 65445,
+    "dropOffsetX": 0,
+    "dropOffsetY": 0,
+    "dropTarget": {
+      "type": "card"
+    },
+    "onEnter": {
+      "activeFace": 1
+    }
+  },
+  "card61": {
+    "deck": "deck-fish-points",
+    "type": "card",
+    "cardType": "fish-clown",
+    "id": "card61",
+    "z": 2389,
+    "activeFace": 1,
+    "parent": "holder-fish-points-6"
+  },
+  "card62": {
+    "deck": "deck-fish-points",
+    "type": "card",
+    "cardType": "fish-tropical",
+    "id": "card62",
+    "z": 2391,
+    "activeFace": 1,
+    "parent": "holder-fish-points-8"
+  },
+  "card63": {
+    "deck": "deck-fish-points",
+    "type": "card",
+    "cardType": "fish-angler",
+    "id": "card63",
+    "z": 2390,
+    "activeFace": 1,
+    "parent": "holder-fish-points-7"
+  },
+  "card64": {
+    "deck": "deck-fish-points",
+    "type": "card",
+    "cardType": "fish-flat",
+    "id": "card64",
+    "z": 2388,
+    "parent": "holder-fish-points-5",
+    "activeFace": 1
+  },
+  "deck-fish-points": {
+    "type": "deck",
+    "id": "deck-fish-points",
+    "parent": "holder-fish-points",
+    "x": 4,
+    "y": 4,
+    "width": 60,
+    "height": 60,
+    "z": 363,
+    "cardDefaults": {
+      "classes": "transition",
+      "class": "fish",
+      "width": 60,
+      "height": 60,
+      "layer": 0
+    },
+    "cardTypes": {
+      "fish-clown": {
+        "image": "/assets/1933236561_2804",
+        "label": "clownfish",
+        "sortingOrder": 1
+      },
+      "fish-tropical": {
+        "image": "/assets/-837328028_2770",
+        "label": "tropical-fish",
+        "sortingOrder": 2
+      },
+      "fish-angler": {
+        "image": "/assets/-16989730_2512",
+        "label": "angler-fish",
+        "sortingOrder": 3
+      },
+      "fish-flat": {
+        "image": "/assets/-372527440_2464",
+        "label": "flatfish",
+        "sortingOrder": 4
+      }
+    },
+    "faceTemplates": [
+      {
+        "objects": [
+          {
+            "type": "image",
+            "x": 0,
+            "y": 0,
+            "width": 60,
+            "height": 60,
+            "value": "/assets/1050383009_1506"
+          }
+        ],
+        "border": false,
+        "radius": 100
+      },
+      {
+        "objects": [
+          {
+            "type": "image",
+            "x": 0,
+            "y": 0,
+            "width": 60,
+            "height": 60,
+            "dynamicProperties": {
+              "value": "image"
+            }
+          }
+        ],
+        "border": false,
+        "radius": 100
+      }
+    ],
+    "hoverParent": "holder-fish"
+  },
+  "label-points": {
+    "type": "label",
+    "id": "label-points",
+    "x": 81,
+    "z": 334,
+    "text": "5 VP\n6 VP\n7 VP\n8 VP",
+    "parent": "box-points",
+    "y": 19,
+    "css": "color:white;font-weight:bold;font-size:22px;line-height:60px",
+    "height": 250,
+    "width": 80
+  },
+  "button-recall-fish-points": {
+    "type": "button",
+    "id": "button-recall-fish-points",
+    "parent": "holder-fish-points",
+    "fixedParent": true,
+    "y": 120,
+    "width": 120,
+    "height": 40,
+    "movableInEdit": false,
+    "text": "Recall & Shuffle",
+    "clickRoutine": [
+      {
+        "func": "INPUT",
+        "header": "Recall",
+        "fields": [
+          {
+            "type": "text",
+            "text": "You're about to recall all tiles. Are you sure?"
+          }
+        ]
+      },
+      {
+        "func": "RECALL",
+        "holder": "${PROPERTY parent}"
+      },
+      {
+        "func": "FLIP",
+        "holder": "${PROPERTY parent}",
+        "face": 1
+      },
+      {
+        "func": "SHUFFLE",
+        "holder": "${PROPERTY parent}"
+      }
+    ]
+  },
+  "holder-fish-points-8": {
+    "type": "holder",
+    "id": "holder-fish-points-8",
+    "parent": "box-points",
+    "x": 22,
+    "y": 200,
+    "inheritFrom": "holder-fish-points-5"
+  },
+  "holder-fish-points-7": {
+    "type": "holder",
+    "id": "holder-fish-points-7",
+    "parent": "box-points",
+    "x": 22,
+    "y": 140,
+    "inheritFrom": "holder-fish-points-5"
+  },
+  "holder-fish-points-6": {
+    "type": "holder",
+    "id": "holder-fish-points-6",
+    "parent": "box-points",
+    "x": 22,
+    "y": 80,
+    "inheritFrom": "holder-fish-points-5"
+  },
+  "holder-fish-points-5": {
+    "type": "holder",
+    "id": "holder-fish-points-5",
+    "parent": "box-points",
+    "x": 22,
+    "y": 20,
+    "width": 60,
+    "height": 60,
+    "z": 65444,
+    "css": {
+      "border-radius": "100%",
+      "background": "transparent",
+      "border": "1px dashed white",
+      "pointer-events": "auto"
+    },
+    "dropOffsetX": 0,
+    "dropOffsetY": 0,
+    "dropTarget": {
+      "class": "fish"
+    },
+    "onEnter": {
+      "activeFace": 1
+    }
+  },
+  "geml": {
+    "type": "pile",
+    "parent": "holder-trominos",
+    "x": 0,
+    "y": 0,
+    "width": 120,
+    "height": 120,
+    "handleCSS": {
+      "background": "#000000bb",
+      "color": "#ffffff",
+      "font-weight": "bold"
+    },
+    "handlePosition": "right",
+    "id": "geml",
+    "z": 1837
+  }
+}
