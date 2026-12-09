@@ -369,6 +369,13 @@ class AssetsModule extends SidebarModule {
       <p>For compressing <b>PNGs</b>, you can usually get better results by using <a href="https://tinypng.com/">tinypng.com</a>.</p>
       <p>Another good tool for compression is <a href="https://squoosh.app/">squoosh.app</a>.</p>
     `)
+    div(compressDiv, 'buttonBar', `
+      <button icon=deselect id=deselectAllCompressionButton>Deselect all</button>
+    `);
+    $('#deselectAllCompressionButton', compressDiv).onclick = _=>{
+      for(const checkbox of $a('input[type=checkbox]', table))
+        checkbox.checked = false;
+    };
     compressDiv.appendChild(table);
 
     div(compressDiv, 'buttonBar', `
