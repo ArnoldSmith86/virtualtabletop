@@ -14,12 +14,17 @@ class Statistics {
   }
 
   toggleStateStar(publicLibraryStateID, starred) {
-    this.data.starsPerState[publicLibraryStateID] = (this.data.starsPerState[publicLibraryStateID] ?? 0) + (starred ? 1 : -1);
+    return this.data.starsPerState[publicLibraryStateID] = this.getStateStars(publicLibraryStateID) + (starred ? 1 : -1);
+  }
+
+  getStateStars(publicLibraryStateID) {
+    const stars = Number(this.data.starsPerState[publicLibraryStateID]);
+    return Number.isFinite(stars) ? stars : 0;
   }
 
   updateDataInsideStates(states) {
     for(const [ id, state ] of Object.entries(states)) {
-      state.stars = this.data.starsPerState[state.publicLibrary] || 0;
+      state.stars = this.getStateStars(state.publicLibrary);
       if(this.data.timePerState[state.publicLibrary])
         state.timePlayed = Object.entries(this.data.timePerState[state.publicLibrary]).map(a=>a[0]*a[1]).reduce((a,b)=>a+b);
       else

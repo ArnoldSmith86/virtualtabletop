@@ -1396,10 +1396,10 @@ export default class Room {
     else
       this.state._meta.starred[publicLibraryName] = 1;
 
-    Statistics.toggleStateStar(publicLibraryName, this.state._meta.starred[publicLibraryName]);
+    const stars = Statistics.toggleStateStar(publicLibraryName, this.state._meta.starred[publicLibraryName]);
     for(const state of Object.values(this.state._meta.states))
       if(state.publicLibrary == publicLibraryName)
-        state.stars += this.state._meta.starred[publicLibraryName] ? 1 : -1;
+        state.stars = stars;
 
     this.sendMetaUpdate();
   }
