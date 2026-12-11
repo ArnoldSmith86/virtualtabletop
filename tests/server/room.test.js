@@ -5,6 +5,7 @@ import { jest } from '@jest/globals'; // the ES module build has no globals of i
 
 import Room from '../../server/room.mjs';
 import Config from '../../server/config.mjs';
+import Statistics from '../../server/statistics.mjs';
 import { VERSION } from '../../server/fileupdater.mjs';
 
 let directory = null;
@@ -89,11 +90,12 @@ describe('server/room.mjs', function() {
       for(let variant=0; variant<2; ++variant)
         fs.writeFileSync(path.join(directory, `first/Game/${variant}.json`), JSON.stringify({ _meta: { info: { name: 'Game', variant: String(variant) } }, image: '/assets/123_5' }));
 
-      rooms = [ 0, 1 ].map(()=>{
+      rooms = [ 0, 1 ].map(i=>{
         const room = Object.create(Room.prototype);
+        room.id = `move-${i}`;
         room.state = { _meta: { states: { ...room.getPublicLibraryGames() } } };
         room.sendMetaUpdate = jest.fn();
-        room.publicLibraryUpdatedCallback = ()=>rooms.forEach(r=>r.reloadPublicLibraryGames());
+        room.publicLibraryUpdatedCallback = (...args)=>rooms.forEach(r=>r.reloadPublicLibraryGames(...args));
         return room;
       });
     });
@@ -124,6 +126,57 @@ describe('server/room.mjs', function() {
             expect(JSON.parse(fs.readFileSync(filename))._meta.info.variant).toEqual(String(variant));
           }
         }
+      }
+    });
+
+    test('keeps active games, saves and library links usable after moving and moving back', async function() {
+      const updateStatistics = jest.spyOn(Statistics, 'updateTimeStatistics').mockImplementation(()=>{});
+      try {
+        fs.mkdirSync(path.join(directory, 'rooms'));
+        fs.mkdirSync(path.join(directory, 'states'));
+        for(const [ i, room ] of rooms.entries()) {
+          room.players = [ player ];
+          room.deltaID = 1;
+          room.lastStatisticsDeltaID = 0;
+          room.state._meta.activeState = { stateID: 'PL:first:Game', variantID: i };
+          if(i == 1)
+            room.state._meta.activeState.linkStateID = 'PL:first:Game';
+          room.state.widget = { id: 'widget', type: 'basic', x: 100 };
+          room.state._meta.states.link = { name: 'Link', variants: [ { plStateID: 'PL:first:Game', plVariantID: i } ] };
+        }
+
+        for(const [ from, to, category ] of [ [ 'first', 'second', 'Second' ], [ 'second', 'first', 'First' ] ]) {
+          rooms[0].moveStateWithinPublicLibrary(player, { id: `PL:${from}:Game`, newLibrary: to, newCategory: category });
+
+          for(const [ i, room ] of rooms.entries()) {
+            expect(room.state._meta.activeState.stateID).toEqual(`PL:${to}:Game`);
+            expect(room.state._meta.activeState.variantID).toEqual(i);
+            if(i == 1)
+              expect(room.state._meta.activeState.linkStateID).toEqual(`PL:${to}:Game`);
+            expect(room.state._meta.states.link.variants[0].plStateID).toEqual(`PL:${to}:Game`);
+            if(room.state._meta.activeState.saveStateID)
+              expect(room.state._meta.states[room.state._meta.activeState.saveStateID].saveState).toEqual(`PL:${to}:Game`);
+
+            room.updateTimeStatistics();
+            expect(updateStatistics).toHaveBeenLastCalledWith(`${to}/Game`, 1);
+            expect(room.lastStatisticsDeltaID).toEqual(room.deltaID);
+            await room.writeToFilesystemAsync();
+            const autosave = JSON.parse(fs.readFileSync(room.roomFilename()));
+            expect(autosave._meta.activeState.stateID).toEqual(`PL:${to}:Game`);
+            expect(autosave.widget.x).toEqual(100);
+
+            room.saveState(player, 'Player', false);
+            const savedID = room.state._meta.activeState.saveStateID;
+            expect(room.state._meta.states[savedID].saveState).toEqual(`PL:${to}:Game`);
+            expect(room.state._meta.states[savedID].saveVariant).toEqual(i);
+            if(i == 1)
+              expect(room.state._meta.states[savedID].saveLinkState).toEqual(`PL:${to}:Game`);
+            expect(JSON.parse(fs.readFileSync(room.variantFilename(savedID, 0))).widget.x).toEqual(100);
+            ++room.deltaID;
+          }
+        }
+      } finally {
+        updateStatistics.mockRestore();
       }
     });
   });
