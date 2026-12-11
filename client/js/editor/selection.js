@@ -248,6 +248,8 @@ function selectionChanged(previousSelection, newSelection) {
 function setSelection(newSelectedWidgets) {
   const previousSelectedWidgets = [...selectedWidgets];
 
+  newSelectedWidgets = smartCloneProcessSelection(newSelectedWidgets);
+
   // Whatever the editor has open belongs to the widget that was being edited, so
   // moving on to another one takes it along: the sound library is an overlay
   // that outlives the editor it was opened from (it does not cover the sidebar,
@@ -335,6 +337,7 @@ export function editorReceiveDelta(delta) {
     button.onDeltaReceived(delta);
   selectionBarDeltaReceived(delta);
   deckEditorReceiveDelta(delta);
+  smartCloneDeltaReceived(delta);
 }
 
 function receiveStateFromServer(state) {
@@ -344,6 +347,7 @@ function receiveStateFromServer(state) {
   // with the dead widgets already dropped, so nothing re-renders an editor for
   // one of them and follows its dangling links (a card looks up its deck).
   // The selection survives leaving edit mode, so this happens while playing too.
+  smartCloneInit();
   deckEditorStateReplaced();
   endDrill();
   setSelection([]);

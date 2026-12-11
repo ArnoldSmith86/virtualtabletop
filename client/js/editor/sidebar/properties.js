@@ -1985,10 +1985,17 @@ class PropertiesModule extends SidebarModule {
       this.inputUpdaters[widget.id] = {};
     this.otherPropertiesHeader = null;
 
-    if(newSelection.length > 1) {
-      this.renderForMulti(newSelection);
-    } else if(newSelection.length == 1) {
-      const widget = newSelection[0];
+    const smartClones = newSelection.filter(widget=>widget.get('editorSmartClone'));
+    const editableWidgets = newSelection.filter(widget=>!widget.get('editorSmartClone'));
+    for(const widget of smartClones)
+      this.renderForSmartClone(widget);
+
+    // Keep smart-clone controls separate from the merged property inputs. A deck
+    // in a mixed selection must not hand the whole panel over to the deck editor.
+    if(newSelection.length > 1 && editableWidgets.length) {
+      this.renderForMulti(editableWidgets);
+    } else if(editableWidgets.length == 1) {
+      const widget = editableWidgets[0];
       switch(widget.get('type')) {
         case 'button':     this.renderForButton(widget);     break;
         case 'canvas':     this.renderForCanvas(widget);     break;
@@ -2015,10 +2022,11 @@ class PropertiesModule extends SidebarModule {
       // into (its routines are edited there)
       if(widget.get('type') != 'pile' && this.moduleDOM)
         this.renderEvents(widget);
-    } else if(this.renamingWidget) {
-      this.addRenameInProgress();
-    } else {
-      this.addDeck();
+    } else if(!newSelection.length) {
+      if(this.renamingWidget)
+        this.addRenameInProgress();
+      else
+        this.addDeck();
     }
 
     if(keepScrollTop !== null)
@@ -2031,7 +2039,7 @@ class PropertiesModule extends SidebarModule {
     const types = [ ...new Set(selection.map(w=>w.get('type') || 'basic')) ];
 
     const header = div(this.moduleDOM, 'widgetHeader');
-    div(header, 'widgetHeaderType', `${selection.length} widgets selected`);
+    div(header, 'widgetHeaderType', `${selection.length} widget${selection.length == 1 ? '' : 's'} selected`);
     // say which widgets, so a stray rubber-band/shift-click pickup is easy to
     // spot before editing - only the type header said "how many" before
     const ids = selection.map(w=>w.id);
@@ -11521,6 +11529,25 @@ class PropertiesModule extends SidebarModule {
 
     this.renderAppearanceSection(widget);
     this.renderOtherPropertiesSection(widget, [ 'options', 'angle', 'value' ]);
+  }
+
+  renderForSmartClone(widget) {
+    this.addHeader(`Smart Clone ${widget.id}`);
+    const cloneDiv = div(this.moduleDOM, '', `
+      <p>This widget was created using the smart clone tool. This means that the editor will keep it and its children updated when you change the source.</p>
+      <p>Click the button below to unlink this widget from its source if you want to make changes to its children.</p>
+      <label><input type=checkbox class=flipX> Flip X</label><br>
+      <label><input type=checkbox class=flipY> Flip Y</label><br>
+      <label><input type=checkbox class=includeCards> Include cards without their deck</label><br>
+      <button icon=link_off>Unlink</button>
+    `);
+    $('.flipX', cloneDiv).onchange = e=>widget.set('editorSmartClone', Object.assign({}, widget.get('editorSmartClone'), { flipX: e.target.checked }));
+    $('.flipY', cloneDiv).onchange = e=>widget.set('editorSmartClone', Object.assign({}, widget.get('editorSmartClone'), { flipY: e.target.checked }));
+    $('.includeCards', cloneDiv).onchange = e=>widget.set('editorSmartClone', Object.assign({}, widget.get('editorSmartClone'), { includeCards: e.target.checked }));
+    $('.flipX', cloneDiv).checked = (widget.get('editorSmartClone') || {}).flipX;
+    $('.flipY', cloneDiv).checked = (widget.get('editorSmartClone') || {}).flipY;
+    $('.includeCards', cloneDiv).checked = (widget.get('editorSmartClone') || {}).includeCards;
+    $('[icon=link_off]', cloneDiv).onclick = e=>smartCloneUnlink(widget.id);
   }
 
   /**
