@@ -393,6 +393,25 @@ describe('server/room.mjs', function() {
     expect(fs.readdirSync(directory)).toEqual([ '0.json' ]);
   });
 
+  test('deleting a room cancels its pending autosave', async function() {
+    const room = roomWithStates({});
+    room.id = 'room';
+    room.players = [];
+    room.state.widget = { text: 'deleted game' };
+    room.roomFilename = ()=>path.join(directory, 'autosave.json');
+    room.getPublicLibraryGames = ()=>({});
+    room.broadcast = ()=>{};
+    room.writeToFilesystem();
+    const autosave = room.writeToFilesystemAsync();
+
+    await room.deleteRoom();
+    await autosave;
+
+    expect(fs.existsSync(room.roomFilename())).toBe(false);
+    expect(fs.readdirSync(directory)).toEqual([ '0.json' ]);
+    expect(room.state.widget).toBeUndefined();
+  });
+
   test('room filenames cannot escape the rooms directory', function() {
     const room = Object.create(Room.prototype);
     room.id = '../outside';
