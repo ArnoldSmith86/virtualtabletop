@@ -51,11 +51,11 @@ async function ensureRoomIsLoaded(id) {
   if(!activeRooms.has(id)) {
     const room = new Room(id, function() {
       activeRooms.delete(id);
-    }, function() {
+    }, function(oldStateID, newStateID) {
       Logging.log(`The public library was edited in room ${id}. Reloading in every room...`);
       LibraryDecks.invalidateCache();
       for(const [ _, room ] of activeRooms)
-        room.reloadPublicLibraryGames();
+        room.reloadPublicLibraryGames(oldStateID, newStateID);
     });
     await room.load();
     activeRooms.set(id, room);

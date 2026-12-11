@@ -294,9 +294,9 @@ export default class Room {
       state.publicLibraryCategory = category;
     }
 
-    // Refresh memory cache
+    delete Config.publicLibraryAssets;
     delete Room.publicLibrary;
-    this.publicLibraryUpdatedCallback();
+    this.publicLibraryUpdatedCallback(id, `PL:${folder}:${state.name}`);
   }
 
   broadcast(func, args, exceptPlayer) {
@@ -892,8 +892,23 @@ export default class Room {
     this.sendMetaUpdate();
   }
 
-  reloadPublicLibraryGames() {
+  reloadPublicLibraryGames(oldStateID, newStateID) {
     Statistics.migratePublicLibraryStars(this.state._meta);
+    if(oldStateID && newStateID && oldStateID != newStateID) {
+      const active = this.state._meta.activeState;
+      if(active)
+        for(const key of [ 'stateID', 'saveStateID', 'linkStateID' ])
+          if(active[key] == oldStateID)
+            active[key] = newStateID;
+      for(const state of Object.values(this.state._meta.states)) {
+        for(const key of [ 'saveState', 'saveLinkState' ])
+          if(state[key] == oldStateID)
+            state[key] = newStateID;
+        for(const variant of Object.values(state.variants))
+          if(variant.plStateID == oldStateID)
+            variant.plStateID = newStateID;
+      }
+    }
     for(const id in this.state._meta.states)
       if(id.match(/^PL:/))
         delete this.state._meta.states[id];

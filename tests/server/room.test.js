@@ -104,7 +104,7 @@ describe('server/room.mjs', function() {
     function openRoom(starred) {
       const room = roomWithStates({});
       room.state._meta.starred = { ...starred };
-      room.publicLibraryUpdatedCallback = ()=>rooms.forEach(r=>r.reloadPublicLibraryGames());
+      room.publicLibraryUpdatedCallback = (...args)=>rooms.forEach(r=>r.reloadPublicLibraryGames(...args));
       rooms.push(room);
       room.reloadPublicLibraryGames();
       return room;
@@ -128,6 +128,34 @@ describe('server/room.mjs', function() {
       expect(Object.values(other.state._meta.states)[0].stars).toBe(2);
       expect(Statistics.data.starsPerState).toEqual({ 'development/Game': 2 });
       expect(Statistics.data.timePerState).toEqual({ 'development/Game': { 2: 15 } });
+    });
+
+    test('keeps another starred room autosaving and saving the active game after a move', async function() {
+      const editor = openRoom({});
+      const other = openRoom({ 'games/Game': 1 });
+      other.players = [ player ];
+      other.deltaID = 1;
+      other.lastStatisticsDeltaID = 0;
+      other.roomFilename = ()=>path.join(directory, 'active-room.json');
+      other.state._meta.activeState = { stateID: 'PL:games:Game', variantID: 0 };
+      other.state.widget = { id: 'widget', type: 'basic', x: 100 };
+
+      move(editor, 'development', 'In Development');
+
+      expect(other.state._meta.activeState.stateID).toBe('PL:development:Game');
+      expect(other.state._meta.starred).toEqual({ 'development/Game': 1 });
+      other.updateTimeStatistics();
+      expect(Statistics.data.timePerState).toEqual({ 'development/Game': { 1: 1, 2: 15 } });
+      expect(other.lastStatisticsDeltaID).toBe(other.deltaID);
+      await other.writeToFilesystemAsync();
+      const autosave = JSON.parse(fs.readFileSync(other.roomFilename()));
+      expect(autosave._meta.activeState.stateID).toBe('PL:development:Game');
+      expect(autosave.widget.x).toBe(100);
+
+      other.saveState(player, 'Player', false);
+      const savedID = other.state._meta.activeState.saveStateID;
+      expect(other.state._meta.states[savedID].saveState).toBe('PL:development:Game');
+      expect(JSON.parse(fs.readFileSync(other.variantFilename(savedID, 0))).widget.x).toBe(100);
     });
 
     test('migrates an offline room on load and persists its progress', async function() {
@@ -169,6 +197,118 @@ describe('server/room.mjs', function() {
       expect(room.state._meta.starred).toEqual({ 'games/Game': 1 });
       expect(Statistics.data.publicLibraryMoves).toBeUndefined();
       expect(Statistics.writeToFilesystem).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('moving public library games', function() {
+    let config, publicLibrary, publicLibraryAssets, statistics, rooms;
+
+    beforeEach(function() {
+      config = Config.config;
+      statistics = Statistics.data;
+      Statistics.data = { starsPerState: {}, timePerState: {} };
+      jest.spyOn(Statistics, 'writeToFilesystem').mockImplementation(()=>{});
+      publicLibrary = Room.publicLibrary;
+      publicLibraryAssets = Config.publicLibraryAssets;
+      Config.config = { ...config, allowPublicLibraryEdits: true, libraries: { First: 'first', Second: 'second' }, directories: { ...config.directories, library: directory } };
+      delete Room.publicLibrary;
+      delete Config.publicLibraryAssets;
+
+      fs.mkdirSync(path.join(directory, 'first/Game/assets'), { recursive: true });
+      fs.writeFileSync(path.join(directory, 'first/Game/assets/123_5'), 'image');
+      for(let variant=0; variant<2; ++variant)
+        fs.writeFileSync(path.join(directory, `first/Game/${variant}.json`), JSON.stringify({ _meta: { info: { name: 'Game', variant: String(variant) } }, image: '/assets/123_5' }));
+
+      rooms = [ 0, 1 ].map(i=>{
+        const room = Object.create(Room.prototype);
+        room.id = `move-${i}`;
+        room.state = { _meta: { states: { ...room.getPublicLibraryGames() } } };
+        room.sendMetaUpdate = jest.fn();
+        room.publicLibraryUpdatedCallback = (...args)=>rooms.forEach(r=>r.reloadPublicLibraryGames(...args));
+        return room;
+      });
+    });
+
+    afterEach(function() {
+      Config.config = config;
+      Statistics.data = statistics;
+      jest.restoreAllMocks();
+      Room.publicLibrary = publicLibrary;
+      Config.publicLibraryAssets = publicLibraryAssets;
+    });
+
+    test('keeps cached assets and variants available in every room after moving and moving back', function() {
+      expect(Config.resolveAsset('123_5')).toEqual(path.join(directory, 'first/Game/assets/123_5'));
+
+      for(const [ from, to, category ] of [ [ 'first', 'second', 'Second' ], [ 'second', 'first', 'First' ] ]) {
+        rooms[0].moveStateWithinPublicLibrary(player, { id: `PL:${from}:Game`, newLibrary: to, newCategory: category });
+
+        const asset = Config.resolveAsset('123_5');
+        expect(asset).toEqual(path.join(directory, `${to}/Game/assets/123_5`));
+        expect(fs.readFileSync(asset, 'utf8')).toEqual('image');
+        expect(fs.existsSync(path.join(directory, `${from}/Game`))).toBe(false);
+        for(const room of rooms) {
+          expect(room.state._meta.states[`PL:${from}:Game`]).toBeUndefined();
+          expect(room.state._meta.states[`PL:${to}:Game`].publicLibraryCategory).toEqual(category);
+          expect(room.sendMetaUpdate).toHaveBeenCalled();
+          for(let variant=0; variant<2; ++variant) {
+            const filename = room.variantFilename(`PL:${to}:Game`, variant);
+            expect(filename).toEqual(path.join(directory, `${to}/Game/${variant}.json`));
+            expect(JSON.parse(fs.readFileSync(filename))._meta.info.variant).toEqual(String(variant));
+          }
+        }
+      }
+    });
+
+    test('keeps active games, saves and library links usable after moving and moving back', async function() {
+      const updateStatistics = jest.spyOn(Statistics, 'updateTimeStatistics').mockImplementation(()=>{});
+      try {
+        fs.mkdirSync(path.join(directory, 'rooms'));
+        fs.mkdirSync(path.join(directory, 'states'));
+        for(const [ i, room ] of rooms.entries()) {
+          room.players = [ player ];
+          room.deltaID = 1;
+          room.lastStatisticsDeltaID = 0;
+          room.state._meta.activeState = { stateID: 'PL:first:Game', variantID: i };
+          if(i == 1)
+            room.state._meta.activeState.linkStateID = 'PL:first:Game';
+          room.state.widget = { id: 'widget', type: 'basic', x: 100 };
+          room.state._meta.states.link = { name: 'Link', variants: [ { plStateID: 'PL:first:Game', plVariantID: i } ] };
+        }
+
+        for(const [ from, to, category ] of [ [ 'first', 'second', 'Second' ], [ 'second', 'first', 'First' ] ]) {
+          rooms[0].moveStateWithinPublicLibrary(player, { id: `PL:${from}:Game`, newLibrary: to, newCategory: category });
+
+          for(const [ i, room ] of rooms.entries()) {
+            expect(room.state._meta.activeState.stateID).toEqual(`PL:${to}:Game`);
+            expect(room.state._meta.activeState.variantID).toEqual(i);
+            if(i == 1)
+              expect(room.state._meta.activeState.linkStateID).toEqual(`PL:${to}:Game`);
+            expect(room.state._meta.states.link.variants[0].plStateID).toEqual(`PL:${to}:Game`);
+            if(room.state._meta.activeState.saveStateID)
+              expect(room.state._meta.states[room.state._meta.activeState.saveStateID].saveState).toEqual(`PL:${to}:Game`);
+
+            room.updateTimeStatistics();
+            expect(updateStatistics).toHaveBeenLastCalledWith(`${to}/Game`, 1);
+            expect(room.lastStatisticsDeltaID).toEqual(room.deltaID);
+            await room.writeToFilesystemAsync();
+            const autosave = JSON.parse(fs.readFileSync(room.roomFilename()));
+            expect(autosave._meta.activeState.stateID).toEqual(`PL:${to}:Game`);
+            expect(autosave.widget.x).toEqual(100);
+
+            room.saveState(player, 'Player', false);
+            const savedID = room.state._meta.activeState.saveStateID;
+            expect(room.state._meta.states[savedID].saveState).toEqual(`PL:${to}:Game`);
+            expect(room.state._meta.states[savedID].saveVariant).toEqual(i);
+            if(i == 1)
+              expect(room.state._meta.states[savedID].saveLinkState).toEqual(`PL:${to}:Game`);
+            expect(JSON.parse(fs.readFileSync(room.variantFilename(savedID, 0))).widget.x).toEqual(100);
+            ++room.deltaID;
+          }
+        }
+      } finally {
+        updateStatistics.mockRestore();
+      }
     });
   });
 
