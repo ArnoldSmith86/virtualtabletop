@@ -74,11 +74,140 @@ afterEach(function() {
 });
 
 describe('server/room.mjs', function() {
+  describe('moving starred public-library games', function() {
+    let oldConfig, oldStatistics;
+    let rooms;
+
+    beforeEach(function() {
+      oldConfig = Config.config;
+      oldStatistics = Statistics.data;
+      Config.config = { ...oldConfig, allowPublicLibraryEdits: true,
+        directories: { ...oldConfig.directories, library: path.join(directory, 'library') },
+        libraries: { Games: 'games', 'In Development': 'development' }
+      };
+      Statistics.data = { starsPerState: { 'games/Game': 2 }, timePerState: { 'games/Game': { 2: 15 } } };
+      jest.spyOn(Statistics, 'writeToFilesystem').mockImplementation(()=>{});
+      const gameDirectory = path.join(directory, 'library/games/Game');
+      fs.mkdirSync(gameDirectory, { recursive: true });
+      fs.writeFileSync(path.join(gameDirectory, '0.json'), JSON.stringify({ _meta: { version: VERSION, info: { name: 'Game' } } }));
+      delete Room.publicLibrary;
+      rooms = [];
+    });
+
+    afterEach(function() {
+      Config.config = oldConfig;
+      Statistics.data = oldStatistics;
+      jest.restoreAllMocks();
+      delete Room.publicLibrary;
+    });
+
+    function openRoom(starred) {
+      const room = roomWithStates({});
+      room.state._meta.starred = { ...starred };
+      room.publicLibraryUpdatedCallback = (...args)=>rooms.forEach(r=>r.reloadPublicLibraryGames(...args));
+      rooms.push(room);
+      room.reloadPublicLibraryGames();
+      return room;
+    }
+
+    function move(room, library, category) {
+      const id = Object.keys(room.state._meta.states)[0];
+      room.moveStateWithinPublicLibrary(player, { id, newLibrary: library, newCategory: category });
+    }
+
+    test('keeps stars in every open room and preserves popularity', function() {
+      const editor = openRoom({ 'games/Game': 1 });
+      const other = openRoom({ 'games/Game': true, 'games/Other': 1 });
+      const unstarred = openRoom({});
+
+      move(editor, 'development', 'In Development');
+
+      expect(editor.state._meta.starred).toEqual({ 'development/Game': 1 });
+      expect(other.state._meta.starred).toEqual({ 'development/Game': true, 'games/Other': 1 });
+      expect(unstarred.state._meta.starred).toEqual({});
+      expect(Object.values(other.state._meta.states)[0].stars).toBe(2);
+      expect(Statistics.data.starsPerState).toEqual({ 'development/Game': 2 });
+      expect(Statistics.data.timePerState).toEqual({ 'development/Game': { 2: 15 } });
+    });
+
+    test('keeps another starred room autosaving and saving the active game after a move', async function() {
+      const editor = openRoom({});
+      const other = openRoom({ 'games/Game': 1 });
+      other.players = [ player ];
+      other.deltaID = 1;
+      other.lastStatisticsDeltaID = 0;
+      other.roomFilename = ()=>path.join(directory, 'active-room.json');
+      other.state._meta.activeState = { stateID: 'PL:games:Game', variantID: 0 };
+      other.state.widget = { id: 'widget', type: 'basic', x: 100 };
+
+      move(editor, 'development', 'In Development');
+
+      expect(other.state._meta.activeState.stateID).toBe('PL:development:Game');
+      expect(other.state._meta.starred).toEqual({ 'development/Game': 1 });
+      other.updateTimeStatistics();
+      expect(Statistics.data.timePerState).toEqual({ 'development/Game': { 1: 1, 2: 15 } });
+      expect(other.lastStatisticsDeltaID).toBe(other.deltaID);
+      await other.writeToFilesystemAsync();
+      const autosave = JSON.parse(fs.readFileSync(other.roomFilename()));
+      expect(autosave._meta.activeState.stateID).toBe('PL:development:Game');
+      expect(autosave.widget.x).toBe(100);
+
+      other.saveState(player, 'Player', false);
+      const savedID = other.state._meta.activeState.saveStateID;
+      expect(other.state._meta.states[savedID].saveState).toBe('PL:development:Game');
+      expect(JSON.parse(fs.readFileSync(other.variantFilename(savedID, 0))).widget.x).toBe(100);
+    });
+
+    test('migrates an offline room on load and persists its progress', async function() {
+      const offline = roomLoadingStates({});
+      const saved = JSON.parse(fs.readFileSync(offline.roomFilename()));
+      saved._meta.starred = { 'games/Game': 1 };
+      fs.writeFileSync(offline.roomFilename(), JSON.stringify(saved));
+      move(openRoom({}), 'development', 'In Development');
+
+      await offline.load();
+      expect(offline.state._meta.starred).toEqual({ 'development/Game': 1 });
+      offline.writeToFilesystem();
+      expect(JSON.parse(fs.readFileSync(offline.roomFilename()))._meta.publicLibraryMoveIndex).toBe(1);
+      delete offline.state._meta.starred['development/Game'];
+      offline.writeToFilesystem();
+      await offline.load();
+      expect(offline.state._meta.starred).toEqual({});
+    });
+
+    test('supports repeated moves and never restores a removed star', function() {
+      const room = openRoom({ 'games/Game': 1 });
+      move(room, 'development', 'In Development');
+      delete room.state._meta.starred['development/Game'];
+      move(room, 'games', 'Games');
+      expect(room.state._meta.starred).toEqual({});
+
+      const offline = openRoom({ 'games/Game': 1 });
+      expect(offline.state._meta.starred).toEqual({ 'games/Game': 1 });
+      move(room, 'development', 'In Development');
+      expect(offline.state._meta.starred).toEqual({ 'development/Game': 1 });
+    });
+
+    test('leaves stars and statistics alone when a move fails or is a no-op', function() {
+      const room = openRoom({ 'games/Game': 1 });
+      move(room, 'games', 'Games');
+      fs.mkdirSync(path.join(directory, 'library/development/Game'), { recursive: true });
+      fs.writeFileSync(path.join(directory, 'library/development/Game/occupied'), 'occupied');
+      expect(()=>move(room, 'development', 'In Development')).toThrow();
+      expect(room.state._meta.starred).toEqual({ 'games/Game': 1 });
+      expect(Statistics.data.publicLibraryMoves).toBeUndefined();
+      expect(Statistics.writeToFilesystem).not.toHaveBeenCalled();
+    });
+  });
+
   describe('moving public library games', function() {
-    let config, publicLibrary, publicLibraryAssets, rooms;
+    let config, publicLibrary, publicLibraryAssets, statistics, rooms;
 
     beforeEach(function() {
       config = Config.config;
+      statistics = Statistics.data;
+      Statistics.data = { starsPerState: {}, timePerState: {} };
+      jest.spyOn(Statistics, 'writeToFilesystem').mockImplementation(()=>{});
       publicLibrary = Room.publicLibrary;
       publicLibraryAssets = Config.publicLibraryAssets;
       Config.config = { ...config, allowPublicLibraryEdits: true, libraries: { First: 'first', Second: 'second' }, directories: { ...config.directories, library: directory } };
@@ -102,6 +231,8 @@ describe('server/room.mjs', function() {
 
     afterEach(function() {
       Config.config = config;
+      Statistics.data = statistics;
+      jest.restoreAllMocks();
       Room.publicLibrary = publicLibrary;
       Config.publicLibraryAssets = publicLibraryAssets;
     });
