@@ -4,6 +4,7 @@ import path from 'path';
 import { jest } from '@jest/globals'; // the ES module build has no globals of its own
 
 import Room from '../../server/room.mjs';
+import Config from '../../server/config.mjs';
 import { VERSION } from '../../server/fileupdater.mjs';
 
 let directory = null;
@@ -72,6 +73,61 @@ afterEach(function() {
 });
 
 describe('server/room.mjs', function() {
+  describe('moving public library games', function() {
+    let config, publicLibrary, publicLibraryAssets, rooms;
+
+    beforeEach(function() {
+      config = Config.config;
+      publicLibrary = Room.publicLibrary;
+      publicLibraryAssets = Config.publicLibraryAssets;
+      Config.config = { ...config, allowPublicLibraryEdits: true, libraries: { First: 'first', Second: 'second' }, directories: { ...config.directories, library: directory } };
+      delete Room.publicLibrary;
+      delete Config.publicLibraryAssets;
+
+      fs.mkdirSync(path.join(directory, 'first/Game/assets'), { recursive: true });
+      fs.writeFileSync(path.join(directory, 'first/Game/assets/123_5'), 'image');
+      for(let variant=0; variant<2; ++variant)
+        fs.writeFileSync(path.join(directory, `first/Game/${variant}.json`), JSON.stringify({ _meta: { info: { name: 'Game', variant: String(variant) } }, image: '/assets/123_5' }));
+
+      rooms = [ 0, 1 ].map(()=>{
+        const room = Object.create(Room.prototype);
+        room.state = { _meta: { states: { ...room.getPublicLibraryGames() } } };
+        room.sendMetaUpdate = jest.fn();
+        room.publicLibraryUpdatedCallback = ()=>rooms.forEach(r=>r.reloadPublicLibraryGames());
+        return room;
+      });
+    });
+
+    afterEach(function() {
+      Config.config = config;
+      Room.publicLibrary = publicLibrary;
+      Config.publicLibraryAssets = publicLibraryAssets;
+    });
+
+    test('keeps cached assets and variants available in every room after moving and moving back', function() {
+      expect(Config.resolveAsset('123_5')).toEqual(path.join(directory, 'first/Game/assets/123_5'));
+
+      for(const [ from, to, category ] of [ [ 'first', 'second', 'Second' ], [ 'second', 'first', 'First' ] ]) {
+        rooms[0].moveStateWithinPublicLibrary(player, { id: `PL:${from}:Game`, newLibrary: to, newCategory: category });
+
+        const asset = Config.resolveAsset('123_5');
+        expect(asset).toEqual(path.join(directory, `${to}/Game/assets/123_5`));
+        expect(fs.readFileSync(asset, 'utf8')).toEqual('image');
+        expect(fs.existsSync(path.join(directory, `${from}/Game`))).toBe(false);
+        for(const room of rooms) {
+          expect(room.state._meta.states[`PL:${from}:Game`]).toBeUndefined();
+          expect(room.state._meta.states[`PL:${to}:Game`].publicLibraryCategory).toEqual(category);
+          expect(room.sendMetaUpdate).toHaveBeenCalled();
+          for(let variant=0; variant<2; ++variant) {
+            const filename = room.variantFilename(`PL:${to}:Game`, variant);
+            expect(filename).toEqual(path.join(directory, `${to}/Game/${variant}.json`));
+            expect(JSON.parse(fs.readFileSync(filename))._meta.info.variant).toEqual(String(variant));
+          }
+        }
+      }
+    });
+  });
+
   test('moveFile moves a file to its new name', function() {
     moveFile(source, path.join(directory, '1.json'));
     expect(fs.readdirSync(directory)).toEqual([ '1.json' ]);

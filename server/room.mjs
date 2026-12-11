@@ -293,8 +293,9 @@ export default class Room {
       state.publicLibraryCategory = category;
     }
 
-    // Refresh memory cache
-    this.reloadPublicLibraryGames();
+    delete Config.publicLibraryAssets;
+    delete Room.publicLibrary;
+    this.publicLibraryUpdatedCallback();
   }
 
   broadcast(func, args, exceptPlayer) {
