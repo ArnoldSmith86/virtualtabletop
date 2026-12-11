@@ -289,6 +289,33 @@ describe.each([
   });
 });
 
+describe.each([
+  ['widget', properties => properties, []],
+  ['cardDefaults', properties => ({ type: 'deck', cardTypes: { token: {} }, faceTemplates: [], cardDefaults: properties }), ['cardDefaults']],
+  ['cardTypes', properties => ({ type: 'deck', faceTemplates: [], cardTypes: { token: properties } }), ['cardTypes', 'token']]
+])('Validator caller collection in uncalled %s routines', (source, widgetProperties, propertyPath) => {
+  test('accepts caller while checking property definitions and preserving paths', () => {
+    const problems = validateGameFile({
+      widget: {
+        id: 'widget',
+        ...widgetProperties({ unusedRoutine: [
+          { func: 'GET', collection: 'caller', property: 'id' },
+          { func: 'GET', collection: 'caller', property: 'missingProperty' },
+          { func: 'SET', collection: 'caller', property: 'score_${index}', value: 1 },
+          { func: 'GET', collection: 'caller', property: 'score_3' }
+        ] })
+      },
+      ...(propertyPath.length ? { token: { id: 'token', type: 'card', deck: 'widget', cardType: 'token' } } : {})
+    }, false);
+
+    expect(problems).toEqual([
+      { widget: 'widget', property: [...propertyPath, 'unusedRoutine'], message: 'unrecognized (and seemingly unused) property' },
+      { widget: 'widget', property: [...propertyPath, 'unusedRoutine'], message: 'Routine is not being called' },
+      { widget: 'widget', property: [...propertyPath, 'unusedRoutine', 1, 'property'], message: "'missingProperty' is read but nothing ever sets it - check for a typo" }
+    ]);
+  });
+});
+
 describe('Validator input handling', () => {
   test.each([null, 'not an object', 42])('reports a non-object game file (%p) instead of throwing', data => {
     expect(validateGameFile(data, false)).toEqual([
