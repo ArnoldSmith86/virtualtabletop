@@ -47,6 +47,10 @@ async function prepareNamedClient(t, name) {
   await t.expect(Selector('#loadingRoomIndicator').exists).notOk();
   await t.expect(currentPlayer.value).eql(name, 'the window connected as the intended player');
   await ClientFunction(prepareClient)();
+  // the first state the client receives is what opens the game list over an empty room, so a
+  // click before it arrives closes an overlay that is not open yet - and leaves the one that
+  // opens right afterwards covering the board
+  await t.expect(Selector('#loadingRoomIndicator').exists).notOk('the room finished loading', { timeout: 30000 });
   await t.click('#activeGameButton');
 }
 
