@@ -83,10 +83,42 @@ describe.each([
   });
 
   test('reports invalid handler operations at their deck property path', function() {
-    expect(validateGameFile(game({ clickRoutine: [{ func: 'INVALID' }] }), false)).toContainEqual({
+    const state = game({ clickRoutine: [{ func: 'INVALID' }] });
+    delete state.code.claimSuitRoutine;
+    expect(validateGameFile(state, false)).toEqual([{
       widget: 'deck', property: [...propertyPath, 'clickRoutine', 0],
       message: expect.stringContaining('INVALID is not a valid function')
+    }]);
+  });
+
+  test.each([0, 3])('validates a called card routine once with %i cards', function(cardCount) {
+    const state = game({
+      cardRoutine: [
+        { func: 'SET', collection: ['${card}'], property: 'color', value: 'red' },
+        { func: 'INVALID' }
+      ]
     });
+    state.code.clickRoutine = [{ func: 'CALL', widget: 'token', routine: 'cardRoutine', arguments: { card: 'token' } }];
+    for(let i = 1; i < cardCount; i++)
+      state[`token${i}`] = { ...state.token, id: `token${i}` };
+    if(cardCount === 0) {
+      delete state.token;
+      delete state.code.clickRoutine[0].widget;
+    }
+    delete state.code.claimSuitRoutine;
+
+    const original = JSON.stringify(state);
+    const expected = [{
+      widget: 'deck', property: [...propertyPath, 'cardRoutine', 1],
+      message: expect.stringContaining('INVALID is not a valid function')
+    }];
+    if(cardCount === 0)
+      expected.push({
+        widget: 'deck', property: ['cardTypes', 'token'],
+        message: "Deck has unused cardType 'token' - add card widgets with this cardType"
+      });
+    expect(validateGameFile(state, false)).toEqual(expected);
+    expect(JSON.stringify(state)).toBe(original);
   });
 
   test('follows calls to a custom card routine and validates its body', function() {
