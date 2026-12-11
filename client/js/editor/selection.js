@@ -68,6 +68,11 @@ function showDrillBadge(clientX, clientY) {
 }
 
 export function editInputHandler(name, e) {
+  // While a routine is being recorded the room belongs to the recording: a
+  // selection band drawn over it would swallow every drag before it reaches the
+  // widget, and a drag is what is being recorded
+  if(isRoutineRecording())
+    return;
   // While Space is held (edit-space-pan), never show selection rectangles
   if(document.body.classList.contains('spacePanActive')) {
     if(selectionRectangleActive)
@@ -298,6 +303,11 @@ function setSelection(newSelectedWidgets) {
 }
 
 export async function editClick(widget, button, e) {
+  // A running recording owns every click, including Alt+click: drilling into
+  // the widget stack would take the editor off the routine being recorded.
+  if(handleRoutineRecorderClick())
+    return true;
+
   // "drag to move" is the other way a click in the room arrives, so the drill
   // gesture has to be here too or it only works in one of the two select modes.
   // It always counts as handled: drilling back onto the widget that already is
@@ -324,6 +334,10 @@ export async function editClick(widget, button, e) {
 }
 
 export function editorReceiveDelta(delta) {
+  // what the room did on its own while a gesture was being recorded (a holder
+  // turning a card face up as it enters) only shows up here
+  routineRecorderReceiveDelta(delta);
+
   // a widget can disappear while it is selected - a pile removes itself as soon
   // as it holds a single card. Its sidebar inputs would keep writing to the
   // dead id, and the server re-creates an unknown id as a typeless widget that
