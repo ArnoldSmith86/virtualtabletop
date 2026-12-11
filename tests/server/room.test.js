@@ -92,6 +92,54 @@ afterEach(function() {
 });
 
 describe('server/room.mjs', function() {
+  describe('public library stars', function() {
+    let statistics;
+
+    beforeEach(function() {
+      statistics = Statistics.data;
+      Statistics.data = { starsPerState: {}, timePerState: {} };
+    });
+
+    afterEach(function() {
+      Statistics.data = statistics;
+    });
+
+    test.each([ [ 12, 12 ], [ '12', 12 ], [ 0, 0 ], [ '0', 0 ], [ undefined, 0 ], [ '1-11-11', 0 ], [ 'Infinity', 0 ] ])('lists a numeric star count for %p', function(savedStars, expectedStars) {
+      Statistics.data.starsPerState['games/Game'] = savedStars;
+      const states = { game: { publicLibrary: 'games/Game' } };
+
+      Statistics.updateDataInsideStates(states);
+
+      expect(states.game.stars).toBe(expectedStars);
+    });
+
+    test.each([ [ '12', 12 ], [ undefined, 0 ], [ '1-11-11', 0 ] ])('star and unstar use the statistics count %p for every matching tile', function(savedStars, expectedStars) {
+      Statistics.data.starsPerState['games/Game'] = savedStars;
+      const states = {
+        game: { publicLibrary: 'games/Game', stars: '1-11-11' },
+        copy: { publicLibrary: 'games/Game', stars: '99' },
+        other: { publicLibrary: 'games/Other', stars: 3 }
+      };
+      const room = roomWithStates(states);
+      room.state._meta.starred = {};
+
+      room.toggleStateStar(player, 'games/Game');
+
+      expect(Statistics.data.starsPerState['games/Game']).toBe(expectedStars + 1);
+      expect(states.game.stars).toBe(expectedStars + 1);
+      expect(states.copy.stars).toBe(expectedStars + 1);
+      expect(room.state._meta.starred['games/Game']).toBe(1);
+
+      room.toggleStateStar(player, 'games/Game');
+
+      expect(Statistics.data.starsPerState['games/Game']).toBe(expectedStars);
+      expect(states.game.stars).toBe(expectedStars);
+      expect(states.copy.stars).toBe(expectedStars);
+      expect(states.other.stars).toBe(3);
+      expect(room.state._meta.starred['games/Game']).toBeUndefined();
+    });
+  });
+
   describe('public library game discovery', function() {
     let config, publicLibrary;
 
