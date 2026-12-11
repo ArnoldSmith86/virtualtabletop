@@ -502,13 +502,15 @@ export default class Room {
           const entryRelativePath = relativePath ? relativePath + '/' + entry : entry;
           if(fs.lstatSync(entryPath).isDirectory()) {
             let hasJson = false;
+            let id;
             for(const file of fs.readdirSync(entryPath)) {
-              if(file.match(/json$/)) {
+              if(file.match(/^[0-9]+\.json$/)) {
                 try {
                   const gameFile = JSON.parse(fs.readFileSync(entryPath + '/' + file));
                   const metaInfo = (gameFile._meta && gameFile._meta.info) || {};
                   const name = metaInfo.name || entry;
-                  const id = 'PL:' + folder + ':' + name;
+                  // Variants in one directory belong to the same game, even if their titles differ.
+                  id = id || 'PL:' + folder + ':' + name;
                   if(!Room.publicLibrary[id]) {
                     Room.publicLibrary[id] = Object.assign({ name }, metaInfo);
                     Room.publicLibrary[id].publicLibrary = folder + '/' + entryRelativePath;
