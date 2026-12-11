@@ -74,6 +74,54 @@ afterEach(function() {
 });
 
 describe('server/room.mjs', function() {
+  describe('public library game discovery', function() {
+    let config, publicLibrary;
+
+    beforeEach(function() {
+      config = Config.config;
+      publicLibrary = Room.publicLibrary;
+      Config.config = { ...config, libraries: { Published: 'games', 'In Development': 'dev', Unused: 'unused' }, directories: { ...config.directories, library: directory } };
+      delete Room.publicLibrary;
+    });
+
+    afterEach(function() {
+      Config.config = config;
+      Room.publicLibrary = publicLibrary;
+    });
+
+    test.each([ 'games', 'dev', 'unused' ])('keeps differently named variants in one %s game entry', function(library) {
+      const gameDirectory = path.join(directory, library, 'Game');
+      fs.mkdirSync(gameDirectory, { recursive: true });
+      for(const [ variant, name ] of [ 'Game', 'Game (alternate)' ].entries())
+        fs.writeFileSync(path.join(gameDirectory, `${variant}.json`), JSON.stringify({ _meta: { info: { name, variant: String(variant) } } }));
+
+      const room = Object.create(Room.prototype);
+      const games = room.getPublicLibraryGames();
+      const id = `PL:${library}:Game`;
+
+      expect(Object.keys(games)).toEqual([ id ]);
+      expect(games[id].name).toEqual('Game');
+      expect(games[id].publicLibrary).toEqual(`${library}/Game`);
+      expect(games[id].variants.map(v=>v.variant)).toEqual([ '0', '1' ]);
+      for(let variant=0; variant<2; ++variant)
+        expect(room.variantFilename(id, variant)).toEqual(path.join(gameDirectory, `${variant}.json`));
+      expect(room.getPublicLibraryGames()).toBe(games);
+    });
+
+    test('ignores JSON files that are not numbered variants', function() {
+      const gameDirectory = path.join(directory, 'dev/Game');
+      fs.mkdirSync(gameDirectory, { recursive: true });
+      for(const [ file, name ] of [ [ '0.json', 'Game' ], [ 'backup.json', 'Game (backup)' ], [ 'oldjson', 'Game (old)' ] ])
+        fs.writeFileSync(path.join(gameDirectory, file), JSON.stringify({ _meta: { info: { name } } }));
+
+      const room = Object.create(Room.prototype);
+      const games = room.getPublicLibraryGames();
+
+      expect(Object.keys(games)).toEqual([ 'PL:dev:Game' ]);
+      expect(Object.keys(games['PL:dev:Game'].variants)).toEqual([ '0' ]);
+    });
+  });
+
   describe('moving public library games', function() {
     let config, publicLibrary, publicLibraryAssets, rooms;
 
