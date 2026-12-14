@@ -5888,7 +5888,11 @@ test('The JSON editor opens the routine targeted by a nested CALL', async t => {
   await ClientFunction(prepareClient)();
   await setEditorState({ modules: { JSON: 'editorModuleTopLeft' } });
   await setName(t);
-  await t.click('#editButton').click('#w_button');
+  await t
+    .click('#editButton')
+    .expect(Selector('#editorModuleTopLeft.data_object').exists).ok()
+    .click('#w_button')
+    .expect(jsonEditorText()).contains('"routine": "backTurnRoutine"');
   await putCursorBehind('"routine": "backTurnRoutine"');
   await t
     .click('#je_openCalledRoutine')
