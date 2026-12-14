@@ -55,10 +55,57 @@ beforeAll(() => {
     'renderWidgetSelectPopout', 'startWidgetPicker', 'stopWidgetPicker', 'isWidgetPickerActive',
     'handleWidgetPickerSelection', 'handleWidgetPickerClick', 'selectWidgetsInRoom', 'widgetPickerTarget', 'endWidgetPickerWithoutTarget',
     'isWidgetPickerChangingSelection', 'closeEditorPopups', 'commonInfoTopic', 'parameterInfoLine', 'templateLead', 'leadLabel', 'infoButton',
-    'structureInfoHTML'
+    'structureInfoHTML', 'routineCallTarget'
   ];
   // eval in test scope so the plain-script class declarations see the jsdom globals
   eval(code + '\n' + exposed.map(x => `globalThis['${x}'] = ${x};`).join('\n'));
+});
+
+describe('opening a called routine', () => {
+  const caller = { id: 'caller', state: { clickRoutine: [] } };
+  const control = { id: 'ctl', state: { backTurnRoutine: [] } };
+
+  beforeEach(() => {
+    widgets.set(caller.id, caller);
+    widgets.set(control.id, control);
+  });
+
+  afterEach(() => {
+    widgets.delete(caller.id);
+    widgets.delete(control.id);
+  });
+
+  test('resolves an explicit target and the CALL defaults', () => {
+    expect(routineCallTarget({ func: 'CALL', widget: 'ctl', routine: 'backTurnRoutine' }, caller))
+      .toEqual({ widget: control, routine: 'backTurnRoutine' });
+    expect(routineCallTarget({ func: 'CALL' }, caller)).toEqual({ widget: caller, routine: 'clickRoutine' });
+  });
+
+  test.each([
+    { func: 'CALL', widget: '${target}', routine: 'backTurnRoutine' },
+    { func: 'CALL', widget: 'ctl', routine: '${routine}' },
+    { func: 'CALL', widget: 'missing', routine: 'backTurnRoutine' },
+    { func: 'CALL', widget: 'ctl', routine: 'missingRoutine' },
+    { func: 'CALL', widget: 'ctl', routine: 'id' },
+    { func: 'CLICK', widget: 'ctl' }
+  ])('does not navigate to an unresolved or invalid call: %j', operation => {
+    expect(routineCallTarget(operation, caller)).toBeNull();
+  });
+
+  test('offers navigation separately from editing the routine name', () => {
+    const operation = { func: 'CALL', widget: 'ctl', routine: 'backTurnRoutine' };
+    const editor = editorForOperation(operation);
+    editor.setOperationDetails(caller, operation, [], []);
+    const dom = editor.render();
+    expect(dom.querySelector('.routine-editor-open-call').getAttribute('aria-label')).toBe('Open ctl.backTurnRoutine');
+    expect(dom.querySelector('[data-parameter=routine]')).not.toBeNull();
+    expect(operation).toEqual({ func: 'CALL', widget: 'ctl', routine: 'backTurnRoutine' });
+  });
+
+  test('a routine for every card does not treat the deck as its caller', () => {
+    const editor = new RoutineEditor(caller, [ { func: 'CALL' } ], [], [], { routineKey: 'cardDefaults.clickRoutine' });
+    expect(editor.domElement.querySelector('.routine-editor-open-call')).toBeNull();
+  });
 });
 
 describe('routine operation metadata', () => {

@@ -5854,6 +5854,50 @@ const putCursorBehind = ClientFunction(needle => {
 const widgetProperty = ClientFunction((id, property) => widgets.get(id).get(property));
 const jsonEditorText = ClientFunction(() => document.querySelector('#jeText').textContent);
 
+test('A CALL opens its target routine in the visual editor without running it', async t => {
+  await t.resizeWindow(1280, 800);
+  await setRoomState({
+    button: { id: 'button', type: 'button', x: 100, y: 100, clickRoutine: [ { func: 'CALL', widget: 'ctl', routine: 'backTurnRoutine' } ] },
+    ctl: { id: 'ctl', type: 'button', x: 300, y: 100, text: 'Not run', backTurnRoutine: [ { func: 'SET', property: 'text', value: 'Ran' }, { func: 'CALL' } ], clickRoutine: [] }
+  });
+  await ClientFunction(prepareClient)();
+  await setEditorState(propertiesModuleOpen);
+  await setName(t);
+  await t.click('#editButton').expect(propertiesModule.exists).ok().click('#w_button');
+  const clickHeader = Selector('.events-editor-event-header').withText('clickRoutine');
+  if(await clickHeader.getAttribute('aria-expanded') == 'false')
+    await t.click(clickHeader);
+  await t
+    .click('.routine-editor-open-call')
+    .expect(Selector('#w_ctl').hasClass('selectedInEdit')).ok()
+    .expect(Selector('.events-editor-event-header').withText('backTurnRoutine').getAttribute('aria-expanded')).eql('true')
+    .expect(widgetProperty('ctl', 'text')).eql('Not run')
+    // CALL with neither widget nor routine set opens this widget's clickRoutine.
+    .click('.routine-editor-open-call')
+    .expect(clickHeader.getAttribute('aria-expanded')).eql('true')
+    .expect(widgetProperty('ctl', 'text')).eql('Not run');
+  await setEditorState(null);
+});
+
+test('The JSON editor opens the routine targeted by a nested CALL', async t => {
+  await t.resizeWindow(1280, 800);
+  await setRoomState({
+    button: { id: 'button', type: 'button', x: 100, y: 100, clickRoutine: [ { func: 'IF', condition: true, thenRoutine: [ { func: 'CALL', widget: 'ctl', routine: 'backTurnRoutine' } ] } ] },
+    ctl: { id: 'ctl', type: 'button', x: 300, y: 100, text: 'Not run', backTurnRoutine: [ { func: 'SET', property: 'text', value: 'Ran' } ] }
+  });
+  await ClientFunction(prepareClient)();
+  await setEditorState({ modules: { JSON: 'editorModuleTopLeft' } });
+  await setName(t);
+  await t.click('#editButton').click('#w_button');
+  await putCursorBehind('"routine": "backTurnRoutine"');
+  await t
+    .click('#je_openCalledRoutine')
+    .expect(Selector('#w_ctl').hasClass('selectedInEdit')).ok()
+    .expect(ClientFunction(() => getSelection().toString())()).eql('"backTurnRoutine"')
+    .expect(widgetProperty('ctl', 'text')).eql('Not run');
+  await setEditorState(null);
+});
+
 test('The shift command offsets the property the cursor was left on', async t => {
   await t.resizeWindow(1280, 800);
   await setRoomState({
