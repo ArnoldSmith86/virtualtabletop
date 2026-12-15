@@ -29,6 +29,8 @@ function editor() {
     selectionBarDeltaReceived: jest.fn(),
     deckEditorReceiveDelta: jest.fn(),
     deckEditorStateReplaced: jest.fn(),
+    aiRoutineDeltaReceived: jest.fn(),
+    aiForgetAllResults: jest.fn(),
     selectionBarStateReceived: jest.fn(),
     widgetFilter: predicate => [...globals.widgets.values()].filter(predicate),
     viewportConfig: { targetWidth: 1600, targetHeight: 1000 },
@@ -107,6 +109,7 @@ test('a replacement state clears dead selection before notifying sidebar modules
   e.receiveStateFromServer({});
   expect(selectionsAtState).toEqual([[]]);
   expect(e.deckEditorStateReplaced).toHaveBeenCalledTimes(1);
+  expect(e.aiForgetAllResults).toHaveBeenCalledTimes(1);
   expect(e.selectionBarStateReceived).toHaveBeenCalledTimes(1);
 });
 
