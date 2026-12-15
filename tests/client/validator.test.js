@@ -293,6 +293,29 @@ describe.each([
       problem.property.includes(routineName) && problem.property.length > propertyPath.length + 1
     )).toEqual([]);
   });
+
+  test('an uncalled custom routine knows caller and still checks properties at their nested paths', () => {
+    const problems = validateGameFile(game('unusedRoutine', [
+      { func: 'SET', collection: 'caller', property: 'customProperty${index}', value: 1 },
+      { func: 'GET', collection: 'caller', property: 'customProperty3' },
+      { func: 'GET', collection: 'caller', property: 'missingProperty' }
+    ]), false);
+
+    expect(problems.filter(problem => problem.property.includes('unusedRoutine'))).toEqual([
+      {
+        widget: 'deck', property: [...propertyPath, 'unusedRoutine'],
+        message: 'unrecognized (and seemingly unused) property'
+      },
+      {
+        widget: 'deck', property: [...propertyPath, 'unusedRoutine'],
+        message: 'Routine is not being called'
+      },
+      {
+        widget: 'deck', property: [...propertyPath, 'unusedRoutine', 2, 'property'],
+        message: "'missingProperty' is read but nothing ever sets it - check for a typo"
+      }
+    ]);
+  });
 });
 
 describe('Validator input handling', () => {
