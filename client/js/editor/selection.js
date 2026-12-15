@@ -260,6 +260,10 @@ function setSelection(newSelectedWidgets) {
   // click in the room does not make the JSON editor's tree or an "Edit line ..."
   // link something else than the editor moving on, so it ends with its popup.
   endWidgetPickerWithoutTarget();
+  // A room picker needs the actual widgets caught by its band, including clone
+  // children. Ordinary editor selection edits the enclosing smart clone.
+  if(!isWidgetPickerChangingSelection() && !isWidgetPickerRestoringSelection())
+    newSelectedWidgets = smartCloneProcessSelection(newSelectedWidgets);
   const editorMovedOn = !isWidgetPickerChangingSelection() && !isWidgetPickerRestoringSelection()
                         && selectionChanged(previousSelectedWidgets, newSelectedWidgets);
   if(editorMovedOn)
@@ -335,9 +339,11 @@ export function editorReceiveDelta(delta) {
     button.onDeltaReceived(delta);
   selectionBarDeltaReceived(delta);
   deckEditorReceiveDelta(delta);
+  smartCloneDeltaReceived(delta);
 }
 
 function receiveStateFromServer(state) {
+  smartCloneInit();
   // A new state replaces every widget in the room, so anything still selected
   // points at a widget object that is gone by the time this runs. Clearing the
   // selection first is the same notification the modules got before - just
