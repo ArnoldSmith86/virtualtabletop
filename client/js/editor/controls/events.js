@@ -322,6 +322,22 @@ function openWidgetJsonAtProperty(property, parent=null) {
 // reopens the same ones (like the JSON editor remembering the cursor position)
 const expandedEventsByWidget = {};
 
+function openRoutineCall(target) {
+  if(!target)
+    return;
+  const { widget, routine } = target;
+  const expanded = expandedEventsByWidget[widget.id] || (expandedEventsByWidget[widget.id] = {});
+  expanded[routine] = true;
+  closeEditorPopups();
+  setSelection([ widget ]);
+  for(const editor of $a('.events-editor'))
+    for(const header of $a('.events-editor-event-header', editor))
+      if($('.events-editor-property', header).textContent == routine) {
+        header.scrollIntoView({ block: 'center' });
+        header.focus({ preventScroll: true });
+      }
+}
+
 class EventsEditor {
   constructor(widget, onChange) {
     this.widget = widget;

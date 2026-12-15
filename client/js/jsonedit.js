@@ -360,6 +360,27 @@ const jeCommands = [
     }
   },
   {
+    id: 'je_openCalledRoutine',
+    name: 'open called routine',
+    context: '.* ↦ \\(CALL\\)',
+    show: function() {
+      return !!jeRoutineCallTarget();
+    },
+    call: async function() {
+      const target = jeRoutineCallTarget();
+      if(!target)
+        return;
+      setSelection([ target.widget ]);
+      jeSelectWidget(target.widget);
+      const key = JSON.stringify(target.routine);
+      const index = jeGetEditorContent().indexOf(`\n  ${key}:`);
+      if(index != -1) {
+        jeSelect(index + 3, index + 3 + key.length, true);
+        jeGetContext();
+      }
+    }
+  },
+  {
     id: 'je_uploadAsset',
     name: 'upload a different asset',
     context: '.*"(/assets/[0-9_-]+|/i/[^"]+)"|^.* ↦ image$|^deck ↦ faceTemplates ↦ [0-9]+ ↦ objects ↦ [0-9]+ ↦ value$',
@@ -3060,6 +3081,14 @@ function jeGetEditorContent() {
 
 function jeGetLastKey() {
   return jeContext[jeContext.length-1].toString().match(/^"/) ? jeContext[jeContext.length-2] : jeContext[jeContext.length-1];
+}
+
+function jeRoutineCallTarget() {
+  if(jeMode != 'widget' || !jeStateNow || jeJSONerror)
+    return null;
+  const index = jeContext.lastIndexOf('(CALL)');
+  const caller = jeContext[1] == 'cardDefaults' ? null : jeWidget;
+  return index == -1 ? null : routineCallTarget(jeGetValue(jeContext.slice(1, index), true), caller);
 }
 
 function jeGetValue(context, all) {

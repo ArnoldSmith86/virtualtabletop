@@ -2444,6 +2444,17 @@ class RoutineEditor {
   }
 }
 
+function routineCallTarget(operation, widget) {
+  if(!operation || operation.func != 'CALL')
+    return null;
+  const id = operation.widget === undefined ? widget && widget.id : operation.widget;
+  const routine = operation.routine === undefined ? 'clickRoutine' : operation.routine;
+  if(!isLiteralText(id) || !isLiteralText(routine) || !routine.endsWith('Routine'))
+    return null;
+  const target = widgets.get(id);
+  return target && Array.isArray(target.state[routine]) ? { widget: target, routine } : null;
+}
+
 class RoutineOperationEditor {
   constructor(func) {
     this.func = func;
@@ -2970,6 +2981,12 @@ class RoutineOperationEditor {
     this.changeListeners.push(listener);
   }
 
+  callTarget() {
+    const root = this.routineEditor && this.routineEditor.rootEditor();
+    const caller = root && root.routineKey.startsWith('cardDefaults.') ? null : this.widget;
+    return routineCallTarget(this.operation, caller);
+  }
+
   render() {
     const dom = document.createElement('div');
     this.domElement = dom;
@@ -2990,6 +3007,17 @@ class RoutineOperationEditor {
     // below, on the line the sentence is on
     const controls = div(header, 'routine-editor-operation-controls');
     const topRow = div(controls, 'routine-editor-operation-controls-top');
+
+    const callTarget = this.callTarget();
+    if(callTarget) {
+      const openButton = document.createElement('span');
+      openButton.className = 'material-symbols routine-editor-open-call';
+      openButton.textContent = 'open_in_new';
+      openButton.title = `Open ${callTarget.widget.id}.${callTarget.routine}`;
+      openButton.setAttribute('aria-label', openButton.title);
+      focusable(openButton, _=>openRoutineCall(this.callTarget()));
+      topRow.append(openButton);
+    }
 
     // the escape hatch for everything the sentence cannot say: the raw JSON of
     // the whole operation, in the corner opposite the move/delete buttons
