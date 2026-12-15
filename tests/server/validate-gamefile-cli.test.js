@@ -108,4 +108,36 @@ describe.each([
       widget: 'deck', property: [...propertyPath, 'unusedRoutine'], message: 'Routine is not being called'
     });
   });
+
+  test.each([0, 3])('validates a called deck definition once with %i cards in play', function(cardCount) {
+    const state = game({
+      cardRoutine: [
+        { func: 'SET', collection: ['${card}'], property: 'color', value: 'red' },
+        { func: 'INVALID' }
+      ]
+    });
+    delete state.code.claimSuitRoutine;
+    state.code.clickRoutine = [{ func: 'CALL', routine: 'cardRoutine', arguments: { card: 'code' } }];
+    for(let i = 1; i < cardCount; i++)
+      state[`token${i}`] = { ...state.token, id: `token${i}` };
+    if(cardCount === 0)
+      delete state.token;
+    const original = JSON.stringify(state);
+    expect(validateGameFile(state, false).filter(problem => problem.property.includes('cardRoutine'))).toEqual([{
+      widget: 'deck', property: [...propertyPath, 'cardRoutine', 1],
+      message: expect.stringContaining('INVALID is not a valid function')
+    }]);
+    expect(JSON.stringify(state)).toBe(original);
+  });
+
+  test('preserves the variables and collections supplied to inherited enter handlers', function() {
+    const state = game({
+      enterRoutine: [{
+        func: 'IF', operand1: '${oldParentID}', relation: '!=', operand2: null,
+        thenRoutine: [{ func: 'SET', collection: 'child', property: 'color', value: 'red' }]
+      }]
+    });
+    delete state.code;
+    expect(validateGameFile(state, false)).toEqual([]);
+  });
 });

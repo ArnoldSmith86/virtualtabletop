@@ -666,6 +666,8 @@ function validateRoutine(routine, context, propertyPath = []) {
                 for(const key of Object.keys(operation.arguments))
                     newContext.validVariables[key] = 1;
             newContext.validCollections['caller'] = 1;
+            // Read inherited routines from their deck definition once, even when
+            // multiple cards use it or no card of that type is currently in play.
             for(const widget of Object.values(context.widgets))
                 for(const [prop, value, path] of getValidationPropertyEntries(widget))
                     if(prop === operation.routine && Array.isArray(value))
