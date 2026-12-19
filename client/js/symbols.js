@@ -663,7 +663,7 @@ function getIconDetails(icon) {
   if(icon.match(/^[a-z0-9]/))
     return { image: ' ', text: icon, class: 'autoIconAlignFont autoIconAlignMaterialIcons' };
   if(icon.match(/^\((.+)\)$/))
-    return { image: ' ', text: toNotoMonochrome(icon.substr(1, icon.length-2)), class: 'autoIconAlignFont autoIconAlignNotoEmojiMonochrome' };
+    return { image: ' ', text: toNotoMonochrome(icon.slice(1, -1)), class: 'autoIconAlignFont autoIconAlignNotoEmojiMonochrome' };
   return { image: `/i/noto-emoji/emoji_u${emojiToFilename(icon)}.svg`, text: ' ', class: 'autoIconAlignImage autoIconAlignNotoEmoji' };
 }
 
@@ -710,22 +710,32 @@ function optimalSquareSize(count, width, height) {
 function setTextAndAdjustFontSize(element, text, maxWidth, maxHeight, initialFontSize=100, step=10) {
   element.textContent = text; // Set the text
 
-  // Start with a large font size and decrease until it fits
-  let fontSize = initialFontSize;
+  const minFontSize = 10;
+  const fits = (size) => {
+    element.style.fontSize = `${size}px`;
+    return element.scrollHeight <= maxHeight && element.scrollWidth <= maxWidth;
+  };
 
-  // Set the font size and measure the height and width of the element
-  while (fontSize >= 10) {
-    element.style.fontSize = `${fontSize}px`;
-
-    const elementHeight = element.scrollHeight;
-    const elementWidth = element.scrollWidth;
-
-    // Check if the element fits within the available height and width
-    if (elementHeight <= maxHeight && elementWidth <= maxWidth) {
-      break; // The element fits, exit the loop
+  if(initialFontSize >= minFontSize && !fits(initialFontSize)) {
+    const maxSteps = Math.floor((initialFontSize - minFontSize) / step);
+    let low = 0;          // largest k tested so far that fits? no: smallest k that fits
+    let high = maxSteps;
+    let best = maxSteps;
+    // Binary search k in [1..maxSteps] where size = initialFontSize - k * step
+    low = 1;
+    while(low <= high) {
+      const mid = (low + high) >> 1;
+      if(fits(initialFontSize - mid * step)) {
+        best = mid;
+        high = mid - 1;
+      } else {
+        low = mid + 1;
+      }
     }
-
-    fontSize -= step; // Reduce the font size
+    const finalSize = initialFontSize - best * step;
+    element.style.fontSize = `${finalSize}px`;
+  } else if(initialFontSize < minFontSize) {
+    element.style.fontSize = `${initialFontSize}px`;
   }
 
   element.style.setProperty('--maxWidth', `${maxWidth}px`);

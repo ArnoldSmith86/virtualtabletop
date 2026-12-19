@@ -566,7 +566,6 @@ body.jsonEdit #toolbar {
   background-color: #fff;
   border-color: #e6e6e6;
   color: #343a40;
-  -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
   border: 1px solid #e6e6e6;
   border-radius: 0.25rem;
@@ -576,7 +575,7 @@ body.jsonEdit #toolbar {
   text-align: left;
   transform: translate3d(0, 0, 5px);
   transform-style: preserve-3d;
-  transition: all 0.25s cubic-bezier(0.2, 1, 0.2, 1);
+  transition: transform 0.25s cubic-bezier(0.2, 1, 0.2, 1), box-shadow 0.25s cubic-bezier(0.2, 1, 0.2, 1);
   cursor: pointer;
   user-select: none;
 }
@@ -589,7 +588,7 @@ body.jsonEdit #toolbar {
   display: block;
   position: absolute;
   transform-style: preserve-3d;
-  transition: all 0.25s cubic-bezier(0.2, 1, 0.2, 1);
+  transition: transform 0.25s cubic-bezier(0.2, 1, 0.2, 1), box-shadow 0.25s cubic-bezier(0.2, 1, 0.2, 1);
   border-color: #cccccc;
   border-radius: 0.5rem;
   border-width: 0.125rem;

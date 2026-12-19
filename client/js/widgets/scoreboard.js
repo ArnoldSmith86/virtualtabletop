@@ -473,7 +473,7 @@ export class Scoreboard extends Widget {
     const reanchor = _=>this.anchorToCell(dom, cell);
     const scroller = cell.closest('.scoreboardIntermediate');
     if(scroller)
-      scroller.addEventListener('scroll', reanchor);
+      scroller.addEventListener('scroll', reanchor, { passive: true });
     window.addEventListener('resize', reanchor);
     const inner = surface.cleanup;
     surface.cleanup = _=>{

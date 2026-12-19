@@ -334,14 +334,14 @@ function selectionBarInstallListeners() {
       return;
     selectionBarPointer = { x: e.touches[0].clientX, y: e.touches[0].clientY };
     selectionBarScan(true);
-  }, true);
+  }, { capture: true, passive: true });
 
   // A finger dragging a widget keeps the coordinate readout with it, the way a
   // held mouse button does - the stack stays the one the finger came down on.
   window.addEventListener('touchmove', function(e) {
     if(selectionBarIsActive() && e.touches.length == 1)
       selectionBarSetPointerCoords(e.touches[0].clientX, e.touches[0].clientY);
-  }, true);
+  }, { capture: true, passive: true });
 
   // A list the peek key is holding open answers to the arrows and Enter even
   // where the keyboard belongs to a text field, and those keys have to be taken

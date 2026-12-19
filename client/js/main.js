@@ -2,7 +2,6 @@ import { $, $a, onLoad, selectFile, asArray, toggleClass } from './domhelpers.js
 import { checkForServerRestart, clientIsOutdated, editModeLoadFailed, editModeURL, showServerRestartOverlay, startWebSocket, toServer } from './connection.js';
 import { setCurrentOverlayId, getCurrentOverlayId, getEditMode } from './overlaystate.js';
 import { addOverlayPosition, addOverlayScale, ADD_OVERLAY_HEADER_HEIGHT, calculateLayout, calculateEditModuleClasses, isEditSidebarNarrow, isOrientationMismatch, viewportConfig, DEFAULT_VIEWPORT, LAYOUT_CLASSES, MIN_BOARD_SIZE, MAX_BOARD_SIZE } from './calculateLayout.js';
-import { updateContainerQueryFallback } from './containerQueryFallback.js';
 
 export let scale = 1;
 let roomRectangle;
@@ -156,7 +155,7 @@ function checkURLproperties(connected) {
         } else if(playerParams) {
           urlProperties = { player: decodeURIComponent(playerParams[1]), color: '#'+playerParams[2] };
         } else {
-          urlProperties = JSON.parse(decodeURIComponent(location.hash.substr(1)));
+          urlProperties = JSON.parse(decodeURIComponent(location.hash.slice(1)));
         }
         history.pushState("", document.title, window.location.pathname);
       }
@@ -267,9 +266,7 @@ function setScale() {
   document.documentElement.style.setProperty('--scale', scale);
   updateToolbarLayout();
   roomRectangle = $('#roomArea').getBoundingClientRect();
-  // the board just changed size, which is what every container query in the overlays asks
-  // about - on a browser that has them this does nothing (see containerQueryFallback.js)
-  updateContainerQueryFallback();
+  setRoomAreaOrigin(roomRectangle);
   setSidebar(); // the game details sidebar is a container query on the board, so it flips with it
   if(edit)
     scaleHasChanged(scale);
@@ -293,24 +290,53 @@ function applyViewportLayout() {
 // lowest level that makes all buttons fit is used - and if not even the most compact level
 // fits, the toolbar becomes scrollable (with arrows hinting at the hidden buttons).
 const toolbarCompactionLevels = 4;
+let currentToolbarCompactionLevel = 0;
+
+function applyToolbarCompactionLevel(level) {
+  const body = $('body').classList;
+  for(let i = 1; i <= toolbarCompactionLevels; ++i)
+    body.toggle(`toolbarCompact${i}`, i <= level);
+}
 
 function updateToolbarLayout() {
   const toolbar = $('#toolbar');
   if(!toolbar.getClientRects().length)
     return; // hidden in edit mode, in the JSON editor or through the hideToolbar URL property
 
+  const body = $('body').classList;
   // the scroll arrows are flex items that take space away from the buttons, so measuring while
   // they are still there would make the result depend on the previous state - and with that on
   // the direction the window was resized in
-  toggleClass($('body'), 'toolbarOverflow', false);
+  if(body.contains('toolbarOverflow'))
+    body.remove('toolbarOverflow');
 
-  let fits = false;
-  for(let level = 0; level <= toolbarCompactionLevels && !fits; ++level) {
-    for(let i = 1; i <= toolbarCompactionLevels; ++i)
-      toggleClass($('body'), `toolbarCompact${i}`, i <= level);
-    fits = toolbarContentFits(toolbar);
+  // Probe from the previous compaction level first instead of always sweeping 0..4,
+  // avoiding redundant forced layouts on smooth resizes while remaining exact.
+  let level = Math.max(0, Math.min(toolbarCompactionLevels, currentToolbarCompactionLevel));
+  applyToolbarCompactionLevel(level);
+  let fits = toolbarContentFits(toolbar);
+
+  if(fits) {
+    // Try loosening one level at a time until something stops fitting
+    while(level > 0) {
+      applyToolbarCompactionLevel(level - 1);
+      if(!toolbarContentFits(toolbar)) {
+        applyToolbarCompactionLevel(level);
+        break;
+      }
+      --level;
+    }
+  } else {
+    // Tighten until content fits or we hit max compaction
+    while(level < toolbarCompactionLevels && !fits) {
+      ++level;
+      applyToolbarCompactionLevel(level);
+      fits = toolbarContentFits(toolbar);
+    }
   }
-  toggleClass($('body'), 'toolbarOverflow', !fits);
+
+  currentToolbarCompactionLevel = level;
+  body.toggle('toolbarOverflow', !fits);
   updateToolbarScrolling();
 }
 
@@ -466,7 +492,7 @@ function resetToolbarFlyout(element) {
   element.style.top = element.style.left = element.style.right = element.style.display = '';
 }
 
-function getScale() {
+export function getScale() {
   return scale;
 }
 
@@ -916,23 +942,13 @@ async function toggleEditMode() {
 }
 
 onLoad(function() {
-  // overflow: clip does not create a scroll container, the overflow: hidden that browsers
-  // predating it fall back to (layout.css) does. Nothing ever wants to scroll the board, but
-  // scrollIntoView() - what the JSON editor uses to reveal a widget and the game shelf to reveal
-  // a state - scrolls every scrollable ancestor along with its target, which would slide the
-  // board out from under the toolbar with no scrollbar and no gesture to put it back.
-  if(!(window.CSS && CSS.supports && CSS.supports('overflow', 'clip')))
-    on('#roomArea', 'scroll', function() {
-      this.scrollTop = this.scrollLeft = 0;
-    });
-
   on('#pileOverlay', 'click', e=>e.target.id=='pileOverlay'&&showOverlay());
 
   on('#gridOverlay', 'click', e=>e.target.id=='gridOverlay'&&showOverlay());
 
   on('#toolbar > img', 'click', e=>$('#statesButton').click());
 
-  on('#toolbar', 'scroll', updateToolbarScrolling);
+  $('#toolbar').addEventListener('scroll', updateToolbarScrolling, { passive: true });
   $('#toolbar').addEventListener('click', function(e) {
     if(scrollToolbarByArrow(e))
       e.stopPropagation(); // the arrow was clicked, not the button that scrolled underneath it
@@ -1028,11 +1044,9 @@ onLoad(function() {
       // the returned promises reject when the browser denies the request (for
       // example inside an iframe without allowfullscreen) - don't treat that
       // as a client error
-      // compat-fallback api.Document.fullscreenElement: only read where requestFullscreen exists, the webkit branch below covers the rest
       if(!document.fullscreenElement)
         document.documentElement.requestFullscreen().catch(e=>console.warn(`Could not enter fullscreen mode: ${e.message}`));
       else
-        // compat-fallback api.Document.exitFullscreen: same branch, webkitExitFullscreen below
         document.exitFullscreen().catch(e=>console.warn(`Could not exit fullscreen mode: ${e.message}`));
     } else if(document.documentElement.webkitRequestFullscreen) {
       if(!document.webkitFullscreenElement)

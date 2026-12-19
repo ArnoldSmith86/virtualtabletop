@@ -132,8 +132,8 @@ onLoad(function() {
 
   // press play button when pressing enter
   for(const button of $a('#welcomeJoinRoom, #welcomePlayerName')) {
-    button.onkeypress = e=>{
-      if(e.keyCode == 13) {
+    button.onkeydown = e=>{
+      if(e.key === 'Enter') {
         $('#welcomePlayButton').click();
         e.preventDefault();
       }

@@ -39,7 +39,13 @@ function joinNames(names) {
   return names.length == 1 ? names[0] : names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1];
 }
 
+let lastRenderedKey = null;
+
 function show(el, state, icon, text) {
+  const key = `${state}\0${icon}\0${text}`;
+  if(key === lastRenderedKey)
+    return;
+  lastRenderedKey = key;
   el.dataset.state = state;
   el.classList.add('visible');
   $('.statusIcon', el).setAttribute('icon', icon);
@@ -54,8 +60,11 @@ function render() {
   // a detected restart puts up an overlay of its own that says the page is reloading, so there is
   // nothing left for the corner to add - and "reconnecting" would contradict it
   if(serverRestarted) {
-    el.classList.remove('visible');
-    el.dataset.state = '';
+    if(lastRenderedKey !== '') {
+      lastRenderedKey = '';
+      el.classList.remove('visible');
+      el.dataset.state = '';
+    }
     return;
   }
 
@@ -82,8 +91,11 @@ function render() {
   if(inInput.length)
     return show(el, 'input', '[play_arrow]', `${joinNames(inInput)} ${inInput.length == 1 ? 'has' : 'have'} an input window open`);
 
-  el.classList.remove('visible');
-  el.dataset.state = '';
+  if(lastRenderedKey !== '') {
+    lastRenderedKey = '';
+    el.classList.remove('visible');
+    el.dataset.state = '';
+  }
 }
 
 export function updateStatus() {

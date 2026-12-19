@@ -6,7 +6,7 @@ import JSDOMEnvironment from 'jest-environment-jsdom';
 export default class JSDOMEnvironmentWithFetch extends JSDOMEnvironment {
   constructor(...args) {
     super(...args);
-    for(const global of [ 'fetch', 'Headers', 'Request', 'Response', 'AbortController', 'AbortSignal' ])
+    for(const global of [ 'fetch', 'Headers', 'Request', 'Response', 'AbortController', 'AbortSignal', 'structuredClone' ])
       this.global[global] = globalThis[global];
   }
 }

@@ -460,14 +460,12 @@ body.edit.darkMode .inline-popup button.primary:hover {
   overflow-y: auto;
   margin-top: 4px;
   border-bottom: 1px solid var(--backgroundHighlightColor1);
-  -webkit-mask-image: linear-gradient(to bottom, black calc(100% - 18px), transparent);
   mask-image: linear-gradient(to bottom, black calc(100% - 18px), transparent);
 }
 
 /* a list that fits needs neither: nothing is cut off there */
 .inline-popup .popup-property-list.popup-property-list-complete {
   border-bottom: none;
-  -webkit-mask-image: none;
   mask-image: none;
 }
 

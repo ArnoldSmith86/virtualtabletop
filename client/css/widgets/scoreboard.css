@@ -10,6 +10,7 @@
   box-sizing: border-box;
   border-radius: inherit;
   overflow: auto;
+  contain: layout style;
   height: 100%;
   width: 100%;
 }
@@ -75,13 +76,6 @@
   background-color: #ddd;
   position: sticky;
   bottom: 0;
-}
-
-@supports (-webkit-hyphens:none) {
-  .scoreboard > div.scoreboardIntermediate > table .totalsLine {
-    position: static;
-    bottom: unset;
-  }
 }
 
 /* A cell a score can be entered into. Cells are addressed with data-seat and

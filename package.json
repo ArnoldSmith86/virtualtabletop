@@ -48,12 +48,12 @@
   },
   "homepage": "https://github.com/ArnoldSmith86/virtualtabletop#readme",
   "browserslist": [
-    "chrome >= 88",
-    "edge >= 88",
-    "firefox >= 79",
-    "safari >= 14.1",
-    "ios_saf >= 14.5",
-    "samsung >= 15"
+    "chrome >= 126",
+    "edge >= 126",
+    "firefox >= 127",
+    "safari >= 17.5",
+    "ios_saf >= 17.5",
+    "samsung >= 26"
   ],
   "dependencies": {
     "bson": "^6.10.4",

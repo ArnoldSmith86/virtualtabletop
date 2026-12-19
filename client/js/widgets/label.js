@@ -38,14 +38,21 @@ export class Label extends Widget {
       else
         this.input.style.lineHeight = `${Math.round(fontSize*1.2)}px`;
 
+      const height = this.get('height');
       this.input.value = this.get('text');
-      this.input.style.height = '5px';
-      this.input.style.paddingTop = '0';
-      const contentHeight = this.input.scrollHeight;
-      const offset = this.get('twoRowBottomAlign') && contentHeight < this.get('height') ? this.get('height')-contentHeight : 0;
-      this.input.style.height = (this.get('height')-offset) + 'px';
-      this.input.style.paddingTop = `${offset}px`;
-      this.input.style.overflowY = contentHeight-this.get('height') < 5 ? 'hidden' : 'scroll';
+      if(this.get('twoRowBottomAlign')) {
+        this.input.style.height = '5px';
+        this.input.style.paddingTop = '0';
+        const contentHeight = this.input.scrollHeight;
+        const offset = contentHeight < height ? height - contentHeight : 0;
+        this.input.style.height = (height - offset) + 'px';
+        this.input.style.paddingTop = `${offset}px`;
+        this.input.style.overflowY = contentHeight - height < 5 ? 'hidden' : 'scroll';
+      } else {
+        this.input.style.height = height + 'px';
+        this.input.style.paddingTop = '0';
+        this.input.style.overflowY = this.input.scrollHeight - height < 5 ? 'hidden' : 'scroll';
+      }
     }
 
     if(delta.placeholderText !== undefined)

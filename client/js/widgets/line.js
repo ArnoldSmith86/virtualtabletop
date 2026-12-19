@@ -999,20 +999,31 @@ export class Line extends Widget {
       eDown.preventDefault();
       eDown.stopPropagation();
 
+      const pointerId = eDown.pointerId;
+      if(pointerId !== undefined && handle.setPointerCapture) {
+        try { handle.setPointerCapture(pointerId); } catch(err) {}
+      }
+
+      const dragAbort = new AbortController();
       const moveHandler = async eMove => {
+        if(pointerId !== undefined && eMove.pointerId !== pointerId)
+          return;
         eMove.preventDefault();
         eMove.stopImmediatePropagation();
-        const coords = eMove.touches ? eMove.touches[0] : eMove;
-        const local = this.coordLocalFromCoordClient({ x: coords.clientX, y: coords.clientY });
+        const local = this.coordLocalFromCoordClient({ x: eMove.clientX, y: eMove.clientY });
         batchStart();
         setDeltaCause(this.handleDragCause(definition.name));
         await definition.apply(local);
         batchEnd();
       };
       const upHandler = async eUp => {
+        if(pointerId !== undefined && eUp.pointerId !== pointerId)
+          return;
         eUp.stopImmediatePropagation();
-        for(const [ event, handler ] of listeners)
-          window.removeEventListener(event, handler, true);
+        dragAbort.abort();
+        if(pointerId !== undefined && handle.releasePointerCapture && handle.hasPointerCapture?.(pointerId)) {
+          try { handle.releasePointerCapture(pointerId); } catch(err) {}
+        }
 
         // only wrap the hit box tightly around the path once the drag ends, instead of on
         // every move - resizing/repositioning it mid-drag caused a visible stretching effect
@@ -1022,17 +1033,14 @@ export class Line extends Widget {
         batchEnd();
       };
       const listeners = [
-        [ 'mousemove', moveHandler ],
-        [ 'touchmove', moveHandler ],
-        [ 'mouseup', upHandler ],
-        [ 'touchend', upHandler ],
-        [ 'touchcancel', upHandler ]
+        [ 'pointermove', moveHandler ],
+        [ 'pointerup', upHandler ],
+        [ 'pointercancel', upHandler ]
       ];
       for(const [ event, handler ] of listeners)
-        window.addEventListener(event, handler, true);
+        window.addEventListener(event, handler, { capture: true, signal: dragAbort.signal });
     };
-    handle.addEventListener('mousedown', startDragging);
-    handle.addEventListener('touchstart', startDragging);
+    handle.addEventListener('pointerdown', startDragging);
   }
 }
 

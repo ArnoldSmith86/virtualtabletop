@@ -2,10 +2,10 @@ let tracingActiveIndex = 0;
 let loadedTrace = null;
 
 function loadStateAtIndex(index) {
-  let state = JSON.parse(JSON.stringify(loadedTrace[0].initialState));
+  let state = structuredClone(loadedTrace[0].initialState);
   for(let i=1; i<=index; ++i) {
     if(loadedTrace[i].func == 'state') {
-      state = JSON.parse(JSON.stringify(loadedTrace[i].args));
+      state = structuredClone(loadedTrace[i].args);
     }
     if(loadedTrace[i].func == 'delta') {
       for(const widgetID in loadedTrace[i].args.s) {

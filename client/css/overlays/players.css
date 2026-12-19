@@ -98,14 +98,11 @@
   font-weight: bold;
   font-size: 0.9rem;
   font-family: Roboto, sans-serif;
-  -webkit-appearance: none;
-  -moz-appearance: none;
+  appearance: none;
 }
 
 .teamColor {
   appearance: none;
-  -webkit-appearance: none;
-  -moz-appearance: none;
   position: relative;
   z-index: 1;
   display: block;
@@ -302,12 +299,12 @@
   border: 4px solid var(--playerColor);
   border-radius: 100%;
   opacity: var(--cursorOpacity);
-  transition-duration: 2s;
+  transition: opacity 2s, transform 50ms linear;
   pointer-events: none;
 }
 .cursor.active, .cursor.pressed.foreign {
   --cursorOpacity: var(--cursorActiveOpacity);
-  transition: none;
+  transition: opacity 0s, transform 50ms linear;
 }
 .cursor.pressed {
   --cursorOpacity: var(--cursorPressedOpacity);

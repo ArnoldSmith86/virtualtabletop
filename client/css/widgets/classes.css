@@ -1,5 +1,4 @@
 .classicPiece, .legacyClassicPiece {
-  -webkit-mask-image: var(--mask);
   mask-image: var(--mask);
   background: var(--color);
 }

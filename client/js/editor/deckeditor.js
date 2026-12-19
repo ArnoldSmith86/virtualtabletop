@@ -12,8 +12,7 @@ class DeckEditorDragButton extends ToolbarButton {
     this.domElement = div(target, 'editorToolbarButton', `
       <button icon=${this.icon}><span>${this.tooltip}</span>
     `);
-    this.domElement.onmousedown  = e=>this.pointerDown('mousedown', e);
-    this.domElement.ontouchstart = e=>this.pointerDown('touchstart', e);
+    this.domElement.addEventListener('pointerdown', e=>this.pointerDown('pointerdown', e));
   }
 
   async pointerDown(name, e) {
@@ -21,15 +20,31 @@ class DeckEditorDragButton extends ToolbarButton {
     e.stopPropagation();
     $('body').classList.add('dragToolbarDragging');
 
+    const pointerId = e.pointerId;
+    if(pointerId !== undefined && this.domElement.setPointerCapture) {
+      try { this.domElement.setPointerCapture(pointerId); } catch(err) {}
+    }
+
     this.pointerStartCoords = eventCoords(name, e);
     this.toolbarStartRect = this.domElement.parentElement.getBoundingClientRect();
 
-    this.moveHandler = ev=>this.pointerMove(ev.type, ev);
-    this.upHandler   = ev=>this.pointerUp(ev.type, ev);
-    for(const event of [ 'mousemove', 'touchmove' ])
-      document.addEventListener(event, this.moveHandler, { passive: false });
-    for(const event of [ 'mouseup', 'touchend', 'touchcancel' ])
-      document.addEventListener(event, this.upHandler);
+    if(this.dragAbort)
+      this.dragAbort.abort();
+    this.dragAbort = new AbortController();
+    const { signal } = this.dragAbort;
+    this.moveHandler = ev=>{
+      if(pointerId !== undefined && ev.pointerId !== pointerId)
+        return;
+      this.pointerMove(ev.type, ev);
+    };
+    this.upHandler = ev=>{
+      if(pointerId !== undefined && ev.pointerId !== pointerId)
+        return;
+      this.pointerUp(ev.type, ev, pointerId);
+    };
+    document.addEventListener('pointermove', this.moveHandler, { passive: false, signal });
+    for(const event of [ 'pointerup', 'pointercancel' ])
+      document.addEventListener(event, this.upHandler, { signal });
 
     await deckEditor.flushPendingCommits(); // don't absorb a pending typed edit into the drag's commit
     this.setFeedback(await this.dragStart());
@@ -49,13 +64,16 @@ class DeckEditorDragButton extends ToolbarButton {
     deckEditor.constrainDragToolbar();
   }
 
-  async pointerUp(name, e) {
+  async pointerUp(name, e, pointerId) {
     $('body').classList.remove('dragToolbarDragging');
 
-    for(const event of [ 'mousemove', 'touchmove' ])
-      document.removeEventListener(event, this.moveHandler);
-    for(const event of [ 'mouseup', 'touchend', 'touchcancel' ])
-      document.removeEventListener(event, this.upHandler);
+    if(this.dragAbort) {
+      this.dragAbort.abort();
+      this.dragAbort = null;
+    }
+    if(pointerId !== undefined && this.domElement.releasePointerCapture && this.domElement.hasPointerCapture?.(pointerId)) {
+      try { this.domElement.releasePointerCapture(pointerId); } catch(err) {}
+    }
 
     await this.dragEnd();
     this.setFeedback(null);
@@ -499,7 +517,7 @@ class DeckEditor {
     }, { passive: false });
     $('#deckEditorMain').addEventListener('touchend', e=>{ if(e.touches.length < 2) pinchStartDist = 0; if(!e.touches.length) touchPanning = false; });
 
-    $('#deckEditorStrip').addEventListener('scroll', _=>this.updateStripOverflow());
+    $('#deckEditorStrip').addEventListener('scroll', _=>this.updateStripOverflow(), { passive: true });
 
     window.addEventListener('resize', _=>{
       if(this.isOpen()) {
@@ -1559,17 +1577,21 @@ class DeckEditor {
           return this.toggleObjectSelection(index);
         if(!this.isObjectSelected(index))
           this.selectObject(index);
-        this.startObjectDrag(name, e, index);
+        this.startObjectDrag(name, e, index, objectDiv);
       };
-      objectDiv.onmousedown  = e=>pointerDown('mousedown', e);
-      objectDiv.ontouchstart = e=>pointerDown('touchstart', e);
+      objectDiv.addEventListener('pointerdown', e=>pointerDown('pointerdown', e));
     });
   }
 
-  startObjectDrag(name, e, index) {
-    // Flush before the first mousemove can mutate the working copy, so a pending typed edit is not absorbed
+  startObjectDrag(name, e, index, captureEl) {
+    // Flush before the first pointermove can mutate the working copy, so a pending typed edit is not absorbed
     // into the drag's commit. commit() snapshots synchronously, so not awaiting this here is safe.
     this.flushPendingCommits();
+
+    const pointerId = e.pointerId;
+    if(pointerId !== undefined && captureEl?.setPointerCapture) {
+      try { captureEl.setPointerCapture(pointerId); } catch(err) {}
+    }
 
     // Dragging one object of a multi-selection moves the whole selection, so a group keeps its arrangement.
     const dragged = this.startPositions(this.faceTemplates[this.face].objects[index]);
@@ -1578,6 +1600,8 @@ class DeckEditor {
     let moved = false;
 
     const move = ev=>{
+      if(pointerId !== undefined && ev.pointerId !== pointerId)
+        return;
       ev.preventDefault();
       const coords = eventCoords(ev.type, ev);
       const dx = (coords.clientX - startCoords.clientX) / this.cardScale;
@@ -1593,11 +1617,15 @@ class DeckEditor {
       this.refreshMainCardFaces();
       this.updateDragToolbar();
     };
+    const dragAbort = new AbortController();
+    const { signal } = dragAbort;
     const up = async ev=>{
-      for(const event of [ 'mousemove', 'touchmove' ])
-        document.removeEventListener(event, move);
-      for(const event of [ 'mouseup', 'touchend', 'touchcancel' ])
-        document.removeEventListener(event, up);
+      if(pointerId !== undefined && ev.pointerId !== pointerId)
+        return;
+      dragAbort.abort();
+      if(pointerId !== undefined && captureEl?.releasePointerCapture && captureEl.hasPointerCapture?.(pointerId)) {
+        try { captureEl.releasePointerCapture(pointerId); } catch(err) {}
+      }
       if(moved) {
         await this.commit('faceTemplates', this.objectActionCause('moved', dragged.length));
         this.renderSidebar();
@@ -1608,10 +1636,9 @@ class DeckEditor {
         this.selectObject(index);
       }
     };
-    for(const event of [ 'mousemove', 'touchmove' ])
-      document.addEventListener(event, move, { passive: false });
-    for(const event of [ 'mouseup', 'touchend', 'touchcancel' ])
-      document.addEventListener(event, up);
+    document.addEventListener('pointermove', move, { passive: false, signal });
+    for(const event of [ 'pointerup', 'pointercancel' ])
+      document.addEventListener(event, up, { signal });
   }
 
   selectObject(index, face) {
@@ -4387,7 +4414,7 @@ class DeckEditor {
   csvUnescapeField(v) {
     try {
       if(v.match(/^JSON:/))
-        return JSON.parse(v.substr(5));
+        return JSON.parse(v.slice(5));
       else if(v && v.match(/^-?[0-9]*(\.[0-9]+)?(e[0-9]+)?$/))
         return parseFloat(v);
       else if(v)

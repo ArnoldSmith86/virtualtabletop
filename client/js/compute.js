@@ -556,7 +556,10 @@ const compute_ops = [
     name: 'substr',
     desc: 'extracts and returns part of a string, starting at index y for z number of characters - or to the end (if z is zero/omitted)',
     sample: 'var a = ${x} substr ${y} ${z}',
-    call: function(v, x, y, z) { return v = (z !== undefined) ? x.substr(y, z) : x.substr(y) },
+    call: function(v, x, y, z) {
+      const start = y < 0 ? Math.max(0, x.length + y) : y;
+      return v = (z !== undefined) ? x.slice(start, start + Math.max(0, z)) : x.slice(start);
+    },
     hash: 'fef9edc84f4e64e3ea51c35520be35d0'
   },
   {

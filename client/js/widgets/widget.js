@@ -3,7 +3,8 @@ import { expressionCondition, expressionNames, expressionNumber } from '../expre
 import { StateManaged } from '../statemanaged.js';
 import { playerName, playerColor, activePlayers, activeColors, mouseCoords } from '../overlays/players.js';
 import { batchStart, batchEnd, widgetFilter, widgets, flushDelta, runInput } from '../serverstate.js';
-import { showOverlay, shuffleWidgets, sortWidgets, exceedsDropLimit } from '../main.js';
+import { showOverlay, shuffleWidgets, sortWidgets, exceedsDropLimit, getScale, dropTargets } from '../main.js';
+import { getZoomLevel, getPan } from '../zoom.js';
 import { tracingEnabled } from '../tracing.js';
 import { toHex } from '../color.js';
 import { center, distance, overlap, getOffset, getElementTransform, getScreenTransform, getPointOnPlane, dehomogenize, getElementTransformRelativeTo, getTransformOrigin } from '../geometry.js';
@@ -49,7 +50,7 @@ function inputFieldValueForPlayer(value, player, playerIndex) {
 }
 
 function cloneInputOverlayForPlayer(overlay, player, playerIndex) {
-  const clone = JSON.parse(JSON.stringify(overlay));
+  const clone = structuredClone(overlay);
   for(const field of clone.fields || []) {
     if(field.type != 'choose')
       continue;
@@ -93,6 +94,188 @@ function collectUnnamedWidgetStyles() {
   }
 }
 
+// Batched FLIP transition state used by receiveDelta() so bulk reparents
+// perform a single read pass and a single reflow commit instead of one per widget.
+let activeFlipBatch = null;
+const precomputedReparentTransforms = new Map();
+
+export function beginFlipBatch() {
+  activeFlipBatch = [];
+  precomputedReparentTransforms.clear();
+}
+
+export function precomputeFlipTransform(widget, newParentID) {
+  const newParent = newParentID && widgets.has(newParentID) ? widgets.get(newParentID).domElement : $('#topSurface');
+  precomputedReparentTransforms.set(widget, getElementTransformRelativeTo(widget.domElement, newParent));
+}
+
+export function endFlipBatch() {
+  const batch = activeFlipBatch;
+  activeFlipBatch = null;
+  precomputedReparentTransforms.clear();
+  if(!batch || !batch.length)
+    return;
+  const connected = batch.filter(entry => entry.widget.domElement.isConnected);
+  if(!connected.length)
+    return;
+  // Single forced style/layout commit for all reparented widgets in the delta
+  void connected[0].widget.domElement.offsetTop;
+  for(const entry of connected)
+    entry.widget.domElement.style.transform = entry.widget.targetTransform;
+}
+
+// Pure-JS 2D affine matrix helpers ([a, b, c, d, e, f]) so world geometry
+// can be computed eagerly on `set` in both browsers and jsdom without DOM reads.
+const GEOMETRY_PROPERTIES = new Set([ 'x', 'y', 'width', 'height', 'rotation', 'scale', 'parent', 'type', 'css', 'ignoreZoom', 'classes', 'transparent' ]);
+
+function matMultiply(m1, m2) {
+  return [
+    m1[0]*m2[0] + m1[2]*m2[1],
+    m1[1]*m2[0] + m1[3]*m2[1],
+    m1[0]*m2[2] + m1[2]*m2[3],
+    m1[1]*m2[2] + m1[3]*m2[3],
+    m1[0]*m2[4] + m1[2]*m2[5] + m1[4],
+    m1[1]*m2[4] + m1[3]*m2[5] + m1[5]
+  ];
+}
+
+function matTransformPoint(m, x, y) {
+  return {
+    x: m[0]*x + m[2]*y + m[4],
+    y: m[1]*x + m[3]*y + m[5]
+  };
+}
+
+function matInvert(m) {
+  const det = m[0]*m[3] - m[1]*m[2];
+  if(!det || !isFinite(det))
+    return null;
+  const invDet = 1 / det;
+  return [
+    m[3] * invDet,
+    -m[1] * invDet,
+    -m[2] * invDet,
+    m[0] * invDet,
+    (m[2]*m[5] - m[3]*m[4]) * invDet,
+    (m[1]*m[4] - m[0]*m[5]) * invDet
+  ];
+}
+
+function parseTransformOriginToken(token, size, isVertical) {
+  if(!token)
+    return size / 2;
+  const lower = token.toLowerCase();
+  if(lower === 'center')
+    return size / 2;
+  if(!isVertical && lower === 'left' || isVertical && lower === 'top')
+    return 0;
+  if(!isVertical && lower === 'right' || isVertical && lower === 'bottom')
+    return size;
+  if(lower.endsWith('%'))
+    return (parseFloat(lower) / 100) * size;
+  const px = parseFloat(lower);
+  return isNaN(px) ? size / 2 : px;
+}
+
+function parseTransformOriginFromCSS(css, width, height) {
+  let raw = null;
+  if(css && typeof css === 'object') {
+    raw = css['transform-origin'] || css.transformOrigin || (css.inline && typeof css.inline === 'object' ? (css.inline['transform-origin'] || css.inline.transformOrigin) : null);
+    if(!raw && typeof css.inline === 'string') {
+      const m = css.inline.match(/transform-origin\s*:\s*([^;]+)/i);
+      if(m) raw = m[1];
+    }
+  } else if(typeof css === 'string') {
+    const m = css.match(/transform-origin\s*:\s*([^;]+)/i);
+    if(m) raw = m[1];
+  }
+  if(!raw || typeof raw !== 'string')
+    return { x: width / 2, y: height / 2 };
+  const parts = raw.trim().split(/\s+/);
+  // CSS allows vertical keyword first (e.g., "top left")
+  let tx = parts[0], ty = parts[1];
+  if(tx && /^(top|bottom)$/i.test(tx)) {
+    const swap = tx;
+    tx = ty || 'center';
+    ty = swap;
+  }
+  return {
+    x: parseTransformOriginToken(tx, width, false),
+    y: parseTransformOriginToken(ty, height, true)
+  };
+}
+
+function buildLocalMatrix(x, y, ox, oy, rotationDeg, scaleValue) {
+  const m = [ 1, 0, 0, 1, x, y ];
+  if(!rotationDeg && scaleValue === 1)
+    return m;
+  const rad = rotationDeg * (Math.PI / 180);
+  const cos = Math.cos(rad) * scaleValue;
+  const sin = Math.sin(rad) * scaleValue;
+  // T(x, y) * T(ox, oy) * R(rad) * S(scale) * T(-ox, -oy)
+  return [
+    cos,
+    sin,
+    -sin,
+    cos,
+    x + ox - (cos*ox - sin*oy),
+    y + oy - (sin*ox + cos*oy)
+  ];
+}
+
+function buildWorldAABB(worldMatrix, width, height) {
+  const c0 = matTransformPoint(worldMatrix, 0, 0);
+  const c1 = matTransformPoint(worldMatrix, width, 0);
+  const c2 = matTransformPoint(worldMatrix, width, height);
+  const c3 = matTransformPoint(worldMatrix, 0, height);
+  return {
+    minX: Math.min(c0.x, c1.x, c2.x, c3.x),
+    maxX: Math.max(c0.x, c1.x, c2.x, c3.x),
+    minY: Math.min(c0.y, c1.y, c2.y, c3.y),
+    maxY: Math.max(c0.y, c1.y, c2.y, c3.y)
+  };
+}
+
+function pointInWorldWidget(entry, pt) {
+  const a = entry.aabb;
+  if(pt.x < a.minX || pt.x > a.maxX || pt.y < a.minY || pt.y > a.maxY)
+    return false;
+  if(!entry.invWorldMatrix)
+    return false;
+  const local = matTransformPoint(entry.invWorldMatrix, pt.x, pt.y);
+  return local.x >= 0 && local.y >= 0 && local.x <= entry.width && local.y <= entry.height;
+}
+
+function aabbsOverlap(a, b) {
+  return !(a.maxY <= b.minY || a.minY >= b.maxY || a.maxX <= b.minX || a.minX >= b.maxX);
+}
+
+function widgetIsHiddenOrForeign(w) {
+  if(!w || w.isBeingRemoved)
+    return true;
+  let cur = w;
+  const seen = new Set();
+  while(cur && !seen.has(cur.id)) {
+    seen.add(cur.id);
+    if(cur.domElement && (cur.domElement.classList.contains('hidden') || cur.domElement.classList.contains('foreign')))
+      return true;
+    const p = cur.get('parent');
+    cur = p && widgets.has(p) ? widgets.get(p) : null;
+  }
+  return false;
+}
+
+function widgetStackingKey(w) {
+  const layer = +w.get('layer') || 0;
+  const z = w.calculateZ ? (+w.calculateZ() || 0) : (+w.get('z') || 0);
+  return [ layer, z ];
+}
+
+export function assertAllDerivedCachesMatchLazy() {
+  for(const widget of widgets.values())
+    widget.assertDerivedCacheMatchesLazy();
+}
+
 export class Widget extends StateManaged {
   constructor(id) {
     // Everything that identifies this widget in css - its dom id, the id of its stylesheet element and the
@@ -111,6 +294,20 @@ export class Widget extends StateManaged {
     this.targetTransform = '';
     this.childArray = [];
     this.propertiesUsedInProperty = {};
+    this._geom = {
+      localMatrix: [ 1, 0, 0, 1, 0, 0 ],
+      worldMatrix: [ 1, 0, 0, 1, 0, 0 ],
+      transformOrigin: { x: 50, y: 50 },
+      _absoluteRotation: 0,
+      _absoluteScale: 1,
+      _ancestor: null,
+      _absoluteX: 0,
+      _absoluteY: 0,
+      _centerAbsoluteX: 50,
+      _centerAbsoluteY: 50,
+      _localOriginAbsoluteX: 0,
+      _localOriginAbsoluteY: 0
+    };
 
     if(StateManaged.inheritFromMapping[id] === undefined)
       StateManaged.inheritFromMapping[id] = [];
@@ -213,7 +410,7 @@ export class Widget extends StateManaged {
   }
 
   animateProperties() {
-    return asArray(JSON.parse(JSON.stringify(this.get('animatePropertyChange'))));
+    return asArray(structuredClone(this.get('animatePropertyChange')));
   }
 
   applyChildAdd(child) {
@@ -265,8 +462,14 @@ export class Widget extends StateManaged {
       newParent = delta.parent && widgets.has(delta.parent) ? widgets.get(delta.parent).domElement : $('#topSurface');
       this.setLimbo(delta.parent && !widgets.has(delta.parent));
       // If the widget wasn't newly created, transition from its previous location.
-      if (delta.id === undefined)
-        fromTransform = getElementTransformRelativeTo(this.domElement, newParent);
+      if (delta.id === undefined) {
+        if(precomputedReparentTransforms.has(this)) {
+          fromTransform = precomputedReparentTransforms.get(this);
+          precomputedReparentTransforms.delete(this);
+        } else {
+          fromTransform = getElementTransformRelativeTo(this.domElement, newParent);
+        }
+      }
     }
 
     this.applyCSS(delta);
@@ -286,10 +489,14 @@ export class Widget extends StateManaged {
         // If we changed parents, we apply a transform to the previous location
         // to allow for a smooth transition animation.
         this.domElement.style.transform = fromTransform;
-        // Force style recalc to commit from transform and start a transition
-        // on applying the destination transform.
-        this.domElement.offsetTop;
-        this.domElement.style.transform = this.targetTransform;
+        if(activeFlipBatch) {
+          activeFlipBatch.push({ widget: this });
+        } else {
+          // Force style recalc to commit from transform and start a transition
+          // on applying the destination transform.
+          void this.domElement.offsetTop;
+          this.domElement.style.transform = this.targetTransform;
+        }
       }
 
       if(delta.parent !== null && widgets.has(delta.parent)) {
@@ -338,44 +545,165 @@ export class Widget extends StateManaged {
       }
     }
 
+    // Recompute eager inheritance cache & propagate via BFS to inheritors (cycle-guarded)
     if(delta.inheritFrom !== undefined) {
-      this.inheritFromUnregister();
-
-      if(delta.inheritFrom)
-        this.applyInheritedValuesToDOM(this.inheritFrom(), true);
-
       this.isDraggable = delta.movable;
     }
 
-    for(const inheriting of StateManaged.inheritFromMapping[this.id]) {
-      const inheritedDelta = {};
-      this.applyInheritedValuesToObject(inheriting.inheritFrom()[this.id] || [], delta, inheritedDelta, inheriting);
-      inheriting.applyInheritedDeltaToDOM(inheritedDelta);
-    }
+    if(!this._inInheritPropagation)
+      this.propagateInheritance();
 
-    // inherit properties again when overriding ones are removed
-    if(this.state.inheritFrom !== undefined) {
-      for(const key in delta)
-        if(this.state[key] === undefined && (!this.inheritedProperties || this.inheritedProperties[key] === undefined))
-          for(const [ id, properties ] of Object.entries(this.inheritFrom()))
-            if(this.inheritFromIsValid(properties, key) && widgets.has(id) && widgets.get(id).get(key) !== undefined && widgets.get(id).get(key) !== delta[key])
-              this.applyInheritedDeltaToDOM({[key]: widgets.get(id).get(key)});
+    // Eagerly recompute pure-JS world geometry cache when layout/transform inputs change
+    let geomDirty = !this._geomReady;
+    if(!geomDirty) {
+      for(const key in delta) {
+        if(GEOMETRY_PROPERTIES.has(key)) {
+          geomDirty = true;
+          break;
+        }
+      }
     }
+    if(geomDirty)
+      this.updateGeometryCache(true);
 
     if($('#enlarged').dataset.id == this.id && !$('#enlarged').className.match(/hidden/)) {
       this.showEnlarged(null, delta);
     }
   }
 
-  applyInheritedDeltaToDOM(delta) {
-    if(!this.inheritedProperties)
-      this.inheritedProperties = {};
-    for(const [ property, value ] of Object.entries(delta)) {
-      if(value === null)
-        delete this.inheritedProperties[property];
-      else
-        this.inheritedProperties[property] = true;
+  // BFS propagation over StateManaged.sourceToInheritors with a visited Set so
+  // diamond graphs recompute cleanly and cycles never overflow the call stack.
+  propagateInheritance(cacheOnly = false) {
+    const visited = new Set([ this ]);
+    const queue = [];
+    for(const inh of StateManaged.getInheritors(this.id))
+      queue.push(inh);
+    while(queue.length) {
+      const inheritor = queue.shift();
+      if(visited.has(inheritor) || inheritor.isBeingRemoved)
+        continue;
+      visited.add(inheritor);
+      const inheritDelta = inheritor.recomputeInherited();
+      if(Object.keys(inheritDelta).length) {
+        if(cacheOnly) {
+          inheritor._pendingInheritDomDelta = Object.assign(inheritor._pendingInheritDomDelta || {}, inheritDelta);
+        } else {
+          const merged = inheritor._pendingInheritDomDelta
+            ? Object.assign(inheritor._pendingInheritDomDelta, inheritDelta)
+            : inheritDelta;
+          inheritor._pendingInheritDomDelta = null;
+          inheritor._inInheritPropagation = true;
+          try {
+            inheritor.applyDeltaToDOM(merged);
+          } finally {
+            inheritor._inInheritPropagation = false;
+          }
+        }
+      } else if(!cacheOnly && inheritor._pendingInheritDomDelta) {
+        const merged = inheritor._pendingInheritDomDelta;
+        inheritor._pendingInheritDomDelta = null;
+        inheritor._inInheritPropagation = true;
+        try {
+          inheritor.applyDeltaToDOM(merged);
+        } finally {
+          inheritor._inInheritPropagation = false;
+        }
+      }
+      for(const next of StateManaged.getInheritors(inheritor.id))
+        if(!visited.has(next))
+          queue.push(next);
     }
+  }
+
+  updateGeometryCache(propagate = true) {
+    const visited = new Set();
+    const queue = [ this ];
+    while(queue.length) {
+      const w = queue.shift();
+      if(!w || visited.has(w) || w.isBeingRemoved)
+        continue;
+      visited.add(w);
+      w._recomputeOwnGeometry();
+      if(dropTargets && dropTargets.has(w.id))
+        Widget.dropTargetGeomVersion++;
+      if(propagate) {
+        for(const child of StateManaged.getChildren(w.id))
+          if(!visited.has(child))
+            queue.push(child);
+      }
+    }
+  }
+
+  _recomputeOwnGeometry() {
+    const width = +this.get('width') || 0;
+    const height = +this.get('height') || 0;
+    let x = +this.get('x') || 0;
+    let y = +this.get('y') || 0;
+    const rotation = +this.get('rotation') || 0;
+    let scaleValue = this.get('scale');
+    scaleValue = (scaleValue === null || scaleValue === undefined) ? 1 : +scaleValue;
+
+    const parentID = this.get('parent');
+    const parent = (parentID && widgets.has(parentID)) ? widgets.get(parentID) : null;
+    const transformOrigin = parseTransformOriginFromCSS(this.get('css'), width, height);
+
+    // Mirror cssTransform() inverse-zoom compensation for top-level ignoreZoom widgets
+    if(this.get('ignoreZoom') && !parent) {
+      const zoom = getZoomLevel();
+      if(zoom > 1) {
+        const baseScale = getScale() || 1;
+        const { x: panX, y: panY } = getPan();
+        const zoomCompensation = 1 - 1 / zoom;
+        x = x / zoom - panX / (baseScale * zoom) - transformOrigin.x * zoomCompensation;
+        y = y / zoom - panY / (baseScale * zoom) - transformOrigin.y * zoomCompensation;
+        scaleValue = scaleValue / zoom;
+      }
+    }
+
+    // Account for `.holder:not(.transparent) > .widget { left: -1px; top: -1px; }` (holder.css:15-18)
+    let offsetX = 0, offsetY = 0;
+    if(parent && parent.get('type') === 'holder') {
+      const pClasses = String(parent.get('classes') || '');
+      if(!pClasses.split(/\s+/).includes('transparent')) {
+        offsetX = -1;
+        offsetY = -1;
+      }
+    }
+
+    const localMatrix = buildLocalMatrix(x + offsetX, y + offsetY, transformOrigin.x, transformOrigin.y, rotation, scaleValue);
+    const parentWorld = parent && parent._geom ? parent._geom.worldMatrix : null;
+    const worldMatrix = parentWorld ? matMultiply(parentWorld, localMatrix) : localMatrix;
+
+    const rawX = +this.get('x') || 0;
+    const rawY = +this.get('y') || 0;
+    const absPos = parentWorld ? matTransformPoint(parentWorld, rawX, rawY) : { x: rawX, y: rawY };
+    const centerPos = parentWorld ? matTransformPoint(parentWorld, rawX + width / 2, rawY + height / 2) : { x: rawX + width / 2, y: rawY + height / 2 };
+    const originPos = matTransformPoint(worldMatrix, 0, 0);
+
+    const parentRot = parent && parent._geom ? parent._geom._absoluteRotation : 0;
+    const parentScale = parent && parent._geom ? parent._geom._absoluteScale : 1;
+    const rawScale = this.get('scale');
+    const ownScale = (rawScale === null || rawScale === undefined) ? 1 : +rawScale;
+    const ancestor = (parent && parent.get('type') === 'pile') ? parent._geom._ancestor : parentID;
+
+    this._geom = {
+      localMatrix,
+      worldMatrix,
+      transformOrigin,
+      _absoluteRotation: rotation + parentRot,
+      _absoluteScale: ownScale * parentScale,
+      _ancestor: ancestor,
+      _absoluteX: absPos.x,
+      _absoluteY: absPos.y,
+      _centerAbsoluteX: centerPos.x,
+      _centerAbsoluteY: centerPos.y,
+      _localOriginAbsoluteX: originPos.x,
+      _localOriginAbsoluteY: originPos.y
+    };
+    this._geomReady = true;
+  }
+
+  applyInheritedDeltaToDOM(delta) {
     this.applyDeltaToDOM(delta);
   }
 
@@ -386,21 +714,11 @@ export class Widget extends StateManaged {
   }
 
   applyInheritedValuesToDOM(inheritFrom, pushasArray) {
-    const delta = {};
-    for(const [ id, properties ] of Object.entries(inheritFrom).reverse()) {
-      if(widgets.has(id)) {
-        const w = widgets.get(id);
-        if(w.state.inheritFrom)
-          this.applyInheritedValuesToDOM(w.inheritFrom());
-        this.applyInheritedValuesToObject(properties, w.state, delta, this);
-      }
-
-      if(pushasArray) {
-        if(StateManaged.inheritFromMapping[id] === undefined)
-          StateManaged.inheritFromMapping[id] = [];
-        StateManaged.inheritFromMapping[id].push(this);
-      }
+    if(pushasArray) {
+      this.inheritFromUnregister();
+      this.inheritFromRegister();
     }
+    const delta = this.recomputeInherited();
     this.applyInheritedDeltaToDOM(delta);
   }
 
@@ -410,6 +728,11 @@ export class Widget extends StateManaged {
   }
 
   applyRemove() {
+    clearTimeout(this.timer);
+    this.timer = null;
+    for(const key in this.animateTimeouts)
+      clearTimeout(this.animateTimeouts[key]);
+    this.animateTimeouts = {};
     if(this.get('parent') && widgets.has(this.get('parent')))
       widgets.get(this.get('parent')).applyChildRemove(this);
     // only cards belong to a deck - any other widget may carry a property called "deck"
@@ -420,6 +743,7 @@ export class Widget extends StateManaged {
     if($(`#STYLES_${this.cssScope}`))
       removeFromDOM($(`#STYLES_${this.cssScope}`));
     removeFromDOM(this.domElement);
+    this.unregisterParent();
     this.inheritFromUnregister();
     this.globalUpdateListenersUnregister();
   }
@@ -567,7 +891,7 @@ export class Widget extends StateManaged {
   }
 
   async clone(overrideProperties, recursive = false, problems = null, xOffset = 0, yOffset = 0) {
-    const clone = Object.assign(JSON.parse(JSON.stringify(this.state)), overrideProperties);
+    const clone = Object.assign(structuredClone(this.state), overrideProperties);
     const parent = clone.parent;
     const inheritFrom = clone.inheritFrom;
     if(parent !== undefined && parent !== null && !widgets.has(parent))
@@ -657,11 +981,15 @@ export class Widget extends StateManaged {
   }
 
   css() {
-    if($(`#STYLES_${this.cssScope}`))
-      removeFromDOM($(`#STYLES_${this.cssScope}`));
+    this._usedStylesheet = false;
     const usedProperties = new Set();
     let css = this.cssReplaceProperties(this.cssAsText(this.get('css'), usedProperties), usedProperties);
     this.propertiesUsedInProperty['css'] = Array.from(usedProperties);
+    if(!this._usedStylesheet) {
+      const existingStyle = document.getElementById(`STYLES_${this.cssScope}`);
+      if(existingStyle)
+        removeFromDOM(existingStyle);
+    }
 
     css = this.cssBorderRadius() + css;
     css += '; width:'  + this.get('width')  + 'px';
@@ -740,10 +1068,18 @@ export class Widget extends StateManaged {
     if(nested)
       return styleString;
 
-    const style = document.createElement('style');
-    style.id = `STYLES_${this.cssScope}`;
-    style.appendChild(document.createTextNode(styleString));
-    $('head').appendChild(style);
+    this._usedStylesheet = true;
+    const styleID = `STYLES_${this.cssScope}`;
+    let style = document.getElementById(styleID);
+    if(style) {
+      if(style.textContent !== styleString)
+        style.textContent = styleString;
+    } else {
+      style = document.createElement('style');
+      style.id = styleID;
+      style.appendChild(document.createTextNode(styleString));
+      $('head').appendChild(style);
+    }
 
     // see unnamedWidgetStyles - the collection is deferred so previews that are built into a container before
     // that container is put into the document are not collected while they are still being rendered
@@ -768,13 +1104,11 @@ export class Widget extends StateManaged {
     // effectively controls it: it stays put inside a compensating ancestor and
     // zooms along with a non-compensating one. Only compensate at the top level.
     if(this.get('ignoreZoom') && !this.isNestedInWidget()) {
-      const computedStyle = getComputedStyle(document.documentElement);
-      const zoom = parseFloat(computedStyle.getPropertyValue('--zoom')) || 1;
+      const zoom = getZoomLevel();
 
       if(zoom > 1) {
-        const baseScale = parseFloat(computedStyle.getPropertyValue('--scale')) || 1;
-        const panX = parseFloat(computedStyle.getPropertyValue('--roomPanX')) || 0;
-        const panY = parseFloat(computedStyle.getPropertyValue('--roomPanY')) || 0;
+        const baseScale = getScale() || 1;
+        const { x: panX, y: panY } = getPan();
 
         const transformOrigin = getTransformOrigin(this.domElement);
         const zoomCompensation = 1 - 1 / zoom;
@@ -1236,7 +1570,7 @@ export class Widget extends StateManaged {
             return null;
           widget = widgets.get(id);
         }
-        return JSON.parse(JSON.stringify(widget.get(evaluateIdentifier(match[5], match[6]))));
+        return structuredClone(widget.get(evaluateIdentifier(match[5], match[6])));
       }
 
       return null;
@@ -1327,7 +1661,7 @@ export class Widget extends StateManaged {
 
     for(const original of routine) {
       var problems = [];
-      let a = JSON.parse(JSON.stringify(original));
+      let a = structuredClone(original);
       if(typeof a == 'object')
         a = evaluateVariablesRecursively(a)
       else
@@ -1406,7 +1740,7 @@ export class Widget extends StateManaged {
             variables[variable][index] = await getValue(variables[variable][index]);
           else
             variables[variable] = await getValue(variables[variable]);
-          if(routineLogging) jeLoggingRoutineOperationSummary(a.substr(4), JSON.stringify(variables[variable]));
+          if(routineLogging) jeLoggingRoutineOperationSummary(a.slice(4), JSON.stringify(variables[variable]));
         } else {
           const comment = a.match(new RegExp('^(?://(.*))?\x24'));
           if (comment) {
@@ -1453,7 +1787,7 @@ export class Widget extends StateManaged {
                 // and it does so on the whole operation, so a variable whose name contains one of
                 // those words would make every one of its operations look substituted.
                 const writtenExpression = a.replace(new RegExp(`^${left} += +`), '').replace(/ +\/\/.*$/, '');
-                jeLoggingRoutineOperationSummary(a.substr(4) + (writtenExpression == mathExpression[5] ? '' : ' => ' + mathExpression[5]), JSON.stringify(result));
+                jeLoggingRoutineOperationSummary(a.slice(4) + (writtenExpression == mathExpression[5] ? '' : ' => ' + mathExpression[5]), JSON.stringify(result));
               }
             } else {
               problems.push(`String '${a}' could not be interpreted as a valid expression. Please check your syntax and note that many characters have to be escaped.`);
@@ -1813,7 +2147,7 @@ export class Widget extends StateManaged {
         const collection = getCollection(a.collection);
         if(collection) {
 
-          let c = JSON.parse(JSON.stringify(collections[collection].map(w=>w.get(mainProperty))));
+          let c = structuredClone(collections[collection].map(w=>w.get(mainProperty)));
           for(const subkey of propertyPath)
             c = c.map(v=>v && typeof v == 'object' && v[subkey] || null);
 
@@ -2322,7 +2656,7 @@ export class Widget extends StateManaged {
           if (a.property == 'id') {
             for(const oldWidget of collections[collection]) {
               const oldID = oldWidget.get('id');
-              let newState = JSON.parse(JSON.stringify(oldWidget.state));
+              let newState = structuredClone(oldWidget.state);
               newState.id = await compute(a.relation, null, oldWidget.get(a.property), a.value);
 
               if(widgets.has(newState.id)) {
@@ -2777,33 +3111,72 @@ export class Widget extends StateManaged {
   }
 
   get(property) {
-    if(!readOnlyProperties.has(property)) {
+    if(!readOnlyProperties.has(property))
       return super.get(property);
-    } else {
-      const p = this.get('parent');
-      switch(property) {
-        case '_absoluteRotation':
-          return this.get('rotation') + (widgets.has(p)? widgets.get(p).get('_absoluteRotation') : 0);
-        case '_absoluteScale':
-          return this.get('scale') * (widgets.has(p)? widgets.get(p).get('_absoluteScale') : 1);
-        case '_absoluteX':
-          return this.coordGlobalFromCoordParent({x:this.get('x'),y:this.get('y')})['x'];
-        case '_absoluteY':
-          return this.coordGlobalFromCoordParent({x:this.get('x'),y:this.get('y')})['y'];
-        case '_ancestor':
-          return (widgets.has(p) && widgets.get(p).get('type')=='pile') ? widgets.get(p).get('_ancestor') : p;
-        case '_centerAbsoluteX':
-          return this.coordGlobalFromCoordParent({x:this.get('x')+this.get('width')/2,y:this.get('y')+this.get('height')/2})['x'];
-        case '_centerAbsoluteY':
-          return this.coordGlobalFromCoordParent({x:this.get('x')+this.get('width')/2,y:this.get('y')+this.get('height')/2})['y'];
-        case '_localOriginAbsoluteX':
-          return this.coordGlobalFromCoordLocal({x:0,y:0})['x'];
-        case '_localOriginAbsoluteY':
-          return this.coordGlobalFromCoordLocal({x:0,y:0})['y'];
-        default:
-          return super.get(property);
+    if(!this._geomReady)
+      this._recomputeOwnGeometry();
+    return property in this._geom ? this._geom[property] : super.get(property);
+  }
+
+  // Test/debug verifier ensuring eager caches match fresh cycle-safe lazy calculation.
+  assertDerivedCacheMatchesLazy() {
+    const eps = 1e-6;
+    const approxEqual = (a, b) => Math.abs((+a || 0) - (+b || 0)) <= eps;
+
+    // Verify inherited property resolution
+    const lazyResolve = (w, key, path) => {
+      if(w.state[key] !== undefined)
+        return w.state[key];
+      for(const [ srcID, props ] of Object.entries(w.inheritFrom())) {
+        if(path.includes(srcID) || !widgets.has(srcID) || !w.inheritFromIsValid(props, key))
+          continue;
+        const val = lazyResolve(widgets.get(srcID), key, [ ...path, srcID ]);
+        if(val !== undefined)
+          return val;
       }
+      return undefined;
+    };
+
+    for(const key in this._inherited) {
+      const expected = lazyResolve(this, key, [ this.id ]);
+      if(JSON.stringify(this._inherited[key]) !== JSON.stringify(expected))
+        throw new Error(`Derived cache mismatch on widget "${this.id}" inherited property "${key}": cached=${JSON.stringify(this._inherited[key])}, lazy=${JSON.stringify(expected)}`);
     }
+
+    // Verify world geometry cache
+    const lazyAncestor = (w, seen = new Set()) => {
+      const p = w.get('parent');
+      if(!p || seen.has(p) || !widgets.has(p))
+        return p;
+      seen.add(p);
+      const pw = widgets.get(p);
+      return pw.get('type') === 'pile' ? lazyAncestor(pw, seen) : p;
+    };
+    const lazyRot = (w, seen = new Set()) => {
+      const p = w.get('parent');
+      const own = +w.get('rotation') || 0;
+      if(!p || seen.has(p) || !widgets.has(p))
+        return own;
+      seen.add(p);
+      return own + lazyRot(widgets.get(p), seen);
+    };
+    const lazyScale = (w, seen = new Set()) => {
+      const p = w.get('parent');
+      const s = w.get('scale');
+      const own = (s === null || s === undefined) ? 1 : +s;
+      if(!p || seen.has(p) || !widgets.has(p))
+        return own;
+      seen.add(p);
+      return own * lazyScale(widgets.get(p), seen);
+    };
+
+    const g = this._geom;
+    if(g._ancestor !== lazyAncestor(this))
+      throw new Error(`Derived cache mismatch on widget "${this.id}" _ancestor: cached=${g._ancestor}, lazy=${lazyAncestor(this)}`);
+    if(!approxEqual(g._absoluteRotation, lazyRot(this)))
+      throw new Error(`Derived cache mismatch on widget "${this.id}" _absoluteRotation: cached=${g._absoluteRotation}, lazy=${lazyRot(this)}`);
+    if(!approxEqual(g._absoluteScale, lazyScale(this)))
+      throw new Error(`Derived cache mismatch on widget "${this.id}" _absoluteScale: cached=${g._absoluteScale}, lazy=${lazyScale(this)}`);
   }
 
   getWithPropertyReplacements(property, valueOverride) {
@@ -2966,7 +3339,82 @@ export class Widget extends StateManaged {
 
       for(const t of this.dropTargets)
         t.domElement.classList.add('droppable');
+
+      this._buildDropTargetSnapshot();
     }
+  }
+
+  _buildDropTargetSnapshot() {
+    const entries = [];
+    const list = this.dropTargets || [];
+    for(let idx = 0; idx < list.length; ++idx) {
+      const t = list[idx];
+      // a line takes a drop close to its path, not anywhere in its bounding
+      // box, so it is hit tested by lineStopDropTarget() instead
+      if(!t || t.get('type') === 'line')
+        continue;
+      if(!t._geomReady)
+        t._recomputeOwnGeometry();
+      const width = +t.get('width') || 0;
+      const height = +t.get('height') || 0;
+      const wm = t._geom.worldMatrix;
+      const [ layer, z ] = widgetStackingKey(t);
+      entries.push({
+        widget: t,
+        width,
+        height,
+        aabb: buildWorldAABB(wm, width, height),
+        invWorldMatrix: matInvert(wm),
+        center: { x: t.get('_centerAbsoluteX'), y: t.get('_centerAbsoluteY') },
+        minDim: Math.min(width, height) * t.get('_absoluteScale'),
+        layer,
+        z,
+        domIndex: idx
+      });
+    }
+    // Sort topmost first (layer desc, z desc, later order desc) to match elementsFromPoint z-order
+    entries.sort((a, b) => (b.layer - a.layer) || (b.z - a.z) || (b.domIndex - a.domIndex));
+    this._dropTargetCache = entries;
+    this._dropTargetCacheVersion = Widget.dropTargetGeomVersion;
+  }
+
+  _findDropTargetPureJS(coordGlobal) {
+    if(!this._dropTargetCache || this._dropTargetCacheVersion !== Widget.dropTargetGeomVersion)
+      this._buildDropTargetSnapshot();
+    if(!this._geomReady)
+      this._recomputeOwnGeometry();
+
+    const width = +this.get('width') || 0;
+    const height = +this.get('height') || 0;
+    const myCenter = { x: this.get('_centerAbsoluteX'), y: this.get('_centerAbsoluteY') };
+    const myMinDim = Math.min(width, height) * this.get('_absoluteScale');
+    const myAABB = buildWorldAABB(this._geom.worldMatrix, width, height);
+
+    // Pass 1: exact rotated hit test under dragged widget's midpoint (topmost stacking order first)
+    for(const e of this._dropTargetCache) {
+      if(widgetIsHiddenOrForeign(e.widget))
+        continue;
+      if(pointInWorldWidget(e, myCenter))
+        return e.widget;
+    }
+
+    // Pass 2: fallback overlap + distance tie-breaking when midpoint isn't inside any target
+    let bestTarget = null;
+    let targetDist = 99999;
+    for(const e of this._dropTargetCache) {
+      if(widgetIsHiddenOrForeign(e.widget))
+        continue;
+      if(aabbsOverlap(myAABB, e.aabb)) {
+        const tCursor = coordGlobal ? pointInWorldWidget(e, coordGlobal) : false;
+        const tDist = distance(e.center, myCenter);
+        const validTarget = (tCursor || tDist <= (myMinDim + e.minDim) / 2);
+        if(validTarget && tDist <= targetDist) {
+          targetDist = tDist;
+          bestTarget = e.widget;
+        }
+      }
+    }
+    return bestTarget;
   }
 
   async move(coordGlobal, localAnchor) {
@@ -2987,50 +3435,9 @@ export class Widget extends StateManaged {
       await this.checkParent();
 
       const lastHoverTarget = this.hoverTarget;
-      // The hit test below asks the DOM where this widget is, but the delta that
-      // carries the position set above only reaches the DOM when the batch around
-      // the mouse event ends. Without the flush the drop target is computed for the
-      // position of the *previous* mouse event - so a drag that moves further than
-      // half a holder between two events resolves the drop against the square the
-      // widget has already left, and the piece lands next to where it was dropped
-      // (or the game rejects the move and sends it back).
-      if(this.domElement.style.transform != this.cssTransform())
-        flushDelta();
-      const myCenter = center(this.domElement);
-      const myMinDim = Math.min(this.get('width'), this.get('height')) * this.get('_absoluteScale');
-      this.hoverTarget = null;
-      let hitElements = document.elementsFromPoint(myCenter.x, myCenter.y);
-
-      // First, check for elements under the midpoint in order in which they were hit.
-      for (let i = 0; i < hitElements.length; i++) {
-        let widget = widgets.get(unescapeID(hitElements[i].id.slice(2)));
-        if (hitElements[i].classList.contains('droppable') && widget && widget.get('type') != 'line') {
-          this.hoverTarget = widget;
-          break;
-        }
-      }
-      // Then, look for nearby elements if nothing found in the previous pass.
-      if (!this.hoverTarget) {
-        let targetDist = 99999;
-        for(const t of this.dropTargets) {
-          // a line takes a drop close to its path, not anywhere in its bounding
-          // box, so it is hit tested by lineStopDropTarget() instead
-          if(t.get('type') == 'line')
-            continue;
-          if(overlap(this.domElement, t.domElement)) {
-            const tCursor = t.coordGlobalInside(coordGlobal);
-            const tDist = distance(center(t.domElement), myCenter) / scale;
-            const tMinDim = Math.min(t.get('width'),t.get('height')) * t.get('_absoluteScale');
-            const validTarget = (tCursor || tDist <= (myMinDim + tMinDim) / 2);
-            const bestTarget = tDist <= targetDist;
-
-            if(validTarget && bestTarget) {
-              targetDist = tDist;
-              this.hoverTarget = t;
-            }
-          }
-        }
-      }
+      // Pure-JS hit testing using cached A28 world geometry & snapshotted drop-target bounds
+      // (zero flushDelta(), getBoundingClientRect(), or elementsFromPoint() during drag).
+      this.hoverTarget = this._findDropTargetPureJS(coordGlobal);
       if(lastHoverTarget)
         lastHoverTarget.domElement.classList.remove('droptarget');
       if(this.hoverTarget)
@@ -3173,6 +3580,7 @@ export class Widget extends StateManaged {
     if(!this.get('fixedParent') && this.get('movable')) {
       for(const t of this.dropTargets)
         t.domElement.classList.remove('droppable');
+      this._dropTargetCache = null;
 
       await this.checkParent();
 
@@ -3391,11 +3799,13 @@ export class Widget extends StateManaged {
     }
   }
 
-  setLimbo(isLimbo) {
+  setLimbo(isLimbo, precomputedTransform) {
     if(this.isLimbo == isLimbo)
       return;
     if(isLimbo) {
-      const topTransform = getElementTransformRelativeTo(this.domElement, $('#topSurface'));
+      const topTransform = precomputedTransform !== undefined
+        ? precomputedTransform
+        : getElementTransformRelativeTo(this.domElement, $('#topSurface'));
       $('#topSurface').appendChild(this.domElement);
       if(topTransform)
         this.domElement.style.transform = topTransform;
@@ -3847,3 +4257,5 @@ export class Widget extends StateManaged {
     return getValidDropTargets(this);
   }
 }
+
+Widget.dropTargetGeomVersion = 0;

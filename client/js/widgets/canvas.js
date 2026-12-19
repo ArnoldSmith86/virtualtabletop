@@ -31,14 +31,23 @@ class Canvas extends Widget {
     this.cursor.className = 'canvasCursor';
     this.domElement.appendChild(this.cursor);
 
+    let cursorRafId = 0;
+    let cursorClient = null;
     this.canvas.addEventListener('mousemove', (e) => {
-      const coordLocal = this.coordLocalFromCoordClient({ x: e.clientX, y: e.clientY });
-      const lineWidth = this.get('lineWidth');
-      const resolution = this.getResolution();
-      const scaleX = this.get('width') / resolution;
-      const scaleY = this.get('height') / resolution;
-      this.cursor.style.left = `${coordLocal.x - lineWidth * scaleX}px`;
-      this.cursor.style.top = `${coordLocal.y - lineWidth * scaleY}px`;
+      cursorClient = { x: e.clientX, y: e.clientY };
+      if(!cursorRafId) {
+        cursorRafId = requestAnimationFrame(() => {
+          cursorRafId = 0;
+          if(!cursorClient)
+            return;
+          const coordLocal = this.coordLocalFromCoordClient(cursorClient);
+          const lineWidth = this.get('lineWidth');
+          const resolution = this.getResolution();
+          const scaleX = this.get('width') / resolution;
+          const scaleY = this.get('height') / resolution;
+          this.cursor.style.transform = `translate(${coordLocal.x - lineWidth * scaleX}px, ${coordLocal.y - lineWidth * scaleY}px)`;
+        });
+      }
     });
 
     this.canvas.addEventListener('mouseenter', () => {
@@ -76,24 +85,74 @@ class Canvas extends Widget {
 
       const colors = this.getColorMap();
       const regionRes = Math.floor(this.getResolution()/10);
+      const parseColorRGBA = (colorStr) => {
+        if(!colorStr || colorStr === 'transparent')
+          return [0, 0, 0, 0];
+        if(typeof colorStr === 'string' && colorStr[0] === '#') {
+          if(colorStr.length === 4) {
+            return [
+              parseInt(colorStr[1] + colorStr[1], 16),
+              parseInt(colorStr[2] + colorStr[2], 16),
+              parseInt(colorStr[3] + colorStr[3], 16),
+              255
+            ];
+          }
+          if(colorStr.length === 7 || colorStr.length === 9) {
+            return [
+              parseInt(colorStr.slice(1, 3), 16),
+              parseInt(colorStr.slice(3, 5), 16),
+              parseInt(colorStr.slice(5, 7), 16),
+              colorStr.length === 9 ? parseInt(colorStr.slice(7, 9), 16) : 255
+            ];
+          }
+        }
+        // fallback for named/rgb()/hsl() CSS colors
+        const tmp = document.createElement('canvas');
+        tmp.width = tmp.height = 1;
+        const ctx = tmp.getContext('2d');
+        ctx.fillStyle = colorStr;
+        ctx.fillRect(0, 0, 1, 1);
+        return Array.from(ctx.getImageData(0, 0, 1, 1).data);
+      };
+      const rgbaCache = new Map();
+      const getRGBA = (colorStr) => {
+        const key = colorStr || 'white';
+        if(!rgbaCache.has(key))
+          rgbaCache.set(key, parseColorRGBA(key));
+        return rgbaCache.get(key);
+      };
+      let regionImage = null;
 
       for(let x=0; x<10; ++x) {
         for(let y=0; y<10; ++y) {
           if(delta[`c${x}${y}`] !== undefined || delta.colorMap !== undefined || delta.resolution !== undefined) {
-            let region = this.decompress(this.get(`c${x}${y}`));
-            for(let px=0; px<regionRes; ++px) {
-              for(let py=0; py<regionRes; ++py) {
-                this.context.fillStyle = colors[region.charCodeAt(py*regionRes+px)-48] || 'white';
-                if(colors[region.charCodeAt(py*regionRes+px)-48] != 'transparent')
-                  this.context.fillRect(x*regionRes+px, y*regionRes+py, 1, 1);
-                else
-                  this.context.clearRect(x*regionRes+px, y*regionRes+py, 1, 1);
+            const region = this.decompress(this.get(`c${x}${y}`));
+            if(!regionImage)
+              regionImage = this.context.createImageData(regionRes, regionRes);
+            const data = regionImage.data;
+            for(let py=0; py<regionRes; ++py) {
+              const rowOffset = py * regionRes;
+              for(let px=0; px<regionRes; ++px) {
+                const idx = rowOffset + px;
+                const rgba = getRGBA(colors[region.charCodeAt(idx) - 48]);
+                const p = idx * 4;
+                data[p] = rgba[0];
+                data[p+1] = rgba[1];
+                data[p+2] = rgba[2];
+                data[p+3] = rgba[3];
               }
             }
+            this.context.putImageData(regionImage, x*regionRes, y*regionRes);
           }
         }
       }
     }
+  }
+
+  applyRemove() {
+    clearInterval(this.updateInterval);
+    this.updateInterval = null;
+    super.applyRemove();
   }
 
   compress(str) {
@@ -195,6 +254,7 @@ class Canvas extends Widget {
       const interval = minInterval + (maxInterval - minInterval) * (resolution - minRes) / (maxRes - minRes);
       const clampedInterval = Math.max(minInterval, Math.min(maxInterval, interval));
 
+      clearInterval(this.updateInterval);
       this.updateInterval = setInterval(async () => {
         await this.flushPixelCache();
       }, clampedInterval);
@@ -202,6 +262,7 @@ class Canvas extends Widget {
 
     if(state == 'up') {
       clearInterval(this.updateInterval);
+      this.updateInterval = null;
       await this.flushPixelCache();
     }
 

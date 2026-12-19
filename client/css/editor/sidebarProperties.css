@@ -172,7 +172,6 @@
 .tune.editorModule input[type=checkbox].inheritExcludeCheckbox,
 .tune.editorModule input[type=checkbox].inheritIncludeCheckbox,
 .tune.editorModule input[type=checkbox].inheritReadOnlyCheckbox {
-  -webkit-appearance: none;
   appearance: none;
   width: 13px;
   height: 13px;
@@ -238,8 +237,6 @@
 }
 
 .tune.editorModule input[type=checkbox].inheritReadOnlyCheckbox {
-  -webkit-appearance: auto;
-  -moz-appearance: auto;
   appearance: auto;
   accent-color: #8f8f8f;
   cursor: not-allowed;

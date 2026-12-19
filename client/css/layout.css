@@ -884,6 +884,7 @@ body.orientationMismatch:not(.lightsOff,.jsonEdit)::after {
   padding: 5% 10%;
   box-sizing: border-box;
   overflow: auto;
+  contain: layout style;
   z-index: 10;
 }
 
@@ -1024,7 +1025,6 @@ body.zoom2x.edit.spacePanActive.panning #roomArea {
   background-position: center center;
   touch-action: none;
   user-select: none;
-  -moz-user-select: none;
 }
 
 .widget.foreign {
@@ -1635,7 +1635,7 @@ button[icon]:disabled:hover {
 .modal *:focus {
   outline: none;
   box-shadow: 0 0 0 3px #159ce4;
-  transition: all 0.3s ease;
+  transition: box-shadow 0.3s ease;
   border-radius: 5px;
 }
 #buttonInputFields > div{
@@ -1731,7 +1731,6 @@ button[icon]:disabled:hover {
 .inputstring input,
 .inputselect select
 {
-  -webkit-appearance: none;
   appearance: none;
   padding: 0 5px 0px 5px;
   margin: 0 0 0 0;
@@ -1785,8 +1784,7 @@ button[icon]:disabled:hover {
 }
 
 .inputcolor input {
-  -webkit-appearance: none;
-  -moz-appearance: none;
+  appearance: none;
   border-radius: 4px;
   display: inline-block;
   margin: 3px 3px 0 8px;
@@ -1871,7 +1869,7 @@ input.switchbox[type="checkbox"]:checked + .switchbox{
   background-color: var(--VTTblue);
 }
 .modal input[type=range] {
-  -webkit-appearance: none;
+  appearance: none;
   margin: 0;
   width: 100%;
   background: none;
@@ -1898,7 +1896,7 @@ input.switchbox[type="checkbox"]:checked + .switchbox{
   border-radius: 42px;
   background: #ffffff;
   cursor: pointer;
-  -webkit-appearance: none;
+  appearance: none;
 }
 .modal input[type=range]:focus::-webkit-slider-runnable-track {
   background: #367ebd;
@@ -1921,7 +1919,7 @@ input.switchbox[type="checkbox"]:checked + .switchbox{
   border-radius: 36px;
   background: #ffffff;
   cursor: pointer;
-  -webkit-appearance: none;
+  appearance: none;
 }
 .countInput{
   display: flex;
@@ -1948,11 +1946,6 @@ input.switchbox[type="checkbox"]:checked + .switchbox{
 .inputslider input[type=range] {
   height: 24px;
   margin: 4px;
-}
-@-moz-document url-prefix() {
-  .inputslider input[type=range] {
-    margin-right: 6px;
-  }
 }
 .inputslider input[type=range]::-moz-range-track {
   background-color: var(--VTTblue);
@@ -1984,7 +1977,6 @@ input.switchbox[type="checkbox"]:checked + .switchbox{
   border: 0px none transparent;
   background: transparent;
   -moz-appearance: textfield;
-  /* compat-fallback css.properties.appearance: the spin buttons this hides are hidden on WebKit by the ::-webkit-inner-spin-button rule below */
   appearance: textfield;
   margin: 0;
   color: black

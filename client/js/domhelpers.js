@@ -70,7 +70,6 @@ export function progressButton(button, clickHandler, disableWhenDone=true) {
 // returns how the URL was passed on so callers can tell the user what happened
 export async function shareURL(url) {
   try {
-    // compat-fallback api.Navigator.share: a browser without it throws here and the URL goes to the clipboard instead
     await navigator.share({ url });
   } catch(e) {
     try {
@@ -492,8 +491,13 @@ export function enableEditing(parent, obj) {
     if(!dom.innerText.trim() && !dom.innerHTML.match(/<img|<video/)) {
       dom.innerText = dom.dataset.placeholder || '<empty>';
       dom.onclick = function(e) {
-        if(dom.innerText == (dom.dataset.placeholder || '<empty>'))
-          document.execCommand('selectAll', false, null);
+        if(dom.innerText == (dom.dataset.placeholder || '<empty>')) {
+          const range = document.createRange();
+          range.selectNodeContents(dom);
+          const selection = window.getSelection();
+          selection.removeAllRanges();
+          selection.addRange(range);
+        }
       };
     }
     if(dom.dataset.html)

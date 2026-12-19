@@ -1,8 +1,10 @@
 import { asArray, onLoad, rand, shareURL } from '../domhelpers.js';
+import { getCurrentOverlayId } from '../overlaystate.js';
 import { setStatusMessage, setMyName, setActivePlayersList } from './status.js';
 
 let playerCursors = {};
 let playerCursorsTimeout = {};
+let cursorActiveDuration = {};
 let playerName = localStorage.getItem('playerName') || 'Guest' + Math.floor(rand()*1000);
 let playerColor = 'red';
 let activePlayers = [];
@@ -160,6 +162,11 @@ function fillPlayerList(players, active, sessions) {
   setActivePlayersList(activePlayers);
   setMyName(playerName);
   removeFromDOM('#playersTable tbody > tr, #playerCursors > .cursor');
+  for(const name in playerCursorsTimeout)
+    clearTimeout(playerCursorsTimeout[name]);
+  playerCursors = {};
+  playerCursorsTimeout = {};
+  cursorActiveDuration = {};
 
   if(players[playerName] !== undefined)
     playerColor = players[playerName];
@@ -284,12 +291,16 @@ function updatePlayerCountDisplay() {
 
 onLoad(function() {
   let lastMetaArgs = null;
+  let playerListDirty = false;
   function refillPlayerList() {
-    if(lastMetaArgs)
+    if(lastMetaArgs) {
+      playerListDirty = false;
       fillPlayerList(lastMetaArgs.meta.players, lastMetaArgs.activePlayers, lastMetaArgs.sessions);
+    }
   }
   onMessage('meta', function(args) {
     lastMetaArgs = args;
+    playerListDirty = false;
     fillPlayerList(args.meta.players, args.activePlayers, args.sessions);
     announceSessionChanges(args.sessions);
     metaUpdateResolves = metaUpdateResolves.filter(entry=>!entry(args));
@@ -302,11 +313,21 @@ onLoad(function() {
   // change through state and delta messages without a meta update
   onMessage('state', refillPlayerList);
   onMessage('delta', function(delta) {
-    for(const widgetID in delta.s)
-      if(delta.s[widgetID] === null || [ 'owner', 'player', 'artist' ].some(p=>delta.s[widgetID][p] !== undefined))
-        return refillPlayerList();
+    for(const widgetID in delta.s) {
+      if(delta.s[widgetID] === null || [ 'owner', 'player', 'artist' ].some(p=>delta.s[widgetID][p] !== undefined)) {
+        // defer #playersTable rebuild while the overlay is closed; #playerCursors stay live
+        if(getCurrentOverlayId() === 'playerOverlay')
+          refillPlayerList();
+        else
+          playerListDirty = true;
+        return;
+      }
+    }
   });
-  $('#playersButton').addEventListener('click', refillPlayerList);
+  $('#playersButton').addEventListener('click', function() {
+    if(playerListDirty || getCurrentOverlayId() !== 'playerOverlay')
+      refillPlayerList();
+  });
   onMessage('mouse', function(args) {
     if(args.player != playerName && playerCursors[args.player]) {
       clearTimeout(playerCursorsTimeout[args.player]);
@@ -333,7 +354,12 @@ onLoad(function() {
           playerCursors[args.player].classList.add('foreign');
         else
           playerCursors[args.player].classList.remove('foreign');
-        playerCursorsTimeout[args.player] = setTimeout(()=>{playerCursors[args.player].classList.remove('active')}, parseInt(getComputedStyle(playerCursors[args.player]).getPropertyValue('--cursorActiveDuration')))
+        if(cursorActiveDuration[args.player] === undefined)
+          cursorActiveDuration[args.player] = parseInt(getComputedStyle(playerCursors[args.player]).getPropertyValue('--cursorActiveDuration'));
+        playerCursorsTimeout[args.player] = setTimeout(()=>{
+          if(playerCursors[args.player])
+            playerCursors[args.player].classList.remove('active');
+        }, cursorActiveDuration[args.player]);
       }
     }
   });

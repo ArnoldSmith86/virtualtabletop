@@ -235,7 +235,6 @@
   width: 100%;
   height: 100%;
   background: currentColor;
-  -webkit-mask: var(--mask) center / contain no-repeat;
   mask: var(--mask) center / contain no-repeat;
 }
 
@@ -420,13 +419,11 @@
 
 .cardFrontPreviewGrid::before {
   background-image: repeating-linear-gradient(to right, #fff 0 2px, transparent 2px calc(100% / var(--sheetColumns, 1)));
-  -webkit-mask-image: repeating-linear-gradient(to bottom, #000 0 6px, transparent 6px 12px);
   mask-image: repeating-linear-gradient(to bottom, #000 0 6px, transparent 6px 12px);
 }
 
 .cardFrontPreviewGrid::after {
   background-image: repeating-linear-gradient(to bottom, #fff 0 2px, transparent 2px calc(100% / var(--sheetRows, 1)));
-  -webkit-mask-image: repeating-linear-gradient(to right, #000 0 6px, transparent 6px 12px);
   mask-image: repeating-linear-gradient(to right, #000 0 6px, transparent 6px 12px);
 }
 
@@ -758,7 +755,6 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  width: -moz-fit-content;
   width: fit-content;
   margin: 10px auto;
   padding: 10px;

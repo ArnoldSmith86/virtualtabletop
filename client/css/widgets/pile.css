@@ -1,7 +1,3 @@
-.pile {
-  will-change: transform;
-}
-
 .pile .handle {
   position: absolute;
   left: var(--phPosition);

@@ -5,6 +5,7 @@ import { $, $a, onLoad, unescapeID, mapAssetURLs } from './domhelpers.js';
 import { getElementTransformRelativeTo } from './geometry.js';
 import { setViewportSize } from './calculateLayout.js';
 import { playerName } from './overlays/players.js';
+import { beginFlipBatch, precomputeFlipTransform, endFlipBatch } from './widgets/widget.js';
 
 let roomID = normalizeRoomID(self.location.pathname.replace(/.*\//, ''));
 let isLoading = true;
@@ -201,7 +202,8 @@ async function updateWidgetId(widget, oldID) {
     sendPropertyUpdate(card.get('id'), 'deck', id);
 
   // Change inheritFrom on widgets inheriting from altered widget
-  for (const inheritor of StateManaged.inheritFromMapping[oldID]) {
+  // Snapshot because set('inheritFrom', ...) mutates sourceToInheritors
+  for (const inheritor of [ ...StateManaged.getInheritors(oldID) ]) {
     const oldInherits = inheritor.get('inheritFrom');
     let newInherits;
     if(typeof oldInherits == "string") {
@@ -358,31 +360,54 @@ function receiveDelta(delta) {
   addDeltaEntryToUndoProtocol(delta);
 
   // the order of widget changes is not necessarily correct and in order to avoid cyclic children, this first moves affected widgets to the top level
-  for(const widgetID in delta.s)
-    if(delta.s[widgetID] && delta.s[widgetID].parent !== undefined && delta.s[widgetID].id === undefined)
-      widgets.get(widgetID).setLimbo(true);
+  const limboTransforms = [];
+  const topSurface = $('#topSurface');
+  for(const widgetID in delta.s) {
+    if(delta.s[widgetID] && delta.s[widgetID].parent !== undefined && delta.s[widgetID].id === undefined) {
+      const w = widgets.get(widgetID);
+      limboTransforms.push([ w, w.isLimbo ? null : getElementTransformRelativeTo(w.domElement, topSurface) ]);
+    }
+  }
+  for(const [ w, topTransform ] of limboTransforms)
+    w.setLimbo(true, topTransform);
 
   for(const widgetID in delta.s)
     if(delta.s[widgetID] !== null && !widgets.has(widgetID))
       addWidget(delta.s[widgetID]);
 
-  for(const widgetID in delta.s) {
-    if(delta.s[widgetID] !== null && widgets.has(widgetID)) { // check widgets.has because addWidget above MIGHT have failed
-      if(delta.s[widgetID].type !== undefined && delta.s[widgetID].type !== widgets.get(widgetID).get('type')) {
-        const currentState = widgets.get(widgetID).state;
-        removeWidget(widgetID);
-        addWidget(Object.assign(currentState, delta.s[widgetID]));
-        for(const child of widgetFilter(w=>w.get('parent')===widgetID))
-          child.applyDelta({ parent: widgetID });
-      } else {
-        widgets.get(widgetID).applyDelta(delta.s[widgetID]);
+  // Read phase: precompute FLIP source transforms for all reparenting widgets
+  // before any DOM mutation in this delta triggers layout invalidation.
+  beginFlipBatch();
+  try {
+    for(const widgetID in delta.s) {
+      const patch = delta.s[widgetID];
+      if(patch && patch.parent !== undefined && patch.id === undefined && widgets.has(widgetID)) {
+        const w = widgets.get(widgetID);
+        if(patch.type === undefined || patch.type === w.get('type'))
+          precomputeFlipTransform(w, patch.parent);
       }
     }
-  }
 
-  for(const widgetID in delta.s)
-    if(delta.s[widgetID] === null && widgets.has(widgetID))
-      removeWidget(widgetID);
+    for(const widgetID in delta.s) {
+      if(delta.s[widgetID] !== null && widgets.has(widgetID)) { // check widgets.has because addWidget above MIGHT have failed
+        if(delta.s[widgetID].type !== undefined && delta.s[widgetID].type !== widgets.get(widgetID).get('type')) {
+          const currentState = widgets.get(widgetID).state;
+          removeWidget(widgetID);
+          addWidget(Object.assign(currentState, delta.s[widgetID]));
+          for(const child of widgetFilter(w=>w.get('parent')===widgetID))
+            child.applyDelta({ parent: widgetID });
+        } else {
+          widgets.get(widgetID).applyDelta(delta.s[widgetID]);
+        }
+      }
+    }
+
+    for(const widgetID in delta.s)
+      if(delta.s[widgetID] === null && widgets.has(widgetID))
+        removeWidget(widgetID);
+  } finally {
+    endFlipBatch();
+  }
 
   if(typeof edit != 'undefined' && edit)
     editorReceiveDelta(delta);
@@ -411,7 +436,7 @@ function addDeltaEntryToUndoProtocol(delta) {
   for(const widgetID in delta.s) {
     if(delta.s[widgetID] === null) {
       if(widgets.has(widgetID))
-        undoDelta[widgetID] = JSON.parse(JSON.stringify(widgets.get(widgetID).unalteredState));
+        undoDelta[widgetID] = structuredClone(widgets.get(widgetID).unalteredState);
     } else if(delta.s[widgetID].id) {
       undoDelta[widgetID] = null;
     } else {
@@ -516,7 +541,7 @@ function receiveStateFromServer(args) {
   dropTargets.clear();
   maxZ = {};
   StateManaged.globalUpdateListeners = {};
-  StateManaged.inheritFromMapping = {};
+  StateManaged.resetDependencyGraph();
   let isEmpty = true;
   for(const widgetID in args) {
     if(widgetID != '_meta') {
@@ -624,6 +649,7 @@ function cancelInputOverlay() {
 }
 
 function removeWidget(widgetID) {
+  const formerInheritors = [ ...StateManaged.getInheritors(widgetID) ];
   try {
     widgets.get(widgetID).applyRemove();
   } catch(e) {
@@ -631,6 +657,27 @@ function removeWidget(widgetID) {
   }
   widgets.delete(widgetID);
   dropTargets.delete(widgetID);
+  // Re-resolve widgets that inherited from the deleted widget (fallback to next source or default)
+  const visited = new Set();
+  const queue = formerInheritors;
+  while(queue.length) {
+    const inh = queue.shift();
+    if(visited.has(inh) || !widgets.has(inh.id))
+      continue;
+    visited.add(inh);
+    const inheritDelta = inh.recomputeInherited();
+    if(Object.keys(inheritDelta).length) {
+      inh._inInheritPropagation = true;
+      try {
+        inh.applyDeltaToDOM(inheritDelta);
+      } finally {
+        inh._inInheritPropagation = false;
+      }
+    }
+    for(const next of StateManaged.getInheritors(inh.id))
+      if(!visited.has(next))
+        queue.push(next);
+  }
 }
 
 async function removeWidgetLocal(widgetID, keepChildren) {
@@ -669,7 +716,10 @@ function sendDelta() {
 
 export function sendPropertyUpdate(widgetID, property, value) {
   if(property === null || typeof property === 'object') {
-    delta.s[widgetID] = property;
+    if(property !== null && property.id === undefined && delta.s[widgetID] && delta.s[widgetID] !== null)
+      Object.assign(delta.s[widgetID], property);
+    else
+      delta.s[widgetID] = property;
   } else {
     if(delta.s[widgetID] === undefined)
       delta.s[widgetID] = {};

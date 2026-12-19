@@ -192,7 +192,7 @@ export class Card extends Widget {
           const setValue = _=>{
             const request = ++svgImageRequest;
             const usedProperties = new Set();
-            const object = JSON.parse(JSON.stringify(original));
+            const object = structuredClone(original);
             const previousBackgroundImage = objectDiv.style.backgroundImage;
 
             if(typeof object.dynamicProperties == 'object')
@@ -385,8 +385,24 @@ export class Card extends Widget {
   // wherever their content or their size can have changed: after a face is built, when a card is flipped and
   // whenever a property behind one of them arrives - plus on every keystroke, from the input handler.
   updateOverflowHints() {
-    for(const box of this.writeBoxes || [])
-      box.classList.toggle('cardFaceOverflow', box.scrollHeight > box.clientHeight);
+    if(!this.writeBoxes || !this.writeBoxes.length)
+      return;
+    Card.pendingOverflowCards.add(this);
+    if(!Card.overflowRafId) {
+      Card.overflowRafId = requestAnimationFrame(() => {
+        Card.overflowRafId = 0;
+        const cards = Card.pendingOverflowCards;
+        Card.pendingOverflowCards = new Set();
+        // Batch reads across all dirty cards before toggling classes to avoid thrashing
+        const updates = [];
+        for(const card of cards)
+          for(const box of card.writeBoxes || [])
+            if(box.isConnected)
+              updates.push([ box, box.scrollHeight > box.clientHeight ]);
+        for(const [ box, overflowing ] of updates)
+          box.classList.toggle('cardFaceOverflow', overflowing);
+      });
+    }
   }
 
   cssProperties() {
@@ -454,3 +470,6 @@ export class Card extends Widget {
       return 0;
   }
 }
+
+Card.pendingOverflowCards = new Set();
+Card.overflowRafId = 0;

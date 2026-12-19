@@ -84,9 +84,9 @@ function tokenizeText(text) {
     const match = tokenPattern.exec(text);
     if(!match) {
       // trailing whitespace is not a problem, anything else is
-      if(text.substr(start).trim() === '')
+      if(text.slice(start).trim() === '')
         break;
-      throw new Error(`cannot read "${text.substr(start).trim()}"`);
+      throw new Error(`cannot read "${text.slice(start).trim()}"`);
     }
     if(match[1] !== undefined) {
       // explicit: written as ${PROPERTY ...}, so it is a widget property even

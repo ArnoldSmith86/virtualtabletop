@@ -246,6 +246,7 @@
   height: var(--size);
   position: relative;
   overflow: hidden;
+  contain: layout style;
 
   box-shadow: 0 2px 10px #00000077;
   margin: 8px;

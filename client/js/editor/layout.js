@@ -208,27 +208,41 @@ function editorModulesResizer() {
 
   let mouseReference;
   let resizerReference;
+  let isResizing = false;
+  let resizeRafId = 0;
+  let latestResizeX = 0;
   let percentage = editorState.modulesWidth || 50;
   // On the root element (not #editorModules) so the deck editor can mirror the module panel's width.
   document.documentElement.style.setProperty('--modulesWidth', percentage + '%');
 
-  function resize(e) {
+  function applyResize() {
+    resizeRafId = 0;
     // here rather than in onmousedown: a click on the divider that never moves is not the user
     // asking for a different width, and it would jump the default panel to the 50/50 split
     dropDefaultModuleWidth();
-    percentage = (1 - e.x / window.innerWidth) * 100;
+    percentage = (1 - latestResizeX / window.innerWidth) * 100;
     document.documentElement.style.setProperty('--modulesWidth', percentage + '%');
     setScale();
+  }
+
+  function resize(e) {
+    latestResizeX = e.x;
+    if(!resizeRafId)
+      resizeRafId = requestAnimationFrame(applyResize);
   }
 
   $('#editorModulesResizer').onmousedown = function(e) {
     mouseReference = e.x;
     resizerReference = $('#jeTree').offsetHeight;
+    isResizing = true;
     document.addEventListener('mousemove', resize, false);
     $('body').classList.add('editorModulesResizing');
   }
 
   document.addEventListener('mouseup', function() {
+    if(!isResizing)
+      return;
+    isResizing = false;
     const editorState = JSON.parse(localStorage.getItem('editorState') || '{"modules":{}}');
     editorState.modulesWidth = percentage;
     localStorage.setItem('editorState', JSON.stringify(editorState));

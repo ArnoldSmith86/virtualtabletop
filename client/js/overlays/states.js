@@ -203,8 +203,8 @@ async function uploadStateFile(sourceFile, targetURL, metaCallback, progressCall
     if(json._meta.info.image) {
       if(json._meta.info.image.match(/^http/)) {
         imageURL = json._meta.info.image;
-      } else if(entries[json._meta.info.image.substr(1)]) {
-        const imageFile = json._meta.info.image.substr(1);
+      } else if(entries[json._meta.info.image.slice(1)]) {
+        const imageFile = json._meta.info.image.slice(1);
         const image = toBase64((await unzipBuffer(buffer, name=>name == imageFile))[imageFile]);
         for(const [ type, pattern ] of Object.entries({ jpeg: '^\\/9j\\/', png: '^iVBO', 'svg+xml': '^PHN2', gif: '^R0lG', webp: '^UklG' }))
           if(image.match(pattern))
@@ -399,7 +399,7 @@ function updateLibraryFilter() {
   for(const select of $a('#stateFilters select')) {
     for(const option of $a('option', select)) {
       const filterOverride = {};
-      filterOverride[select.id.substr(8).toLowerCase()] = option.value;
+      filterOverride[select.id.slice(8).toLowerCase()] = option.value;
       let foundState = false;
       applyFilters(Object.assign({...activeFilters}, filterOverride), (dom,match)=>foundState|=match);
       toggleClass(option, 'noMatch', !foundState);
@@ -431,9 +431,9 @@ function loadGameFromURLproperties(states) {
 
   const match = String(urlProperties.load).match(`^${regexEscape(getBaseURL())}/library/(.*?)(#VTT/([0-9]+)(\\.json)?)?$`);
   if(match) {
-    let targetStateID = 'PL:games:' + match[1].substr(0, match[1].length-4);
+    let targetStateID = 'PL:games:' + match[1].slice(0, -4);
     if(match[1].match(/^Tutorial%20-%20/))
-      targetStateID = 'PL:tutorials:'+match[1].substr(15, match[1].length-19);
+      targetStateID = 'PL:tutorials:'+match[1].slice(15, -4);
 
     if(states[targetStateID])
       toServer('loadState', { stateID: targetStateID, variantID: match[3] || 0 });
@@ -1340,7 +1340,7 @@ async function shareLink(state) {
     } else {
       const baseURL = getBaseURL();
       if(url.startsWith(`${baseURL}/s/`))
-        url = `${baseURL}/game/${url.substr(baseURL.length + 3, 8)}/${name}`;
+        url = `${baseURL}/game/${url.slice(baseURL.length + 3, baseURL.length + 11)}/${name}`;
       const gameWithHash = url.match(/^(.*\/game\/[0-9a-z]{8}\/.*)(#VTT.*)$/);
       if(gameWithHash)
         url = gameWithHash[1];
