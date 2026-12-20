@@ -1,0 +1,5041 @@
+{
+  "_meta": {
+    "version": 24,
+    "info": {
+      "name": "Tree Raiders",
+      "lastUpdate": 1796283123443,
+      "image": "/assets/360934575_397962",
+      "time": "20",
+      "mode": "vs",
+      "skill": "",
+      "description": "Raid the fruit trees, but don't get your lunch taken by the rogue monkey!",
+      "variantImage": "/assets/360934575_397962",
+      "variant": "",
+      "language": "en-US",
+      "players": "2-4",
+      "similarImage": "",
+      "similarName": "Fruit Island",
+      "year": "2024",
+      "similarDesigner": "Reiner Knizia",
+      "similarAwards": "",
+      "bgg": "https://boardgamegeek.com/boardgame/421240/fruit-island",
+      "rules": "https://boardgamegeek.com/filepage/298599/english-translation-of-the-rules",
+      "ruleText": "(see rules overview link)",
+      "helpText": "",
+      "attribution": "<div>Game layout, library image, board image, and scripting by Robin Harn, released to the Public Domain under CC0.</div><div><br></div><div>Animal graphics are from Google Noto Color Emoji and are under   the SIL\n Open Font License: \nhttps://fonts.google.com/noto/specimen/Noto+Color+Emoji</div><div><div><br></div><div>Fruits, arrows, hut, bag, backpack, card draw, and trash can graphics are from&nbsp;https://game-icons.net/ and are used&nbsp;under the CC BY 3.0 license.</div><br></div>",
+      "usesAIImagery": false,
+      "usesAILayout": false,
+      "showName": true
+    },
+    "gameSettings": {
+      "legacyModes": {}
+    }
+  },
+  "deck1B": {
+    "id": "deck1B",
+    "parent": "holder-discs",
+    "fixedParent": true,
+    "y": -170,
+    "width": 70,
+    "height": 40,
+    "type": "button",
+    "text": "Recall & Shuffle",
+    "movableInEdit": false,
+    "clickRoutine": [
+      {
+        "func": "RECALL",
+        "holder": "${PROPERTY parent}"
+      },
+      {
+        "func": "FLIP",
+        "holder": "${PROPERTY parent}",
+        "face": 0
+      },
+      {
+        "func": "SHUFFLE",
+        "holder": "${PROPERTY parent}"
+      }
+    ]
+  },
+  "holder-fruit-template": {
+    "type": "holder",
+    "id": "holder-fruit-template",
+    "x": 1517,
+    "y": 978,
+    "width": 62,
+    "height": 62,
+    "z": 61756,
+    "css": {
+      "border-radius": "100%",
+      "background": "transparent",
+      "border": "0px dashed black"
+    },
+    "dropTarget": {
+      "class": "disc-fruit"
+    },
+    "enterRoutine": [
+      {
+        "func": "SORT",
+        "holder": "${PROPERTY id}",
+        "key": [
+          "alwaysOnTop",
+          "z"
+        ]
+      }
+    ],
+    "dropOffsetX": -2,
+    "dropOffsetY": -2,
+    "layer": -1,
+    "dropLimit": 1
+  },
+  "holder-fruit-1": {
+    "type": "holder",
+    "id": "holder-fruit-1",
+    "inheritFrom": "holder-fruit-template",
+    "z": 78720,
+    "x": 166,
+    "y": 134,
+    "parent": "image-map"
+  },
+  "holder-fruit-2": {
+    "type": "holder",
+    "id": "holder-fruit-2",
+    "inheritFrom": "holder-fruit-template",
+    "z": 61762,
+    "x": 231,
+    "y": 97,
+    "parent": "image-map"
+  },
+  "holder-fruit-3": {
+    "type": "holder",
+    "id": "holder-fruit-3",
+    "inheritFrom": "holder-fruit-template",
+    "z": 78719,
+    "x": 490,
+    "y": 85,
+    "parent": "image-map"
+  },
+  "holder-fruit-4": {
+    "type": "holder",
+    "id": "holder-fruit-4",
+    "inheritFrom": "holder-fruit-template",
+    "z": 78716,
+    "x": 539,
+    "y": 35,
+    "parent": "image-map"
+  },
+  "holder-fruit-5": {
+    "type": "holder",
+    "id": "holder-fruit-5",
+    "inheritFrom": "holder-fruit-template",
+    "z": 78718,
+    "x": 540,
+    "y": 134,
+    "parent": "image-map"
+  },
+  "holder-fruit-6": {
+    "type": "holder",
+    "id": "holder-fruit-6",
+    "inheritFrom": "holder-fruit-template",
+    "z": 78717,
+    "x": 589,
+    "y": 85,
+    "parent": "image-map"
+  },
+  "holder-fruit-7": {
+    "type": "holder",
+    "id": "holder-fruit-7",
+    "inheritFrom": "holder-fruit-template",
+    "z": 78728,
+    "x": 700,
+    "y": 207,
+    "parent": "image-map"
+  },
+  "holder-fruit-8": {
+    "type": "holder",
+    "id": "holder-fruit-8",
+    "inheritFrom": "holder-fruit-template",
+    "z": 78726,
+    "x": 763,
+    "y": 223,
+    "parent": "image-map"
+  },
+  "holder-fruit-9": {
+    "type": "holder",
+    "id": "holder-fruit-9",
+    "inheritFrom": "holder-fruit-template",
+    "z": 78727,
+    "x": 761,
+    "y": 288,
+    "parent": "image-map"
+  },
+  "holder-fruit-10": {
+    "type": "holder",
+    "id": "holder-fruit-10",
+    "inheritFrom": "holder-fruit-template",
+    "z": 61773,
+    "x": 702,
+    "y": 600,
+    "parent": "image-map"
+  },
+  "holder-fruit-11": {
+    "type": "holder",
+    "id": "holder-fruit-11",
+    "inheritFrom": "holder-fruit-template",
+    "z": 61774,
+    "x": 717,
+    "y": 679,
+    "parent": "image-map"
+  },
+  "holder-fruit-12": {
+    "type": "holder",
+    "id": "holder-fruit-12",
+    "inheritFrom": "holder-fruit-template",
+    "z": 78709,
+    "x": 761,
+    "y": 567,
+    "parent": "image-map"
+  },
+  "holder-fruit-13": {
+    "type": "holder",
+    "id": "holder-fruit-13",
+    "inheritFrom": "holder-fruit-template",
+    "z": 78707,
+    "x": 768,
+    "y": 633,
+    "parent": "image-map"
+  },
+  "holder-fruit-14": {
+    "type": "holder",
+    "id": "holder-fruit-14",
+    "inheritFrom": "holder-fruit-template",
+    "z": 61778,
+    "x": 552,
+    "y": 787,
+    "parent": "image-map"
+  },
+  "holder-fruit-15": {
+    "type": "holder",
+    "id": "holder-fruit-15",
+    "inheritFrom": "holder-fruit-template",
+    "z": 61779,
+    "x": 611,
+    "y": 758,
+    "parent": "image-map"
+  },
+  "holder-fruit-16": {
+    "type": "holder",
+    "id": "holder-fruit-16",
+    "inheritFrom": "holder-fruit-template",
+    "z": 61780,
+    "x": 191,
+    "y": 703,
+    "parent": "image-map"
+  },
+  "holder-fruit-17": {
+    "type": "holder",
+    "id": "holder-fruit-17",
+    "inheritFrom": "holder-fruit-template",
+    "z": 78725,
+    "x": 218,
+    "y": 776,
+    "parent": "image-map"
+  },
+  "holder-fruit-18": {
+    "type": "holder",
+    "id": "holder-fruit-18",
+    "inheritFrom": "holder-fruit-template",
+    "z": 78708,
+    "x": 282,
+    "y": 732,
+    "parent": "image-map"
+  },
+  "holder-fruit-19": {
+    "type": "holder",
+    "id": "holder-fruit-19",
+    "inheritFrom": "holder-fruit-template",
+    "z": 78721,
+    "x": 82,
+    "y": 374,
+    "parent": "image-map"
+  },
+  "holder-fruit-20": {
+    "type": "holder",
+    "id": "holder-fruit-20",
+    "inheritFrom": "holder-fruit-template",
+    "z": 78722,
+    "x": 37,
+    "y": 429,
+    "parent": "image-map"
+  },
+  "holder-fruit-21": {
+    "type": "holder",
+    "id": "holder-fruit-21",
+    "inheritFrom": "holder-fruit-template",
+    "z": 78723,
+    "x": 81,
+    "y": 480,
+    "parent": "image-map"
+  },
+  "holder-discs": {
+    "type": "holder",
+    "id": "holder-discs",
+    "z": 78804,
+    "dropTarget": {
+      "type": "card"
+    },
+    "height": 68,
+    "onEnter": {
+      "activeFace": 0
+    },
+    "layer": -1,
+    "width": 68,
+    "dropOffsetX": 0,
+    "dropOffsetY": 0,
+    "x": -57,
+    "parent": "image-map",
+    "y": 11,
+    "css": {
+      "background-color": "transparent",
+      "border": "0px solid transparent"
+    }
+  },
+  "card1": {
+    "deck": "deck-discs",
+    "type": "card",
+    "cardType": "banana",
+    "id": "card1",
+    "z": 10648,
+    "parent": "36vc"
+  },
+  "card2": {
+    "deck": "deck-discs",
+    "type": "card",
+    "cardType": "orange",
+    "id": "card2",
+    "z": 10692,
+    "parent": "36vc"
+  },
+  "card3": {
+    "deck": "deck-discs",
+    "type": "card",
+    "cardType": "tomato",
+    "id": "card3",
+    "z": 10680,
+    "parent": "36vc"
+  },
+  "card4": {
+    "deck": "deck-discs",
+    "type": "card",
+    "cardType": "banana",
+    "id": "card4",
+    "z": 10687,
+    "parent": "36vc"
+  },
+  "card5": {
+    "deck": "deck-discs",
+    "type": "card",
+    "cardType": "orange",
+    "id": "card5",
+    "z": 10694,
+    "parent": "36vc"
+  },
+  "card6": {
+    "deck": "deck-discs",
+    "type": "card",
+    "cardType": "tomato",
+    "id": "card6",
+    "z": 10659,
+    "parent": "36vc"
+  },
+  "card7": {
+    "deck": "deck-discs",
+    "type": "card",
+    "cardType": "banana",
+    "id": "card7",
+    "z": 10698,
+    "parent": "36vc"
+  },
+  "card8": {
+    "deck": "deck-discs",
+    "type": "card",
+    "cardType": "orange",
+    "id": "card8",
+    "z": 10681,
+    "parent": "36vc"
+  },
+  "card9": {
+    "deck": "deck-discs",
+    "type": "card",
+    "cardType": "tomato",
+    "id": "card9",
+    "z": 10689,
+    "parent": "36vc"
+  },
+  "card10": {
+    "deck": "deck-discs",
+    "type": "card",
+    "cardType": "banana",
+    "id": "card10",
+    "z": 10661,
+    "parent": "36vc"
+  },
+  "card11": {
+    "deck": "deck-discs",
+    "type": "card",
+    "cardType": "orange",
+    "id": "card11",
+    "z": 10697,
+    "parent": "36vc"
+  },
+  "card12": {
+    "deck": "deck-discs",
+    "type": "card",
+    "cardType": "tomato",
+    "id": "card12",
+    "z": 10695,
+    "parent": "36vc"
+  },
+  "card13": {
+    "deck": "deck-discs",
+    "type": "card",
+    "cardType": "banana",
+    "id": "card13",
+    "z": 10701,
+    "parent": "36vc"
+  },
+  "card14": {
+    "deck": "deck-discs",
+    "type": "card",
+    "cardType": "orange",
+    "id": "card14",
+    "z": 10677,
+    "parent": "36vc"
+  },
+  "card15": {
+    "deck": "deck-discs",
+    "type": "card",
+    "cardType": "tomato",
+    "id": "card15",
+    "z": 10662,
+    "parent": "36vc"
+  },
+  "card16": {
+    "deck": "deck-discs",
+    "type": "card",
+    "cardType": "banana",
+    "id": "card16",
+    "z": 10682,
+    "parent": "36vc"
+  },
+  "card17": {
+    "deck": "deck-discs",
+    "type": "card",
+    "cardType": "orange",
+    "id": "card17",
+    "z": 10711,
+    "parent": "36vc"
+  },
+  "card18": {
+    "deck": "deck-discs",
+    "type": "card",
+    "cardType": "tomato",
+    "id": "card18",
+    "z": 10674,
+    "parent": "36vc"
+  },
+  "card19": {
+    "deck": "deck-discs",
+    "type": "card",
+    "cardType": "banana",
+    "id": "card19",
+    "z": 10669,
+    "parent": "36vc"
+  },
+  "card20": {
+    "deck": "deck-discs",
+    "type": "card",
+    "cardType": "orange",
+    "id": "card20",
+    "z": 10683,
+    "parent": "36vc"
+  },
+  "card21": {
+    "deck": "deck-discs",
+    "type": "card",
+    "cardType": "tomato",
+    "id": "card21",
+    "z": 10666,
+    "parent": "36vc"
+  },
+  "card22": {
+    "deck": "deck-discs",
+    "type": "card",
+    "cardType": "banana",
+    "id": "card22",
+    "z": 10668,
+    "parent": "36vc"
+  },
+  "card23": {
+    "deck": "deck-discs",
+    "type": "card",
+    "cardType": "orange",
+    "id": "card23",
+    "z": 10654,
+    "parent": "36vc"
+  },
+  "card24": {
+    "deck": "deck-discs",
+    "type": "card",
+    "cardType": "tomato",
+    "id": "card24",
+    "z": 10700,
+    "parent": "36vc"
+  },
+  "card25": {
+    "deck": "deck-discs",
+    "type": "card",
+    "cardType": "banana",
+    "id": "card25",
+    "z": 10670,
+    "parent": "36vc"
+  },
+  "card26": {
+    "deck": "deck-discs",
+    "type": "card",
+    "cardType": "orange",
+    "id": "card26",
+    "z": 10690,
+    "parent": "36vc"
+  },
+  "card27": {
+    "deck": "deck-discs",
+    "type": "card",
+    "cardType": "tomato",
+    "id": "card27",
+    "z": 10664,
+    "parent": "36vc"
+  },
+  "card28": {
+    "deck": "deck-discs",
+    "type": "card",
+    "cardType": "banana",
+    "id": "card28",
+    "z": 10691,
+    "parent": "36vc"
+  },
+  "card29": {
+    "deck": "deck-discs",
+    "type": "card",
+    "cardType": "orange",
+    "id": "card29",
+    "z": 10658,
+    "parent": "36vc"
+  },
+  "card30": {
+    "deck": "deck-discs",
+    "type": "card",
+    "cardType": "tomato",
+    "id": "card30",
+    "z": 10667,
+    "parent": "36vc"
+  },
+  "card31": {
+    "deck": "deck-discs",
+    "type": "card",
+    "cardType": "banana",
+    "id": "card31",
+    "z": 10649,
+    "parent": "36vc"
+  },
+  "card32": {
+    "deck": "deck-discs",
+    "type": "card",
+    "cardType": "orange",
+    "id": "card32",
+    "z": 10657,
+    "parent": "36vc"
+  },
+  "card33": {
+    "deck": "deck-discs",
+    "type": "card",
+    "cardType": "tomato",
+    "id": "card33",
+    "z": 10650,
+    "parent": "36vc"
+  },
+  "card34": {
+    "deck": "deck-discs",
+    "type": "card",
+    "cardType": "banana",
+    "id": "card34",
+    "z": 10686,
+    "parent": "36vc"
+  },
+  "card35": {
+    "deck": "deck-discs",
+    "type": "card",
+    "cardType": "orange",
+    "id": "card35",
+    "z": 10703,
+    "parent": "36vc"
+  },
+  "card36": {
+    "deck": "deck-discs",
+    "type": "card",
+    "cardType": "tomato",
+    "id": "card36",
+    "z": 10656,
+    "parent": "36vc"
+  },
+  "card37": {
+    "deck": "deck-discs",
+    "type": "card",
+    "cardType": "banana",
+    "id": "card37",
+    "z": 10706,
+    "parent": "36vc"
+  },
+  "card38": {
+    "deck": "deck-discs",
+    "type": "card",
+    "cardType": "orange",
+    "id": "card38",
+    "z": 10673,
+    "parent": "36vc"
+  },
+  "card39": {
+    "deck": "deck-discs",
+    "type": "card",
+    "cardType": "tomato",
+    "id": "card39",
+    "z": 10693,
+    "parent": "36vc"
+  },
+  "card40": {
+    "deck": "deck-discs",
+    "type": "card",
+    "cardType": "banana",
+    "id": "card40",
+    "z": 10702,
+    "parent": "36vc"
+  },
+  "card41": {
+    "deck": "deck-discs",
+    "type": "card",
+    "cardType": "orange",
+    "id": "card41",
+    "z": 10675,
+    "parent": "36vc"
+  },
+  "card42": {
+    "deck": "deck-discs",
+    "type": "card",
+    "cardType": "tomato",
+    "id": "card42",
+    "z": 10718,
+    "parent": "holder-hand-seat-p3",
+    "activeFace": 1
+  },
+  "card43": {
+    "deck": "deck-discs",
+    "type": "card",
+    "cardType": "banana",
+    "id": "card43",
+    "z": 10665,
+    "parent": "36vc"
+  },
+  "card44": {
+    "deck": "deck-discs",
+    "type": "card",
+    "cardType": "orange",
+    "id": "card44",
+    "z": 10685,
+    "parent": "36vc"
+  },
+  "card45": {
+    "deck": "deck-discs",
+    "type": "card",
+    "cardType": "tomato",
+    "id": "card45",
+    "z": 10709,
+    "parent": "36vc"
+  },
+  "card46": {
+    "deck": "deck-discs",
+    "type": "card",
+    "cardType": "banana",
+    "id": "card46",
+    "z": 10699,
+    "parent": "36vc"
+  },
+  "card47": {
+    "deck": "deck-discs",
+    "type": "card",
+    "cardType": "orange",
+    "id": "card47",
+    "z": 10653,
+    "parent": "36vc"
+  },
+  "card48": {
+    "deck": "deck-discs",
+    "type": "card",
+    "cardType": "tomato",
+    "id": "card48",
+    "z": 10707,
+    "parent": "36vc"
+  },
+  "card49": {
+    "deck": "deck-discs",
+    "type": "card",
+    "cardType": "banana",
+    "id": "card49",
+    "z": 10679,
+    "parent": "36vc"
+  },
+  "card50": {
+    "deck": "deck-discs",
+    "type": "card",
+    "cardType": "orange",
+    "id": "card50",
+    "z": 10651,
+    "parent": "36vc"
+  },
+  "card51": {
+    "deck": "deck-discs",
+    "type": "card",
+    "cardType": "tomato",
+    "id": "card51",
+    "z": 10676,
+    "parent": "36vc"
+  },
+  "card61": {
+    "deck": "deck-discs",
+    "type": "card",
+    "cardType": "monkey-1",
+    "id": "card61",
+    "z": 10684,
+    "parent": "36vc"
+  },
+  "card62": {
+    "deck": "deck-discs",
+    "type": "card",
+    "cardType": "monkey-1",
+    "id": "card62",
+    "z": 10716,
+    "parent": "holder-hand-seat-p1",
+    "activeFace": 1
+  },
+  "card63": {
+    "deck": "deck-discs",
+    "type": "card",
+    "cardType": "monkey-1",
+    "id": "card63",
+    "z": 10688,
+    "parent": "36vc"
+  },
+  "card64": {
+    "deck": "icon_options_deck",
+    "type": "card",
+    "cardType": "boar",
+    "id": "card64",
+    "z": 102,
+    "parent": "16j1"
+  },
+  "card66": {
+    "deck": "icon_options_deck",
+    "type": "card",
+    "cardType": "snake",
+    "id": "card66",
+    "z": 81,
+    "hoverParent": "holder-discs",
+    "parent": "16j1"
+  },
+  "card68": {
+    "deck": "icon_options_deck",
+    "type": "card",
+    "cardType": "pig",
+    "id": "card68",
+    "z": 83,
+    "parent": "16j1"
+  },
+  "box-seat-p1": {
+    "id": "box-seat-p1",
+    "width": 380,
+    "height": 170,
+    "layer": -3,
+    "z": 62116,
+    "movable": false,
+    "css": {
+      "border": "1px solid black",
+      "background": "aliceblue",
+      "box-shadow": "1px 1px 1px black"
+    },
+    "y": 60,
+    "x": 90,
+    "linkedToSeat": "seat-p1"
+  },
+  "card73": {
+    "deck": "deck-discs",
+    "type": "card",
+    "cardType": "monkey-2",
+    "id": "card73",
+    "z": 10705,
+    "parent": "36vc"
+  },
+  "card74": {
+    "deck": "deck-discs",
+    "type": "card",
+    "cardType": "monkey-2",
+    "id": "card74",
+    "z": 10655,
+    "parent": "36vc"
+  },
+  "card75": {
+    "deck": "deck-discs",
+    "type": "card",
+    "cardType": "monkey-2",
+    "id": "card75",
+    "z": 10672,
+    "parent": "36vc"
+  },
+  "card76": {
+    "deck": "deck-discs",
+    "type": "card",
+    "cardType": "monkey-3",
+    "id": "card76",
+    "z": 10696,
+    "parent": "36vc"
+  },
+  "card77": {
+    "deck": "deck-discs",
+    "type": "card",
+    "cardType": "monkey-3",
+    "id": "card77",
+    "z": 10708,
+    "parent": "36vc"
+  },
+  "card78": {
+    "deck": "deck-discs",
+    "type": "card",
+    "cardType": "monkey-3",
+    "id": "card78",
+    "z": 10678,
+    "parent": "36vc"
+  },
+  "card79": {
+    "deck": "deck-discs",
+    "type": "card",
+    "cardType": "monkey-4",
+    "id": "card79",
+    "z": 10717,
+    "parent": "holder-hand-seat-p2",
+    "activeFace": 1
+  },
+  "card80": {
+    "deck": "deck-discs",
+    "type": "card",
+    "cardType": "monkey-4",
+    "id": "card80",
+    "z": 10719,
+    "parent": "holder-hand-seat-p4",
+    "activeFace": 1
+  },
+  "card81": {
+    "deck": "deck-discs",
+    "type": "card",
+    "cardType": "monkey-4",
+    "id": "card81",
+    "z": 10663,
+    "parent": "36vc"
+  },
+  "card82": {
+    "deck": "deck-discs",
+    "type": "card",
+    "cardType": "monkey-arrow",
+    "id": "card82",
+    "z": 10660,
+    "parent": "36vc"
+  },
+  "card83": {
+    "deck": "deck-discs",
+    "type": "card",
+    "cardType": "monkey-arrow",
+    "id": "card83",
+    "z": 10710,
+    "parent": "36vc"
+  },
+  "card84": {
+    "deck": "deck-discs",
+    "type": "card",
+    "cardType": "monkey-arrow",
+    "id": "card84",
+    "z": 10652,
+    "parent": "36vc"
+  },
+  "card52": {
+    "deck": "deck-discs",
+    "type": "card",
+    "cardType": "monkey-arrow",
+    "id": "card52",
+    "z": 10671,
+    "parent": "36vc"
+  },
+  "card53": {
+    "deck": "deck-discs",
+    "type": "card",
+    "cardType": "monkey-arrow",
+    "id": "card53",
+    "z": 10704,
+    "parent": "36vc"
+  },
+  "1_display_icon": {
+    "id": "1_display_icon",
+    "parent": "seat-p1",
+    "fixedParent": true,
+    "z": 81297,
+    "movable": false,
+    "image": "/i/noto-emoji/emoji_u1f417.svg",
+    "width": 50,
+    "height": 50,
+    "x": 235
+  },
+  "holder-tokens-seat-p1": {
+    "type": "holder",
+    "id": "holder-tokens-seat-p1",
+    "parent": "seat-p1",
+    "y": 90,
+    "width": 280,
+    "height": 80,
+    "image": "/i/game-icons.net/delapouite/hut.svg",
+    "onEnter": {
+      "activeFace": 1
+    },
+    "onLeave": {
+      "activeFace": 1
+    },
+    "preventPiles": true,
+    "stackOffsetX": 12,
+    "enterRoutine": [
+      {
+        "func": "CALL",
+        "routine": "calculateRoutine",
+        "widget": "button-code",
+        "return": true
+      }
+    ],
+    "leaveRoutine": [
+      {
+        "func": "CALL",
+        "routine": "calculateRoutine",
+        "widget": "button-code",
+        "return": true
+      }
+    ],
+    "dropTarget": {
+      "class": "disc-fruit"
+    },
+    "z": 65659,
+    "x": -30,
+    "scale": 0.8,
+    "dropOffsetY": 7
+  },
+  "seat-p1": {
+    "type": "seat",
+    "id": "seat-p1",
+    "parent": "box-seat-p1",
+    "fixedParent": true,
+    "x": 7,
+    "y": 4,
+    "width": 10,
+    "height": 45,
+    "borderRadius": 8,
+    "z": 78809,
+    "color": "#b4b4b4",
+    "css": {
+      "default": {
+        "min-width": "220px",
+        "cursor": "pointer",
+        "gap": "5px",
+        "font-size": "28px",
+        "box-shadow": "2px 2px 5px black, -1px -1px 3px black inset",
+        "text-shadow": "${PROPERTY textShadowDistance}px ${PROPERTY textShadowDistance}px ${PROPERTY textShadowBlur}px ${PROPERTY outlineColor}, -${PROPERTY textShadowDistance}px ${PROPERTY textShadowDistance}px ${PROPERTY textShadowBlur}px ${PROPERTY outlineColor}, ${PROPERTY textShadowDistance}px -${PROPERTY textShadowDistance}px ${PROPERTY textShadowBlur}px ${PROPERTY outlineColor}, -${PROPERTY textShadowDistance}px -${PROPERTY textShadowDistance}px ${PROPERTY textShadowBlur}px ${PROPERTY outlineColor}",
+        "background": "${PROPERTY mainColor}",
+        "color": "white",
+        "border": "${PROPERTY textShadowDistance}px solid ${PROPERTY outlineColor}",
+        "box-sizing": "border-box",
+        "padding": "0 15px"
+      },
+      ".seated.turn": {
+        "box-shadow": "0px 0px 10px 5px ${PROPERTY glowColor}"
+      },
+      ".seated.turn::after": {
+        "xcontent": "'Active Player'",
+        "content": "",
+        "font-size": "18px",
+        "line-height": "1em",
+        "white-space": "wrap",
+        "background-color": "white",
+        "border": "${PROPERTY textShadowDistance}px solid ${PROPERTY mainColor}",
+        "background-size": "200% auto",
+        "color": "${PROPERTY mainColor}",
+        "text-shadow": "0 1px 5px #000000cc",
+        "width": "1em",
+        "height": "1em",
+        "text-align": "center",
+        "text-transform": "uppercase",
+        "position": "absolute",
+        "right": "205px",
+        "top": "2px",
+        "padding": "2px",
+        "border-radius": "100px",
+        "box-shadow": "0 0 5px #000000bb",
+        "pointer-events": "none"
+      }
+    },
+    "hideWhenUnused": true,
+    "background_color_solid": "#009688",
+    "background_color_transparent": "#00968848",
+    "color_change_index": 1,
+    "image_card_id": "card64",
+    "mainColor": "#dddddd",
+    "outlineColor": "#000000bb",
+    "text": "C",
+    "textColor": "#000000",
+    "textShadowBlur": 2,
+    "textShadowDistance": 0,
+    "clickRoutine": [
+      "var LeaveSeat = false",
+      "var name = ${PROPERTY player}",
+      "var color = ${PROPERTY color}",
+      {
+        "func": "SELECT",
+        "property": "parent",
+        "relation": "==",
+        "value": "icon_options_holder",
+        "collection": "icon_options",
+        "type": "card"
+      },
+      {
+        "func": "SELECT",
+        "type": "card",
+        "property": "cardType",
+        "relation": "==",
+        "value": "${PROPERTY index}_meeple",
+        "collection": "meeple"
+      },
+      {
+        "func": "IF",
+        "operand1": "${PROPERTY player}",
+        "relation": "==",
+        "operand2": "",
+        "thenRoutine": [
+          {
+            "func": "INPUT",
+            "header": "Enter your name and choice of player color.",
+            "fields": [
+              {
+                "type": "string",
+                "label": "Your Name:",
+                "variable": "name",
+                "value": "${playerName}"
+              },
+              {
+                "type": "palette",
+                "label": "Your Color:",
+                "colors": [
+                  "#000000",
+                  "#dddddd",
+                  "#f44336",
+                  "#f06292",
+                  "#9c27b0",
+                  "#3f51b5",
+                  "#1976d2",
+                  "#00bcd4",
+                  "#009688",
+                  "#4caf50",
+                  "#8bc34a",
+                  "#cddc39",
+                  "#ffeb3b",
+                  "#ffc107",
+                  "#ff9800",
+                  "#bf360c",
+                  "#795548",
+                  "#607d8b"
+                ],
+                "variable": "color",
+                "value": "${playerColor}"
+              },
+              {
+                "type": "choose",
+                "source": "icon_options",
+                "variable": "chosen_icon",
+                "propertyOverride": {
+                  "activeFace": 1
+                },
+                "value": "${PROPERTY image_card_id}",
+                "collection": "thisCollection",
+                "scale": 0.7,
+                "label": "Choose your icon:"
+              }
+            ]
+          }
+        ],
+        "elseRoutine": [
+          {
+            "func": "IF",
+            "operand1": "${PROPERTY player}",
+            "relation": "==",
+            "operand2": "${playerName}",
+            "thenRoutine": [
+              {
+                "func": "INPUT",
+                "header": "Enter your name and choice of player color.",
+                "fields": [
+                  {
+                    "type": "string",
+                    "label": "Your Name:",
+                    "variable": "name",
+                    "value": "${playerName}"
+                  },
+                  {
+                    "type": "palette",
+                    "label": "Your Color:",
+                    "colors": [
+                      "#000000",
+                      "#dddddd",
+                      "#f44336",
+                      "#f06292",
+                      "#9c27b0",
+                      "#3f51b5",
+                      "#1976d2",
+                      "#00bcd4",
+                      "#009688",
+                      "#4caf50",
+                      "#8bc34a",
+                      "#cddc39",
+                      "#ffeb3b",
+                      "#ffc107",
+                      "#ff9800",
+                      "#bf360c",
+                      "#795548",
+                      "#607d8b"
+                    ],
+                    "variable": "color",
+                    "value": "${playerColor}"
+                  },
+                  {
+                    "type": "choose",
+                    "source": "icon_options",
+                    "variable": "chosen_icon",
+                    "propertyOverride": {
+                      "activeFace": 1
+                    },
+                    "value": "${PROPERTY image_card_id}",
+                    "collection": "thisCollection",
+                    "scale": 0.7,
+                    "label": "Choose your icon:"
+                  },
+                  {
+                    "type": "subtitle",
+                    "text": "All done?",
+                    "css": "background-color: var(--VTTblue);color:white;"
+                  },
+                  {
+                    "type": "checkbox",
+                    "label": "Stand up from seat",
+                    "variable": "LeaveSeat",
+                    "value": false
+                  }
+                ]
+              }
+            ],
+            "elseRoutine": [
+              {
+                "func": "INPUT",
+                "header": "Are you sure you want to remove ${PROPERTY player} from this seat?",
+                "cancelButtonText": "Cancel",
+                "confirmButtonText": "Okay",
+                "fields": [
+                  {
+                    "type": "checkbox",
+                    "label": "Remove this player from their seat",
+                    "variable": "LeaveSeat",
+                    "value": false
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "func": "IF",
+        "condition": "${LeaveSeat}",
+        "thenRoutine": [
+          {
+            "func": "SET",
+            "collection": "thisButton",
+            "property": "color",
+            "value": "#dddddd"
+          },
+          {
+            "func": "SET",
+            "collection": "thisButton",
+            "property": "player",
+            "value": ""
+          },
+          {
+            "func": "SET",
+            "property": "color",
+            "value": "#000000"
+          },
+          {
+            "note": "Resets this seat's token",
+            "func": "SET",
+            "collection": "meeple",
+            "property": "image",
+            "value": "/i/game-icons.net/sbed/help.svg"
+          },
+          {
+            "func": "MOVE",
+            "collection": "meeple",
+            "to": "holder-meeple-seat-p${PROPERTY index}"
+          }
+        ],
+        "elseRoutine": [
+          "var updatePlayerandColor = false",
+          {
+            "func": "IF",
+            "operand1": "${PROPERTY player}",
+            "relation": "==",
+            "operand2": "${playerName}",
+            "thenRoutine": [
+              "var updatePlayerandColor = true"
+            ]
+          },
+          {
+            "func": "IF",
+            "operand1": "${PROPERTY player}",
+            "relation": "==",
+            "operand2": "",
+            "thenRoutine": [
+              "var updatePlayerandColor = true"
+            ]
+          },
+          {
+            "func": "IF",
+            "condition": "${name}",
+            "elseRoutine": [
+              "var updatePlayerandColor = false"
+            ]
+          },
+          {
+            "note": "Updates the icons!",
+            "func": "GET",
+            "collection": [
+              "${chosen_icon}"
+            ],
+            "property": "image",
+            "variable": "new_image"
+          },
+          {
+            "func": "IF",
+            "operand1": "${new_image}",
+            "relation": "!=",
+            "operand2": null,
+            "thenRoutine": [
+              {
+                "func": "SET",
+                "collection": "thisButton",
+                "property": "image_card_id",
+                "relation": "=",
+                "value": "${chosen_icon}"
+              },
+              {
+                "func": "SET",
+                "collection": [
+                  "${PROPERTY index}_display_icon"
+                ],
+                "property": "image",
+                "relation": "=",
+                "value": "${new_image}"
+              },
+              {
+                "note": "Puts the chosen animal on this seat's token",
+                "func": "SET",
+                "collection": [
+                  "meeple"
+                ],
+                "property": "image",
+                "value": "${new_image}"
+              }
+            ]
+          },
+          {
+            "func": "SELECT",
+            "property": "deck",
+            "relation": "==",
+            "value": "${PROPERTY index}_tiles",
+            "collection": "player_tiles"
+          },
+          {
+            "func": "SET",
+            "collection": "player_tiles",
+            "property": "image",
+            "relation": "=",
+            "value": "${new_image}"
+          },
+          {
+            "func": "IF",
+            "condition": "${updatePlayerandColor}",
+            "thenRoutine": [
+              {
+                "func": "IF",
+                "operand1": "${color}",
+                "relation": "==",
+                "operand2": null,
+                "thenRoutine": [
+                  "var color = '#607d8b'"
+                ]
+              },
+              {
+                "func": "SET",
+                "collection": "thisButton",
+                "property": "color",
+                "value": "${color}"
+              },
+              "var playerColor = ${color}",
+              {
+                "func": "SET",
+                "collection": "thisButton",
+                "property": "player",
+                "value": "${name}"
+              },
+              "var playerName = ${name}",
+              {
+                "func": "SET",
+                "collection": "thisButton",
+                "property": "mainColor",
+                "value": "${playerColor}"
+              },
+              "var newText = colorContrast ${PROPERTY mainColor}",
+              "var newGlow = colorContrast ${PROPERTY mainColor} 0.3",
+              "var color_transparent = ${PROPERTY mainColor} concat '48'",
+              {
+                "func": "SET",
+                "collection": "thisButton",
+                "property": "textColor",
+                "value": "${newText}"
+              },
+              {
+                "func": "SET",
+                "collection": "thisButton",
+                "property": "glowColor",
+                "value": "${newGlow}"
+              },
+              {
+                "func": "SELECT",
+                "property": "color_change_index",
+                "value": "${PROPERTY index}",
+                "mode": "set"
+              },
+              {
+                "func": "SET",
+                "property": "color",
+                "value": "${color}"
+              },
+              {
+                "func": "SET",
+                "property": "background_color_transparent",
+                "value": "${color_transparent}"
+              },
+              {
+                "func": "SET",
+                "property": "background_color_solid",
+                "value": "${color}"
+              },
+              {
+                "func": "SET",
+                "property": "textColor",
+                "value": "${newText}"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "func": "IF",
+        "operand1": "${PROPERTY player}",
+        "relation": "==",
+        "operand2": "",
+        "thenRoutine": [
+          {
+            "func": "SET",
+            "collection": "thisButton",
+            "property": "mainColor",
+            "value": "#dddddd"
+          },
+          {
+            "func": "SET",
+            "collection": "thisButton",
+            "property": "textColor",
+            "value": "#000000"
+          },
+          {
+            "func": "SET",
+            "collection": [
+              "${PROPERTY index}_seat"
+            ],
+            "property": "background_color_transparent",
+            "value": "white"
+          },
+          {
+            "func": "SET",
+            "collection": "thisButton",
+            "property": "glowColor",
+            "value": null
+          },
+          {
+            "func": "SELECT",
+            "property": "color_change_index",
+            "value": "${PROPERTY index}",
+            "mode": "set"
+          },
+          {
+            "func": "SET",
+            "property": "color",
+            "value": "#b4b4b4"
+          },
+          {
+            "func": "SET",
+            "property": "textColor",
+            "value": "#000000"
+          }
+        ],
+        "elseRoutine": []
+      }
+    ],
+    "turn": true
+  },
+  "icon_options_holder": {
+    "type": "holder",
+    "id": "icon_options_holder",
+    "x": -151,
+    "y": 816,
+    "z": 78701,
+    "layer": -1
+  },
+  "icon_options_deck": {
+    "type": "deck",
+    "id": "icon_options_deck",
+    "z": 3,
+    "cardDefaults": {
+      "tile": true,
+      "width": 90,
+      "height": 90,
+      "layer": 10,
+      "background_color": "white",
+      "back": "/i/game-icons.net/viscious-speed/abstract-049.svg"
+    },
+    "cardTypes": {
+      "crab": {
+        "image": "/i/noto-emoji/emoji_u1f980.svg"
+      },
+      "trex": {
+        "image": "/i/noto-emoji/emoji_u1f996.svg"
+      },
+      "lizard": {
+        "image": "/i/noto-emoji/emoji_u1f98e.svg"
+      },
+      "tiger": {
+        "image": "/i/noto-emoji/emoji_u1f405.svg"
+      },
+      "ant": {
+        "image": "/i/noto-emoji/emoji_u1f41c.svg"
+      },
+      "penguin": {
+        "image": "/i/noto-emoji/emoji_u1f427.svg"
+      },
+      "snake": {
+        "image": "/i/noto-emoji/emoji_u1f40d.svg"
+      },
+      "cat": {
+        "image": "/i/noto-emoji/emoji_u1f408.svg"
+      },
+      "pig": {
+        "image": "/i/noto-emoji/emoji_u1f416.svg"
+      },
+      "butterfly": {
+        "image": "/i/noto-emoji/emoji_u1f98b.svg"
+      },
+      "dog": {
+        "image": "/i/noto-emoji/emoji_u1f415.svg"
+      },
+      "horse": {
+        "image": "/i/noto-emoji/emoji_u1f40e.svg"
+      },
+      "spider": {
+        "image": "/i/noto-emoji/emoji_u1f577.svg"
+      },
+      "mouse": {
+        "image": "/i/noto-emoji/emoji_u1f401.svg"
+      },
+      "giraffe": {
+        "image": "/i/noto-emoji/emoji_u1f992.svg"
+      },
+      "elephant": {
+        "image": "/i/noto-emoji/emoji_u1f418.svg"
+      },
+      "rabbit": {
+        "image": "/i/noto-emoji/emoji_u1f407.svg"
+      },
+      "duck": {
+        "image": "/i/noto-emoji/emoji_u1f986.svg"
+      },
+      "dodo": {
+        "image": "/i/noto-emoji/emoji_u1f9a4.svg"
+      },
+      "flamingo": {
+        "image": "/i/noto-emoji/emoji_u1f9a9.svg"
+      },
+      "bird": {
+        "image": "/i/noto-emoji/emoji_u1f426.svg"
+      },
+      "cow": {
+        "image": "/i/noto-emoji/emoji_u1f404.svg"
+      },
+      "bee": {
+        "image": "/i/noto-emoji/emoji_u1f41d.svg"
+      },
+      "ladybug": {
+        "image": "/i/noto-emoji/emoji_u1f41e.svg"
+      },
+      "dragon": {
+        "image": "/i/noto-emoji/emoji_u1f409.svg"
+      },
+      "rhino": {
+        "image": "/i/noto-emoji/emoji_u1f98f.svg"
+      },
+      "boar": {
+        "image": "/i/noto-emoji/emoji_u1f417.svg"
+      },
+      "ox": {
+        "image": "/i/noto-emoji/emoji_u1f403.svg"
+      },
+      "scorpion": {
+        "image": "/i/noto-emoji/emoji_u1f982.svg"
+      },
+      "peacock": {
+        "image": "/i/noto-emoji/emoji_u1f99a.svg"
+      }
+    },
+    "faceTemplates": [
+      {
+        "objects": [
+          {
+            "type": "image",
+            "x": 0,
+            "y": 0,
+            "color": "grey",
+            "width": 90,
+            "height": 90,
+            "dynamicProperties": {
+              "value": "back"
+            }
+          }
+        ]
+      },
+      {
+        "objects": [
+          {
+            "type": "image",
+            "x": 0,
+            "y": 0,
+            "width": 90,
+            "height": 90,
+            "dynamicProperties": {
+              "color": "background_color"
+            }
+          },
+          {
+            "type": "image",
+            "x": 10,
+            "y": 10,
+            "width": 70,
+            "height": 70,
+            "color": "transparent",
+            "dynamicProperties": {
+              "value": "image"
+            }
+          }
+        ]
+      }
+    ],
+    "y": 4,
+    "x": 4,
+    "hoverParent": "icon_options_holder",
+    "parent": "icon_options_holder"
+  },
+  "card54": {
+    "deck": "icon_options_deck",
+    "type": "card",
+    "cardType": "ox",
+    "id": "card54",
+    "z": 100,
+    "parent": "16j1"
+  },
+  "card55": {
+    "deck": "icon_options_deck",
+    "type": "card",
+    "cardType": "crab",
+    "id": "card55",
+    "z": 74,
+    "parent": "16j1",
+    "x": null,
+    "y": null
+  },
+  "card56": {
+    "deck": "icon_options_deck",
+    "type": "card",
+    "cardType": "trex",
+    "id": "card56",
+    "z": 75,
+    "parent": "16j1",
+    "x": null,
+    "y": null
+  },
+  "card57": {
+    "deck": "icon_options_deck",
+    "type": "card",
+    "cardType": "bronto",
+    "id": "card57",
+    "z": 76,
+    "parent": "16j1",
+    "x": null,
+    "y": null
+  },
+  "card58": {
+    "deck": "icon_options_deck",
+    "type": "card",
+    "cardType": "lizard",
+    "id": "card58",
+    "z": 77,
+    "parent": "16j1",
+    "x": null,
+    "y": null
+  },
+  "card59": {
+    "deck": "icon_options_deck",
+    "type": "card",
+    "cardType": "tiger",
+    "id": "card59",
+    "z": 78,
+    "parent": "16j1",
+    "x": null,
+    "y": null
+  },
+  "card60": {
+    "deck": "icon_options_deck",
+    "type": "card",
+    "cardType": "ant",
+    "id": "card60",
+    "z": 79,
+    "parent": "16j1",
+    "x": null,
+    "y": null
+  },
+  "card65": {
+    "deck": "icon_options_deck",
+    "type": "card",
+    "cardType": "penguin",
+    "id": "card65",
+    "z": 80,
+    "parent": "16j1",
+    "x": null,
+    "y": null
+  },
+  "card67": {
+    "deck": "icon_options_deck",
+    "type": "card",
+    "cardType": "cat",
+    "id": "card67",
+    "z": 82,
+    "parent": "16j1",
+    "x": null,
+    "y": null
+  },
+  "card69": {
+    "deck": "icon_options_deck",
+    "type": "card",
+    "cardType": "rhino",
+    "id": "card69",
+    "z": 103,
+    "parent": "16j1"
+  },
+  "card70": {
+    "deck": "icon_options_deck",
+    "type": "card",
+    "cardType": "scorpion",
+    "id": "card70",
+    "z": 67,
+    "parent": "16j1"
+  },
+  "card71": {
+    "deck": "icon_options_deck",
+    "type": "card",
+    "cardType": "butterfly",
+    "id": "card71",
+    "z": 84,
+    "parent": "16j1",
+    "x": null,
+    "y": null
+  },
+  "card72": {
+    "deck": "icon_options_deck",
+    "type": "card",
+    "cardType": "dog",
+    "id": "card72",
+    "z": 85,
+    "parent": "16j1",
+    "x": null,
+    "y": null
+  },
+  "card85": {
+    "deck": "icon_options_deck",
+    "type": "card",
+    "cardType": "horse",
+    "id": "card85",
+    "z": 86,
+    "parent": "16j1",
+    "x": null,
+    "y": null
+  },
+  "card86": {
+    "deck": "icon_options_deck",
+    "type": "card",
+    "cardType": "spider",
+    "id": "card86",
+    "z": 87,
+    "parent": "16j1",
+    "x": null,
+    "y": null
+  },
+  "card87": {
+    "deck": "icon_options_deck",
+    "type": "card",
+    "cardType": "mouse",
+    "id": "card87",
+    "z": 88,
+    "parent": "16j1",
+    "x": null,
+    "y": null
+  },
+  "card88": {
+    "deck": "icon_options_deck",
+    "type": "card",
+    "cardType": "giraffe",
+    "id": "card88",
+    "z": 89,
+    "parent": "16j1",
+    "x": null,
+    "y": null
+  },
+  "card89": {
+    "deck": "icon_options_deck",
+    "type": "card",
+    "cardType": "elephant",
+    "id": "card89",
+    "z": 90,
+    "parent": "16j1",
+    "x": null,
+    "y": null
+  },
+  "card90": {
+    "deck": "icon_options_deck",
+    "type": "card",
+    "cardType": "peacock",
+    "id": "card90",
+    "z": 69,
+    "parent": "16j1"
+  },
+  "card91": {
+    "deck": "icon_options_deck",
+    "type": "card",
+    "cardType": "rabbit",
+    "id": "card91",
+    "z": 91,
+    "parent": "16j1",
+    "x": null,
+    "y": null
+  },
+  "card92": {
+    "deck": "icon_options_deck",
+    "type": "card",
+    "cardType": "duck",
+    "id": "card92",
+    "z": 92,
+    "parent": "16j1",
+    "x": null,
+    "y": null
+  },
+  "card93": {
+    "deck": "icon_options_deck",
+    "type": "card",
+    "cardType": "dodo",
+    "id": "card93",
+    "z": 93,
+    "parent": "16j1",
+    "x": null,
+    "y": null
+  },
+  "card94": {
+    "deck": "icon_options_deck",
+    "type": "card",
+    "cardType": "flamingo",
+    "id": "card94",
+    "z": 94,
+    "parent": "16j1",
+    "x": null,
+    "y": null
+  },
+  "card95": {
+    "deck": "icon_options_deck",
+    "type": "card",
+    "cardType": "bird",
+    "id": "card95",
+    "z": 95,
+    "parent": "16j1",
+    "x": null,
+    "y": null
+  },
+  "card96": {
+    "deck": "icon_options_deck",
+    "type": "card",
+    "cardType": "cow",
+    "id": "card96",
+    "z": 96,
+    "parent": "16j1",
+    "x": null,
+    "y": null
+  },
+  "card97": {
+    "deck": "icon_options_deck",
+    "type": "card",
+    "cardType": "bee",
+    "id": "card97",
+    "z": 97,
+    "parent": "16j1",
+    "x": null,
+    "y": null
+  },
+  "card98": {
+    "deck": "icon_options_deck",
+    "type": "card",
+    "cardType": "ladybug",
+    "id": "card98",
+    "z": 98,
+    "parent": "16j1",
+    "x": null,
+    "y": null
+  },
+  "card99": {
+    "deck": "icon_options_deck",
+    "type": "card",
+    "cardType": "dragon",
+    "id": "card99",
+    "z": 99,
+    "parent": "16j1",
+    "x": null,
+    "y": null
+  },
+  "holder-meeple-template": {
+    "type": "holder",
+    "id": "holder-meeple-template",
+    "x": 1430,
+    "y": 967,
+    "width": 67,
+    "height": 67,
+    "z": 62077,
+    "css": {
+      "border-radius": "100%",
+      "background": "transparent",
+      "border": "1px dashed transparent"
+    },
+    "dropOffsetX": 0,
+    "dropOffsetY": 0,
+    "dropTarget": {
+      "class": "disc-meeple"
+    },
+    "enterRoutine": [
+      {
+        "func": "SORT",
+        "holder": "${PROPERTY id}",
+        "key": [
+          "alwaysOnTop",
+          "z"
+        ]
+      }
+    ],
+    "layer": -1,
+    "stackOffsetX": 25
+  },
+  "holder-meeple-1": {
+    "type": "holder",
+    "id": "holder-meeple-1",
+    "x": 415,
+    "y": 209,
+    "inheritFrom": "holder-meeple-template",
+    "z": 62095,
+    "parent": "image-map"
+  },
+  "label-seat-p1": {
+    "type": "label",
+    "id": "label-seat-p1",
+    "parent": "seat-p1",
+    "x": 82,
+    "y": 55,
+    "width": 60,
+    "height": 40,
+    "z": 34,
+    "css": "font-size: 35px;",
+    "editable": true,
+    "text": 0
+  },
+  "button-code": {
+    "type": "button",
+    "id": "button-code",
+    "width": 90,
+    "height": 50,
+    "z": 78793,
+    "css": {
+      "_, .transition": {
+        "transition": "transform 500ms"
+      },
+      "_, .transition.dragging": {
+        "transition": "none"
+      }
+    },
+    "text": "Code",
+    "calculateRoutine": [
+      {
+        "func": "FOREACH",
+        "collection": "activeSeats",
+        "loopRoutine": [
+          {
+            "func": "SELECT",
+            "type": "card",
+            "property": "parent",
+            "value": "holder-tokens-${widgetID}"
+          },
+          {
+            "func": "GET",
+            "property": "points",
+            "aggregation": "sum"
+          },
+          {
+            "func": "SET",
+            "collection": [
+              "label-${widgetID}"
+            ],
+            "property": "text",
+            "value": "${points}"
+          }
+        ]
+      }
+    ],
+    "x": 1625,
+    "y": 26
+  },
+  "holder-meeple-2": {
+    "type": "holder",
+    "id": "holder-meeple-2",
+    "x": 522,
+    "y": 240,
+    "inheritFrom": "holder-meeple-template",
+    "z": 62097,
+    "parent": "image-map"
+  },
+  "holder-meeple-3": {
+    "type": "holder",
+    "id": "holder-meeple-3",
+    "x": 600,
+    "y": 318,
+    "inheritFrom": "holder-meeple-template",
+    "z": 62098,
+    "parent": "image-map"
+  },
+  "holder-meeple-4": {
+    "type": "holder",
+    "id": "holder-meeple-4",
+    "x": 629,
+    "y": 425,
+    "inheritFrom": "holder-meeple-template",
+    "z": 62101,
+    "parent": "image-map"
+  },
+  "holder-meeple-5": {
+    "type": "holder",
+    "id": "holder-meeple-5",
+    "x": 600,
+    "y": 532,
+    "inheritFrom": "holder-meeple-template",
+    "z": 62114,
+    "parent": "image-map"
+  },
+  "holder-meeple-6": {
+    "type": "holder",
+    "id": "holder-meeple-6",
+    "x": 522,
+    "y": 612,
+    "inheritFrom": "holder-meeple-template",
+    "z": 62115,
+    "parent": "image-map"
+  },
+  "holder-meeple-7": {
+    "type": "holder",
+    "id": "holder-meeple-7",
+    "x": 415,
+    "y": 643,
+    "inheritFrom": "holder-meeple-template",
+    "z": 62105,
+    "parent": "image-map"
+  },
+  "holder-meeple-8": {
+    "type": "holder",
+    "id": "holder-meeple-8",
+    "x": 308,
+    "y": 612,
+    "inheritFrom": "holder-meeple-template",
+    "z": 62103,
+    "parent": "image-map"
+  },
+  "holder-meeple-9": {
+    "type": "holder",
+    "id": "holder-meeple-9",
+    "x": 230,
+    "y": 531,
+    "inheritFrom": "holder-meeple-template",
+    "z": 62102,
+    "parent": "image-map"
+  },
+  "holder-meeple-10": {
+    "type": "holder",
+    "id": "holder-meeple-10",
+    "x": 202,
+    "y": 426,
+    "inheritFrom": "holder-meeple-template",
+    "z": 62106,
+    "parent": "image-map"
+  },
+  "holder-meeple-11": {
+    "type": "holder",
+    "id": "holder-meeple-11",
+    "x": 229,
+    "y": 318,
+    "inheritFrom": "holder-meeple-template",
+    "z": 78695,
+    "parent": "image-map"
+  },
+  "holder-meeple-12": {
+    "type": "holder",
+    "id": "holder-meeple-12",
+    "x": 308,
+    "y": 240,
+    "inheritFrom": "holder-meeple-template",
+    "z": 78696,
+    "parent": "image-map"
+  },
+  "holder-meeple-13": {
+    "type": "holder",
+    "id": "holder-meeple-13",
+    "x": 311,
+    "y": 365,
+    "inheritFrom": "holder-meeple-template",
+    "z": 78694,
+    "parent": "image-map"
+  },
+  "holder-meeple-14": {
+    "type": "holder",
+    "id": "holder-meeple-14",
+    "x": 415,
+    "y": 547,
+    "inheritFrom": "holder-meeple-template",
+    "z": 62112,
+    "parent": "image-map"
+  },
+  "box-seat-p2": {
+    "id": "box-seat-p2",
+    "y": 290,
+    "inheritFrom": "box-seat-p1",
+    "linkedToSeat": "seat-p2"
+  },
+  "seat-p2": {
+    "type": "seat",
+    "id": "seat-p2",
+    "parent": "box-seat-p2",
+    "fixedParent": true,
+    "x": 7,
+    "y": 5,
+    "width": 10,
+    "height": 45,
+    "borderRadius": 8,
+    "z": 78697,
+    "color": "#b4b4b4",
+    "css": {
+      "default": {
+        "min-width": "220px",
+        "cursor": "pointer",
+        "gap": "5px",
+        "font-size": "28px",
+        "box-shadow": "2px 2px 5px black, -1px -1px 3px black inset",
+        "text-shadow": "${PROPERTY textShadowDistance}px ${PROPERTY textShadowDistance}px ${PROPERTY textShadowBlur}px ${PROPERTY outlineColor}, -${PROPERTY textShadowDistance}px ${PROPERTY textShadowDistance}px ${PROPERTY textShadowBlur}px ${PROPERTY outlineColor}, ${PROPERTY textShadowDistance}px -${PROPERTY textShadowDistance}px ${PROPERTY textShadowBlur}px ${PROPERTY outlineColor}, -${PROPERTY textShadowDistance}px -${PROPERTY textShadowDistance}px ${PROPERTY textShadowBlur}px ${PROPERTY outlineColor}",
+        "background": "${PROPERTY mainColor}",
+        "color": "white",
+        "border": "${PROPERTY textShadowDistance}px solid ${PROPERTY outlineColor}",
+        "box-sizing": "border-box",
+        "padding": "0 15px"
+      },
+      ".seated.turn": {
+        "box-shadow": "0px 0px 10px 5px ${PROPERTY glowColor}"
+      },
+      ".seated.turn::after": {
+        "xcontent": "'Active Player'",
+        "content": "",
+        "font-size": "18px",
+        "line-height": "1em",
+        "white-space": "wrap",
+        "background-color": "white",
+        "border": "${PROPERTY textShadowDistance}px solid ${PROPERTY mainColor}",
+        "background-size": "200% auto",
+        "color": "${PROPERTY mainColor}",
+        "text-shadow": "0 1px 5px #000000cc",
+        "width": "1em",
+        "height": "1em",
+        "text-align": "center",
+        "text-transform": "uppercase",
+        "position": "absolute",
+        "right": "205px",
+        "top": "2px",
+        "padding": "2px",
+        "border-radius": "100px",
+        "box-shadow": "0 0 5px #000000bb",
+        "pointer-events": "none"
+      }
+    },
+    "hideWhenUnused": true,
+    "background_color_solid": "#009688",
+    "background_color_transparent": "#00968848",
+    "color_change_index": 2,
+    "image_card_id": "card67",
+    "mainColor": "#dddddd",
+    "outlineColor": "#000000bb",
+    "text": "C",
+    "textColor": "#000000",
+    "textShadowBlur": 2,
+    "textShadowDistance": 0,
+    "clickRoutine": [
+      "var LeaveSeat = false",
+      "var name = ${PROPERTY player}",
+      "var color = ${PROPERTY color}",
+      {
+        "func": "SELECT",
+        "property": "parent",
+        "relation": "==",
+        "value": "icon_options_holder",
+        "collection": "icon_options",
+        "type": "card"
+      },
+      {
+        "func": "SELECT",
+        "type": "card",
+        "property": "cardType",
+        "relation": "==",
+        "value": "${PROPERTY index}_meeple",
+        "collection": "meeple"
+      },
+      {
+        "func": "IF",
+        "operand1": "${PROPERTY player}",
+        "relation": "==",
+        "operand2": "",
+        "thenRoutine": [
+          {
+            "func": "INPUT",
+            "header": "Enter your name and choice of player color.",
+            "fields": [
+              {
+                "type": "string",
+                "label": "Your Name:",
+                "variable": "name",
+                "value": "${playerName}"
+              },
+              {
+                "type": "palette",
+                "label": "Your Color:",
+                "colors": [
+                  "#000000",
+                  "#dddddd",
+                  "#f44336",
+                  "#f06292",
+                  "#9c27b0",
+                  "#3f51b5",
+                  "#1976d2",
+                  "#00bcd4",
+                  "#009688",
+                  "#4caf50",
+                  "#8bc34a",
+                  "#cddc39",
+                  "#ffeb3b",
+                  "#ffc107",
+                  "#ff9800",
+                  "#bf360c",
+                  "#795548",
+                  "#607d8b"
+                ],
+                "variable": "color",
+                "value": "${playerColor}"
+              },
+              {
+                "type": "choose",
+                "source": "icon_options",
+                "variable": "chosen_icon",
+                "propertyOverride": {
+                  "activeFace": 1
+                },
+                "value": "${PROPERTY image_card_id}",
+                "collection": "thisCollection",
+                "scale": 0.7,
+                "label": "Choose your icon:"
+              }
+            ]
+          }
+        ],
+        "elseRoutine": [
+          {
+            "func": "IF",
+            "operand1": "${PROPERTY player}",
+            "relation": "==",
+            "operand2": "${playerName}",
+            "thenRoutine": [
+              {
+                "func": "INPUT",
+                "header": "Enter your name and choice of player color.",
+                "fields": [
+                  {
+                    "type": "string",
+                    "label": "Your Name:",
+                    "variable": "name",
+                    "value": "${playerName}"
+                  },
+                  {
+                    "type": "palette",
+                    "label": "Your Color:",
+                    "colors": [
+                      "#000000",
+                      "#dddddd",
+                      "#f44336",
+                      "#f06292",
+                      "#9c27b0",
+                      "#3f51b5",
+                      "#1976d2",
+                      "#00bcd4",
+                      "#009688",
+                      "#4caf50",
+                      "#8bc34a",
+                      "#cddc39",
+                      "#ffeb3b",
+                      "#ffc107",
+                      "#ff9800",
+                      "#bf360c",
+                      "#795548",
+                      "#607d8b"
+                    ],
+                    "variable": "color",
+                    "value": "${playerColor}"
+                  },
+                  {
+                    "type": "choose",
+                    "source": "icon_options",
+                    "variable": "chosen_icon",
+                    "propertyOverride": {
+                      "activeFace": 1
+                    },
+                    "value": "${PROPERTY image_card_id}",
+                    "collection": "thisCollection",
+                    "scale": 0.7,
+                    "label": "Choose your icon:"
+                  },
+                  {
+                    "type": "subtitle",
+                    "text": "All done?",
+                    "css": "background-color: var(--VTTblue);color:white;"
+                  },
+                  {
+                    "type": "checkbox",
+                    "label": "Stand up from seat",
+                    "variable": "LeaveSeat",
+                    "value": false
+                  }
+                ]
+              }
+            ],
+            "elseRoutine": [
+              {
+                "func": "INPUT",
+                "header": "Are you sure you want to remove ${PROPERTY player} from this seat?",
+                "cancelButtonText": "Cancel",
+                "confirmButtonText": "Okay",
+                "fields": [
+                  {
+                    "type": "checkbox",
+                    "label": "Remove this player from their seat",
+                    "variable": "LeaveSeat",
+                    "value": false
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "func": "IF",
+        "condition": "${LeaveSeat}",
+        "thenRoutine": [
+          {
+            "func": "SET",
+            "collection": "thisButton",
+            "property": "color",
+            "value": "#dddddd"
+          },
+          {
+            "func": "SET",
+            "collection": "thisButton",
+            "property": "player",
+            "value": ""
+          },
+          {
+            "func": "SET",
+            "property": "color",
+            "value": "#000000"
+          },
+          {
+            "note": "Resets this seat's token",
+            "func": "SET",
+            "collection": "meeple",
+            "property": "image",
+            "value": "/i/game-icons.net/sbed/help.svg"
+          },
+          {
+            "func": "MOVE",
+            "collection": "meeple",
+            "to": "holder-meeple-seat-p${PROPERTY index}"
+          }
+        ],
+        "elseRoutine": [
+          "var updatePlayerandColor = false",
+          {
+            "func": "IF",
+            "operand1": "${PROPERTY player}",
+            "relation": "==",
+            "operand2": "${playerName}",
+            "thenRoutine": [
+              "var updatePlayerandColor = true"
+            ]
+          },
+          {
+            "func": "IF",
+            "operand1": "${PROPERTY player}",
+            "relation": "==",
+            "operand2": "",
+            "thenRoutine": [
+              "var updatePlayerandColor = true"
+            ]
+          },
+          {
+            "func": "IF",
+            "condition": "${name}",
+            "elseRoutine": [
+              "var updatePlayerandColor = false"
+            ]
+          },
+          {
+            "note": "Updates the icons!",
+            "func": "GET",
+            "collection": [
+              "${chosen_icon}"
+            ],
+            "property": "image",
+            "variable": "new_image"
+          },
+          {
+            "func": "IF",
+            "operand1": "${new_image}",
+            "relation": "!=",
+            "operand2": null,
+            "thenRoutine": [
+              {
+                "func": "SET",
+                "collection": "thisButton",
+                "property": "image_card_id",
+                "relation": "=",
+                "value": "${chosen_icon}"
+              },
+              {
+                "func": "SET",
+                "collection": [
+                  "${PROPERTY index}_display_icon"
+                ],
+                "property": "image",
+                "relation": "=",
+                "value": "${new_image}"
+              },
+              {
+                "note": "Puts the chosen animal on this seat's token",
+                "func": "SET",
+                "collection": [
+                  "meeple"
+                ],
+                "property": "image",
+                "value": "${new_image}"
+              }
+            ]
+          },
+          {
+            "func": "SELECT",
+            "property": "deck",
+            "relation": "==",
+            "value": "${PROPERTY index}_tiles",
+            "collection": "player_tiles"
+          },
+          {
+            "func": "SET",
+            "collection": "player_tiles",
+            "property": "image",
+            "relation": "=",
+            "value": "${new_image}"
+          },
+          {
+            "func": "IF",
+            "condition": "${updatePlayerandColor}",
+            "thenRoutine": [
+              {
+                "func": "IF",
+                "operand1": "${color}",
+                "relation": "==",
+                "operand2": null,
+                "thenRoutine": [
+                  "var color = '#607d8b'"
+                ]
+              },
+              {
+                "func": "SET",
+                "collection": "thisButton",
+                "property": "color",
+                "value": "${color}"
+              },
+              "var playerColor = ${color}",
+              {
+                "func": "SET",
+                "collection": "thisButton",
+                "property": "player",
+                "value": "${name}"
+              },
+              "var playerName = ${name}",
+              {
+                "func": "SET",
+                "collection": "thisButton",
+                "property": "mainColor",
+                "value": "${playerColor}"
+              },
+              "var newText = colorContrast ${PROPERTY mainColor}",
+              "var newGlow = colorContrast ${PROPERTY mainColor} 0.3",
+              "var color_transparent = ${PROPERTY mainColor} concat '48'",
+              {
+                "func": "SET",
+                "collection": "thisButton",
+                "property": "textColor",
+                "value": "${newText}"
+              },
+              {
+                "func": "SET",
+                "collection": "thisButton",
+                "property": "glowColor",
+                "value": "${newGlow}"
+              },
+              {
+                "func": "SELECT",
+                "property": "color_change_index",
+                "value": "${PROPERTY index}",
+                "mode": "set"
+              },
+              {
+                "func": "SET",
+                "property": "color",
+                "value": "${color}"
+              },
+              {
+                "func": "SET",
+                "property": "background_color_transparent",
+                "value": "${color_transparent}"
+              },
+              {
+                "func": "SET",
+                "property": "background_color_solid",
+                "value": "${color}"
+              },
+              {
+                "func": "SET",
+                "property": "textColor",
+                "value": "${newText}"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "func": "IF",
+        "operand1": "${PROPERTY player}",
+        "relation": "==",
+        "operand2": "",
+        "thenRoutine": [
+          {
+            "func": "SET",
+            "collection": "thisButton",
+            "property": "mainColor",
+            "value": "#dddddd"
+          },
+          {
+            "func": "SET",
+            "collection": "thisButton",
+            "property": "textColor",
+            "value": "#000000"
+          },
+          {
+            "func": "SET",
+            "collection": [
+              "${PROPERTY index}_seat"
+            ],
+            "property": "background_color_transparent",
+            "value": "white"
+          },
+          {
+            "func": "SET",
+            "collection": "thisButton",
+            "property": "glowColor",
+            "value": null
+          },
+          {
+            "func": "SELECT",
+            "property": "color_change_index",
+            "value": "${PROPERTY index}",
+            "mode": "set"
+          },
+          {
+            "func": "SET",
+            "property": "color",
+            "value": "#b4b4b4"
+          },
+          {
+            "func": "SET",
+            "property": "textColor",
+            "value": "#000000"
+          }
+        ],
+        "elseRoutine": []
+      }
+    ],
+    "index": 2
+  },
+  "2_display_icon": {
+    "id": "2_display_icon",
+    "parent": "seat-p2",
+    "fixedParent": true,
+    "z": 81229,
+    "movable": false,
+    "image": "/i/noto-emoji/emoji_u1f408.svg",
+    "width": 50,
+    "height": 50,
+    "x": 235
+  },
+  "holder-tokens-seat-p2": {
+    "type": "holder",
+    "id": "holder-tokens-seat-p2",
+    "parent": "seat-p2",
+    "x": -30,
+    "y": 90,
+    "width": 280,
+    "height": 80,
+    "scale": 0.8,
+    "image": "/i/game-icons.net/delapouite/hut.svg",
+    "onEnter": {
+      "activeFace": 1
+    },
+    "onLeave": {
+      "activeFace": 1
+    },
+    "preventPiles": true,
+    "stackOffsetX": 12,
+    "enterRoutine": [
+      {
+        "func": "CALL",
+        "routine": "calculateRoutine",
+        "widget": "button-code",
+        "return": true
+      }
+    ],
+    "leaveRoutine": [
+      {
+        "func": "CALL",
+        "routine": "calculateRoutine",
+        "widget": "button-code",
+        "return": true
+      }
+    ],
+    "dropTarget": {
+      "class": "disc-fruit"
+    },
+    "z": 65659,
+    "dropOffsetY": 7
+  },
+  "label-seat-p2": {
+    "type": "label",
+    "id": "label-seat-p2",
+    "parent": "seat-p2",
+    "x": 82,
+    "y": 55,
+    "width": 60,
+    "height": 40,
+    "z": 34,
+    "css": "font-size: 35px;",
+    "editable": true,
+    "text": 0
+  },
+  "box-seat-p3": {
+    "id": "box-seat-p3",
+    "y": 520,
+    "inheritFrom": "box-seat-p1",
+    "linkedToSeat": "seat-p3"
+  },
+  "seat-p3": {
+    "type": "seat",
+    "id": "seat-p3",
+    "parent": "box-seat-p3",
+    "fixedParent": true,
+    "x": 7,
+    "y": 5,
+    "width": 10,
+    "height": 45,
+    "borderRadius": 8,
+    "z": 78663,
+    "color": "#b4b4b4",
+    "css": {
+      "default": {
+        "min-width": "220px",
+        "cursor": "pointer",
+        "gap": "5px",
+        "font-size": "28px",
+        "box-shadow": "2px 2px 5px black, -1px -1px 3px black inset",
+        "text-shadow": "${PROPERTY textShadowDistance}px ${PROPERTY textShadowDistance}px ${PROPERTY textShadowBlur}px ${PROPERTY outlineColor}, -${PROPERTY textShadowDistance}px ${PROPERTY textShadowDistance}px ${PROPERTY textShadowBlur}px ${PROPERTY outlineColor}, ${PROPERTY textShadowDistance}px -${PROPERTY textShadowDistance}px ${PROPERTY textShadowBlur}px ${PROPERTY outlineColor}, -${PROPERTY textShadowDistance}px -${PROPERTY textShadowDistance}px ${PROPERTY textShadowBlur}px ${PROPERTY outlineColor}",
+        "background": "${PROPERTY mainColor}",
+        "color": "white",
+        "border": "${PROPERTY textShadowDistance}px solid ${PROPERTY outlineColor}",
+        "box-sizing": "border-box",
+        "padding": "0 15px"
+      },
+      ".seated.turn": {
+        "box-shadow": "0px 0px 10px 5px ${PROPERTY glowColor}"
+      },
+      ".seated.turn::after": {
+        "xcontent": "'Active Player'",
+        "content": "",
+        "font-size": "18px",
+        "line-height": "1em",
+        "white-space": "wrap",
+        "background-color": "white",
+        "border": "${PROPERTY textShadowDistance}px solid ${PROPERTY mainColor}",
+        "background-size": "200% auto",
+        "color": "${PROPERTY mainColor}",
+        "text-shadow": "0 1px 5px #000000cc",
+        "width": "1em",
+        "height": "1em",
+        "text-align": "center",
+        "text-transform": "uppercase",
+        "position": "absolute",
+        "right": "205px",
+        "top": "2px",
+        "padding": "2px",
+        "border-radius": "100px",
+        "box-shadow": "0 0 5px #000000bb",
+        "pointer-events": "none"
+      }
+    },
+    "hideWhenUnused": true,
+    "background_color_solid": "#009688",
+    "background_color_transparent": "#00968848",
+    "color_change_index": 3,
+    "image_card_id": "card69",
+    "mainColor": "#dddddd",
+    "outlineColor": "#000000bb",
+    "text": "C",
+    "textColor": "#000000",
+    "textShadowBlur": 2,
+    "textShadowDistance": 0,
+    "clickRoutine": [
+      "var LeaveSeat = false",
+      "var name = ${PROPERTY player}",
+      "var color = ${PROPERTY color}",
+      {
+        "func": "SELECT",
+        "property": "parent",
+        "relation": "==",
+        "value": "icon_options_holder",
+        "collection": "icon_options",
+        "type": "card"
+      },
+      {
+        "func": "SELECT",
+        "type": "card",
+        "property": "cardType",
+        "relation": "==",
+        "value": "${PROPERTY index}_meeple",
+        "collection": "meeple"
+      },
+      {
+        "func": "IF",
+        "operand1": "${PROPERTY player}",
+        "relation": "==",
+        "operand2": "",
+        "thenRoutine": [
+          {
+            "func": "INPUT",
+            "header": "Enter your name and choice of player color.",
+            "fields": [
+              {
+                "type": "string",
+                "label": "Your Name:",
+                "variable": "name",
+                "value": "${playerName}"
+              },
+              {
+                "type": "palette",
+                "label": "Your Color:",
+                "colors": [
+                  "#000000",
+                  "#dddddd",
+                  "#f44336",
+                  "#f06292",
+                  "#9c27b0",
+                  "#3f51b5",
+                  "#1976d2",
+                  "#00bcd4",
+                  "#009688",
+                  "#4caf50",
+                  "#8bc34a",
+                  "#cddc39",
+                  "#ffeb3b",
+                  "#ffc107",
+                  "#ff9800",
+                  "#bf360c",
+                  "#795548",
+                  "#607d8b"
+                ],
+                "variable": "color",
+                "value": "${playerColor}"
+              },
+              {
+                "type": "choose",
+                "source": "icon_options",
+                "variable": "chosen_icon",
+                "propertyOverride": {
+                  "activeFace": 1
+                },
+                "value": "${PROPERTY image_card_id}",
+                "collection": "thisCollection",
+                "scale": 0.7,
+                "label": "Choose your icon:"
+              }
+            ]
+          }
+        ],
+        "elseRoutine": [
+          {
+            "func": "IF",
+            "operand1": "${PROPERTY player}",
+            "relation": "==",
+            "operand2": "${playerName}",
+            "thenRoutine": [
+              {
+                "func": "INPUT",
+                "header": "Enter your name and choice of player color.",
+                "fields": [
+                  {
+                    "type": "string",
+                    "label": "Your Name:",
+                    "variable": "name",
+                    "value": "${playerName}"
+                  },
+                  {
+                    "type": "palette",
+                    "label": "Your Color:",
+                    "colors": [
+                      "#000000",
+                      "#dddddd",
+                      "#f44336",
+                      "#f06292",
+                      "#9c27b0",
+                      "#3f51b5",
+                      "#1976d2",
+                      "#00bcd4",
+                      "#009688",
+                      "#4caf50",
+                      "#8bc34a",
+                      "#cddc39",
+                      "#ffeb3b",
+                      "#ffc107",
+                      "#ff9800",
+                      "#bf360c",
+                      "#795548",
+                      "#607d8b"
+                    ],
+                    "variable": "color",
+                    "value": "${playerColor}"
+                  },
+                  {
+                    "type": "choose",
+                    "source": "icon_options",
+                    "variable": "chosen_icon",
+                    "propertyOverride": {
+                      "activeFace": 1
+                    },
+                    "value": "${PROPERTY image_card_id}",
+                    "collection": "thisCollection",
+                    "scale": 0.7,
+                    "label": "Choose your icon:"
+                  },
+                  {
+                    "type": "subtitle",
+                    "text": "All done?",
+                    "css": "background-color: var(--VTTblue);color:white;"
+                  },
+                  {
+                    "type": "checkbox",
+                    "label": "Stand up from seat",
+                    "variable": "LeaveSeat",
+                    "value": false
+                  }
+                ]
+              }
+            ],
+            "elseRoutine": [
+              {
+                "func": "INPUT",
+                "header": "Are you sure you want to remove ${PROPERTY player} from this seat?",
+                "cancelButtonText": "Cancel",
+                "confirmButtonText": "Okay",
+                "fields": [
+                  {
+                    "type": "checkbox",
+                    "label": "Remove this player from their seat",
+                    "variable": "LeaveSeat",
+                    "value": false
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "func": "IF",
+        "condition": "${LeaveSeat}",
+        "thenRoutine": [
+          {
+            "func": "SET",
+            "collection": "thisButton",
+            "property": "color",
+            "value": "#dddddd"
+          },
+          {
+            "func": "SET",
+            "collection": "thisButton",
+            "property": "player",
+            "value": ""
+          },
+          {
+            "func": "SET",
+            "property": "color",
+            "value": "#000000"
+          },
+          {
+            "note": "Resets this seat's token",
+            "func": "SET",
+            "collection": "meeple",
+            "property": "image",
+            "value": "/i/game-icons.net/sbed/help.svg"
+          },
+          {
+            "func": "MOVE",
+            "collection": "meeple",
+            "to": "holder-meeple-seat-p${PROPERTY index}"
+          }
+        ],
+        "elseRoutine": [
+          "var updatePlayerandColor = false",
+          {
+            "func": "IF",
+            "operand1": "${PROPERTY player}",
+            "relation": "==",
+            "operand2": "${playerName}",
+            "thenRoutine": [
+              "var updatePlayerandColor = true"
+            ]
+          },
+          {
+            "func": "IF",
+            "operand1": "${PROPERTY player}",
+            "relation": "==",
+            "operand2": "",
+            "thenRoutine": [
+              "var updatePlayerandColor = true"
+            ]
+          },
+          {
+            "func": "IF",
+            "condition": "${name}",
+            "elseRoutine": [
+              "var updatePlayerandColor = false"
+            ]
+          },
+          {
+            "note": "Updates the icons!",
+            "func": "GET",
+            "collection": [
+              "${chosen_icon}"
+            ],
+            "property": "image",
+            "variable": "new_image"
+          },
+          {
+            "func": "IF",
+            "operand1": "${new_image}",
+            "relation": "!=",
+            "operand2": null,
+            "thenRoutine": [
+              {
+                "func": "SET",
+                "collection": "thisButton",
+                "property": "image_card_id",
+                "relation": "=",
+                "value": "${chosen_icon}"
+              },
+              {
+                "func": "SET",
+                "collection": [
+                  "${PROPERTY index}_display_icon"
+                ],
+                "property": "image",
+                "relation": "=",
+                "value": "${new_image}"
+              },
+              {
+                "note": "Puts the chosen animal on this seat's token",
+                "func": "SET",
+                "collection": [
+                  "meeple"
+                ],
+                "property": "image",
+                "value": "${new_image}"
+              }
+            ]
+          },
+          {
+            "func": "SELECT",
+            "property": "deck",
+            "relation": "==",
+            "value": "${PROPERTY index}_tiles",
+            "collection": "player_tiles"
+          },
+          {
+            "func": "SET",
+            "collection": "player_tiles",
+            "property": "image",
+            "relation": "=",
+            "value": "${new_image}"
+          },
+          {
+            "func": "IF",
+            "condition": "${updatePlayerandColor}",
+            "thenRoutine": [
+              {
+                "func": "IF",
+                "operand1": "${color}",
+                "relation": "==",
+                "operand2": null,
+                "thenRoutine": [
+                  "var color = '#607d8b'"
+                ]
+              },
+              {
+                "func": "SET",
+                "collection": "thisButton",
+                "property": "color",
+                "value": "${color}"
+              },
+              "var playerColor = ${color}",
+              {
+                "func": "SET",
+                "collection": "thisButton",
+                "property": "player",
+                "value": "${name}"
+              },
+              "var playerName = ${name}",
+              {
+                "func": "SET",
+                "collection": "thisButton",
+                "property": "mainColor",
+                "value": "${playerColor}"
+              },
+              "var newText = colorContrast ${PROPERTY mainColor}",
+              "var newGlow = colorContrast ${PROPERTY mainColor} 0.3",
+              "var color_transparent = ${PROPERTY mainColor} concat '48'",
+              {
+                "func": "SET",
+                "collection": "thisButton",
+                "property": "textColor",
+                "value": "${newText}"
+              },
+              {
+                "func": "SET",
+                "collection": "thisButton",
+                "property": "glowColor",
+                "value": "${newGlow}"
+              },
+              {
+                "func": "SELECT",
+                "property": "color_change_index",
+                "value": "${PROPERTY index}",
+                "mode": "set"
+              },
+              {
+                "func": "SET",
+                "property": "color",
+                "value": "${color}"
+              },
+              {
+                "func": "SET",
+                "property": "background_color_transparent",
+                "value": "${color_transparent}"
+              },
+              {
+                "func": "SET",
+                "property": "background_color_solid",
+                "value": "${color}"
+              },
+              {
+                "func": "SET",
+                "property": "textColor",
+                "value": "${newText}"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "func": "IF",
+        "operand1": "${PROPERTY player}",
+        "relation": "==",
+        "operand2": "",
+        "thenRoutine": [
+          {
+            "func": "SET",
+            "collection": "thisButton",
+            "property": "mainColor",
+            "value": "#dddddd"
+          },
+          {
+            "func": "SET",
+            "collection": "thisButton",
+            "property": "textColor",
+            "value": "#000000"
+          },
+          {
+            "func": "SET",
+            "collection": [
+              "${PROPERTY index}_seat"
+            ],
+            "property": "background_color_transparent",
+            "value": "white"
+          },
+          {
+            "func": "SET",
+            "collection": "thisButton",
+            "property": "glowColor",
+            "value": null
+          },
+          {
+            "func": "SELECT",
+            "property": "color_change_index",
+            "value": "${PROPERTY index}",
+            "mode": "set"
+          },
+          {
+            "func": "SET",
+            "property": "color",
+            "value": "#b4b4b4"
+          },
+          {
+            "func": "SET",
+            "property": "textColor",
+            "value": "#000000"
+          }
+        ],
+        "elseRoutine": []
+      }
+    ],
+    "index": 3
+  },
+  "3_display_icon": {
+    "id": "3_display_icon",
+    "parent": "seat-p3",
+    "fixedParent": true,
+    "z": 81229,
+    "movable": false,
+    "image": "/i/noto-emoji/emoji_u1f98f.svg",
+    "width": 50,
+    "height": 50,
+    "x": 235
+  },
+  "holder-tokens-seat-p3": {
+    "type": "holder",
+    "id": "holder-tokens-seat-p3",
+    "parent": "seat-p3",
+    "x": -30,
+    "y": 90,
+    "width": 280,
+    "height": 80,
+    "scale": 0.8,
+    "image": "/i/game-icons.net/delapouite/hut.svg",
+    "onEnter": {
+      "activeFace": 1
+    },
+    "onLeave": {
+      "activeFace": 1
+    },
+    "preventPiles": true,
+    "stackOffsetX": 12,
+    "enterRoutine": [
+      {
+        "func": "CALL",
+        "routine": "calculateRoutine",
+        "widget": "button-code",
+        "return": true
+      }
+    ],
+    "leaveRoutine": [
+      {
+        "func": "CALL",
+        "routine": "calculateRoutine",
+        "widget": "button-code",
+        "return": true
+      }
+    ],
+    "dropTarget": {
+      "class": "disc-fruit"
+    },
+    "z": 65659,
+    "dropOffsetY": 7
+  },
+  "label-seat-p3": {
+    "type": "label",
+    "id": "label-seat-p3",
+    "parent": "seat-p3",
+    "x": 82,
+    "y": 55,
+    "width": 60,
+    "height": 40,
+    "z": 34,
+    "css": "font-size: 35px;",
+    "editable": true,
+    "text": 0
+  },
+  "box-seat-p4": {
+    "id": "box-seat-p4",
+    "y": 750,
+    "inheritFrom": "box-seat-p1",
+    "linkedToSeat": "seat-p4"
+  },
+  "seat-p4": {
+    "type": "seat",
+    "id": "seat-p4",
+    "parent": "box-seat-p4",
+    "fixedParent": true,
+    "x": 7,
+    "y": 5,
+    "width": 10,
+    "height": 45,
+    "borderRadius": 8,
+    "z": 78663,
+    "color": "#b4b4b4",
+    "css": {
+      "default": {
+        "min-width": "220px",
+        "cursor": "pointer",
+        "gap": "5px",
+        "font-size": "28px",
+        "box-shadow": "2px 2px 5px black, -1px -1px 3px black inset",
+        "text-shadow": "${PROPERTY textShadowDistance}px ${PROPERTY textShadowDistance}px ${PROPERTY textShadowBlur}px ${PROPERTY outlineColor}, -${PROPERTY textShadowDistance}px ${PROPERTY textShadowDistance}px ${PROPERTY textShadowBlur}px ${PROPERTY outlineColor}, ${PROPERTY textShadowDistance}px -${PROPERTY textShadowDistance}px ${PROPERTY textShadowBlur}px ${PROPERTY outlineColor}, -${PROPERTY textShadowDistance}px -${PROPERTY textShadowDistance}px ${PROPERTY textShadowBlur}px ${PROPERTY outlineColor}",
+        "background": "${PROPERTY mainColor}",
+        "color": "white",
+        "border": "${PROPERTY textShadowDistance}px solid ${PROPERTY outlineColor}",
+        "box-sizing": "border-box",
+        "padding": "0 15px"
+      },
+      ".seated.turn": {
+        "box-shadow": "0px 0px 10px 5px ${PROPERTY glowColor}"
+      },
+      ".seated.turn::after": {
+        "xcontent": "'Active Player'",
+        "content": "",
+        "font-size": "18px",
+        "line-height": "1em",
+        "white-space": "wrap",
+        "background-color": "white",
+        "border": "${PROPERTY textShadowDistance}px solid ${PROPERTY mainColor}",
+        "background-size": "200% auto",
+        "color": "${PROPERTY mainColor}",
+        "text-shadow": "0 1px 5px #000000cc",
+        "width": "1em",
+        "height": "1em",
+        "text-align": "center",
+        "text-transform": "uppercase",
+        "position": "absolute",
+        "right": "205px",
+        "top": "2px",
+        "padding": "2px",
+        "border-radius": "100px",
+        "box-shadow": "0 0 5px #000000bb",
+        "pointer-events": "none"
+      }
+    },
+    "hideWhenUnused": true,
+    "background_color_solid": "#009688",
+    "background_color_transparent": "#00968848",
+    "color_change_index": 4,
+    "image_card_id": "card58",
+    "mainColor": "#dddddd",
+    "outlineColor": "#000000bb",
+    "text": "C",
+    "textColor": "#000000",
+    "textShadowBlur": 2,
+    "textShadowDistance": 0,
+    "clickRoutine": [
+      "var LeaveSeat = false",
+      "var name = ${PROPERTY player}",
+      "var color = ${PROPERTY color}",
+      {
+        "func": "SELECT",
+        "property": "parent",
+        "relation": "==",
+        "value": "icon_options_holder",
+        "collection": "icon_options",
+        "type": "card"
+      },
+      {
+        "func": "SELECT",
+        "type": "card",
+        "property": "cardType",
+        "relation": "==",
+        "value": "${PROPERTY index}_meeple",
+        "collection": "meeple"
+      },
+      {
+        "func": "IF",
+        "operand1": "${PROPERTY player}",
+        "relation": "==",
+        "operand2": "",
+        "thenRoutine": [
+          {
+            "func": "INPUT",
+            "header": "Enter your name and choice of player color.",
+            "fields": [
+              {
+                "type": "string",
+                "label": "Your Name:",
+                "variable": "name",
+                "value": "${playerName}"
+              },
+              {
+                "type": "palette",
+                "label": "Your Color:",
+                "colors": [
+                  "#000000",
+                  "#dddddd",
+                  "#f44336",
+                  "#f06292",
+                  "#9c27b0",
+                  "#3f51b5",
+                  "#1976d2",
+                  "#00bcd4",
+                  "#009688",
+                  "#4caf50",
+                  "#8bc34a",
+                  "#cddc39",
+                  "#ffeb3b",
+                  "#ffc107",
+                  "#ff9800",
+                  "#bf360c",
+                  "#795548",
+                  "#607d8b"
+                ],
+                "variable": "color",
+                "value": "${playerColor}"
+              },
+              {
+                "type": "choose",
+                "source": "icon_options",
+                "variable": "chosen_icon",
+                "propertyOverride": {
+                  "activeFace": 1
+                },
+                "value": "${PROPERTY image_card_id}",
+                "collection": "thisCollection",
+                "scale": 0.7,
+                "label": "Choose your icon:"
+              }
+            ]
+          }
+        ],
+        "elseRoutine": [
+          {
+            "func": "IF",
+            "operand1": "${PROPERTY player}",
+            "relation": "==",
+            "operand2": "${playerName}",
+            "thenRoutine": [
+              {
+                "func": "INPUT",
+                "header": "Enter your name and choice of player color.",
+                "fields": [
+                  {
+                    "type": "string",
+                    "label": "Your Name:",
+                    "variable": "name",
+                    "value": "${playerName}"
+                  },
+                  {
+                    "type": "palette",
+                    "label": "Your Color:",
+                    "colors": [
+                      "#000000",
+                      "#dddddd",
+                      "#f44336",
+                      "#f06292",
+                      "#9c27b0",
+                      "#3f51b5",
+                      "#1976d2",
+                      "#00bcd4",
+                      "#009688",
+                      "#4caf50",
+                      "#8bc34a",
+                      "#cddc39",
+                      "#ffeb3b",
+                      "#ffc107",
+                      "#ff9800",
+                      "#bf360c",
+                      "#795548",
+                      "#607d8b"
+                    ],
+                    "variable": "color",
+                    "value": "${playerColor}"
+                  },
+                  {
+                    "type": "choose",
+                    "source": "icon_options",
+                    "variable": "chosen_icon",
+                    "propertyOverride": {
+                      "activeFace": 1
+                    },
+                    "value": "${PROPERTY image_card_id}",
+                    "collection": "thisCollection",
+                    "scale": 0.7,
+                    "label": "Choose your icon:"
+                  },
+                  {
+                    "type": "subtitle",
+                    "text": "All done?",
+                    "css": "background-color: var(--VTTblue);color:white;"
+                  },
+                  {
+                    "type": "checkbox",
+                    "label": "Stand up from seat",
+                    "variable": "LeaveSeat",
+                    "value": false
+                  }
+                ]
+              }
+            ],
+            "elseRoutine": [
+              {
+                "func": "INPUT",
+                "header": "Are you sure you want to remove ${PROPERTY player} from this seat?",
+                "cancelButtonText": "Cancel",
+                "confirmButtonText": "Okay",
+                "fields": [
+                  {
+                    "type": "checkbox",
+                    "label": "Remove this player from their seat",
+                    "variable": "LeaveSeat",
+                    "value": false
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "func": "IF",
+        "condition": "${LeaveSeat}",
+        "thenRoutine": [
+          {
+            "func": "SET",
+            "collection": "thisButton",
+            "property": "color",
+            "value": "#dddddd"
+          },
+          {
+            "func": "SET",
+            "collection": "thisButton",
+            "property": "player",
+            "value": ""
+          },
+          {
+            "func": "SET",
+            "property": "color",
+            "value": "#000000"
+          },
+          {
+            "note": "Resets this seat's token",
+            "func": "SET",
+            "collection": "meeple",
+            "property": "image",
+            "value": "/i/game-icons.net/sbed/help.svg"
+          },
+          {
+            "func": "MOVE",
+            "collection": "meeple",
+            "to": "holder-meeple-seat-p${PROPERTY index}"
+          }
+        ],
+        "elseRoutine": [
+          "var updatePlayerandColor = false",
+          {
+            "func": "IF",
+            "operand1": "${PROPERTY player}",
+            "relation": "==",
+            "operand2": "${playerName}",
+            "thenRoutine": [
+              "var updatePlayerandColor = true"
+            ]
+          },
+          {
+            "func": "IF",
+            "operand1": "${PROPERTY player}",
+            "relation": "==",
+            "operand2": "",
+            "thenRoutine": [
+              "var updatePlayerandColor = true"
+            ]
+          },
+          {
+            "func": "IF",
+            "condition": "${name}",
+            "elseRoutine": [
+              "var updatePlayerandColor = false"
+            ]
+          },
+          {
+            "note": "Updates the icons!",
+            "func": "GET",
+            "collection": [
+              "${chosen_icon}"
+            ],
+            "property": "image",
+            "variable": "new_image"
+          },
+          {
+            "func": "IF",
+            "operand1": "${new_image}",
+            "relation": "!=",
+            "operand2": null,
+            "thenRoutine": [
+              {
+                "func": "SET",
+                "collection": "thisButton",
+                "property": "image_card_id",
+                "relation": "=",
+                "value": "${chosen_icon}"
+              },
+              {
+                "func": "SET",
+                "collection": [
+                  "${PROPERTY index}_display_icon"
+                ],
+                "property": "image",
+                "relation": "=",
+                "value": "${new_image}"
+              },
+              {
+                "note": "Puts the chosen animal on this seat's token",
+                "func": "SET",
+                "collection": [
+                  "meeple"
+                ],
+                "property": "image",
+                "value": "${new_image}"
+              }
+            ]
+          },
+          {
+            "func": "SELECT",
+            "property": "deck",
+            "relation": "==",
+            "value": "${PROPERTY index}_tiles",
+            "collection": "player_tiles"
+          },
+          {
+            "func": "SET",
+            "collection": "player_tiles",
+            "property": "image",
+            "relation": "=",
+            "value": "${new_image}"
+          },
+          {
+            "func": "IF",
+            "condition": "${updatePlayerandColor}",
+            "thenRoutine": [
+              {
+                "func": "IF",
+                "operand1": "${color}",
+                "relation": "==",
+                "operand2": null,
+                "thenRoutine": [
+                  "var color = '#607d8b'"
+                ]
+              },
+              {
+                "func": "SET",
+                "collection": "thisButton",
+                "property": "color",
+                "value": "${color}"
+              },
+              "var playerColor = ${color}",
+              {
+                "func": "SET",
+                "collection": "thisButton",
+                "property": "player",
+                "value": "${name}"
+              },
+              "var playerName = ${name}",
+              {
+                "func": "SET",
+                "collection": "thisButton",
+                "property": "mainColor",
+                "value": "${playerColor}"
+              },
+              "var newText = colorContrast ${PROPERTY mainColor}",
+              "var newGlow = colorContrast ${PROPERTY mainColor} 0.3",
+              "var color_transparent = ${PROPERTY mainColor} concat '48'",
+              {
+                "func": "SET",
+                "collection": "thisButton",
+                "property": "textColor",
+                "value": "${newText}"
+              },
+              {
+                "func": "SET",
+                "collection": "thisButton",
+                "property": "glowColor",
+                "value": "${newGlow}"
+              },
+              {
+                "func": "SELECT",
+                "property": "color_change_index",
+                "value": "${PROPERTY index}",
+                "mode": "set"
+              },
+              {
+                "func": "SET",
+                "property": "color",
+                "value": "${color}"
+              },
+              {
+                "func": "SET",
+                "property": "background_color_transparent",
+                "value": "${color_transparent}"
+              },
+              {
+                "func": "SET",
+                "property": "background_color_solid",
+                "value": "${color}"
+              },
+              {
+                "func": "SET",
+                "property": "textColor",
+                "value": "${newText}"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "func": "IF",
+        "operand1": "${PROPERTY player}",
+        "relation": "==",
+        "operand2": "",
+        "thenRoutine": [
+          {
+            "func": "SET",
+            "collection": "thisButton",
+            "property": "mainColor",
+            "value": "#dddddd"
+          },
+          {
+            "func": "SET",
+            "collection": "thisButton",
+            "property": "textColor",
+            "value": "#000000"
+          },
+          {
+            "func": "SET",
+            "collection": [
+              "${PROPERTY index}_seat"
+            ],
+            "property": "background_color_transparent",
+            "value": "white"
+          },
+          {
+            "func": "SET",
+            "collection": "thisButton",
+            "property": "glowColor",
+            "value": null
+          },
+          {
+            "func": "SELECT",
+            "property": "color_change_index",
+            "value": "${PROPERTY index}",
+            "mode": "set"
+          },
+          {
+            "func": "SET",
+            "property": "color",
+            "value": "#b4b4b4"
+          },
+          {
+            "func": "SET",
+            "property": "textColor",
+            "value": "#000000"
+          }
+        ],
+        "elseRoutine": []
+      }
+    ],
+    "index": 4
+  },
+  "4_display_icon": {
+    "id": "4_display_icon",
+    "parent": "seat-p4",
+    "fixedParent": true,
+    "z": 81229,
+    "movable": false,
+    "image": "/i/noto-emoji/emoji_u1f98e.svg",
+    "width": 50,
+    "height": 50,
+    "x": 235
+  },
+  "holder-tokens-seat-p4": {
+    "type": "holder",
+    "id": "holder-tokens-seat-p4",
+    "parent": "seat-p4",
+    "x": -30,
+    "y": 90,
+    "width": 280,
+    "height": 80,
+    "scale": 0.8,
+    "image": "/i/game-icons.net/delapouite/hut.svg",
+    "onEnter": {
+      "activeFace": 1
+    },
+    "onLeave": {
+      "activeFace": 1
+    },
+    "preventPiles": true,
+    "stackOffsetX": 12,
+    "enterRoutine": [
+      {
+        "func": "CALL",
+        "routine": "calculateRoutine",
+        "widget": "button-code",
+        "return": true
+      }
+    ],
+    "leaveRoutine": [
+      {
+        "func": "CALL",
+        "routine": "calculateRoutine",
+        "widget": "button-code",
+        "return": true
+      }
+    ],
+    "dropTarget": {
+      "class": "disc-fruit"
+    },
+    "z": 65659,
+    "dropOffsetY": 7
+  },
+  "label-seat-p4": {
+    "type": "label",
+    "id": "label-seat-p4",
+    "parent": "seat-p4",
+    "x": 82,
+    "y": 55,
+    "width": 60,
+    "height": 40,
+    "z": 34,
+    "css": "font-size: 35px;",
+    "editable": true,
+    "text": 0
+  },
+  "deck2": {
+    "type": "holder",
+    "id": "deck2",
+    "x": -156,
+    "y": 352,
+    "dropTarget": {
+      "type": "card"
+    },
+    "z": 62233
+  },
+  "deck2B": {
+    "id": "deck2B",
+    "parent": "deck2",
+    "fixedParent": true,
+    "y": 171.36,
+    "width": 111,
+    "height": 40,
+    "type": "button",
+    "text": "Recall & Shuffle",
+    "movableInEdit": false,
+    "clickRoutine": [
+      {
+        "func": "RECALL",
+        "holder": "${PROPERTY parent}"
+      },
+      {
+        "func": "FLIP",
+        "holder": "${PROPERTY parent}",
+        "face": 0
+      },
+      {
+        "func": "SHUFFLE",
+        "holder": "${PROPERTY parent}"
+      }
+    ]
+  },
+  "meeple_deck": {
+    "type": "deck",
+    "id": "meeple_deck",
+    "y": 364,
+    "z": 5,
+    "movable": false,
+    "cardDefaults": {
+      "class": "disc-meeple",
+      "classes": "transition",
+      "width": 67,
+      "height": 67,
+      "borderRadius": 100,
+      "image": "/i/game-icons.net/sbed/help.svg",
+      "activeFace": 0,
+      "css": {
+        "border": "4px solid #7A4E2D",
+        "box-sizing": "border-box"
+      }
+    },
+    "cardTypes": {
+      "1_meeple": {},
+      "2_meeple": {},
+      "3_meeple": {},
+      "4_meeple": {}
+    },
+    "faceTemplates": [
+      {
+        "objects": [
+          {
+            "type": "image",
+            "x": 0,
+            "y": 0,
+            "width": 80,
+            "height": 80,
+            "color": "peachpuff"
+          },
+          {
+            "type": "image",
+            "x": 8,
+            "y": 8,
+            "width": 45,
+            "height": 45,
+            "color": "transparent",
+            "dynamicProperties": {
+              "value": "image"
+            }
+          }
+        ]
+      }
+    ],
+    "x": -144
+  },
+  "card100": {
+    "deck": "meeple_deck",
+    "type": "card",
+    "cardType": "1_meeple",
+    "id": "card100",
+    "z": 1,
+    "activeFace": 1,
+    "parent": "holder-meeple-start",
+    "y": 28
+  },
+  "card101": {
+    "deck": "meeple_deck",
+    "type": "card",
+    "cardType": "2_meeple",
+    "id": "card101",
+    "z": 10721,
+    "parent": "holder-backpack-seat-p2"
+  },
+  "card102": {
+    "deck": "meeple_deck",
+    "type": "card",
+    "cardType": "3_meeple",
+    "id": "card102",
+    "z": 10722,
+    "parent": "holder-backpack-seat-p3"
+  },
+  "card103": {
+    "deck": "meeple_deck",
+    "type": "card",
+    "cardType": "4_meeple",
+    "id": "card103",
+    "z": 10723,
+    "parent": "holder-backpack-seat-p4"
+  },
+  "button-reset": {
+    "type": "button",
+    "id": "button-reset",
+    "height": 50,
+    "z": 78801,
+    "classes": "symbols",
+    "css": "font-size:40px;font-weight:bold;border-radius:7px",
+    "text": "skip_next",
+    "clickRoutine": [
+      {
+        "func": "INPUT",
+        "header": "Reset Game",
+        "fields": [
+          {
+            "type": "text",
+            "text": "You're about to reset the game. Are you sure?"
+          }
+        ]
+      },
+      {
+        "func": "CALL",
+        "routine": "gameStartRoutine"
+      }
+    ],
+    "gameStartRoutine": [
+      {
+        "func": "TURN",
+        "turnCycle": "random"
+      },
+      {
+        "func": "RECALL",
+        "holder": [
+          "holder-discs"
+        ]
+      },
+      {
+        "func": "SHUFFLE",
+        "holder": [
+          "holder-discs"
+        ]
+      },
+      {
+        "note": "Deal each player 1 tile",
+        "func": "FOREACH",
+        "range": 4,
+        "loopRoutine": [
+          {
+            "func": "MOVE",
+            "from": "holder-discs",
+            "to": "holder-hand-seat-p${value}",
+            "count": 1
+          },
+          {
+            "func": "SELECT",
+            "property": "playerIndex",
+            "value": "${value}"
+          },
+          {
+            "func": "SELECT",
+            "property": "id",
+            "value": "label-seat-p${value}"
+          },
+          {
+            "func": "SET",
+            "property": "text",
+            "relation": "=",
+            "value": 0
+          }
+        ]
+      },
+      {
+        "func": "MOVE",
+        "collection": [
+          "card100"
+        ],
+        "to": "holder-backpack-seat-p1"
+      },
+      {
+        "func": "MOVE",
+        "collection": [
+          "card101"
+        ],
+        "to": "holder-backpack-seat-p2"
+      },
+      {
+        "func": "MOVE",
+        "collection": [
+          "card102"
+        ],
+        "to": "holder-backpack-seat-p3"
+      },
+      {
+        "func": "MOVE",
+        "collection": [
+          "card103"
+        ],
+        "to": "holder-backpack-seat-p4"
+      },
+      {
+        "func": "FOREACH",
+        "collection": "activeSeats",
+        "loopRoutine": [
+          {
+            "func": "MOVE",
+            "from": "holder-backpack-${widgetID}",
+            "to": "holder-meeple-start",
+            "count": 1
+          }
+        ]
+      },
+      "var monkeySpace = randInt 1 12",
+      {
+        "func": "MOVE",
+        "collection": [
+          "card-monkey"
+        ],
+        "to": "holder-meeple-${monkeySpace}"
+      },
+      {
+        "func": "SET",
+        "collection": [
+          "image-arrow"
+        ],
+        "property": "activeFace",
+        "value": 1
+      }
+    ],
+    "x": 842,
+    "parent": "image-map",
+    "y": 873,
+    "width": 70
+  },
+  "button-endturn-seat-p1": {
+    "type": "button",
+    "id": "button-endturn-seat-p1",
+    "parent": "seat-p1",
+    "x": 380,
+    "width": 60,
+    "height": 175,
+    "borderRadius": 7,
+    "z": 78699,
+    "css": {
+      "default": {
+        "font-size": "16px",
+        "font-weight": "bold",
+        "background-color": "${PROPERTY color}",
+        "color": "white",
+        "text-shadow": "0 0 3px black, 0 0 3px black",
+        "visibility": "hidden"
+      },
+      ".seat.turn > ${THIS}": {
+        "visibility": "visible"
+      }
+    },
+    "text": "End Turn",
+    "clickRoutine": [
+      {
+        "func": "TURN",
+        "turnCycle": "forward"
+      },
+      {
+        "func": "MOVE",
+        "from": "holder-discs",
+        "to": "holder-hand-seat-p1",
+        "count": 1
+      }
+    ],
+    "y": -7,
+    "color_change_index": 1,
+    "color": "#b4b4b4",
+    "background_color_transparent": "#00968848",
+    "background_color_solid": "#009688",
+    "textColor": "#000000"
+  },
+  "holder-hand-seat-p1": {
+    "type": "holder",
+    "id": "holder-hand-seat-p1",
+    "parent": "seat-p1",
+    "x": 295,
+    "width": 68,
+    "height": 68,
+    "z": 62231,
+    "css": {
+      "background": "transparent",
+      "border": "1px dashed black",
+      "border-radius": "7px"
+    },
+    "dropLimit": 1,
+    "onEnter": {
+      "activeFace": 1
+    },
+    "onlyVisibleForSeat": "seat-p1",
+    "dropOffsetX": 0,
+    "dropOffsetY": 0,
+    "y": 2
+  },
+  "holder-hand-seat-p2": {
+    "type": "holder",
+    "id": "holder-hand-seat-p2",
+    "parent": "seat-p2",
+    "onlyVisibleForSeat": "seat-p2",
+    "inheritFrom": "holder-hand-seat-p1"
+  },
+  "holder-hand-seat-p3": {
+    "type": "holder",
+    "id": "holder-hand-seat-p3",
+    "parent": "seat-p3",
+    "inheritFrom": "holder-hand-seat-p1",
+    "onlyVisibleForSeat": "seat-p3"
+  },
+  "holder-hand-seat-p4": {
+    "type": "holder",
+    "id": "holder-hand-seat-p4",
+    "parent": "seat-p4",
+    "inheritFrom": "holder-hand-seat-p1",
+    "onlyVisibleForSeat": "seat-p4"
+  },
+  "deck-discs": {
+    "type": "deck",
+    "id": "deck-discs",
+    "parent": "holder-discs",
+    "x": 4,
+    "y": 4,
+    "z": 2,
+    "cardDefaults": {
+      "class": "disc-fruit",
+      "classes": "transition",
+      "width": 57,
+      "height": 57,
+      "borderRadius": 100,
+      "backColor": "lightgray",
+      "backIcon": "/i/game-icons.net/lorc/swap-bag.svg",
+      "image": "/assets/-992896662_743",
+      "onPileCreation": {
+        "handleCSS": "width:28px; height:28px; background-color:dimgray;color:white;font-size:18px;font-weight:bold; padding:0.22rem 0.22rem 0.22rem 0.22rem;",
+        "handlePosition": "right"
+      },
+      "css": {
+        "border": "5px solid black"
+      }
+    },
+    "cardTypes": {
+      "banana": {
+        "bgColor": "gold",
+        "fruitColor": "saddlebrown",
+        "fruitIcon": "/i/game-icons.net/delapouite/banana.svg",
+        "points": 1
+      },
+      "orange": {
+        "bgColor": "darkorange",
+        "fruitColor": "brown",
+        "fruitIcon": "/i/game-icons.net/delapouite/orange-slice.svg",
+        "points": 1
+      },
+      "tomato": {
+        "bgColor": "crimson",
+        "fruitColor": "darkred",
+        "fruitIcon": "/i/game-icons.net/delapouite/tomato.svg",
+        "points": 1
+      },
+      "monkey-1": {
+        "bgColor": "tan",
+        "fruitColor": "saddlebrown",
+        "secondaryIcon": "/assets/-2041663682_27723",
+        "fruitIcon": "/i/noto-emoji/emoji_u1f412.svg"
+      },
+      "monkey-2": {
+        "bgColor": "tan",
+        "fruitColor": "saddlebrown",
+        "secondaryIcon": "/assets/906420204_31436",
+        "fruitIcon": "/i/noto-emoji/emoji_u1f412.svg"
+      },
+      "monkey-3": {
+        "bgColor": "tan",
+        "fruitColor": "saddlebrown",
+        "secondaryIcon": "/assets/-421994982_32480",
+        "fruitIcon": "/i/noto-emoji/emoji_u1f412.svg"
+      },
+      "monkey-4": {
+        "bgColor": "tan",
+        "fruitColor": "saddlebrown",
+        "secondaryIcon": "/assets/1002953036_28504",
+        "fruitIcon": "/i/noto-emoji/emoji_u1f412.svg"
+      },
+      "monkey-arrow": {
+        "bgColor": "lightgray",
+        "fruitColor": "black",
+        "secondaryIcon": "/i/game-icons.net/delapouite/horizontal-flip.svg",
+        "fruitIcon": "/i/noto-emoji/emoji_u1f412.svg"
+      }
+    },
+    "faceTemplates": [
+      {
+        "objects": [
+          {
+            "type": "image",
+            "x": -10,
+            "y": -10,
+            "width": 90,
+            "height": 90,
+            "color": "transparent",
+            "dynamicProperties": {
+              "value": "image"
+            },
+            "svgReplaces": {
+              "#333333": "backColor"
+            }
+          },
+          {
+            "type": "image",
+            "x": 9,
+            "y": 9,
+            "width": 40,
+            "height": 40,
+            "color": "transparent",
+            "dynamicProperties": {
+              "value": "backIcon"
+            }
+          }
+        ]
+      },
+      {
+        "objects": [
+          {
+            "type": "image",
+            "x": -10,
+            "y": -10,
+            "width": 90,
+            "height": 90,
+            "color": "transparent",
+            "dynamicProperties": {
+              "value": "image"
+            },
+            "svgReplaces": {
+              "#333333": "bgColor"
+            }
+          },
+          {
+            "type": "image",
+            "x": 10,
+            "y": 8,
+            "width": 35,
+            "height": 35,
+            "color": "transparent",
+            "dynamicProperties": {
+              "value": "fruitIcon"
+            },
+            "svgReplaces": {
+              "#000": "fruitColor"
+            }
+          },
+          {
+            "type": "image",
+            "x": 13,
+            "y": 32,
+            "width": 30,
+            "height": 30,
+            "color": "transparent",
+            "dynamicProperties": {
+              "value": "secondaryIcon"
+            },
+            "svgReplaces": {
+              "#000": "secondaryColor"
+            }
+          },
+          {
+            "type": "text",
+            "x": 0,
+            "y": 15,
+            "width": 55,
+            "fontSize": "18",
+            "textAlign": "center",
+            "dynamicProperties": {
+              "value": "textFront",
+              "css": "cssText"
+            }
+          }
+        ]
+      }
+    ],
+    "width": 46,
+    "height": 46
+  },
+  "button-endturn-seat-p2": {
+    "type": "button",
+    "id": "button-endturn-seat-p2",
+    "parent": "seat-p2",
+    "x": 380,
+    "y": -7,
+    "width": 60,
+    "height": 175,
+    "borderRadius": 7,
+    "z": 78699,
+    "css": {
+      "default": {
+        "font-size": "16px",
+        "font-weight": "bold",
+        "background-color": "${PROPERTY color}",
+        "color": "white",
+        "text-shadow": "0 0 3px black, 0 0 3px black",
+        "visibility": "hidden"
+      },
+      ".seat.turn > ${THIS}": {
+        "visibility": "visible"
+      }
+    },
+    "text": "End Turn",
+    "clickRoutine": [
+      {
+        "func": "TURN",
+        "turnCycle": "forward"
+      },
+      {
+        "func": "MOVE",
+        "from": "holder-discs",
+        "to": "holder-hand-seat-p2",
+        "count": 1
+      }
+    ],
+    "color_change_index": 2,
+    "color": "#b4b4b4",
+    "textColor": "#000000",
+    "background_color_transparent": "#00968848",
+    "background_color_solid": "#009688"
+  },
+  "button-endturn-seat-p3": {
+    "type": "button",
+    "id": "button-endturn-seat-p3",
+    "parent": "seat-p3",
+    "x": 380,
+    "y": -7,
+    "width": 60,
+    "height": 175,
+    "borderRadius": 7,
+    "z": 78699,
+    "text": "End Turn",
+    "clickRoutine": [
+      {
+        "func": "TURN",
+        "turnCycle": "forward"
+      },
+      {
+        "func": "MOVE",
+        "from": "holder-discs",
+        "to": "holder-hand-seat-p3",
+        "count": 1
+      }
+    ],
+    "css": {
+      "default": {
+        "font-size": "16px",
+        "font-weight": "bold",
+        "background-color": "${PROPERTY color}",
+        "color": "white",
+        "text-shadow": "0 0 3px black, 0 0 3px black",
+        "visibility": "hidden"
+      },
+      ".seat.turn > ${THIS}": {
+        "visibility": "visible"
+      }
+    },
+    "color_change_index": 3,
+    "color": "#b4b4b4",
+    "background_color_transparent": "#00968848",
+    "background_color_solid": "#009688",
+    "textColor": "#000000"
+  },
+  "button-endturn-seat-p4": {
+    "type": "button",
+    "id": "button-endturn-seat-p4",
+    "parent": "seat-p4",
+    "x": 380,
+    "y": -7,
+    "width": 60,
+    "height": 175,
+    "borderRadius": 7,
+    "z": 78699,
+    "css": {
+      "default": {
+        "font-size": "16px",
+        "font-weight": "bold",
+        "background-color": "${PROPERTY color}",
+        "color": "white",
+        "text-shadow": "0 0 3px black, 0 0 3px black",
+        "visibility": "hidden"
+      },
+      ".seat.turn > ${THIS}": {
+        "visibility": "visible"
+      }
+    },
+    "text": "End Turn",
+    "clickRoutine": [
+      {
+        "func": "TURN",
+        "turnCycle": "forward"
+      },
+      {
+        "func": "MOVE",
+        "from": "holder-discs",
+        "to": "holder-hand-seat-p4",
+        "count": 1
+      }
+    ],
+    "color_change_index": 4,
+    "color": "#b4b4b4",
+    "background_color_transparent": "#00968848",
+    "background_color_solid": "#009688",
+    "textColor": "#000000"
+  },
+  "image-arrow": {
+    "id": "image-arrow",
+    "x": 411,
+    "y": 300,
+    "width": 80,
+    "height": 30,
+    "layer": -3,
+    "z": 65639,
+    "movable": false,
+    "css": {
+      "font-weight": "bold",
+      "font-size": "20px",
+      "line-height": "0px",
+      "text-align": "center",
+      "border-radius": "100%",
+      "padding": "0px 0px 50px 0px",
+      "transition": "background-image 900ms ease-in-out, transform 900ms ease-in-out"
+    },
+    "faces": [
+      {
+        "image": "/i/game-icons.net/delapouite/anticlockwise-rotation.svg",
+        "rotation": 0
+      },
+      {
+        "image": "/i/game-icons.net/delapouite/clockwise-rotation.svg",
+        "rotation": 360
+      }
+    ],
+    "parent": "image-map",
+    "activeFace": 1
+  },
+  "meeple_deck_monkey": {
+    "type": "deck",
+    "id": "meeple_deck_monkey",
+    "x": -142,
+    "y": 225,
+    "z": 6,
+    "movable": false,
+    "cardDefaults": {
+      "class": "disc-meeple",
+      "classes": "transition",
+      "width": 67,
+      "height": 67,
+      "bgColor": "#C9A27A",
+      "borderRadius": 100,
+      "image": "/i/game-icons.net/sbed/help.svg",
+      "activeFace": 0,
+      "css": {
+        "border": "4px solid black",
+        "box-sizing": "border-box",
+        "background-color": "gray"
+      }
+    },
+    "cardTypes": {
+      "monkey_meeple": {}
+    },
+    "faceTemplates": [
+      {
+        "objects": [
+          {
+            "type": "image",
+            "x": 0,
+            "y": 0,
+            "width": 80,
+            "height": 80,
+            "color": "peachpuff"
+          },
+          {
+            "type": "image",
+            "x": 0,
+            "y": 0,
+            "width": 80,
+            "height": 80,
+            "dynamicProperties": {
+              "color": "bgColor"
+            }
+          },
+          {
+            "type": "image",
+            "x": 8,
+            "y": 8,
+            "width": 45,
+            "height": 45,
+            "color": "transparent",
+            "dynamicProperties": {
+              "value": "image"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "card-monkey": {
+    "type": "card",
+    "id": "card-monkey",
+    "deck": "meeple_deck_monkey",
+    "cardType": "monkey_meeple",
+    "z": 1,
+    "image": "/i/noto-emoji/emoji_u1f412.svg",
+    "parent": "holder-meeple-11"
+  },
+  "image-map": {
+    "id": "image-map",
+    "x": 660,
+    "y": 50,
+    "width": 900,
+    "height": 900,
+    "layer": -4,
+    "z": 7,
+    "image": "/assets/360934575_397962",
+    "movable": false
+  },
+  "button-draw": {
+    "type": "button",
+    "id": "button-draw",
+    "y": 140,
+    "height": 50,
+    "z": 78740,
+    "css": "font-size:16px;font-weight:bold;border-radius:7px",
+    "text": "Draw Tile",
+    "clickRoutine": [
+      {
+        "func": "SELECT",
+        "type": "seat",
+        "property": "player",
+        "relation": "==",
+        "value": "${playerName}",
+        "collection": "mySeat"
+      },
+      {
+        "func": "GET",
+        "collection": "mySeat",
+        "property": "index",
+        "variable": "mySeatIndex"
+      },
+      {
+        "func": "IF",
+        "operand1": "${mySeatIndex}",
+        "relation": "!=",
+        "operand2": null,
+        "thenRoutine": [
+          {
+            "func": "MOVE",
+            "from": "holder-discs",
+            "to": "holder-hand-seat-p${mySeatIndex}",
+            "count": 1
+          }
+        ]
+      }
+    ],
+    "parent": "holder-discs",
+    "fixedParent": true,
+    "movableInEdit": false,
+    "width": 70
+  },
+  "button-collect-7": {
+    "type": "button",
+    "id": "button-collect-7",
+    "x": 13,
+    "y": 498,
+    "clickRoutine": [
+      {
+        "func": "SELECT",
+        "type": "seat",
+        "property": "player",
+        "relation": "==",
+        "value": "${playerName}",
+        "collection": "mySeat"
+      },
+      {
+        "func": "GET",
+        "collection": "mySeat",
+        "property": "index",
+        "variable": "mySeatIndex"
+      },
+      {
+        "func": "IF",
+        "operand1": "${mySeatIndex}",
+        "relation": "!=",
+        "operand2": null,
+        "thenRoutine": [
+          {
+            "func": "MOVE",
+            "from": [
+              "holder-fruit-19",
+              "holder-fruit-20",
+              "holder-fruit-21"
+            ],
+            "to": "holder-backpack-seat-p${mySeatIndex}",
+            "count": "all"
+          }
+        ]
+      }
+    ],
+    "inheritFrom": "button-collect-1",
+    "z": 78781
+  },
+  "button-collect-1": {
+    "type": "button",
+    "id": "button-collect-1",
+    "x": 178,
+    "y": 75,
+    "width": 50,
+    "height": 50,
+    "z": 78771,
+    "css": "font-size:16px;font-weight:bold;border-radius:100%",
+    "clickRoutine": [
+      {
+        "func": "SELECT",
+        "type": "seat",
+        "property": "player",
+        "relation": "==",
+        "value": "${playerName}",
+        "collection": "mySeat"
+      },
+      {
+        "func": "GET",
+        "collection": "mySeat",
+        "property": "index",
+        "variable": "mySeatIndex"
+      },
+      {
+        "func": "IF",
+        "operand1": "${mySeatIndex}",
+        "relation": "!=",
+        "operand2": null,
+        "thenRoutine": [
+          {
+            "func": "MOVE",
+            "from": [
+              "holder-fruit-1",
+              "holder-fruit-2"
+            ],
+            "to": "holder-backpack-seat-p${mySeatIndex}",
+            "count": "all"
+          }
+        ]
+      }
+    ],
+    "image": "/i/game-icons.net/delapouite/light-backpack.svg",
+    "svgReplaces": {
+      "#000": "color"
+    },
+    "color": "white",
+    "parent": "image-map"
+  },
+  "button-collect-2": {
+    "type": "button",
+    "id": "button-collect-2",
+    "x": 479,
+    "y": 30,
+    "clickRoutine": [
+      {
+        "func": "SELECT",
+        "type": "seat",
+        "property": "player",
+        "relation": "==",
+        "value": "${playerName}",
+        "collection": "mySeat"
+      },
+      {
+        "func": "GET",
+        "collection": "mySeat",
+        "property": "index",
+        "variable": "mySeatIndex"
+      },
+      {
+        "func": "IF",
+        "operand1": "${mySeatIndex}",
+        "relation": "!=",
+        "operand2": null,
+        "thenRoutine": [
+          {
+            "func": "MOVE",
+            "from": [
+              "holder-fruit-3",
+              "holder-fruit-4",
+              "holder-fruit-5",
+              "holder-fruit-6"
+            ],
+            "to": "holder-backpack-seat-p${mySeatIndex}",
+            "count": "all"
+          }
+        ]
+      }
+    ],
+    "inheritFrom": "button-collect-1"
+  },
+  "button-collect-3": {
+    "type": "button",
+    "id": "button-collect-3",
+    "x": 752,
+    "y": 164,
+    "clickRoutine": [
+      {
+        "func": "SELECT",
+        "type": "seat",
+        "property": "player",
+        "relation": "==",
+        "value": "${playerName}",
+        "collection": "mySeat"
+      },
+      {
+        "func": "GET",
+        "collection": "mySeat",
+        "property": "index",
+        "variable": "mySeatIndex"
+      },
+      {
+        "func": "IF",
+        "operand1": "${mySeatIndex}",
+        "relation": "!=",
+        "operand2": null,
+        "thenRoutine": [
+          {
+            "func": "MOVE",
+            "from": [
+              "holder-fruit-7",
+              "holder-fruit-8",
+              "holder-fruit-9"
+            ],
+            "to": "holder-backpack-seat-p${mySeatIndex}",
+            "count": "all"
+          }
+        ]
+      }
+    ],
+    "inheritFrom": "button-collect-1",
+    "z": 78795
+  },
+  "button-collect-4": {
+    "type": "button",
+    "id": "button-collect-4",
+    "x": 831,
+    "y": 600,
+    "clickRoutine": [
+      {
+        "func": "SELECT",
+        "type": "seat",
+        "property": "player",
+        "relation": "==",
+        "value": "${playerName}",
+        "collection": "mySeat"
+      },
+      {
+        "func": "GET",
+        "collection": "mySeat",
+        "property": "index",
+        "variable": "mySeatIndex"
+      },
+      {
+        "func": "IF",
+        "operand1": "${mySeatIndex}",
+        "relation": "!=",
+        "operand2": null,
+        "thenRoutine": [
+          {
+            "func": "MOVE",
+            "from": [
+              "holder-fruit-10",
+              "holder-fruit-11",
+              "holder-fruit-12",
+              "holder-fruit-13"
+            ],
+            "to": "holder-backpack-seat-p${mySeatIndex}",
+            "count": "all"
+          }
+        ]
+      }
+    ],
+    "inheritFrom": "button-collect-1",
+    "z": 78794
+  },
+  "button-collect-5": {
+    "type": "button",
+    "id": "button-collect-5",
+    "x": 616,
+    "y": 833,
+    "clickRoutine": [
+      {
+        "func": "SELECT",
+        "type": "seat",
+        "property": "player",
+        "relation": "==",
+        "value": "${playerName}",
+        "collection": "mySeat"
+      },
+      {
+        "func": "GET",
+        "collection": "mySeat",
+        "property": "index",
+        "variable": "mySeatIndex"
+      },
+      {
+        "func": "IF",
+        "operand1": "${mySeatIndex}",
+        "relation": "!=",
+        "operand2": null,
+        "thenRoutine": [
+          {
+            "func": "MOVE",
+            "from": [
+              "holder-fruit-14",
+              "holder-fruit-15"
+            ],
+            "to": "holder-backpack-seat-p${mySeatIndex}",
+            "count": "all"
+          }
+        ]
+      }
+    ],
+    "inheritFrom": "button-collect-1",
+    "z": 78777
+  },
+  "button-collect-6": {
+    "type": "button",
+    "id": "button-collect-6",
+    "x": 159,
+    "y": 774,
+    "clickRoutine": [
+      {
+        "func": "SELECT",
+        "type": "seat",
+        "property": "player",
+        "relation": "==",
+        "value": "${playerName}",
+        "collection": "mySeat"
+      },
+      {
+        "func": "GET",
+        "collection": "mySeat",
+        "property": "index",
+        "variable": "mySeatIndex"
+      },
+      {
+        "func": "IF",
+        "operand1": "${mySeatIndex}",
+        "relation": "!=",
+        "operand2": null,
+        "thenRoutine": [
+          {
+            "func": "MOVE",
+            "from": [
+              "holder-fruit-16",
+              "holder-fruit-17",
+              "holder-fruit-18"
+            ],
+            "to": "holder-backpack-seat-p${mySeatIndex}",
+            "count": "all"
+          }
+        ]
+      }
+    ],
+    "inheritFrom": "button-collect-1",
+    "z": 78769
+  },
+  "holder-trash-seat-p1": {
+    "type": "holder",
+    "id": "holder-trash-seat-p1",
+    "x": 604,
+    "y": 331,
+    "width": 68,
+    "height": 68,
+    "z": 65655,
+    "dropOffsetX": 0,
+    "dropOffsetY": 0,
+    "preventPiles": true,
+    "image": "/i/game-icons.net/delapouite/trash-can.svg"
+  },
+  "image-trash-seat-p1": {
+    "id": "image-trash-seat-p1",
+    "parent": "holder-trash-seat-p1",
+    "y": 68,
+    "width": 68,
+    "height": 68,
+    "z": 81306,
+    "movable": false,
+    "css": {
+      "opacity": 0.3
+    },
+    "image": "/i/game-icons.net/delapouite/trash-can.svg"
+  },
+  "16j1": {
+    "type": "pile",
+    "parent": "icon_options_holder",
+    "x": 4,
+    "y": 4,
+    "width": 90,
+    "height": 90,
+    "id": "16j1"
+  },
+  "image-bag": {
+    "id": "image-bag",
+    "x": 9,
+    "y": 80,
+    "z": 81310,
+    "image": "/i/game-icons.net/lorc/swap-bag.svg",
+    "width": 50,
+    "height": 50,
+    "movable": false,
+    "parent": "holder-discs",
+    "movableInEdit": false,
+    "fixedParent": true,
+    "clickRoutine": [
+      {
+        "func": "SELECT",
+        "type": "seat",
+        "property": "player",
+        "relation": "==",
+        "value": "${playerName}",
+        "collection": "mySeat"
+      },
+      {
+        "func": "GET",
+        "collection": "mySeat",
+        "property": "index",
+        "variable": "mySeatIndex"
+      },
+      {
+        "func": "IF",
+        "operand1": "${mySeatIndex}",
+        "relation": "!=",
+        "operand2": null,
+        "thenRoutine": [
+          {
+            "func": "MOVE",
+            "from": "holder-discs",
+            "to": "holder-hand-seat-p${mySeatIndex}",
+            "count": 1
+          }
+        ]
+      }
+    ]
+  },
+  "basic1": {
+    "id": "basic1",
+    "css": {
+      "background-color": "#4FB3C8"
+    },
+    "layer": -9,
+    "width": 1600,
+    "height": 1000
+  },
+  "holder-meeple-start": {
+    "type": "holder",
+    "id": "holder-meeple-start",
+    "parent": "image-map",
+    "x": 384,
+    "y": 398,
+    "z": 78808,
+    "inheritFrom": "holder-meeple-template",
+    "width": 131,
+    "height": 131,
+    "stackOffsetX": 32,
+    "dropOffsetY": 28
+  },
+  "button-collect-seat-p1": {
+    "type": "button",
+    "id": "button-collect-seat-p1",
+    "y": 110,
+    "width": 50,
+    "height": 50,
+    "z": 78813,
+    "css": "font-size:16px;font-weight:bold;border-radius:7px",
+    "clickRoutine": [
+      {
+        "func": "MOVE",
+        "from": "holder-backpack-seat-p1",
+        "to": "holder-tokens-seat-p1",
+        "count": "all"
+      }
+    ],
+    "parent": "box-seat-p1",
+    "x": 240,
+    "image": "/i/game-icons.net/quoting/card-play.svg",
+    "color": "white",
+    "svgReplaces": {
+      "#000": "color"
+    }
+  },
+  "holder-backpack-seat-p1": {
+    "type": "holder",
+    "id": "holder-backpack-seat-p1",
+    "parent": "seat-p1",
+    "x": 295,
+    "y": 94,
+    "width": 67,
+    "height": 67,
+    "layer": 1,
+    "z": 81296,
+    "css": {
+      "border-radius": "100%"
+    },
+    "dropOffsetX": 0,
+    "dropOffsetY": 0,
+    "image": "/i/game-icons.net/delapouite/light-backpack.svg"
+  },
+  "button-collect-seat-p2": {
+    "type": "button",
+    "id": "button-collect-seat-p2",
+    "clickRoutine": [
+      {
+        "func": "MOVE",
+        "from": "holder-backpack-seat-p2",
+        "to": "holder-tokens-seat-p2",
+        "count": "all"
+      }
+    ],
+    "parent": "box-seat-p2",
+    "inheritFrom": "button-collect-seat-p1"
+  },
+  "holder-backpack-seat-p2": {
+    "type": "holder",
+    "id": "holder-backpack-seat-p2",
+    "parent": "seat-p2",
+    "x": 295,
+    "y": 94,
+    "width": 67,
+    "height": 67,
+    "z": 62232,
+    "css": {
+      "border-radius": "100%"
+    },
+    "dropOffsetX": 0,
+    "dropOffsetY": 0,
+    "image": "/i/game-icons.net/delapouite/light-backpack.svg"
+  },
+  "holder-backpack-seat-p3": {
+    "type": "holder",
+    "id": "holder-backpack-seat-p3",
+    "parent": "seat-p3",
+    "x": 295,
+    "y": 94,
+    "width": 67,
+    "height": 67,
+    "z": 62082,
+    "css": {
+      "border-radius": "100%"
+    },
+    "dropOffsetX": 0,
+    "dropOffsetY": 0,
+    "image": "/i/game-icons.net/delapouite/light-backpack.svg"
+  },
+  "holder-backpack-seat-p4": {
+    "type": "holder",
+    "id": "holder-backpack-seat-p4",
+    "parent": "seat-p4",
+    "x": 295,
+    "y": 94,
+    "width": 67,
+    "height": 67,
+    "z": 62082,
+    "css": {
+      "border-radius": "100%"
+    },
+    "dropOffsetX": 0,
+    "dropOffsetY": 0,
+    "image": "/i/game-icons.net/delapouite/light-backpack.svg"
+  },
+  "button-collect-seat-p3": {
+    "type": "button",
+    "id": "button-collect-seat-p3",
+    "clickRoutine": [
+      {
+        "func": "MOVE",
+        "from": "holder-backpack-seat-p3",
+        "to": "holder-tokens-seat-p3",
+        "count": "all"
+      }
+    ],
+    "parent": "box-seat-p3",
+    "inheritFrom": "button-collect-seat-p1"
+  },
+  "button-collect-seat-p4": {
+    "type": "button",
+    "id": "button-collect-seat-p4",
+    "clickRoutine": [
+      {
+        "func": "MOVE",
+        "from": "holder-backpack-seat-p4",
+        "to": "holder-tokens-seat-p4",
+        "count": "all"
+      }
+    ],
+    "parent": "box-seat-p4",
+    "inheritFrom": "button-collect-seat-p1"
+  },
+  "36vc": {
+    "type": "pile",
+    "parent": "holder-discs",
+    "x": 0,
+    "y": 0,
+    "width": 57,
+    "height": 57,
+    "handleCSS": "width:28px; height:28px; background-color:dimgray;color:white;font-size:18px;font-weight:bold; padding:0.22rem 0.22rem 0.22rem 0.22rem;",
+    "handlePosition": "right",
+    "id": "36vc",
+    "z": 9344
+  }
+}
