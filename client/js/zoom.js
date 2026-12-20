@@ -36,7 +36,18 @@ function clampPan(x, y, z = zoomScale) {
   };
 }
 
-function commitZoomAndPan(newZoom, newPanX, newPanY) {
+let ignoreZoomRafId = 0;
+
+function scheduleRefreshIgnoreZoomWidgets() {
+  if(!ignoreZoomRafId) {
+    ignoreZoomRafId = requestAnimationFrame(() => {
+      ignoreZoomRafId = 0;
+      refreshIgnoreZoomWidgets();
+    });
+  }
+}
+
+function commitZoomAndPan(newZoom, newPanX, newPanY, deferIgnoreZoom = false) {
   const zoomChanged = newZoom !== zoomScale;
   zoomScale = newZoom;
 
@@ -55,7 +66,10 @@ function commitZoomAndPan(newZoom, newPanX, newPanY) {
   document.documentElement.style.setProperty('--roomPanY', roomPanY + 'px');
 
   updateRoomRectangleFromState();
-  refreshIgnoreZoomWidgets();
+  if(deferIgnoreZoom)
+    scheduleRefreshIgnoreZoomWidgets();
+  else
+    refreshIgnoreZoomWidgets();
 }
 
 function setZoomLevel(zoomLevel) {
@@ -96,7 +110,7 @@ function elementIsMovableWidget(el) {
 }
 
 // set zoom level and pan so that the given point in the viewport remains at the same position on the screen
-function setZoomAroundPoint(newZoomLevel, viewportPixelX, viewportPixelY) {
+function setZoomAroundPoint(newZoomLevel, viewportPixelX, viewportPixelY, deferIgnoreZoom = false) {
   if(newZoomLevel === zoomScale) return;
 
   if(!roomAreaOrigin) {
@@ -117,7 +131,7 @@ function setZoomAroundPoint(newZoomLevel, viewportPixelX, viewportPixelY) {
   const panX = viewportPixelX - relX * newWidth - roomAreaOrigin.left;
   const panY = viewportPixelY - relY * newHeight - roomAreaOrigin.top;
 
-  commitZoomAndPan(newZoomLevel, panX, panY);
+  commitZoomAndPan(newZoomLevel, panX, panY, deferIgnoreZoom);
 }
 
 // set zoom level and pan so that the center of the visible room area remains at the same position on the screen
@@ -162,36 +176,12 @@ onLoad(function() {
     document.body.classList.toggle('spacePanActive', isSpacePanModifierActive || isSpacePanPointerActive);
   }
 
-  let pendingPan = null;
-  let panRafId = 0;
   function schedulePan(x, y) {
-    pendingPan = { x, y };
-    if(!panRafId) {
-      panRafId = requestAnimationFrame(() => {
-        panRafId = 0;
-        if(pendingPan) {
-          const { x: px, y: py } = pendingPan;
-          pendingPan = null;
-          setPan(px, py);
-        }
-      });
-    }
+    commitZoomAndPan(zoomScale, x, y, true);
   }
 
-  let pendingZoom = null;
-  let zoomRafId = 0;
   function scheduleZoomAroundPoint(newZoom, x, y) {
-    pendingZoom = { newZoom, x, y };
-    if(!zoomRafId) {
-      zoomRafId = requestAnimationFrame(() => {
-        zoomRafId = 0;
-        if(pendingZoom) {
-          const { newZoom: z, x: px, y: py } = pendingZoom;
-          pendingZoom = null;
-          setZoomAroundPoint(z, px, py);
-        }
-      });
-    }
+    setZoomAroundPoint(newZoom, x, y, true);
   }
 
   function stopDraggingPan() {

@@ -1035,12 +1035,17 @@ export class Line extends Widget {
       const listeners = [
         [ 'pointermove', moveHandler ],
         [ 'pointerup', upHandler ],
-        [ 'pointercancel', upHandler ]
+        [ 'pointercancel', upHandler ],
+        [ 'mousemove', e => { e.preventDefault(); e.stopImmediatePropagation(); } ],
+        [ 'mouseup', e => { e.stopImmediatePropagation(); } ]
       ];
       for(const [ event, handler ] of listeners)
         window.addEventListener(event, handler, { capture: true, signal: dragAbort.signal });
     };
     handle.addEventListener('pointerdown', startDragging);
+    // TestCafe and compatibility mouse listeners in mousehandling.js/editmode.js listen on
+    // mousedown; keep it from bubbling off a handle and starting a line drag or deselection.
+    handle.addEventListener('mousedown', e => { e.preventDefault(); e.stopPropagation(); });
   }
 }
 

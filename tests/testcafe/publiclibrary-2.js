@@ -3,7 +3,9 @@ import { setupTestEnvironment } from './test-util.js';
 
 setupTestEnvironment();
 
-publicLibraryButtons('Reversi',            0, '35e0017570f9ecd206a2317c1528be36',
+// Updated hash: moveEnd() now awaits setPosition() (via setMany()), so its old z
+// no longer races after and clobbers moveToHolder()'s bringToFront() (+1 on each dragged token).
+publicLibraryButtons('Reversi',            0, '6c48f92fe2d6f08736b8b4739093f2a7',
        [
          { from: 'zpiece15', to: 'sq23', sticks: true  },
          { from: 'zpiece78', to: 'sq22', sticks: true  },

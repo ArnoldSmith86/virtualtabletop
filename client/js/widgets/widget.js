@@ -1736,9 +1736,9 @@ export class Widget extends StateManaged {
           const index = match[3] !== undefined ? variables[unescape(match[4])] : unescape(match[4]);
           if(index !== undefined && (typeof variables[variable] != 'object' || variables[variable] === null))
             problems.push(`The variable ${variable} is not an object, so indexing it doesn't work.`);
-          else if(index !== undefined)
+          else if(index !== undefined && index !== '__proto__' && index !== 'constructor' && index !== 'prototype')
             variables[variable][index] = await getValue(variables[variable][index]);
-          else
+          else if(index === undefined)
             variables[variable] = await getValue(variables[variable]);
           if(routineLogging) jeLoggingRoutineOperationSummary(a.slice(4), JSON.stringify(variables[variable]));
         } else {
@@ -1776,9 +1776,9 @@ export class Widget extends StateManaged {
               const index = mathExpression[3] !== undefined ? variables[unescape(mathExpression[4])] : unescape(mathExpression[4]);
               if(index !== undefined && (typeof variables[variable] != 'object' || variables[variable] === null))
                 problems.push(`The variable ${variable} is not an object, so indexing it doesn't work.`);
-              else if(index !== undefined)
+              else if(index !== undefined && index !== '__proto__' && index !== 'constructor' && index !== 'prototype')
                 variables[variable][index] = result;
-              else
+              else if(index === undefined)
                 variables[variable] = result;
               if(routineLogging) {
                 // the evaluated expression is only worth showing next to the original when the two
@@ -2173,8 +2173,10 @@ export class Widget extends StateManaged {
               variables[a.variable] = c.length % 2 !== 0 ? nums[mid] : (nums[mid - 1] + nums[mid]) / 2;
               break;
             case 'min':
+              variables[a.variable] = Math.min(...c);
+              break;
             case 'max':
-              variables[a.variable] = Math[a.aggregation](...c);
+              variables[a.variable] = Math.max(...c);
               break;
             case 'sum':
               variables[a.variable] = c.map(w=>+w).reduce((a, b) => a + b);
@@ -3488,7 +3490,9 @@ export class Widget extends StateManaged {
   lineStopDropTarget() {
     if(this.hoverTarget || !this.stopDropLines || !this.stopDropLines.length)
       return null;
-    const center = this.coordGlobalFromCoordLocal({ x: +this.get('width')/2, y: +this.get('height')/2 });
+    if(!this._geomReady)
+      this._recomputeOwnGeometry();
+    const center = { x: this.get('_centerAbsoluteX'), y: this.get('_centerAbsoluteY') };
     let best = null;
     for(const line of this.stopDropLines) {
       const target = widgets.has(line.id) ? line.stopDropTarget(this, center) : null;
@@ -3586,7 +3590,7 @@ export class Widget extends StateManaged {
 
       if(this.hoverTarget) {
         let coordNew = this.dragCorner(coordGlobal, localAnchor, this.hoverTarget);
-        this.setPosition(coordNew.x, coordNew.y, this.get('z'));
+        await this.setPosition(coordNew.x, coordNew.y, this.get('z'));
         await this.snapToGrid();
         await this.moveToHolder(this.hoverTarget);
         this.hoverTarget.domElement.classList.remove('droptarget');

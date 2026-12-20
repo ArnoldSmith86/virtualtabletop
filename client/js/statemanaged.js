@@ -302,6 +302,7 @@ export class StateManaged {
     if(tracingEnabled && property == 'activeFace')
       sendTraceEvent('set activeFace', { w: this.get('id'), property, value, stack: new Error().stack });
 
+    const rawValue = value;
     const objValue = !isPrimitive(value);
     const JSONvalue = objValue ? JSON.stringify(value) : null;
 
@@ -317,10 +318,10 @@ export class StateManaged {
     const current = this.state[property];
     if(current === undefined && value === null)
       return;
-    if(isPrimitive(current) && isPrimitive(value)) {
-      if(current === value)
+    if(isPrimitive(current) && isPrimitive(rawValue)) {
+      if(current === rawValue)
         return;
-    } else if(JSON.stringify(current) === (value === null ? 'null' : (JSONvalue !== null ? JSONvalue : JSON.stringify(value)))) {
+    } else if(JSON.stringify(current) === (rawValue === null ? 'null' : (JSONvalue !== null ? JSONvalue : JSON.stringify(rawValue)))) {
       return;
     }
 
@@ -366,6 +367,7 @@ export class StateManaged {
       if(tracingEnabled && property == 'activeFace')
         sendTraceEvent('set activeFace', { w: this.get('id'), property, value, stack: new Error().stack });
 
+      const rawValue = value;
       const objValue = !isPrimitive(value);
       const JSONvalue = objValue ? JSON.stringify(value) : null;
 
@@ -381,10 +383,10 @@ export class StateManaged {
       const current = this.state[property];
       if(current === undefined && value === null)
         continue;
-      if(isPrimitive(current) && isPrimitive(value)) {
-        if(current === value)
+      if(isPrimitive(current) && isPrimitive(rawValue)) {
+        if(current === rawValue)
           continue;
-      } else if(JSON.stringify(current) === (value === null ? 'null' : (JSONvalue !== null ? JSONvalue : JSON.stringify(value)))) {
+      } else if(JSON.stringify(current) === (rawValue === null ? 'null' : (JSONvalue !== null ? JSONvalue : JSON.stringify(rawValue)))) {
         continue;
       }
 

@@ -557,8 +557,21 @@ const compute_ops = [
     desc: 'extracts and returns part of a string, starting at index y for z number of characters - or to the end (if z is zero/omitted)',
     sample: 'var a = ${x} substr ${y} ${z}',
     call: function(v, x, y, z) {
-      const start = y < 0 ? Math.max(0, x.length + y) : y;
-      return v = (z !== undefined) ? x.slice(start, start + Math.max(0, z)) : x.slice(start);
+      if(typeof x !== 'string')
+        throw new TypeError('substr requires a string');
+      const size = x.length;
+      const toInt = n => {
+        const num = Number(n);
+        if(!num || Number.isNaN(num))
+          return 0;
+        return num === Infinity || num === -Infinity ? num : Math.trunc(num);
+      };
+      let start = toInt(y);
+      if(start < 0)
+        start = Math.max(size + start, 0);
+      const length = z === undefined ? size : toInt(z);
+      const end = length === Infinity ? size : Math.min(Math.max(length, 0), size);
+      return v = (start >= size || end <= 0) ? '' : x.slice(start, start + end);
     },
     hash: 'fef9edc84f4e64e3ea51c35520be35d0'
   },
