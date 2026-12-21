@@ -3352,7 +3352,7 @@ class PropertiesModule extends SidebarModule {
   // Card type names end up in the card widget ids, so strip anything awkward there and keep them short; the
   // caller's fallback is used when a name has nothing usable left (e.g. a "______ + ______" card text).
   cardTypeName(name, fallback) {
-    return name.replace(/[^A-Za-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim().substr(0, 30).trim() || fallback;
+    return name.replace(/[^A-Za-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 30).trim() || fallback;
   }
 
   // Two bulk uploads - all the card fronts and all the card backs - matched into pairs by sorting both lists

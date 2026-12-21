@@ -1,22 +1,79 @@
 import { viewportConfig } from './calculateLayout.js';
+import { onLoad } from './domhelpers.js';
 
 let zoomScale = 1;
+let roomPanX = 0;
+let roomPanY = 0;
+let roomAreaOrigin = null;
 let zoomLocked = localStorage.getItem('zoomLocked') === 'true';
 
+export function setRoomAreaOrigin(rect) {
+  roomAreaOrigin = rect ? { left: rect.left, top: rect.top } : null;
+}
+
+export function getPan() {
+  return { x: roomPanX, y: roomPanY };
+}
+
+function updateRoomRectangleFromState() {
+  if(!roomAreaOrigin) {
+    const areaRect = $('#roomArea').getBoundingClientRect();
+    roomAreaOrigin = { left: areaRect.left, top: areaRect.top };
+  }
+  const width = viewportConfig.targetWidth * scale * zoomScale;
+  const height = viewportConfig.targetHeight * scale * zoomScale;
+  const left = roomAreaOrigin.left + roomPanX;
+  const top = roomAreaOrigin.top + roomPanY;
+  roomRectangle = { left, top, right: left + width, bottom: top + height, width, height };
+}
+
+function clampPan(x, y, z = zoomScale) {
+  const maxPanX = viewportConfig.targetWidth * scale * z - viewportConfig.targetWidth * scale;
+  const maxPanY = viewportConfig.targetHeight * scale * z - viewportConfig.targetHeight * scale;
+  return {
+    x: Math.max(-maxPanX, Math.min(0, x)),
+    y: Math.max(-maxPanY, Math.min(0, y))
+  };
+}
+
+let ignoreZoomRafId = 0;
+
+function scheduleRefreshIgnoreZoomWidgets() {
+  if(!ignoreZoomRafId) {
+    ignoreZoomRafId = requestAnimationFrame(() => {
+      ignoreZoomRafId = 0;
+      refreshIgnoreZoomWidgets();
+    });
+  }
+}
+
+function commitZoomAndPan(newZoom, newPanX, newPanY, deferIgnoreZoom = false) {
+  const zoomChanged = newZoom !== zoomScale;
+  zoomScale = newZoom;
+
+  if(zoomChanged) {
+    $('#zoom2xButton .tooltip').textContent = `${zoomScale.toFixed(1)}x Zoom`;
+    if($('#zoomSlider'))
+      $('#zoomSlider').value = Math.round(zoomScale * 10);
+    $('body').classList.toggle('zoom2x', zoomScale > 1);
+    document.documentElement.style.setProperty('--zoom', zoomScale);
+  }
+
+  const clamped = clampPan(newPanX, newPanY, zoomScale);
+  roomPanX = clamped.x;
+  roomPanY = clamped.y;
+  document.documentElement.style.setProperty('--roomPanX', roomPanX + 'px');
+  document.documentElement.style.setProperty('--roomPanY', roomPanY + 'px');
+
+  updateRoomRectangleFromState();
+  if(deferIgnoreZoom)
+    scheduleRefreshIgnoreZoomWidgets();
+  else
+    refreshIgnoreZoomWidgets();
+}
+
 function setZoomLevel(zoomLevel) {
-  zoomScale = zoomLevel;
-  
-  $('#zoom2xButton .tooltip').textContent = `${zoomScale.toFixed(1)}x Zoom`;
-
-  // Update slider to match (convert zoom 1-10 to slider 10-100)
-  if($('#zoomSlider'))
-    $('#zoomSlider').value = Math.round(zoomScale * 10);
-
-  // Zoomed mode - enable panning
-  $('body').classList.toggle('zoom2x', zoomScale > 1);
-  document.documentElement.style.setProperty('--zoom', zoomScale);
-  roomRectangle = $('#room').getBoundingClientRect();
-  refreshIgnoreZoomWidgets();
+  commitZoomAndPan(zoomLevel, roomPanX, roomPanY);
 }
 
 export function getZoomLevel() {
@@ -40,16 +97,7 @@ function resetZoomAndPan() {
 }
 
 function setPan(x, y) {
-  // Clamp pan to valid range
-  const maxPanX = viewportConfig.targetWidth * scale * zoomScale - viewportConfig.targetWidth * scale;
-  const maxPanY = viewportConfig.targetHeight * scale * zoomScale - viewportConfig.targetHeight * scale;
-  const clampedPanX = Math.max(-maxPanX, Math.min(0, x));
-  const clampedPanY = Math.max(-maxPanY, Math.min(0, y));
-
-  document.documentElement.style.setProperty('--roomPanX', clampedPanX + 'px');
-  document.documentElement.style.setProperty('--roomPanY', clampedPanY + 'px');
-  roomRectangle = $('#room').getBoundingClientRect();
-  refreshIgnoreZoomWidgets();
+  commitZoomAndPan(zoomScale, x, y);
 }
 
 function elementIsMovableWidget(el) {
@@ -62,32 +110,38 @@ function elementIsMovableWidget(el) {
 }
 
 // set zoom level and pan so that the given point in the viewport remains at the same position on the screen
-function setZoomAroundPoint(newZoomLevel, viewportPixelX, viewportPixelY) {
-  // Calculate relative (0-1) location of point inside topSurface
-  const roomRect = $('#topSurface').getBoundingClientRect();
-  const relX = (viewportPixelX - roomRect.left) / roomRect.width;
-  const relY = (viewportPixelY - roomRect.top) / roomRect.height;
-
-  // Set new zoom level
+function setZoomAroundPoint(newZoomLevel, viewportPixelX, viewportPixelY, deferIgnoreZoom = false) {
   if(newZoomLevel === zoomScale) return;
-  setZoomLevel(newZoomLevel);
 
-  const newRoomRect = $('#topSurface').getBoundingClientRect();
-  const roomAreaRect = $('#roomArea').getBoundingClientRect();
+  if(!roomAreaOrigin) {
+    const areaRect = $('#roomArea').getBoundingClientRect();
+    roomAreaOrigin = { left: areaRect.left, top: areaRect.top };
+  }
+  const curWidth = viewportConfig.targetWidth * scale * zoomScale;
+  const curHeight = viewportConfig.targetHeight * scale * zoomScale;
+  const curLeft = roomAreaOrigin.left + roomPanX;
+  const curTop = roomAreaOrigin.top + roomPanY;
 
-  // Figure out how much we need to pan so the target lands under current mouse
-  const panX = (viewportPixelX - relX * newRoomRect.width - roomAreaRect.left);
-  const panY = (viewportPixelY - relY * newRoomRect.height - roomAreaRect.top);
+  const relX = (viewportPixelX - curLeft) / curWidth;
+  const relY = (viewportPixelY - curTop) / curHeight;
 
-  // Clamp pan to allowed range based on room size and area size
-  setPan(panX, panY);
+  const newWidth = viewportConfig.targetWidth * scale * newZoomLevel;
+  const newHeight = viewportConfig.targetHeight * scale * newZoomLevel;
+
+  const panX = viewportPixelX - relX * newWidth - roomAreaOrigin.left;
+  const panY = viewportPixelY - relY * newHeight - roomAreaOrigin.top;
+
+  commitZoomAndPan(newZoomLevel, panX, panY, deferIgnoreZoom);
 }
 
 // set zoom level and pan so that the center of the visible room area remains at the same position on the screen
 function setZoomAroundCenter(newZoomLevel) {
-  const roomAreaRect = $('#roomArea').getBoundingClientRect();
-  const centerX = roomAreaRect.left + roomAreaRect.width / 2;
-  const centerY = roomAreaRect.top + roomAreaRect.height / 2;
+  if(!roomAreaOrigin) {
+    const areaRect = $('#roomArea').getBoundingClientRect();
+    roomAreaOrigin = { left: areaRect.left, top: areaRect.top };
+  }
+  const centerX = roomAreaOrigin.left + (viewportConfig.targetWidth * scale) / 2;
+  const centerY = roomAreaOrigin.top + (viewportConfig.targetHeight * scale) / 2;
   setZoomAroundPoint(newZoomLevel, centerX, centerY);
 }
 
@@ -118,6 +172,14 @@ onLoad(function() {
 
   function updateSpacePanClass() {
     document.body.classList.toggle('spacePanActive', isSpacePanModifierActive || isSpacePanPointerActive);
+  }
+
+  function schedulePan(x, y) {
+    commitZoomAndPan(zoomScale, x, y, true);
+  }
+
+  function scheduleZoomAroundPoint(newZoom, x, y) {
+    setZoomAroundPoint(newZoom, x, y, true);
   }
 
   function stopDraggingPan() {
@@ -222,8 +284,8 @@ onLoad(function() {
         isDraggingPan = true;
         dragStartX = e.clientX;
         dragStartY = e.clientY;
-        panStartX = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--roomPanX')) || 0;
-        panStartY = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--roomPanY')) || 0;
+        panStartX = roomPanX;
+        panStartY = roomPanY;
         $('body').classList.add('panning');
       }
       return;
@@ -234,8 +296,8 @@ onLoad(function() {
       isDraggingPan = true;
       dragStartX = e.clientX;
       dragStartY = e.clientY;
-      panStartX = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--roomPanX')) || 0;
-      panStartY = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--roomPanY')) || 0;
+      panStartX = roomPanX;
+      panStartY = roomPanY;
       $('body').classList.add('panning');
     }
   });
@@ -267,7 +329,7 @@ onLoad(function() {
         stopDraggingPan();
         return;
       }
-      setPan(panStartX + (e.clientX - dragStartX), panStartY + (e.clientY - dragStartY));
+      schedulePan(panStartX + (e.clientX - dragStartX), panStartY + (e.clientY - dragStartY));
     }
   });
 
@@ -307,8 +369,8 @@ onLoad(function() {
       touchState.isPanning = true;
       touchState.startX = e.touches[0].clientX;
       touchState.startY = e.touches[0].clientY;
-      touchState.panStartX = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--roomPanX')) || 0;
-      touchState.panStartY = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--roomPanY')) || 0;
+      touchState.panStartX = roomPanX;
+      touchState.panStartY = roomPanY;
       $('body').classList.add('panning');
     } else if(!overlayActive && !zoomLocked && e.touches.length == 2 && !touchOnMovable(e.touches[0]) && !touchOnMovable(e.touches[1])) {
       touchState.isPanning = false;
@@ -327,15 +389,15 @@ onLoad(function() {
   });
 
   on('#roomArea', 'touchmove', function(e){
-    if(touchState.isPanning && e.touches.length == 1 && !touchOnMovable(e.touches[0])) {
+    if(touchState.isPanning && e.touches.length == 1) {
       e.preventDefault();
-      setPan(touchState.panStartX + (e.touches[0].clientX - touchState.startX), touchState.panStartY + (e.touches[0].clientY - touchState.startY));
-    } else if(touchState.isPinching && !zoomLocked && e.touches.length == 2 && !touchOnMovable(e.touches[0]) && !touchOnMovable(e.touches[1])) {
+      schedulePan(touchState.panStartX + (e.touches[0].clientX - touchState.startX), touchState.panStartY + (e.touches[0].clientY - touchState.startY));
+    } else if(touchState.isPinching && !zoomLocked && e.touches.length == 2) {
       e.preventDefault();
       const dist = Math.hypot((e.touches[0].clientX - e.touches[1].clientX), (e.touches[0].clientY - e.touches[1].clientY));
       if(touchState.startDist <= 0)
         return;
-      setZoomAroundPoint(Math.max(1, Math.min(10, Math.round((touchState.startZoom * (dist / touchState.startDist)) * 10) / 10)), (e.touches[0].clientX + e.touches[1].clientX)/2, (e.touches[0].clientY + e.touches[1].clientY)/2);
+      scheduleZoomAroundPoint(Math.max(1, Math.min(10, Math.round((touchState.startZoom * (dist / touchState.startDist)) * 10) / 10)), (e.touches[0].clientX + e.touches[1].clientX)/2, (e.touches[0].clientY + e.touches[1].clientY)/2);
     }
   });
 

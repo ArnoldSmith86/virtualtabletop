@@ -3,7 +3,8 @@ import { expressionCondition, expressionNames, expressionNumber } from '../expre
 import { StateManaged } from '../statemanaged.js';
 import { playerName, playerColor, activePlayers, activeColors, mouseCoords } from '../overlays/players.js';
 import { batchStart, batchEnd, widgetFilter, widgets, flushDelta, runInput } from '../serverstate.js';
-import { showOverlay, shuffleWidgets, sortWidgets, exceedsDropLimit } from '../main.js';
+import { showOverlay, shuffleWidgets, sortWidgets, exceedsDropLimit, getScale } from '../main.js';
+import { getZoomLevel, getPan } from '../zoom.js';
 import { tracingEnabled } from '../tracing.js';
 import { toHex } from '../color.js';
 import { center, distance, overlap, getOffset, getElementTransform, getScreenTransform, getPointOnPlane, dehomogenize, getElementTransformRelativeTo, getTransformOrigin } from '../geometry.js';
@@ -91,6 +92,36 @@ function collectUnnamedWidgetStyles() {
       removeFromDOM($(`#STYLES_${scope}`));
     unnamedWidgetStyles.delete(scope);
   }
+}
+
+// Batched FLIP transition state used by receiveDelta() so bulk reparents
+// perform a single read pass and a single reflow commit instead of one per widget.
+let activeFlipBatch = null;
+const precomputedReparentTransforms = new Map();
+
+export function beginFlipBatch() {
+  activeFlipBatch = [];
+  precomputedReparentTransforms.clear();
+}
+
+export function precomputeFlipTransform(widget, newParentID) {
+  const newParent = newParentID && widgets.has(newParentID) ? widgets.get(newParentID).domElement : $('#topSurface');
+  precomputedReparentTransforms.set(widget, getElementTransformRelativeTo(widget.domElement, newParent));
+}
+
+export function endFlipBatch() {
+  const batch = activeFlipBatch;
+  activeFlipBatch = null;
+  precomputedReparentTransforms.clear();
+  if(!batch || !batch.length)
+    return;
+  const connected = batch.filter(entry => entry.widget.domElement.isConnected);
+  if(!connected.length)
+    return;
+  // Single forced style/layout commit for all reparented widgets in the delta
+  void connected[0].widget.domElement.offsetTop;
+  for(const entry of connected)
+    entry.widget.domElement.style.transform = entry.widget.targetTransform;
 }
 
 export class Widget extends StateManaged {
@@ -265,8 +296,14 @@ export class Widget extends StateManaged {
       newParent = delta.parent && widgets.has(delta.parent) ? widgets.get(delta.parent).domElement : $('#topSurface');
       this.setLimbo(delta.parent && !widgets.has(delta.parent));
       // If the widget wasn't newly created, transition from its previous location.
-      if (delta.id === undefined)
-        fromTransform = getElementTransformRelativeTo(this.domElement, newParent);
+      if (delta.id === undefined) {
+        if(precomputedReparentTransforms.has(this)) {
+          fromTransform = precomputedReparentTransforms.get(this);
+          precomputedReparentTransforms.delete(this);
+        } else {
+          fromTransform = getElementTransformRelativeTo(this.domElement, newParent);
+        }
+      }
     }
 
     this.applyCSS(delta);
@@ -286,10 +323,14 @@ export class Widget extends StateManaged {
         // If we changed parents, we apply a transform to the previous location
         // to allow for a smooth transition animation.
         this.domElement.style.transform = fromTransform;
-        // Force style recalc to commit from transform and start a transition
-        // on applying the destination transform.
-        this.domElement.offsetTop;
-        this.domElement.style.transform = this.targetTransform;
+        if(activeFlipBatch) {
+          activeFlipBatch.push({ widget: this });
+        } else {
+          // Force style recalc to commit from transform and start a transition
+          // on applying the destination transform.
+          this.domElement.offsetTop;
+          this.domElement.style.transform = this.targetTransform;
+        }
       }
 
       if(delta.parent !== null && widgets.has(delta.parent)) {
@@ -768,13 +809,11 @@ export class Widget extends StateManaged {
     // effectively controls it: it stays put inside a compensating ancestor and
     // zooms along with a non-compensating one. Only compensate at the top level.
     if(this.get('ignoreZoom') && !this.isNestedInWidget()) {
-      const computedStyle = getComputedStyle(document.documentElement);
-      const zoom = parseFloat(computedStyle.getPropertyValue('--zoom')) || 1;
+      const zoom = getZoomLevel();
 
       if(zoom > 1) {
-        const baseScale = parseFloat(computedStyle.getPropertyValue('--scale')) || 1;
-        const panX = parseFloat(computedStyle.getPropertyValue('--roomPanX')) || 0;
-        const panY = parseFloat(computedStyle.getPropertyValue('--roomPanY')) || 0;
+        const baseScale = getScale() || 1;
+        const { x: panX, y: panY } = getPan();
 
         const transformOrigin = getTransformOrigin(this.domElement);
         const zoomCompensation = 1 - 1 / zoom;
@@ -1402,11 +1441,11 @@ export class Widget extends StateManaged {
           const index = match[3] !== undefined ? variables[unescape(match[4])] : unescape(match[4]);
           if(index !== undefined && (typeof variables[variable] != 'object' || variables[variable] === null))
             problems.push(`The variable ${variable} is not an object, so indexing it doesn't work.`);
-          else if(index !== undefined)
+          else if(index !== undefined && index !== '__proto__' && index !== 'constructor' && index !== 'prototype')
             variables[variable][index] = await getValue(variables[variable][index]);
-          else
+          else if(index === undefined)
             variables[variable] = await getValue(variables[variable]);
-          if(routineLogging) jeLoggingRoutineOperationSummary(a.substr(4), JSON.stringify(variables[variable]));
+          if(routineLogging) jeLoggingRoutineOperationSummary(a.slice(4), JSON.stringify(variables[variable]));
         } else {
           const comment = a.match(new RegExp('^(?://(.*))?\x24'));
           if (comment) {
@@ -1442,9 +1481,9 @@ export class Widget extends StateManaged {
               const index = mathExpression[3] !== undefined ? variables[unescape(mathExpression[4])] : unescape(mathExpression[4]);
               if(index !== undefined && (typeof variables[variable] != 'object' || variables[variable] === null))
                 problems.push(`The variable ${variable} is not an object, so indexing it doesn't work.`);
-              else if(index !== undefined)
+              else if(index !== undefined && index !== '__proto__' && index !== 'constructor' && index !== 'prototype')
                 variables[variable][index] = result;
-              else
+              else if(index === undefined)
                 variables[variable] = result;
               if(routineLogging) {
                 // the evaluated expression is only worth showing next to the original when the two
@@ -1453,7 +1492,7 @@ export class Widget extends StateManaged {
                 // and it does so on the whole operation, so a variable whose name contains one of
                 // those words would make every one of its operations look substituted.
                 const writtenExpression = a.replace(new RegExp(`^${left} += +`), '').replace(/ +\/\/.*$/, '');
-                jeLoggingRoutineOperationSummary(a.substr(4) + (writtenExpression == mathExpression[5] ? '' : ' => ' + mathExpression[5]), JSON.stringify(result));
+                jeLoggingRoutineOperationSummary(a.slice(4) + (writtenExpression == mathExpression[5] ? '' : ' => ' + mathExpression[5]), JSON.stringify(result));
               }
             } else {
               problems.push(`String '${a}' could not be interpreted as a valid expression. Please check your syntax and note that many characters have to be escaped.`);
@@ -3391,11 +3430,13 @@ export class Widget extends StateManaged {
     }
   }
 
-  setLimbo(isLimbo) {
+  setLimbo(isLimbo, precomputedTransform) {
     if(this.isLimbo == isLimbo)
       return;
     if(isLimbo) {
-      const topTransform = getElementTransformRelativeTo(this.domElement, $('#topSurface'));
+      const topTransform = precomputedTransform !== undefined
+        ? precomputedTransform
+        : getElementTransformRelativeTo(this.domElement, $('#topSurface'));
       $('#topSurface').appendChild(this.domElement);
       if(topTransform)
         this.domElement.style.transform = topTransform;

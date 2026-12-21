@@ -5,6 +5,7 @@ import { $, $a, onLoad, unescapeID, mapAssetURLs } from './domhelpers.js';
 import { getElementTransformRelativeTo } from './geometry.js';
 import { setViewportSize } from './calculateLayout.js';
 import { playerName } from './overlays/players.js';
+import { beginFlipBatch, precomputeFlipTransform, endFlipBatch } from './widgets/widget.js';
 
 let roomID = normalizeRoomID(self.location.pathname.replace(/.*\//, ''));
 let isLoading = true;
@@ -358,31 +359,54 @@ function receiveDelta(delta) {
   addDeltaEntryToUndoProtocol(delta);
 
   // the order of widget changes is not necessarily correct and in order to avoid cyclic children, this first moves affected widgets to the top level
-  for(const widgetID in delta.s)
-    if(delta.s[widgetID] && delta.s[widgetID].parent !== undefined && delta.s[widgetID].id === undefined)
-      widgets.get(widgetID).setLimbo(true);
+  const limboTransforms = [];
+  const topSurface = $('#topSurface');
+  for(const widgetID in delta.s) {
+    if(delta.s[widgetID] && delta.s[widgetID].parent !== undefined && delta.s[widgetID].id === undefined) {
+      const w = widgets.get(widgetID);
+      limboTransforms.push([ w, w.isLimbo ? null : getElementTransformRelativeTo(w.domElement, topSurface) ]);
+    }
+  }
+  for(const [ w, topTransform ] of limboTransforms)
+    w.setLimbo(true, topTransform);
 
   for(const widgetID in delta.s)
     if(delta.s[widgetID] !== null && !widgets.has(widgetID))
       addWidget(delta.s[widgetID]);
 
-  for(const widgetID in delta.s) {
-    if(delta.s[widgetID] !== null && widgets.has(widgetID)) { // check widgets.has because addWidget above MIGHT have failed
-      if(delta.s[widgetID].type !== undefined && delta.s[widgetID].type !== widgets.get(widgetID).get('type')) {
-        const currentState = widgets.get(widgetID).state;
-        removeWidget(widgetID);
-        addWidget(Object.assign(currentState, delta.s[widgetID]));
-        for(const child of widgetFilter(w=>w.get('parent')===widgetID))
-          child.applyDelta({ parent: widgetID });
-      } else {
-        widgets.get(widgetID).applyDelta(delta.s[widgetID]);
+  // Read phase: precompute FLIP source transforms for all reparenting widgets
+  // before any DOM mutation in this delta triggers layout invalidation.
+  beginFlipBatch();
+  try {
+    for(const widgetID in delta.s) {
+      const patch = delta.s[widgetID];
+      if(patch && patch.parent !== undefined && patch.id === undefined && widgets.has(widgetID)) {
+        const w = widgets.get(widgetID);
+        if(patch.type === undefined || patch.type === w.get('type'))
+          precomputeFlipTransform(w, patch.parent);
       }
     }
-  }
 
-  for(const widgetID in delta.s)
-    if(delta.s[widgetID] === null && widgets.has(widgetID))
-      removeWidget(widgetID);
+    for(const widgetID in delta.s) {
+      if(delta.s[widgetID] !== null && widgets.has(widgetID)) { // check widgets.has because addWidget above MIGHT have failed
+        if(delta.s[widgetID].type !== undefined && delta.s[widgetID].type !== widgets.get(widgetID).get('type')) {
+          const currentState = widgets.get(widgetID).state;
+          removeWidget(widgetID);
+          addWidget(Object.assign(currentState, delta.s[widgetID]));
+          for(const child of widgetFilter(w=>w.get('parent')===widgetID))
+            child.applyDelta({ parent: widgetID });
+        } else {
+          widgets.get(widgetID).applyDelta(delta.s[widgetID]);
+        }
+      }
+    }
+
+    for(const widgetID in delta.s)
+      if(delta.s[widgetID] === null && widgets.has(widgetID))
+        removeWidget(widgetID);
+  } finally {
+    endFlipBatch();
+  }
 
   if(typeof edit != 'undefined' && edit)
     editorReceiveDelta(delta);
