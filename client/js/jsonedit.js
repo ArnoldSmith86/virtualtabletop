@@ -291,7 +291,7 @@ const jeCommands = [
       
       // If not found, use current line
       if (propertyLineIndex === -1) {
-        propertyLineIndex = v.substr(0, s).split('\n').length - 1;
+        propertyLineIndex = v.slice(0, s).split('\n').length - 1;
       }
       
       const propertyLine = lines[propertyLineIndex] || '';
@@ -435,7 +435,7 @@ const jeCommands = [
       if(a) {
         jeStateNow.classes = a.type;
         jeStateNow.text = '###SELECT ME###';
-        jeSetAndSelect(a.type == 'emoji-monochrome' ? a.symbol.substr(1, a.symbol.length-2) : a.symbol.replace(/_NOFILL$/, ''));
+        jeSetAndSelect(a.type == 'emoji-monochrome' ? a.symbol.slice(1, -1) : a.symbol.replace(/_NOFILL$/, ''));
         await jeApplyChanges();
       }
     },
@@ -787,7 +787,7 @@ const jeCommands = [
       function unescapeField(v) {
         try {
           if(v.match(/^JSON:/))
-            return JSON.parse(v.substr(5));
+            return JSON.parse(v.slice(5));
           else if(v && v.match(/^-?[0-9]*(\.[0-9]+)?(e[0-9]+)?$/))
             return parseFloat(v);
           else if(v)
@@ -2264,7 +2264,7 @@ function jeCursorOffsets() {
 function jeCursorStateGet() {
   const [ s, e ] = jeCursorOffsets();
   const v = jeGetEditorContent();
-  const linesUntilCursor = v.split('\n').slice(0, v.substr(0, s).split('\n').length);
+  const linesUntilCursor = v.split('\n').slice(0, v.slice(0, s).split('\n').length);
   const currentLine = linesUntilCursor.pop();
   let defaultValueToAdd = null;
   try {
@@ -2882,7 +2882,7 @@ function jeTreeGetWidgetHTML(widget) {
   const id = String(widget.get('id'));
   // extras are only helpful on generated IDs (random four characters or a
   // type/piece prefix plus a number), not on IDs an author chose
-  if(id.match(/^[0-9a-z]{4}$/) || (type ? id.startsWith(type) && id.substr(type.length).match(/^[0-9]+$/) : id.match(/^[a-z]+[0-9]+$/))) {
+  if(id.match(/^[0-9a-z]{4}$/) || (type ? id.startsWith(type) && id.slice(type.length).match(/^[0-9]+$/) : id.match(/^[a-z]+[0-9]+$/))) {
     if(type == 'card' && !String(widget.get('cardType')).match(/^type-[0-9a-f-]{36}$/))
       result += `${colored(widget.get('cardType'),'extern')} - `;
     if(type == 'button' && widget.get('text'))
@@ -2953,8 +2953,8 @@ function jeGetContext() {
   const [ s, e ] = jeCursorOffsets();
   const v = jeGetEditorContent();
 
-  const select = v.substr(s, Math.min(e-s, 100)).replace(/\n/g, '\\n');
-  const line = v.split('\n')[v.substr(0, s).split('\n').length-1];
+  const select = v.slice(s, s + Math.min(e-s, 100)).replace(/\n/g, '\\n');
+  const line = v.split('\n')[v.slice(0, s).split('\n').length-1];
 
   if(jeMode == 'macro') {
     jeContext = [ 'Macro' ];
@@ -2999,7 +2999,7 @@ function jeGetContext() {
 
   // go through all the lines up until the cursor and use the indentation to figure out the context
   let keys = [ jeStateNow && jeStateNow.type || 'basic' ];
-  for(const line of v.split('\n').slice(0, v.substr(0, s).split('\n').length)) {
+  for(const line of v.split('\n').slice(0, v.slice(0, s).split('\n').length)) {
     const keyMatch = line.match(/^(\s+)"((?:\\.|[^"\\])*)"\s*:/);
     if(keyMatch) {
       const depth = keyMatch[1].length/2;
@@ -3614,7 +3614,7 @@ function jeLoggingFilterLog(filter) {
 
 function jeNewline() {
   const s = jeCursorOffsets()[0];
-  const match = jeGetEditorContent().substr(0,s).match(/( *)[^\n]*$/);
+  const match = jeGetEditorContent().slice(0, s).match(/( *)[^\n]*$/);
   jePasteText('\n' + match[1], false);
 }
 
@@ -3622,7 +3622,7 @@ function jePasteText(text, select) {
   const [ s, e ] = jeCursorOffsets();
   const v = jeGetEditorContent();
 
-  jeSetEditorContent(v.substr(0, s) + text + v.substr(e));
+  jeSetEditorContent(v.slice(0, s) + text + v.slice(e));
   jeColorize();
   jeSelect(select ? s : s + text.length, s + text.length, false);
 }
@@ -3824,7 +3824,7 @@ function jeSetAndSelect(replaceBy, insideString) {
   // just replace ###SELECT ME###
   const replaceByJSON = JSON.stringify(replaceBy, null, '    ');
   if(insideString || dollar)
-    jsonString = jsonString.replace(/###SELECT ME###/, replaceByJSON.substr(1, replaceByJSON.length-2));
+    jsonString = jsonString.replace(/###SELECT ME###/, replaceByJSON.slice(1, -1));
   else
     jsonString = jsonString.replace(/"###SELECT ME###"/, replaceByJSON);
 
@@ -4223,8 +4223,8 @@ function jeShowCommands() {
     } else if (jeContext && jeContext[jeContext.length - 1] == '(var expression)') {
       const v = jeGetEditorContent();
       const s = jeCursorOffsets()[0];
-      const before = v.substr(0, s);
-      const after = v.substr(s);
+      const before = v.slice(0, s);
+      const after = v.slice(s);
       const newContent = before + sample + after;
       jeSet(newContent);
       const newPos = s + sample.length;
@@ -4257,7 +4257,7 @@ function jeMarkCommandLine() {
   if(!jeCommandWithOptions)
     return;
   const content = jeGetEditorContent();
-  const line = $a('#jeTextHighlight > .jeTextLine')[content.substr(0, jeCursorOffsets()[0]).split('\n').length - 1];
+  const line = $a('#jeTextHighlight > .jeTextLine')[content.slice(0, jeCursorOffsets()[0]).split('\n').length - 1];
   if(line)
     line.classList.add('jeCommandLine');
 }

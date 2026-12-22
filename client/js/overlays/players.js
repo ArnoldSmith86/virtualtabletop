@@ -316,6 +316,10 @@ onLoad(function() {
       } else if(args.mouseState.x !== undefined) {
         const x = args.mouseState.x*scale;
         const y = args.mouseState.y*scale;
+        // hover updates are throttled by the sender so they are eased; a cursor that is just
+        // appearing jumps into place and one dragging a widget follows it without delay
+        const dragging = args.mouseState.pressed && args.mouseState.target != null;
+        playerCursors[args.player].classList.toggle('smooth', playerCursors[args.player].classList.contains('active') && !dragging);
         playerCursors[args.player].style.transform = `translate(${x}px, ${y}px)`;
         if(args.mouseState.pressed) {
           playerCursors[args.player].classList.add('pressed', 'active');

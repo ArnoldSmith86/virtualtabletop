@@ -309,6 +309,9 @@
   --cursorOpacity: var(--cursorActiveOpacity);
   transition: none;
 }
+.cursor.active.smooth {
+  transition: transform 50ms linear;
+}
 .cursor.pressed {
   --cursorOpacity: var(--cursorPressedOpacity);
   border: 4px solid transparent;
