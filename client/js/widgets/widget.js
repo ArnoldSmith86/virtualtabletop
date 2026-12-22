@@ -1441,9 +1441,9 @@ export class Widget extends StateManaged {
           const index = match[3] !== undefined ? variables[unescape(match[4])] : unescape(match[4]);
           if(index !== undefined && (typeof variables[variable] != 'object' || variables[variable] === null))
             problems.push(`The variable ${variable} is not an object, so indexing it doesn't work.`);
-          else if(index !== undefined && index !== '__proto__' && index !== 'constructor' && index !== 'prototype')
+          else if(index !== undefined && variable !== '__proto__' && variable !== 'constructor' && variable !== 'prototype' && index !== '__proto__' && index !== 'constructor' && index !== 'prototype')
             variables[variable][index] = await getValue(variables[variable][index]);
-          else if(index === undefined)
+          else if(index === undefined && variable !== '__proto__' && variable !== 'constructor' && variable !== 'prototype')
             variables[variable] = await getValue(variables[variable]);
           if(routineLogging) jeLoggingRoutineOperationSummary(a.slice(4), JSON.stringify(variables[variable]));
         } else {
@@ -1481,9 +1481,9 @@ export class Widget extends StateManaged {
               const index = mathExpression[3] !== undefined ? variables[unescape(mathExpression[4])] : unescape(mathExpression[4]);
               if(index !== undefined && (typeof variables[variable] != 'object' || variables[variable] === null))
                 problems.push(`The variable ${variable} is not an object, so indexing it doesn't work.`);
-              else if(index !== undefined && index !== '__proto__' && index !== 'constructor' && index !== 'prototype')
+              else if(index !== undefined && variable !== '__proto__' && variable !== 'constructor' && variable !== 'prototype' && index !== '__proto__' && index !== 'constructor' && index !== 'prototype')
                 variables[variable][index] = result;
-              else if(index === undefined)
+              else if(index === undefined && variable !== '__proto__' && variable !== 'constructor' && variable !== 'prototype')
                 variables[variable] = result;
               if(routineLogging) {
                 // the evaluated expression is only worth showing next to the original when the two
@@ -1878,8 +1878,10 @@ export class Widget extends StateManaged {
               variables[a.variable] = c.length % 2 !== 0 ? nums[mid] : (nums[mid - 1] + nums[mid]) / 2;
               break;
             case 'min':
+              variables[a.variable] = Math.min(...c);
+              break;
             case 'max':
-              variables[a.variable] = Math[a.aggregation](...c);
+              variables[a.variable] = Math.max(...c);
               break;
             case 'sum':
               variables[a.variable] = c.map(w=>+w).reduce((a, b) => a + b);
