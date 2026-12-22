@@ -100,6 +100,9 @@ function collectUnnamedWidgetStyles() {
 // convert to each child's final parent frame in one read pass and one reflow.
 let activeFlipBatch = null;
 const recordedFlipSources = new Map();
+// Saved and restored individually: widget css may set only some longhands, in which
+// case the browser cannot serialize the shorthand and reading it returns ''.
+const TRANSITION_LONGHANDS = [ 'transition-property', 'transition-duration', 'transition-timing-function', 'transition-delay', 'transition-behavior' ];
 
 export function beginFlipBatch() {
   activeFlipBatch = [];
@@ -165,8 +168,7 @@ export function endFlipBatch() {
     const fromTransform = (ox || oy || L || T)
       ? new DOMMatrix().translateSelf(-ox, -oy).multiplySelf(rel).translateSelf(ox - L, oy - T)
       : rel;
-    entry.prevTransition = elem.style.getPropertyValue('transition');
-    entry.prevTransitionPriority = elem.style.getPropertyPriority('transition');
+    entry.prevTransition = TRANSITION_LONGHANDS.map(p=>[ p, elem.style.getPropertyValue(p), elem.style.getPropertyPriority(p) ]);
     elem.style.setProperty('transition', 'none', 'important');
     elem.style.transform = fromTransform;
   }
@@ -175,11 +177,11 @@ export function endFlipBatch() {
   void entries[0].elem.offsetTop;
 
   // Restore transitions and commit final destination transforms in one write pass.
-  for(const { widget, elem, prevTransition, prevTransitionPriority } of entries) {
-    if(prevTransition)
-      elem.style.setProperty('transition', prevTransition, prevTransitionPriority);
-    else
-      elem.style.removeProperty('transition');
+  for(const { widget, elem, prevTransition } of entries) {
+    elem.style.removeProperty('transition');
+    for(const [ property, value, priority ] of prevTransition)
+      if(value)
+        elem.style.setProperty(property, value, priority);
     elem.style.transform = widget.targetTransform;
   }
 }
