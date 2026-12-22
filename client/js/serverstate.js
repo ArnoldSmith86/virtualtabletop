@@ -5,7 +5,7 @@ import { $, $a, onLoad, unescapeID, mapAssetURLs } from './domhelpers.js';
 import { getElementTransformRelativeTo } from './geometry.js';
 import { setViewportSize } from './calculateLayout.js';
 import { playerName } from './overlays/players.js';
-import { beginFlipBatch, precomputeFlipTransform, endFlipBatch } from './widgets/widget.js';
+import { beginFlipBatch, recordFlipSource, endFlipBatch } from './widgets/widget.js';
 
 let roomID = normalizeRoomID(self.location.pathname.replace(/.*\//, ''));
 let isLoading = true;
@@ -358,7 +358,8 @@ function getDeltaID() {
 function receiveDelta(delta) {
   addDeltaEntryToUndoProtocol(delta);
 
-  // the order of widget changes is not necessarily correct and in order to avoid cyclic children, this first moves affected widgets to the top level
+  // Read phase: capture each reparenting widget's #topSurface-relative transform
+  // BEFORE setLimbo(true) adds the limbo class (which sets display: none in play mode).
   const limboTransforms = [];
   const topSurface = $('#topSurface');
   for(const widgetID in delta.s) {
@@ -374,18 +375,13 @@ function receiveDelta(delta) {
     if(delta.s[widgetID] !== null && !widgets.has(widgetID))
       addWidget(delta.s[widgetID]);
 
-  // Read phase: precompute FLIP source transforms for all reparenting widgets
-  // before any DOM mutation in this delta triggers layout invalidation.
+  // Batch FLIP transitions so applyDelta() runs first (updating any moving/rotating
+  // parents in this delta) and endFlipBatch() converts the saved #topSurface
+  // transforms into each child's final parent frame in a single read + reflow pass.
   beginFlipBatch();
   try {
-    for(const widgetID in delta.s) {
-      const patch = delta.s[widgetID];
-      if(patch && patch.parent !== undefined && patch.id === undefined && widgets.has(widgetID)) {
-        const w = widgets.get(widgetID);
-        if(patch.type === undefined || patch.type === w.get('type'))
-          precomputeFlipTransform(w, patch.parent);
-      }
-    }
+    for(const [ w, topTransform ] of limboTransforms)
+      recordFlipSource(w, topTransform);
 
     for(const widgetID in delta.s) {
       if(delta.s[widgetID] !== null && widgets.has(widgetID)) { // check widgets.has because addWidget above MIGHT have failed

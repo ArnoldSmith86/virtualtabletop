@@ -95,33 +95,93 @@ function collectUnnamedWidgetStyles() {
 }
 
 // Batched FLIP transition state used by receiveDelta() so bulk reparents
-// perform a single read pass and a single reflow commit instead of one per widget.
+// capture #topSurface-relative source transforms before setLimbo(true), let
+// all applyDelta() updates land (including moving/rotating new parents), then
+// convert to each child's final parent frame in one read pass and one reflow.
 let activeFlipBatch = null;
-const precomputedReparentTransforms = new Map();
+const recordedFlipSources = new Map();
 
 export function beginFlipBatch() {
   activeFlipBatch = [];
-  precomputedReparentTransforms.clear();
+  recordedFlipSources.clear();
 }
 
-export function precomputeFlipTransform(widget, newParentID) {
-  const newParent = newParentID && widgets.has(newParentID) ? widgets.get(newParentID).domElement : $('#topSurface');
-  precomputedReparentTransforms.set(widget, getElementTransformRelativeTo(widget.domElement, newParent));
+export function recordFlipSource(widget, topTransform) {
+  recordedFlipSources.set(widget, topTransform);
 }
 
 export function endFlipBatch() {
   const batch = activeFlipBatch;
   activeFlipBatch = null;
-  precomputedReparentTransforms.clear();
+  recordedFlipSources.clear();
   if(!batch || !batch.length)
     return;
-  const connected = batch.filter(entry => entry.widget.domElement.isConnected);
-  if(!connected.length)
+
+  const topSurface = $('#topSurface');
+  const parentInverseCache = new Map();
+  parentInverseCache.set(topSurface, new DOMMatrix());
+
+  // Single read pass: read each unique new parent's final #topSurface-relative
+  // transform plus each child's transformOrigin and offsetLeft/offsetTop before
+  // writing any inline FLIP start transforms.
+  const entries = [];
+  for(const item of batch) {
+    const { widget, childToTop } = item;
+    const elem = widget.domElement;
+    if(!elem.isConnected || !childToTop)
+      continue;
+    const newParent = elem.parentElement;
+    if(!newParent)
+      continue;
+
+    let parentInv;
+    if(parentInverseCache.has(newParent)) {
+      parentInv = parentInverseCache.get(newParent);
+    } else {
+      const parentToTop = getElementTransformRelativeTo(newParent, topSurface);
+      const inv = parentToTop ? parentToTop.inverse() : null;
+      parentInv = (inv && !isNaN(inv.a)) ? inv : null;
+      parentInverseCache.set(newParent, parentInv);
+    }
+    if(!parentInv)
+      continue;
+
+    const origin = getTransformOrigin(elem);
+    const ox = origin.x || 0;
+    const oy = origin.y || 0;
+    const L = elem.offsetLeft || 0;
+    const T = elem.offsetTop || 0;
+    entries.push({ widget, elem, childToTop, parentInv, ox, oy, L, T });
+  }
+  if(!entries.length)
     return;
-  // Single forced style/layout commit for all reparented widgets in the delta
-  void connected[0].widget.domElement.offsetTop;
-  for(const entry of connected)
-    entry.widget.domElement.style.transform = entry.widget.targetTransform;
+
+  // Compute and apply all FLIP start transforms in one write pass.
+  // Temporarily disable transitions so getComputedStyle() reads in the read pass
+  // cannot cause the start transform itself to transition from targetTransform.
+  for(const entry of entries) {
+    const { elem, childToTop, parentInv, ox, oy, L, T } = entry;
+    const rel = new DOMMatrix(parentInv).multiplySelf(childToTop);
+    const fromTransform = (ox || oy || L || T)
+      ? new DOMMatrix().translateSelf(-ox, -oy).multiplySelf(rel).translateSelf(ox - L, oy - T)
+      : rel;
+    entry.prevTransition = elem.style.getPropertyValue('transition');
+    entry.prevTransitionPriority = elem.style.getPropertyPriority('transition');
+    elem.style.setProperty('transition', 'none', 'important');
+    elem.style.transform = fromTransform;
+  }
+
+  // Single forced style/layout commit so the browser registers all start transforms.
+  void entries[0].elem.offsetTop;
+
+  // Restore transitions and commit final destination transforms in one write pass.
+  for(const { widget, elem, prevTransition, prevTransitionPriority } of entries) {
+    if(prevTransition)
+      elem.style.setProperty('transition', prevTransition, prevTransitionPriority);
+    else
+      elem.style.removeProperty('transition');
+    elem.style.transform = widget.targetTransform;
+  }
 }
 
 export class Widget extends StateManaged {
@@ -291,15 +351,16 @@ export class Widget extends StateManaged {
     super.applyDeltaToDOM(delta);
 
     let fromTransform = null;
+    let deferredFlipSource = null;
     let newParent = undefined;
     if(delta.parent !== undefined) {
       newParent = delta.parent && widgets.has(delta.parent) ? widgets.get(delta.parent).domElement : $('#topSurface');
       this.setLimbo(delta.parent && !widgets.has(delta.parent));
       // If the widget wasn't newly created, transition from its previous location.
       if (delta.id === undefined) {
-        if(precomputedReparentTransforms.has(this)) {
-          fromTransform = precomputedReparentTransforms.get(this);
-          precomputedReparentTransforms.delete(this);
+        if(activeFlipBatch && recordedFlipSources.has(this)) {
+          deferredFlipSource = recordedFlipSources.get(this);
+          recordedFlipSources.delete(this);
         } else {
           fromTransform = getElementTransformRelativeTo(this.domElement, newParent);
         }
@@ -319,18 +380,16 @@ export class Widget extends StateManaged {
         this.parent.applyChildRemove(this);
 
       newParent.appendChild(this.domElement);
-      if (fromTransform) {
+      if (deferredFlipSource && !this.isLimbo) {
+        activeFlipBatch.push({ widget: this, childToTop: deferredFlipSource });
+      } else if (fromTransform) {
         // If we changed parents, we apply a transform to the previous location
         // to allow for a smooth transition animation.
         this.domElement.style.transform = fromTransform;
-        if(activeFlipBatch) {
-          activeFlipBatch.push({ widget: this });
-        } else {
-          // Force style recalc to commit from transform and start a transition
-          // on applying the destination transform.
-          this.domElement.offsetTop;
-          this.domElement.style.transform = this.targetTransform;
-        }
+        // Force style recalc to commit from transform and start a transition
+        // on applying the destination transform.
+        this.domElement.offsetTop;
+        this.domElement.style.transform = this.targetTransform;
       }
 
       if(delta.parent !== null && widgets.has(delta.parent)) {
@@ -1441,9 +1500,13 @@ export class Widget extends StateManaged {
           const index = match[3] !== undefined ? variables[unescape(match[4])] : unescape(match[4]);
           if(index !== undefined && (typeof variables[variable] != 'object' || variables[variable] === null))
             problems.push(`The variable ${variable} is not an object, so indexing it doesn't work.`);
-          else if(index !== undefined && variable !== '__proto__' && variable !== 'constructor' && variable !== 'prototype' && index !== '__proto__' && index !== 'constructor' && index !== 'prototype')
+          else if(variable === '__proto__' || variable === 'constructor' || variable === 'prototype')
+            problems.push(`Cannot assign to unsafe variable name ${variable}.`);
+          else if(index === '__proto__' || index === 'constructor' || index === 'prototype')
+            problems.push(`Cannot assign to unsafe property name ${index}.`);
+          else if(index !== undefined)
             variables[variable][index] = await getValue(variables[variable][index]);
-          else if(index === undefined && variable !== '__proto__' && variable !== 'constructor' && variable !== 'prototype')
+          else
             variables[variable] = await getValue(variables[variable]);
           if(routineLogging) jeLoggingRoutineOperationSummary(a.slice(4), JSON.stringify(variables[variable]));
         } else {
@@ -1481,9 +1544,13 @@ export class Widget extends StateManaged {
               const index = mathExpression[3] !== undefined ? variables[unescape(mathExpression[4])] : unescape(mathExpression[4]);
               if(index !== undefined && (typeof variables[variable] != 'object' || variables[variable] === null))
                 problems.push(`The variable ${variable} is not an object, so indexing it doesn't work.`);
-              else if(index !== undefined && variable !== '__proto__' && variable !== 'constructor' && variable !== 'prototype' && index !== '__proto__' && index !== 'constructor' && index !== 'prototype')
+              else if(variable === '__proto__' || variable === 'constructor' || variable === 'prototype')
+                problems.push(`Cannot assign to unsafe variable name ${variable}.`);
+              else if(index === '__proto__' || index === 'constructor' || index === 'prototype')
+                problems.push(`Cannot assign to unsafe property name ${index}.`);
+              else if(index !== undefined)
                 variables[variable][index] = result;
-              else if(index === undefined && variable !== '__proto__' && variable !== 'constructor' && variable !== 'prototype')
+              else
                 variables[variable] = result;
               if(routineLogging) {
                 // the evaluated expression is only worth showing next to the original when the two
