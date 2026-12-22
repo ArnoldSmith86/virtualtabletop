@@ -53,7 +53,10 @@ function queueMouseSend(payload, forceImmediate) {
 
   const now = performance.now();
   const elapsed = now - lastMouseSendAt;
-  if(forceImmediate || isDiscreteMouseTransition(payload) || elapsed >= MOUSE_SEND_INTERVAL_MS) {
+  // a drag sends a widget delta on every move anyway; throttling its cursor would let the
+  // remote cursor fall behind the widget it is holding
+  const dragging = payload.pressed && payload.target;
+  if(forceImmediate || dragging || isDiscreteMouseTransition(payload) || elapsed >= MOUSE_SEND_INTERVAL_MS) {
     sendMouseNow(payload);
     return;
   }

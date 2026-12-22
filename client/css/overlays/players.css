@@ -302,12 +302,15 @@
   border: 4px solid var(--playerColor);
   border-radius: 100%;
   opacity: var(--cursorOpacity);
-  transition: opacity 2s, transform 50ms linear;
+  transition-duration: 2s;
   pointer-events: none;
 }
 .cursor.active, .cursor.pressed.foreign {
   --cursorOpacity: var(--cursorActiveOpacity);
-  transition: opacity 0s, transform 50ms linear;
+  transition: none;
+}
+.cursor.active.smooth {
+  transition: transform 50ms linear;
 }
 .cursor.pressed {
   --cursorOpacity: var(--cursorPressedOpacity);
