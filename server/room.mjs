@@ -289,6 +289,7 @@ export default class Room {
     } else {
       fs.mkdirSync(Config.directory('library') + '/' + folder, { recursive: true });
       fs.renameSync(Config.directory('library') + '/' + oldPublicLibrary, Config.directory('library') + '/' + newPublicLibraryPath);
+      Statistics.movePublicLibraryState(oldPublicLibrary, newPublicLibraryPath);
       state.publicLibrary = newPublicLibraryPath;
       state.publicLibraryCategory = category;
     }
@@ -582,6 +583,7 @@ export default class Room {
       if(!fileOrLink && !fs.existsSync(this.roomFilename())) {
         Logging.log(`creating room ${this.id}`);
         this.state = FileUpdater(emptyState);
+        Statistics.migratePublicLibraryStars(this.state._meta);
         this.state._meta.states = Object.assign(this.state._meta.states, this.getPublicLibraryGames());
         this.traceIsEnabled(Config.get('forceTracing'));
       } else if(!fileOrLink) {
@@ -591,6 +593,7 @@ export default class Room {
         this.traceIsEnabled(Config.get('forceTracing') || this.traceIsEnabled());
 
         this.migrateOldPublicLibraryLinks();
+        Statistics.migratePublicLibraryStars(this.state._meta);
         this.migrateBrokenSaveWithoutVersion();
         await this.updateLinkedStates();
         this.removeInvalidPublicLibraryLinks(player);
@@ -892,6 +895,7 @@ export default class Room {
   }
 
   reloadPublicLibraryGames(oldStateID, newStateID) {
+    Statistics.migratePublicLibraryStars(this.state._meta);
     if(oldStateID && newStateID && oldStateID != newStateID) {
       const active = this.state._meta.activeState;
       if(active)
