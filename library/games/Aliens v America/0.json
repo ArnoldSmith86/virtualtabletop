@@ -1,0 +1,8108 @@
+{
+  "2160": {
+    "type": "pile",
+    "width": 45,
+    "height": 45,
+    "handleCSS": "width:18px; height:18px; background-color:dimgray;color:white;font-size:18px;font-weight:bold; padding:0.22rem 0.22rem 0.22rem 0.22rem;",
+    "handlePosition": "right",
+    "id": "2160",
+    "z": 40550,
+    "parent": "holder-captures"
+  },
+  "_meta": {
+    "version": 24,
+    "info": {
+      "name": "Aliens v America",
+      "lastUpdate": 1794266308154,
+      "image": "/assets/-1401716327_41060",
+      "time": "50",
+      "mode": "vs",
+      "skill": "",
+      "description": "Deploy your military forces to fight against aliens invading the United States of America.",
+      "variantImage": "",
+      "variant": "",
+      "language": "en-US",
+      "players": "2-4",
+      "similarImage": "",
+      "similarName": "Alien Attack: USA",
+      "year": "2025",
+      "similarDesigner": "Reiner Knizia",
+      "similarAwards": "",
+      "bgg": "https://boardgamegeek.com/boardgame/423182/alien-attack-usa",
+      "rules": "https://boardgamegeek.com/filepage/303656/english-rulebook",
+      "ruleText": "(see rules overview link)",
+      "helpText": "<div>* In order to change the disc face from UFO to Alien Base to Captured (USA Flag), click on it until you settle on one of the faces.</div><div><br></div><div>* Manually take a park token when you choose to defend a national park.</div><div><br></div><div>* Manually take a flag token when you capture an alien base.</div>",
+      "attribution": "<div>Game layout, library image, city icons, and scripting by Robin Harn, released to the Public Domain under CC0.</div><div><br></div><div>Alien and USA flag icons are from Google Noto Color Emoji and are used under   the SIL Open Font License: \nhttps://fonts.google.com/noto/specimen/Noto+Color+Emoji</div><div><br></div><div>Spades, Diamonds, Clubs, Hearts, Tree, Bull Horn, Maple Leaf, and UFO icons are from&nbsp;https://game-icons.net/ and are used&nbsp;under the CC BY 3.0 license.</div>",
+      "usesAIImagery": false,
+      "usesAILayout": false,
+      "showName": true
+    },
+    "gameSettings": {
+      "legacyModes": {}
+    }
+  },
+  "holder-aliens": {
+    "type": "holder",
+    "id": "holder-aliens",
+    "x": 425,
+    "y": 905,
+    "z": 62223,
+    "height": 60,
+    "width": 60,
+    "onEnter": {
+      "activeFace": 0
+    },
+    "image": "/i/noto-emoji/emoji_u1f47d.svg"
+  },
+  "deck-aliens": {
+    "type": "deck",
+    "id": "deck-aliens",
+    "x": 4,
+    "y": 4,
+    "z": 27690,
+    "cardDefaults": {
+      "class": "disc",
+      "classes": "transition",
+      "width": 45,
+      "height": 45,
+      "borderRadius": 100,
+      "image": "/assets/-992896662_743",
+      "ufoColor": "white",
+      "alienColor": "silver",
+      "cssCaptured": {
+        "opacity": 0.3
+      },
+      "onPileCreation": {
+        "handleCSS": "width:18px; height:18px; background-color:dimgray;color:white;font-size:18px;font-weight:bold; padding:0.22rem 0.22rem 0.22rem 0.22rem;",
+        "handlePosition": "right"
+      },
+      "css": {
+        "border": "3px solid transparent"
+      }
+    },
+    "cardTypes": {
+      "alien": {
+        "bgColorUFO": "black",
+        "bgColorAlien": "#4A5163",
+        "bgColorCaptured": "aliceblue"
+      }
+    },
+    "faceTemplates": [
+      {
+        "properties": {
+          "css": {
+            "border": "3px solid crimson"
+          }
+        },
+        "objects": [
+          {
+            "type": "image",
+            "x": -10,
+            "y": -10,
+            "width": 75,
+            "height": 75,
+            "color": "transparent",
+            "dynamicProperties": {
+              "value": "image"
+            },
+            "svgReplaces": {
+              "#333333": "bgColorUFO"
+            }
+          },
+          {
+            "type": "image",
+            "x": 5,
+            "y": 4,
+            "width": 35,
+            "height": 35,
+            "color": "transparent",
+            "value": "/i/game-icons.net/delapouite/ufo.svg",
+            "svgReplaces": {
+              "#000": "ufoColor"
+            }
+          },
+          {
+            "type": "text",
+            "x": 0,
+            "y": 15,
+            "width": 55,
+            "fontSize": "18",
+            "textAlign": "center",
+            "dynamicProperties": {
+              "value": "textFront"
+            }
+          },
+          {
+            "type": "image",
+            "x": 17,
+            "y": 32,
+            "width": 16,
+            "height": 16,
+            "color": "transparent",
+            "dynamicProperties": {
+              "value": "suitIcon"
+            },
+            "svgReplaces": {
+              "#000": "alienColor"
+            }
+          }
+        ]
+      },
+      {
+        "properties": {
+          "css": {
+            "border": "3px solid black"
+          }
+        },
+        "objects": [
+          {
+            "type": "image",
+            "x": -10,
+            "y": -10,
+            "width": 70,
+            "height": 70,
+            "color": "transparent",
+            "dynamicProperties": {
+              "value": "image"
+            },
+            "svgReplaces": {
+              "#333333": "bgColorAlien"
+            }
+          },
+          {
+            "type": "image",
+            "x": 5,
+            "y": 4,
+            "width": 35,
+            "height": 35,
+            "color": "transparent",
+            "value": "/i/noto-emoji/emoji_u1f47d.svg",
+            "svgReplaces": {
+              "#000": "alienColor"
+            }
+          }
+        ]
+      },
+      {
+        "properties": {
+          "css": {
+            "border": "3px solid aliceblue"
+          }
+        },
+        "objects": [
+          {
+            "type": "image",
+            "x": -10,
+            "y": -10,
+            "width": 70,
+            "height": 70,
+            "color": "transparent",
+            "dynamicProperties": {
+              "value": "image"
+            },
+            "svgReplaces": {
+              "#333333": "bgColorCaptured"
+            }
+          },
+          {
+            "type": "image",
+            "x": 5,
+            "y": 4,
+            "width": 35,
+            "height": 35,
+            "color": "transparent",
+            "value": "/i/noto-emoji/emoji_u1f1fa_1f1f2.svg",
+            "dynamicProperties": {
+              "css": "cssCaptured"
+            },
+            "svgReplaces": {
+              "#000": "capturedColor"
+            }
+          }
+        ]
+      }
+    ],
+    "hoverParent": "holder-aliens",
+    "width": 66,
+    "height": 66,
+    "parent": "holder-aliens"
+  },
+  "card2": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card2",
+    "z": 48201,
+    "parent": "xmgu"
+  },
+  "button-code": {
+    "type": "button",
+    "id": "button-code",
+    "x": 1489,
+    "y": 1031,
+    "z": 43877,
+    "clickRoutine": [],
+    "text": "Code",
+    "css": {
+      "_, .transition": {
+        "transition": "transform 1200ms"
+      },
+      "_, .transition.dragging": {
+        "transition": "none"
+      }
+    },
+    "height": 55,
+    "boardSpaces": [
+      "holder-usa-1",
+      "holder-usa-2",
+      "holder-usa-3",
+      "holder-usa-4",
+      "holder-usa-5",
+      "holder-usa-6",
+      "holder-usa-7",
+      "holder-usa-8",
+      "holder-usa-9",
+      "holder-usa-10",
+      "holder-usa-11",
+      "holder-usa-12",
+      "holder-usa-13",
+      "holder-usa-14",
+      "holder-usa-15",
+      "holder-usa-16",
+      "holder-usa-17",
+      "holder-usa-18",
+      "holder-usa-19",
+      "holder-usa-20",
+      "holder-usa-21",
+      "holder-usa-22",
+      "holder-usa-23",
+      "holder-usa-24",
+      "holder-usa-25",
+      "holder-usa-26",
+      "holder-usa-27",
+      "holder-usa-28",
+      "holder-usa-29",
+      "holder-usa-30",
+      "holder-usa-31",
+      "holder-usa-32",
+      "holder-usa-33",
+      "holder-usa-34",
+      "holder-usa-35",
+      "holder-usa-36",
+      "holder-usa-37",
+      "holder-usa-38",
+      "holder-usa-39",
+      "holder-usa-40",
+      "holder-usa-41",
+      "holder-usa-42",
+      "holder-usa-43",
+      "holder-usa-44",
+      "holder-usa-45",
+      "holder-usa-46",
+      "holder-usa-47",
+      "holder-usa-48",
+      "holder-usa-49",
+      "holder-usa-50",
+      "holder-usa-51",
+      "holder-usa-52",
+      "holder-usa-53",
+      "holder-usa-54",
+      "holder-usa-55",
+      "holder-usa-56",
+      "holder-usa-57",
+      "holder-usa-58",
+      "holder-usa-59",
+      "holder-usa-60",
+      "holder-usa-61",
+      "holder-usa-62",
+      "holder-usa-63",
+      "holder-usa-64",
+      "holder-usa-65",
+      "holder-usa-66",
+      "holder-usa-67",
+      "holder-usa-68",
+      "holder-usa-69",
+      "holder-usa-70",
+      "holder-usa-71",
+      "holder-usa-72",
+      "holder-usa-73",
+      "holder-usa-74",
+      "holder-usa-75",
+      "holder-usa-76",
+      "holder-usa-77",
+      "holder-usa-78",
+      "holder-usa-79",
+      "holder-usa-80",
+      "holder-usa-81",
+      "holder-usa-82",
+      "holder-usa-83",
+      "holder-usa-84",
+      "holder-usa-85",
+      "holder-usa-86",
+      "holder-usa-87",
+      "holder-usa-88",
+      "holder-usa-89",
+      "holder-usa-90",
+      "holder-usa-91",
+      "holder-usa-92",
+      "holder-usa-93",
+      "holder-usa-94",
+      "holder-usa-95",
+      "holder-usa-96",
+      "holder-usa-97",
+      "holder-usa-98",
+      "holder-usa-99",
+      "holder-usa-100",
+      "holder-usa-101",
+      "holder-usa-102",
+      "holder-usa-103",
+      "holder-usa-104",
+      "holder-usa-105",
+      "holder-usa-106",
+      "holder-usa-107",
+      "holder-usa-108",
+      "holder-usa-109",
+      "holder-usa-110",
+      "holder-usa-111",
+      "holder-usa-112",
+      "holder-usa-113",
+      "holder-usa-114",
+      "holder-usa-115",
+      "holder-usa-116",
+      "holder-usa-117",
+      "holder-usa-118",
+      "holder-usa-119",
+      "holder-usa-120"
+    ],
+    "clearAliensRoutine": [
+      {
+        "func": "MOVE",
+        "comment": "Return every alien on the board to the alien supply",
+        "from": "${PROPERTY boardSpaces}",
+        "to": "holder-aliens",
+        "count": "all"
+      },
+      {
+        "func": "SHUFFLE",
+        "holder": "holder-aliens"
+      }
+    ],
+    "setupAliensRoutine": [
+      "// Call with arguments {\"count\": N} to place N random aliens on N random EMPTY spaces",
+      "var emptyHolders = []",
+      {
+        "func": "FOREACH",
+        "comment": "Collect every board space that has nothing in it",
+        "in": "${PROPERTY boardSpaces}",
+        "loopRoutine": [
+          {
+            "func": "COUNT",
+            "holder": "${value}",
+            "variable": "cardsInHolder"
+          },
+          {
+            "func": "IF",
+            "operand1": "${cardsInHolder}",
+            "relation": "==",
+            "operand2": 0,
+            "thenRoutine": [
+              "var emptyHolders = push ${value}"
+            ]
+          }
+        ]
+      },
+      {
+        "func": "SELECT",
+        "comment": "Pick N random spaces from the empty ones",
+        "type": "holder",
+        "property": "id",
+        "relation": "in",
+        "value": "${emptyHolders}",
+        "max": "${count}",
+        "random": true,
+        "collection": "setupSpaces"
+      },
+      {
+        "func": "FOREACH",
+        "comment": "Deal one alien to each chosen space",
+        "collection": "setupSpaces",
+        "loopRoutine": [
+          {
+            "func": "MOVE",
+            "from": "holder-aliens",
+            "to": "${widgetID}",
+            "count": 1
+          }
+        ]
+      }
+    ],
+    "displayGlobalUpdateRoutine": [
+      "var isMarker = ${widgetID} includes 'box-start-'",
+      {
+        "func": "IF",
+        "condition": "${isMarker}",
+        "thenRoutine": [
+          {
+            "func": "IF",
+            "condition": "${value}",
+            "thenRoutine": [
+              "var seatId = ${widgetID} replace 'box-start-' ''",
+              {
+                "func": "TURN",
+                "turnCycle": "seat",
+                "turn": "${seatId}"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "holder-usa-template": {
+    "type": "holder",
+    "id": "holder-usa-template",
+    "x": 1517,
+    "y": 978,
+    "width": 68,
+    "height": 68,
+    "z": 61756,
+    "css": {
+      "border-radius": "100%",
+      "background": "transparent",
+      "border": "0px dashed black"
+    },
+    "dropTarget": {
+      "class": "disc"
+    },
+    "enterRoutine": [
+      {
+        "func": "SORT",
+        "holder": "${PROPERTY id}",
+        "key": [
+          "alwaysOnTop",
+          "z"
+        ]
+      }
+    ],
+    "dropOffsetX": 9,
+    "dropOffsetY": 9,
+    "dropLimit": 2,
+    "preventPiles": true
+  },
+  "image-usa": {
+    "id": "image-usa",
+    "x": 353,
+    "y": -26,
+    "width": 1270,
+    "height": 900,
+    "layer": -4,
+    "z": 12,
+    "movable": false,
+    "movableInEdit": false,
+    "image": "/assets/-1852632171_66916"
+  },
+  "holder-usa-1": {
+    "type": "holder",
+    "id": "holder-usa-1",
+    "parent": "image-usa",
+    "x": 85,
+    "y": 251,
+    "z": 61759,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-2": {
+    "type": "holder",
+    "id": "holder-usa-2",
+    "parent": "image-usa",
+    "x": 85,
+    "y": 319,
+    "z": 61759,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-3": {
+    "type": "holder",
+    "id": "holder-usa-3",
+    "parent": "image-usa",
+    "x": 85,
+    "y": 387,
+    "z": 61759,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-4": {
+    "type": "holder",
+    "id": "holder-usa-4",
+    "parent": "image-usa",
+    "x": 145,
+    "y": 81,
+    "z": 61760,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-5": {
+    "type": "holder",
+    "id": "holder-usa-5",
+    "parent": "image-usa",
+    "x": 145,
+    "y": 149,
+    "z": 61760,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-6": {
+    "type": "holder",
+    "id": "holder-usa-6",
+    "parent": "image-usa",
+    "x": 145,
+    "y": 217,
+    "z": 61760,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-7": {
+    "type": "holder",
+    "id": "holder-usa-7",
+    "parent": "image-usa",
+    "x": 145,
+    "y": 285,
+    "z": 61760,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-8": {
+    "type": "holder",
+    "id": "holder-usa-8",
+    "parent": "image-usa",
+    "x": 145,
+    "y": 353,
+    "z": 61760,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-9": {
+    "type": "holder",
+    "id": "holder-usa-9",
+    "parent": "image-usa",
+    "x": 145,
+    "y": 421,
+    "z": 61760,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-10": {
+    "type": "holder",
+    "id": "holder-usa-10",
+    "parent": "image-usa",
+    "x": 145,
+    "y": 489,
+    "z": 61760,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-11": {
+    "type": "holder",
+    "id": "holder-usa-11",
+    "parent": "image-usa",
+    "x": 203,
+    "y": 116,
+    "z": 61761,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-12": {
+    "type": "holder",
+    "id": "holder-usa-12",
+    "parent": "image-usa",
+    "x": 203,
+    "y": 184,
+    "z": 61761,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-13": {
+    "type": "holder",
+    "id": "holder-usa-13",
+    "parent": "image-usa",
+    "x": 203,
+    "y": 252,
+    "z": 61761,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-14": {
+    "type": "holder",
+    "id": "holder-usa-14",
+    "parent": "image-usa",
+    "x": 203,
+    "y": 320,
+    "z": 61761,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-15": {
+    "type": "holder",
+    "id": "holder-usa-15",
+    "parent": "image-usa",
+    "x": 203,
+    "y": 388,
+    "z": 61761,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-16": {
+    "type": "holder",
+    "id": "holder-usa-16",
+    "parent": "image-usa",
+    "x": 203,
+    "y": 456,
+    "z": 61761,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-17": {
+    "type": "holder",
+    "id": "holder-usa-17",
+    "parent": "image-usa",
+    "x": 203,
+    "y": 524,
+    "z": 61761,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-18": {
+    "type": "holder",
+    "id": "holder-usa-18",
+    "parent": "image-usa",
+    "x": 262,
+    "y": 149,
+    "z": 61762,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-19": {
+    "type": "holder",
+    "id": "holder-usa-19",
+    "parent": "image-usa",
+    "x": 262,
+    "y": 217,
+    "z": 61762,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-20": {
+    "type": "holder",
+    "id": "holder-usa-20",
+    "parent": "image-usa",
+    "x": 262,
+    "y": 285,
+    "z": 61762,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-21": {
+    "type": "holder",
+    "id": "holder-usa-21",
+    "parent": "image-usa",
+    "x": 262,
+    "y": 353,
+    "z": 61762,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-22": {
+    "type": "holder",
+    "id": "holder-usa-22",
+    "parent": "image-usa",
+    "x": 262,
+    "y": 421,
+    "z": 61762,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-23": {
+    "type": "holder",
+    "id": "holder-usa-23",
+    "parent": "image-usa",
+    "x": 262,
+    "y": 489,
+    "z": 61762,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-24": {
+    "type": "holder",
+    "id": "holder-usa-24",
+    "parent": "image-usa",
+    "x": 262,
+    "y": 557,
+    "z": 61762,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-25": {
+    "type": "holder",
+    "id": "holder-usa-25",
+    "parent": "image-usa",
+    "x": 320,
+    "y": 116,
+    "z": 61763,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-26": {
+    "type": "holder",
+    "id": "holder-usa-26",
+    "parent": "image-usa",
+    "x": 320,
+    "y": 184,
+    "z": 61763,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-27": {
+    "type": "holder",
+    "id": "holder-usa-27",
+    "parent": "image-usa",
+    "x": 320,
+    "y": 252,
+    "z": 61763,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-28": {
+    "type": "holder",
+    "id": "holder-usa-28",
+    "parent": "image-usa",
+    "x": 320,
+    "y": 320,
+    "z": 61763,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-29": {
+    "type": "holder",
+    "id": "holder-usa-29",
+    "parent": "image-usa",
+    "x": 320,
+    "y": 388,
+    "z": 61763,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-30": {
+    "type": "holder",
+    "id": "holder-usa-30",
+    "parent": "image-usa",
+    "x": 320,
+    "y": 456,
+    "z": 61763,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-31": {
+    "type": "holder",
+    "id": "holder-usa-31",
+    "parent": "image-usa",
+    "x": 320,
+    "y": 524,
+    "z": 61763,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-32": {
+    "type": "holder",
+    "id": "holder-usa-32",
+    "parent": "image-usa",
+    "x": 380,
+    "y": 149,
+    "z": 61765,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-33": {
+    "type": "holder",
+    "id": "holder-usa-33",
+    "parent": "image-usa",
+    "x": 380,
+    "y": 217,
+    "z": 61765,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-34": {
+    "type": "holder",
+    "id": "holder-usa-34",
+    "parent": "image-usa",
+    "x": 380,
+    "y": 285,
+    "z": 61765,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-35": {
+    "type": "holder",
+    "id": "holder-usa-35",
+    "parent": "image-usa",
+    "x": 380,
+    "y": 353,
+    "z": 61765,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-36": {
+    "type": "holder",
+    "id": "holder-usa-36",
+    "parent": "image-usa",
+    "x": 380,
+    "y": 421,
+    "z": 61765,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-37": {
+    "type": "holder",
+    "id": "holder-usa-37",
+    "parent": "image-usa",
+    "x": 380,
+    "y": 489,
+    "z": 61765,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-38": {
+    "type": "holder",
+    "id": "holder-usa-38",
+    "parent": "image-usa",
+    "x": 380,
+    "y": 557,
+    "z": 61765,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-39": {
+    "type": "holder",
+    "id": "holder-usa-39",
+    "parent": "image-usa",
+    "x": 439,
+    "y": 182,
+    "z": 61766,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-40": {
+    "type": "holder",
+    "id": "holder-usa-40",
+    "parent": "image-usa",
+    "x": 439,
+    "y": 250,
+    "z": 61766,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-41": {
+    "type": "holder",
+    "id": "holder-usa-41",
+    "parent": "image-usa",
+    "x": 439,
+    "y": 318,
+    "z": 61766,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-42": {
+    "type": "holder",
+    "id": "holder-usa-42",
+    "parent": "image-usa",
+    "x": 439,
+    "y": 386,
+    "z": 61766,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-43": {
+    "type": "holder",
+    "id": "holder-usa-43",
+    "parent": "image-usa",
+    "x": 439,
+    "y": 454,
+    "z": 61766,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-44": {
+    "type": "holder",
+    "id": "holder-usa-44",
+    "parent": "image-usa",
+    "x": 439,
+    "y": 522,
+    "z": 61766,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-45": {
+    "type": "holder",
+    "id": "holder-usa-45",
+    "parent": "image-usa",
+    "x": 439,
+    "y": 590,
+    "z": 61766,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-46": {
+    "type": "holder",
+    "id": "holder-usa-46",
+    "parent": "image-usa",
+    "x": 498,
+    "y": 149,
+    "z": 61767,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-47": {
+    "type": "holder",
+    "id": "holder-usa-47",
+    "parent": "image-usa",
+    "x": 498,
+    "y": 217,
+    "z": 61767,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-48": {
+    "type": "holder",
+    "id": "holder-usa-48",
+    "parent": "image-usa",
+    "x": 498,
+    "y": 285,
+    "z": 61767,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-49": {
+    "type": "holder",
+    "id": "holder-usa-49",
+    "parent": "image-usa",
+    "x": 498,
+    "y": 353,
+    "z": 61767,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-50": {
+    "type": "holder",
+    "id": "holder-usa-50",
+    "parent": "image-usa",
+    "x": 498,
+    "y": 421,
+    "z": 61767,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-51": {
+    "type": "holder",
+    "id": "holder-usa-51",
+    "parent": "image-usa",
+    "x": 498,
+    "y": 489,
+    "z": 61767,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-52": {
+    "type": "holder",
+    "id": "holder-usa-52",
+    "parent": "image-usa",
+    "x": 498,
+    "y": 557,
+    "z": 61767,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-53": {
+    "type": "holder",
+    "id": "holder-usa-53",
+    "parent": "image-usa",
+    "x": 498,
+    "y": 625,
+    "z": 61767,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-54": {
+    "type": "holder",
+    "id": "holder-usa-54",
+    "parent": "image-usa",
+    "x": 556,
+    "y": 183,
+    "z": 61768,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-55": {
+    "type": "holder",
+    "id": "holder-usa-55",
+    "parent": "image-usa",
+    "x": 556,
+    "y": 251,
+    "z": 61768,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-56": {
+    "type": "holder",
+    "id": "holder-usa-56",
+    "parent": "image-usa",
+    "x": 556,
+    "y": 319,
+    "z": 61768,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-57": {
+    "type": "holder",
+    "id": "holder-usa-57",
+    "parent": "image-usa",
+    "x": 556,
+    "y": 387,
+    "z": 61768,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-58": {
+    "type": "holder",
+    "id": "holder-usa-58",
+    "parent": "image-usa",
+    "x": 556,
+    "y": 455,
+    "z": 61768,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-59": {
+    "type": "holder",
+    "id": "holder-usa-59",
+    "parent": "image-usa",
+    "x": 556,
+    "y": 523,
+    "z": 61768,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-60": {
+    "type": "holder",
+    "id": "holder-usa-60",
+    "parent": "image-usa",
+    "x": 556,
+    "y": 591,
+    "z": 61768,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-61": {
+    "type": "holder",
+    "id": "holder-usa-61",
+    "parent": "image-usa",
+    "x": 556,
+    "y": 659,
+    "z": 61768,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-62": {
+    "type": "holder",
+    "id": "holder-usa-62",
+    "parent": "image-usa",
+    "x": 556,
+    "y": 727,
+    "z": 61768,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-63": {
+    "type": "holder",
+    "id": "holder-usa-63",
+    "parent": "image-usa",
+    "x": 615,
+    "y": 149,
+    "z": 61770,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-64": {
+    "type": "holder",
+    "id": "holder-usa-64",
+    "parent": "image-usa",
+    "x": 615,
+    "y": 217,
+    "z": 61770,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-65": {
+    "type": "holder",
+    "id": "holder-usa-65",
+    "parent": "image-usa",
+    "x": 615,
+    "y": 285,
+    "z": 61770,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-66": {
+    "type": "holder",
+    "id": "holder-usa-66",
+    "parent": "image-usa",
+    "x": 615,
+    "y": 353,
+    "z": 61770,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-67": {
+    "type": "holder",
+    "id": "holder-usa-67",
+    "parent": "image-usa",
+    "x": 615,
+    "y": 421,
+    "z": 61770,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-68": {
+    "type": "holder",
+    "id": "holder-usa-68",
+    "parent": "image-usa",
+    "x": 615,
+    "y": 489,
+    "z": 61770,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-69": {
+    "type": "holder",
+    "id": "holder-usa-69",
+    "parent": "image-usa",
+    "x": 615,
+    "y": 557,
+    "z": 61770,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-70": {
+    "type": "holder",
+    "id": "holder-usa-70",
+    "parent": "image-usa",
+    "x": 615,
+    "y": 625,
+    "z": 61770,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-71": {
+    "type": "holder",
+    "id": "holder-usa-71",
+    "parent": "image-usa",
+    "x": 615,
+    "y": 693,
+    "z": 61770,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-72": {
+    "type": "holder",
+    "id": "holder-usa-72",
+    "parent": "image-usa",
+    "x": 675,
+    "y": 183,
+    "z": 61771,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-73": {
+    "type": "holder",
+    "id": "holder-usa-73",
+    "parent": "image-usa",
+    "x": 675,
+    "y": 251,
+    "z": 61771,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-74": {
+    "type": "holder",
+    "id": "holder-usa-74",
+    "parent": "image-usa",
+    "x": 675,
+    "y": 319,
+    "z": 61771,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-75": {
+    "type": "holder",
+    "id": "holder-usa-75",
+    "parent": "image-usa",
+    "x": 675,
+    "y": 387,
+    "z": 61771,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-76": {
+    "type": "holder",
+    "id": "holder-usa-76",
+    "parent": "image-usa",
+    "x": 675,
+    "y": 455,
+    "z": 61771,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-77": {
+    "type": "holder",
+    "id": "holder-usa-77",
+    "parent": "image-usa",
+    "x": 675,
+    "y": 523,
+    "z": 61771,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-78": {
+    "type": "holder",
+    "id": "holder-usa-78",
+    "parent": "image-usa",
+    "x": 675,
+    "y": 591,
+    "z": 61771,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-79": {
+    "type": "holder",
+    "id": "holder-usa-79",
+    "parent": "image-usa",
+    "x": 675,
+    "y": 659,
+    "z": 61771,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-80": {
+    "type": "holder",
+    "id": "holder-usa-80",
+    "parent": "image-usa",
+    "x": 733,
+    "y": 218,
+    "z": 61772,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-81": {
+    "type": "holder",
+    "id": "holder-usa-81",
+    "parent": "image-usa",
+    "x": 733,
+    "y": 286,
+    "z": 61772,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-82": {
+    "type": "holder",
+    "id": "holder-usa-82",
+    "parent": "image-usa",
+    "x": 733,
+    "y": 354,
+    "z": 61772,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-83": {
+    "type": "holder",
+    "id": "holder-usa-83",
+    "parent": "image-usa",
+    "x": 733,
+    "y": 422,
+    "z": 61772,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-84": {
+    "type": "holder",
+    "id": "holder-usa-84",
+    "parent": "image-usa",
+    "x": 733,
+    "y": 490,
+    "z": 61772,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-85": {
+    "type": "holder",
+    "id": "holder-usa-85",
+    "parent": "image-usa",
+    "x": 733,
+    "y": 558,
+    "z": 61772,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-86": {
+    "type": "holder",
+    "id": "holder-usa-86",
+    "parent": "image-usa",
+    "x": 733,
+    "y": 626,
+    "z": 61772,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-87": {
+    "type": "holder",
+    "id": "holder-usa-87",
+    "parent": "image-usa",
+    "x": 792,
+    "y": 183,
+    "z": 61773,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-88": {
+    "type": "holder",
+    "id": "holder-usa-88",
+    "parent": "image-usa",
+    "x": 792,
+    "y": 251,
+    "z": 61773,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-89": {
+    "type": "holder",
+    "id": "holder-usa-89",
+    "parent": "image-usa",
+    "x": 792,
+    "y": 319,
+    "z": 61773,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-90": {
+    "type": "holder",
+    "id": "holder-usa-90",
+    "parent": "image-usa",
+    "x": 792,
+    "y": 387,
+    "z": 61773,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-91": {
+    "type": "holder",
+    "id": "holder-usa-91",
+    "parent": "image-usa",
+    "x": 792,
+    "y": 455,
+    "z": 61773,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-92": {
+    "type": "holder",
+    "id": "holder-usa-92",
+    "parent": "image-usa",
+    "x": 792,
+    "y": 523,
+    "z": 61773,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-93": {
+    "type": "holder",
+    "id": "holder-usa-93",
+    "parent": "image-usa",
+    "x": 792,
+    "y": 591,
+    "z": 61773,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-94": {
+    "type": "holder",
+    "id": "holder-usa-94",
+    "parent": "image-usa",
+    "x": 851,
+    "y": 218,
+    "z": 61774,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-95": {
+    "type": "holder",
+    "id": "holder-usa-95",
+    "parent": "image-usa",
+    "x": 851,
+    "y": 286,
+    "z": 61774,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-96": {
+    "type": "holder",
+    "id": "holder-usa-96",
+    "parent": "image-usa",
+    "x": 851,
+    "y": 354,
+    "z": 61774,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-97": {
+    "type": "holder",
+    "id": "holder-usa-97",
+    "parent": "image-usa",
+    "x": 851,
+    "y": 422,
+    "z": 61774,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-98": {
+    "type": "holder",
+    "id": "holder-usa-98",
+    "parent": "image-usa",
+    "x": 851,
+    "y": 490,
+    "z": 61774,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-99": {
+    "type": "holder",
+    "id": "holder-usa-99",
+    "parent": "image-usa",
+    "x": 851,
+    "y": 558,
+    "z": 61774,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-100": {
+    "type": "holder",
+    "id": "holder-usa-100",
+    "parent": "image-usa",
+    "x": 910,
+    "y": 319,
+    "z": 61775,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-101": {
+    "type": "holder",
+    "id": "holder-usa-101",
+    "parent": "image-usa",
+    "x": 910,
+    "y": 387,
+    "z": 61775,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-102": {
+    "type": "holder",
+    "id": "holder-usa-102",
+    "parent": "image-usa",
+    "x": 910,
+    "y": 455,
+    "z": 61775,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-103": {
+    "type": "holder",
+    "id": "holder-usa-103",
+    "parent": "image-usa",
+    "x": 910,
+    "y": 523,
+    "z": 61775,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-104": {
+    "type": "holder",
+    "id": "holder-usa-104",
+    "parent": "image-usa",
+    "x": 910,
+    "y": 591,
+    "z": 61775,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-105": {
+    "type": "holder",
+    "id": "holder-usa-105",
+    "parent": "image-usa",
+    "x": 969,
+    "y": 286,
+    "z": 61776,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-106": {
+    "type": "holder",
+    "id": "holder-usa-106",
+    "parent": "image-usa",
+    "x": 969,
+    "y": 354,
+    "z": 61776,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-107": {
+    "type": "holder",
+    "id": "holder-usa-107",
+    "parent": "image-usa",
+    "x": 969,
+    "y": 422,
+    "z": 61776,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-108": {
+    "type": "holder",
+    "id": "holder-usa-108",
+    "parent": "image-usa",
+    "x": 969,
+    "y": 490,
+    "z": 61776,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-109": {
+    "type": "holder",
+    "id": "holder-usa-109",
+    "parent": "image-usa",
+    "x": 969,
+    "y": 558,
+    "z": 61776,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-110": {
+    "type": "holder",
+    "id": "holder-usa-110",
+    "parent": "image-usa",
+    "x": 969,
+    "y": 626,
+    "z": 61776,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-111": {
+    "type": "holder",
+    "id": "holder-usa-111",
+    "parent": "image-usa",
+    "x": 969,
+    "y": 694,
+    "z": 61776,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-112": {
+    "type": "holder",
+    "id": "holder-usa-112",
+    "parent": "image-usa",
+    "x": 1028,
+    "y": 251,
+    "z": 61777,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-113": {
+    "type": "holder",
+    "id": "holder-usa-113",
+    "parent": "image-usa",
+    "x": 1028,
+    "y": 319,
+    "z": 61777,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-114": {
+    "type": "holder",
+    "id": "holder-usa-114",
+    "parent": "image-usa",
+    "x": 1028,
+    "y": 387,
+    "z": 61777,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-115": {
+    "type": "holder",
+    "id": "holder-usa-115",
+    "parent": "image-usa",
+    "x": 1028,
+    "y": 455,
+    "z": 61777,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-116": {
+    "type": "holder",
+    "id": "holder-usa-116",
+    "parent": "image-usa",
+    "x": 1028,
+    "y": 727,
+    "z": 61778,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-117": {
+    "type": "holder",
+    "id": "holder-usa-117",
+    "parent": "image-usa",
+    "x": 1087,
+    "y": 218,
+    "z": 61779,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-118": {
+    "type": "holder",
+    "id": "holder-usa-118",
+    "parent": "image-usa",
+    "x": 1087,
+    "y": 286,
+    "z": 61779,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-119": {
+    "type": "holder",
+    "id": "holder-usa-119",
+    "parent": "image-usa",
+    "x": 1146,
+    "y": 183,
+    "z": 61780,
+    "inheritFrom": "holder-usa-template"
+  },
+  "holder-usa-120": {
+    "type": "holder",
+    "id": "holder-usa-120",
+    "parent": "image-usa",
+    "x": 1146,
+    "y": 251,
+    "z": 61780,
+    "inheritFrom": "holder-usa-template"
+  },
+  "card3": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card3",
+    "z": 48243,
+    "parent": "xmgu"
+  },
+  "card4": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card4",
+    "z": 48193,
+    "parent": "xmgu"
+  },
+  "card5": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card5",
+    "z": 48191,
+    "parent": "xmgu"
+  },
+  "card6": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card6",
+    "z": 48238,
+    "parent": "xmgu"
+  },
+  "card7": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card7",
+    "z": 48180,
+    "parent": "xmgu"
+  },
+  "card8": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card8",
+    "z": 48182,
+    "parent": "xmgu"
+  },
+  "card9": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card9",
+    "z": 48166,
+    "parent": "xmgu"
+  },
+  "card10": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card10",
+    "z": 48171,
+    "parent": "xmgu"
+  },
+  "card11": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card11",
+    "z": 48159,
+    "parent": "xmgu"
+  },
+  "box-seat-p1": {
+    "id": "box-seat-p1",
+    "x": 10,
+    "y": 9,
+    "width": 335,
+    "height": 235,
+    "layer": -3,
+    "z": 62103,
+    "movable": false,
+    "css": {
+      "border": "1px solid black",
+      "background": "silver",
+      "box-shadow": "1px 1px 1px black"
+    }
+  },
+  "seat-p1": {
+    "type": "seat",
+    "id": "seat-p1",
+    "x": 7,
+    "y": 4,
+    "z": 43722,
+    "parent": "box-seat-p1",
+    "width": 210,
+    "css": {
+      "default": {
+        "border": "5px solid #999999",
+        "box-shadow": "0 2px 5px #00000066",
+        "font-size": "30px"
+      },
+      ".seated": {
+        "background": "#5F8FD3",
+        "border": "5px solid #000000",
+        "color": "black"
+      },
+      ".seated.turn": {
+        "border": "5px dotted black"
+      }
+    },
+    "hideWhenUnused": true,
+    "turn": true
+  },
+  "holder-tokens-seat-p1": {
+    "type": "holder",
+    "id": "holder-tokens-seat-p1",
+    "parent": "seat-p1",
+    "y": 172,
+    "width": 360,
+    "height": 53,
+    "scale": 0.9,
+    "z": 62128,
+    "image": "/i/game-icons.net/delapouite/plain-circle.svg",
+    "onEnter": {
+      "activeFace": 1
+    },
+    "onLeave": {
+      "activeFace": 1
+    },
+    "preventPiles": true,
+    "stackOffsetX": 16,
+    "enterRoutine": [
+      {
+        "func": "CALL",
+        "routine": "calculateRoutine",
+        "widget": "button-code",
+        "return": true
+      }
+    ],
+    "leaveRoutine": [
+      {
+        "func": "CALL",
+        "routine": "calculateRoutine",
+        "widget": "button-code",
+        "return": true
+      }
+    ],
+    "x": -26,
+    "dropOffsetY": 2,
+    "css": {
+      "opacity": 0.8
+    }
+  },
+  "button-endturn-seat-p1": {
+    "type": "button",
+    "id": "button-endturn-seat-p1",
+    "parent": "seat-p1",
+    "x": 220,
+    "height": 50,
+    "z": 43723,
+    "css": {
+      "font-size": "20px",
+      "line-height": "20px",
+      "font-weight": "bold",
+      "color": "black",
+      "border-radius": "7px",
+      "background-color": "#5F8FD3"
+    },
+    "text": "End Turn",
+    "clickRoutine": [
+      {
+        "func": "TURN",
+        "turnCycle": "forward"
+      }
+    ],
+    "y": -4,
+    "width": 100
+  },
+  "deck-parks": {
+    "type": "deck",
+    "id": "deck-parks",
+    "parent": "holder-parks",
+    "x": 4,
+    "y": 4,
+    "width": 66,
+    "height": 66,
+    "z": 72,
+    "cardDefaults": {
+      "class": "disc",
+      "width": 45,
+      "height": 45,
+      "borderRadius": 100,
+      "image": "/assets/-992896662_743",
+      "iconColor": "white",
+      "onPileCreation": {
+        "handleCSS": "width:18px; height:18px; background-color:dimgray;color:white;font-size:18px;font-weight:bold; padding:0.22rem 0.22rem 0.22rem 0.22rem;",
+        "handlePosition": "right"
+      },
+      "css": {
+        "border": "3px solid black"
+      }
+    },
+    "cardTypes": {
+      "park": {
+        "bgColor": "forestgreen"
+      }
+    },
+    "faceTemplates": [
+      {
+        "objects": [
+          {
+            "type": "image",
+            "x": -10,
+            "y": -10,
+            "width": 70,
+            "height": 70,
+            "color": "transparent",
+            "dynamicProperties": {
+              "value": "image"
+            },
+            "svgReplaces": {
+              "#333333": "bgColor"
+            }
+          },
+          {
+            "type": "image",
+            "x": 5,
+            "y": 4,
+            "width": 35,
+            "height": 35,
+            "color": "transparent",
+            "value": "/i/game-icons.net/lorc/pine-tree.svg",
+            "svgReplaces": {
+              "#000": "iconColor"
+            }
+          },
+          {
+            "type": "text",
+            "x": 0,
+            "y": 15,
+            "width": 55,
+            "fontSize": "18",
+            "textAlign": "center",
+            "dynamicProperties": {
+              "value": "textFront",
+              "css": "cssText"
+            }
+          },
+          {
+            "type": "image",
+            "x": 17,
+            "y": 32,
+            "width": 16,
+            "height": 16,
+            "color": "transparent",
+            "dynamicProperties": {
+              "value": "suitIcon"
+            },
+            "svgReplaces": {
+              "#000": "iconColor"
+            }
+          }
+        ]
+      }
+    ],
+    "hoverParent": "holder-aliens"
+  },
+  "holder-parks": {
+    "type": "holder",
+    "id": "holder-parks",
+    "x": 425,
+    "y": 815,
+    "width": 60,
+    "height": 60,
+    "z": 62197,
+    "image": "/i/game-icons.net/lorc/pine-tree.svg"
+  },
+  "card1": {
+    "deck": "deck-parks",
+    "type": "card",
+    "cardType": "park",
+    "id": "card1",
+    "z": 47914,
+    "parent": "tsjj",
+    "activeFace": 1
+  },
+  "card12": {
+    "deck": "deck-parks",
+    "type": "card",
+    "cardType": "park",
+    "id": "card12",
+    "z": 47915,
+    "parent": "tsjj",
+    "x": null,
+    "y": null,
+    "activeFace": 1
+  },
+  "tsjj": {
+    "type": "pile",
+    "width": 45,
+    "height": 45,
+    "handleCSS": "width:18px; height:18px; background-color:dimgray;color:white;font-size:18px;font-weight:bold; padding:0.22rem 0.22rem 0.22rem 0.22rem;",
+    "handlePosition": "right",
+    "id": "tsjj",
+    "z": 40548,
+    "parent": "holder-parks"
+  },
+  "card13": {
+    "deck": "deck-parks",
+    "type": "card",
+    "cardType": "park",
+    "id": "card13",
+    "z": 47916,
+    "parent": "tsjj",
+    "x": null,
+    "y": null,
+    "activeFace": 1
+  },
+  "card14": {
+    "deck": "deck-parks",
+    "type": "card",
+    "cardType": "park",
+    "id": "card14",
+    "z": 47917,
+    "parent": "tsjj",
+    "x": null,
+    "y": null,
+    "activeFace": 1
+  },
+  "card15": {
+    "deck": "deck-parks",
+    "type": "card",
+    "cardType": "park",
+    "id": "card15",
+    "z": 47918,
+    "parent": "tsjj",
+    "x": null,
+    "y": null,
+    "activeFace": 1
+  },
+  "card16": {
+    "deck": "deck-parks",
+    "type": "card",
+    "cardType": "park",
+    "id": "card16",
+    "z": 47919,
+    "parent": "tsjj",
+    "x": null,
+    "y": null,
+    "activeFace": 1
+  },
+  "card17": {
+    "deck": "deck-parks",
+    "type": "card",
+    "cardType": "park",
+    "id": "card17",
+    "z": 47920,
+    "parent": "tsjj",
+    "x": null,
+    "y": null,
+    "activeFace": 1
+  },
+  "card18": {
+    "deck": "deck-parks",
+    "type": "card",
+    "cardType": "park",
+    "id": "card18",
+    "z": 47921,
+    "parent": "tsjj",
+    "x": null,
+    "y": null,
+    "activeFace": 1
+  },
+  "card19": {
+    "deck": "deck-parks",
+    "type": "card",
+    "cardType": "park",
+    "id": "card19",
+    "z": 47922,
+    "activeFace": 1,
+    "parent": "tsjj"
+  },
+  "card20": {
+    "deck": "deck-parks",
+    "type": "card",
+    "cardType": "park",
+    "id": "card20",
+    "z": 47923,
+    "activeFace": 1,
+    "parent": "tsjj"
+  },
+  "card21": {
+    "deck": "deck-parks",
+    "type": "card",
+    "cardType": "park",
+    "id": "card21",
+    "z": 47924,
+    "activeFace": 1,
+    "parent": "tsjj"
+  },
+  "card22": {
+    "deck": "deck-parks",
+    "type": "card",
+    "cardType": "park",
+    "id": "card22",
+    "z": 47925,
+    "activeFace": 1,
+    "parent": "tsjj"
+  },
+  "card23": {
+    "deck": "deck-parks",
+    "type": "card",
+    "cardType": "park",
+    "id": "card23",
+    "z": 47926,
+    "activeFace": 1,
+    "parent": "tsjj"
+  },
+  "card24": {
+    "deck": "deck-parks",
+    "type": "card",
+    "cardType": "park",
+    "id": "card24",
+    "z": 47927,
+    "activeFace": 1,
+    "parent": "tsjj"
+  },
+  "card25": {
+    "deck": "deck-parks",
+    "type": "card",
+    "cardType": "park",
+    "id": "card25",
+    "z": 47928,
+    "activeFace": 1,
+    "parent": "tsjj"
+  },
+  "card26": {
+    "deck": "deck-parks",
+    "type": "card",
+    "cardType": "park",
+    "id": "card26",
+    "z": 47929,
+    "activeFace": 1,
+    "parent": "tsjj"
+  },
+  "card27": {
+    "deck": "deck-parks",
+    "type": "card",
+    "cardType": "park",
+    "id": "card27",
+    "z": 47930,
+    "activeFace": 1,
+    "parent": "tsjj"
+  },
+  "card28": {
+    "deck": "deck-parks",
+    "type": "card",
+    "cardType": "park",
+    "id": "card28",
+    "z": 47931,
+    "activeFace": 1,
+    "parent": "tsjj"
+  },
+  "card29": {
+    "deck": "deck-parks",
+    "type": "card",
+    "cardType": "park",
+    "id": "card29",
+    "z": 47932,
+    "activeFace": 1,
+    "parent": "tsjj"
+  },
+  "card30": {
+    "deck": "deck-parks",
+    "type": "card",
+    "cardType": "park",
+    "id": "card30",
+    "z": 47933,
+    "activeFace": 1,
+    "parent": "tsjj"
+  },
+  "card31": {
+    "deck": "deck-parks",
+    "type": "card",
+    "cardType": "park",
+    "id": "card31",
+    "z": 47934,
+    "activeFace": 1,
+    "parent": "tsjj"
+  },
+  "card32": {
+    "deck": "deck-parks",
+    "type": "card",
+    "cardType": "park",
+    "id": "card32",
+    "z": 47935,
+    "activeFace": 1,
+    "parent": "tsjj"
+  },
+  "power-p-p1": {
+    "type": "basic",
+    "id": "power-p-p1",
+    "parent": "seat-p1",
+    "y": 98,
+    "width": 30,
+    "height": 30,
+    "z": 3499,
+    "movable": false,
+    "faces": [
+      {
+        "css": {
+          "opacity": 0.5,
+          "background": "maroon",
+          "border-color": "black",
+          "border-radius": "8px",
+          "border-style": "solid",
+          "border-width": "2px",
+          "color": "white",
+          "font-size": "20px",
+          "line-height": "30px",
+          "text-align": "center"
+        },
+        "text": "P✗"
+      },
+      {
+        "css": {
+          "opacity": 0.5,
+          "background": "darkgreen",
+          "border-color": "black",
+          "border-radius": "8px",
+          "border-style": "solid",
+          "border-width": "2px",
+          "color": "white",
+          "font-size": "20px",
+          "line-height": "30px",
+          "text-align": "center"
+        },
+        "text": "P"
+      }
+    ],
+    "linkedToSeat": "seat-p1",
+    "x": 173,
+    "class": "power",
+    "activeFace": 1
+  },
+  "power-c-p1": {
+    "type": "basic",
+    "id": "power-c-p1",
+    "parent": "seat-p1",
+    "x": 213,
+    "y": 98,
+    "width": 30,
+    "height": 30,
+    "z": 3494,
+    "movable": false,
+    "faces": [
+      {
+        "css": {
+          "opacity": 0.5,
+          "background": "maroon",
+          "border-color": "black",
+          "border-radius": "8px",
+          "border-style": "solid",
+          "border-width": "2px",
+          "color": "white",
+          "font-size": "20px",
+          "line-height": "30px",
+          "text-align": "center"
+        },
+        "text": "C✗"
+      },
+      {
+        "css": {
+          "opacity": 0.5,
+          "background": "darkgreen",
+          "border-color": "black",
+          "border-radius": "8px",
+          "border-style": "solid",
+          "border-width": "2px",
+          "color": "white",
+          "font-size": "20px",
+          "line-height": "30px",
+          "text-align": "center"
+        },
+        "text": "C"
+      }
+    ],
+    "linkedToSeat": "seat-p1",
+    "class": "power",
+    "activeFace": 1
+  },
+  "power-n-p1": {
+    "type": "basic",
+    "id": "power-n-p1",
+    "parent": "seat-p1",
+    "y": 136,
+    "width": 30,
+    "height": 30,
+    "z": 3500,
+    "movable": false,
+    "faces": [
+      {
+        "css": {
+          "opacity": 0.5,
+          "background": "maroon",
+          "border-color": "black",
+          "border-radius": "8px",
+          "border-style": "solid",
+          "border-width": "2px",
+          "color": "white",
+          "font-size": "20px",
+          "line-height": "30px",
+          "text-align": "center"
+        },
+        "text": "N✗"
+      },
+      {
+        "css": {
+          "opacity": 0.5,
+          "background": "darkgreen",
+          "border-color": "black",
+          "border-radius": "8px",
+          "border-style": "solid",
+          "border-width": "2px",
+          "color": "white",
+          "font-size": "20px",
+          "line-height": "30px",
+          "text-align": "center"
+        },
+        "text": "N"
+      }
+    ],
+    "linkedToSeat": "seat-p1",
+    "x": 173,
+    "activeFace": 1,
+    "class": "power"
+  },
+  "power-e-p1": {
+    "type": "basic",
+    "id": "power-e-p1",
+    "parent": "seat-p1",
+    "x": 213,
+    "y": 136,
+    "width": 30,
+    "height": 30,
+    "z": 3501,
+    "movable": false,
+    "faces": [
+      {
+        "css": {
+          "opacity": 0.5,
+          "background": "maroon",
+          "border-color": "black",
+          "border-radius": "8px",
+          "border-style": "solid",
+          "border-width": "2px",
+          "color": "white",
+          "font-size": "20px",
+          "line-height": "30px",
+          "text-align": "center"
+        },
+        "text": "E✗"
+      },
+      {
+        "css": {
+          "opacity": 0.5,
+          "background": "darkgreen",
+          "border-color": "black",
+          "border-radius": "8px",
+          "border-style": "solid",
+          "border-width": "2px",
+          "color": "white",
+          "font-size": "20px",
+          "line-height": "30px",
+          "text-align": "center"
+        },
+        "text": "E"
+      }
+    ],
+    "linkedToSeat": "seat-p1",
+    "class": "power",
+    "activeFace": 1
+  },
+  "button-reset": {
+    "type": "button",
+    "id": "button-reset",
+    "x": 1490,
+    "z": 43873,
+    "text": "skip_next",
+    "clickRoutine": [
+      {
+        "func": "INPUT",
+        "header": "Reset Game",
+        "fields": [
+          {
+            "type": "text",
+            "text": "You're about to reset the game. Are you sure?"
+          }
+        ]
+      },
+      {
+        "func": "CALL",
+        "routine": "gameStartRoutine"
+      }
+    ],
+    "height": 55,
+    "css": "font-size:40px;font-weight:bold;border-radius:7px",
+    "resetScoresRoutine": [
+      {
+        "func": "SET",
+        "collection": [
+          "button-toggle-labels"
+        ],
+        "property": "text",
+        "value": "Hide Labels"
+      },
+      {
+        "note": "Set the map default to show labels",
+        "func": "SET",
+        "collection": [
+          "image-usa"
+        ],
+        "property": "image",
+        "value": "/assets/-1852632171_66916"
+      },
+      {
+        "func": "SET",
+        "collection": [
+          "button-toggle-guide"
+        ],
+        "property": "text",
+        "value": "Hide Guide"
+      },
+      {
+        "func": "SET",
+        "collection": [
+          "box-guide-powers"
+        ],
+        "property": "display",
+        "value": true
+      },
+      {
+        "note": "Set each player's score to 0, and deal them mission cards",
+        "func": "FOREACH",
+        "range": 4,
+        "loopRoutine": [
+          {
+            "func": "SELECT",
+            "property": "playerIndex",
+            "value": "${value}"
+          },
+          {
+            "func": "SELECT",
+            "property": "id",
+            "value": "label-score-seat-p${value}"
+          },
+          {
+            "func": "SET",
+            "property": "text",
+            "relation": "=",
+            "value": 0
+          },
+          {
+            "func": "MOVE",
+            "from": "holder-deck-missions-city",
+            "to": "holder-mission-city-seat-p${value}",
+            "count": 1
+          },
+          {
+            "func": "MOVE",
+            "from": "holder-deck-missions-border",
+            "to": "holder-mission-border-seat-p${value}",
+            "count": 1
+          },
+          {
+            "func": "SELECT",
+            "property": "id",
+            "value": "power-p-p${value}"
+          },
+          {
+            "func": "SET",
+            "property": "activeFace",
+            "relation": "=",
+            "value": 1
+          },
+          {
+            "func": "SELECT",
+            "property": "id",
+            "value": "power-c-p${value}"
+          },
+          {
+            "func": "SET",
+            "property": "activeFace",
+            "relation": "=",
+            "value": 1
+          },
+          {
+            "func": "SELECT",
+            "property": "id",
+            "value": "power-n-p${value}"
+          },
+          {
+            "func": "SET",
+            "property": "activeFace",
+            "relation": "=",
+            "value": 1
+          },
+          {
+            "func": "SELECT",
+            "property": "id",
+            "value": "power-e-p${value}"
+          },
+          {
+            "func": "SET",
+            "property": "activeFace",
+            "relation": "=",
+            "value": 1
+          }
+        ]
+      }
+    ],
+    "gameStartRoutine": [
+      {
+        "func": "RECALL",
+        "holder": [
+          "holder-aliens",
+          "holder-parks",
+          "holder-captures",
+          "holder-discs-seat-p1",
+          "holder-discs-seat-p2",
+          "holder-discs-seat-p3",
+          "holder-discs-seat-p4",
+          "holder-deck-missions-border",
+          "holder-deck-missions-city",
+          "holder-deck-missions-global"
+        ]
+      },
+      {
+        "func": "SHUFFLE",
+        "holder": [
+          "holder-deck-missions-border",
+          "holder-deck-missions-city",
+          "holder-deck-missions-global"
+        ]
+      },
+      "var playerCount = length ${activeSeats}",
+      "// Aliens to place at setup: 2p (or fewer) = 4, 3p = 5, 4p = 6",
+      "var alienCount = 4",
+      {
+        "func": "IF",
+        "operand1": "${playerCount}",
+        "relation": "==",
+        "operand2": 3,
+        "thenRoutine": [
+          "var alienCount = 5"
+        ]
+      },
+      {
+        "func": "IF",
+        "operand1": "${playerCount}",
+        "relation": "==",
+        "operand2": 4,
+        "thenRoutine": [
+          "var alienCount = 6"
+        ]
+      },
+      {
+        "func": "CALL",
+        "widget": "button-code",
+        "routine": "clearAliensRoutine"
+      },
+      {
+        "func": "CALL",
+        "widget": "button-code",
+        "routine": "setupAliensRoutine",
+        "arguments": {
+          "count": "${alienCount}"
+        }
+      },
+      {
+        "func": "CALL",
+        "routine": "resetScoresRoutine"
+      },
+      {
+        "func": "CALL",
+        "routine": "randomStartPlayerRoutine"
+      }
+    ],
+    "classes": "symbols",
+    "width": 85,
+    "y": 935,
+    "randomStartPlayerRoutine": [
+      {
+        "func": "TURN",
+        "comment": "Give the turn to a random occupied seat",
+        "turnCycle": "random",
+        "collection": "startSeat"
+      },
+      {
+        "func": "GET",
+        "collection": "startSeat",
+        "property": "id",
+        "variable": "startSeatId"
+      },
+      "var startMarker = 'box-start-' + ${startSeatId}",
+      {
+        "func": "SET",
+        "comment": "Hide every Start Player marker",
+        "collection": [
+          "box-start-seat-p1",
+          "box-start-seat-p2",
+          "box-start-seat-p3",
+          "box-start-seat-p4"
+        ],
+        "property": "display",
+        "value": false
+      },
+      {
+        "func": "SET",
+        "comment": "Show only the chosen player's marker",
+        "collection": [
+          "${startMarker}"
+        ],
+        "property": "display",
+        "value": true
+      }
+    ]
+  },
+  "holder-mission-border-seat-p1": {
+    "type": "holder",
+    "id": "holder-mission-border-seat-p1",
+    "parent": "seat-p1",
+    "x": 76,
+    "y": 47,
+    "width": 90,
+    "height": 130,
+    "z": 62131,
+    "scale": 0.9,
+    "dropOffsetX": 0,
+    "dropOffsetY": 0
+  },
+  "holder-mission-city-seat-p1": {
+    "type": "holder",
+    "id": "holder-mission-city-seat-p1",
+    "parent": "seat-p1",
+    "y": 47,
+    "width": 90,
+    "height": 130,
+    "z": 62130,
+    "x": -10,
+    "scale": 0.9,
+    "dropOffsetX": 0,
+    "dropOffsetY": 0
+  },
+  "box-bg": {
+    "id": "box-bg",
+    "width": 1600,
+    "layer": -9,
+    "z": 2,
+    "movable": false,
+    "css": {
+      "border": "1px solid black",
+      "background": "#1f3050",
+      "box-shadow": "1px 1px 1px black"
+    },
+    "height": 1000,
+    "movableInEdit": false
+  },
+  "button-recall-aliens": {
+    "type": "button",
+    "id": "button-recall-aliens",
+    "parent": "holder-aliens",
+    "fixedParent": true,
+    "width": 60,
+    "height": 30,
+    "movableInEdit": false,
+    "text": "Recall",
+    "clickRoutine": [
+      {
+        "func": "INPUT",
+        "header": "Recall",
+        "fields": [
+          {
+            "type": "text",
+            "text": "You're about to recall all alien discs. Are you sure?"
+          }
+        ]
+      },
+      {
+        "func": "RECALL",
+        "holder": "${PROPERTY parent}"
+      },
+      {
+        "func": "FLIP",
+        "holder": "${PROPERTY parent}",
+        "face": 1
+      },
+      {
+        "func": "SHUFFLE",
+        "holder": "${PROPERTY parent}"
+      }
+    ],
+    "y": 160
+  },
+  "button-recall-parks": {
+    "type": "button",
+    "id": "button-recall-parks",
+    "parent": "holder-parks",
+    "fixedParent": true,
+    "y": 360,
+    "width": 60,
+    "height": 30,
+    "movableInEdit": false,
+    "text": "Recall",
+    "clickRoutine": [
+      {
+        "func": "INPUT",
+        "header": "Recall",
+        "fields": [
+          {
+            "type": "text",
+            "text": "You're about to recall all park discs. Are you sure?"
+          }
+        ]
+      },
+      {
+        "func": "RECALL",
+        "holder": "${PROPERTY parent}"
+      },
+      {
+        "func": "FLIP",
+        "holder": "${PROPERTY parent}",
+        "face": 1
+      },
+      {
+        "func": "SHUFFLE",
+        "holder": "${PROPERTY parent}"
+      }
+    ]
+  },
+  "label-score-seat-p1": {
+    "type": "label",
+    "id": "label-score-seat-p1",
+    "parent": "seat-p1",
+    "y": 55,
+    "width": 130,
+    "height": 35,
+    "z": 32,
+    "css": "font-size:28px;color:black",
+    "editable": true,
+    "text": 0,
+    "x": 164
+  },
+  "card33": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card33",
+    "z": 48205,
+    "parent": "xmgu"
+  },
+  "card34": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card34",
+    "z": 48234,
+    "parent": "xmgu"
+  },
+  "card35": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card35",
+    "z": 48229,
+    "parent": "xmgu"
+  },
+  "card36": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card36",
+    "z": 48231,
+    "parent": "xmgu"
+  },
+  "card37": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card37",
+    "z": 48154,
+    "parent": "xmgu"
+  },
+  "card38": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card38",
+    "z": 48217,
+    "parent": "xmgu"
+  },
+  "card39": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card39",
+    "z": 48150,
+    "parent": "xmgu"
+  },
+  "card40": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card40",
+    "z": 48210,
+    "parent": "xmgu"
+  },
+  "card41": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card41",
+    "z": 48152,
+    "parent": "xmgu"
+  },
+  "card42": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card42",
+    "z": 48175,
+    "parent": "xmgu"
+  },
+  "card43": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card43",
+    "z": 48212,
+    "parent": "xmgu"
+  },
+  "card44": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card44",
+    "z": 48230,
+    "parent": "xmgu"
+  },
+  "card45": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card45",
+    "z": 48207,
+    "parent": "xmgu"
+  },
+  "card46": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card46",
+    "z": 48155,
+    "parent": "xmgu"
+  },
+  "card47": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card47",
+    "z": 48156,
+    "parent": "xmgu"
+  },
+  "card48": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card48",
+    "z": 48239,
+    "parent": "xmgu"
+  },
+  "card49": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card49",
+    "z": 48245,
+    "parent": "xmgu"
+  },
+  "card50": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card50",
+    "z": 48190,
+    "parent": "xmgu"
+  },
+  "card51": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card51",
+    "z": 48218,
+    "parent": "xmgu"
+  },
+  "card52": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card52",
+    "z": 48189,
+    "parent": "xmgu"
+  },
+  "card53": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card53",
+    "z": 48227,
+    "parent": "xmgu"
+  },
+  "card54": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card54",
+    "z": 48178,
+    "parent": "xmgu"
+  },
+  "card55": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card55",
+    "z": 48232,
+    "parent": "xmgu"
+  },
+  "card56": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card56",
+    "z": 48173,
+    "parent": "xmgu"
+  },
+  "card57": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card57",
+    "z": 48134,
+    "parent": "xmgu"
+  },
+  "card58": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card58",
+    "z": 48195,
+    "parent": "xmgu"
+  },
+  "card59": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card59",
+    "z": 48192,
+    "parent": "xmgu"
+  },
+  "card60": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card60",
+    "z": 48216,
+    "parent": "xmgu"
+  },
+  "card61": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card61",
+    "z": 48176,
+    "parent": "xmgu"
+  },
+  "card62": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card62",
+    "z": 48200,
+    "parent": "xmgu"
+  },
+  "card63": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card63",
+    "z": 48160,
+    "parent": "xmgu"
+  },
+  "card64": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card64",
+    "z": 48170,
+    "parent": "xmgu"
+  },
+  "card65": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card65",
+    "z": 48221,
+    "parent": "xmgu"
+  },
+  "card66": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card66",
+    "z": 48196,
+    "parent": "xmgu"
+  },
+  "card67": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card67",
+    "z": 2,
+    "parent": "holder-usa-71",
+    "x": 9,
+    "y": 9
+  },
+  "card68": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card68",
+    "z": 48157,
+    "parent": "xmgu"
+  },
+  "card69": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card69",
+    "z": 48133,
+    "parent": "xmgu"
+  },
+  "card70": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card70",
+    "z": 48185,
+    "parent": "xmgu"
+  },
+  "card71": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card71",
+    "z": 48145,
+    "parent": "xmgu"
+  },
+  "card72": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card72",
+    "z": 48186,
+    "parent": "xmgu"
+  },
+  "card73": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card73",
+    "z": 48214,
+    "parent": "xmgu"
+  },
+  "card74": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card74",
+    "z": 48204,
+    "parent": "xmgu"
+  },
+  "card75": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card75",
+    "z": 48215,
+    "parent": "xmgu"
+  },
+  "card76": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card76",
+    "z": 48164,
+    "parent": "xmgu"
+  },
+  "card77": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card77",
+    "z": 48149,
+    "parent": "xmgu"
+  },
+  "card78": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card78",
+    "z": 48135,
+    "parent": "xmgu"
+  },
+  "card79": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card79",
+    "z": 48199,
+    "parent": "xmgu"
+  },
+  "card80": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card80",
+    "z": 48144,
+    "parent": "xmgu"
+  },
+  "card81": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card81",
+    "z": 48138,
+    "parent": "xmgu"
+  },
+  "card82": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card82",
+    "z": 48233,
+    "parent": "xmgu"
+  },
+  "card83": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card83",
+    "z": 48139,
+    "parent": "xmgu"
+  },
+  "card84": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card84",
+    "z": 48161,
+    "parent": "xmgu"
+  },
+  "card85": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card85",
+    "z": 48153,
+    "parent": "xmgu"
+  },
+  "card86": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card86",
+    "z": 48224,
+    "parent": "xmgu"
+  },
+  "card87": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card87",
+    "z": 48235,
+    "parent": "xmgu"
+  },
+  "card88": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card88",
+    "z": 48226,
+    "parent": "xmgu"
+  },
+  "card89": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card89",
+    "z": 48169,
+    "parent": "xmgu"
+  },
+  "card90": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card90",
+    "z": 48167,
+    "parent": "xmgu"
+  },
+  "card91": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card91",
+    "z": 48197,
+    "parent": "xmgu"
+  },
+  "card92": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card92",
+    "z": 48162,
+    "parent": "xmgu"
+  },
+  "card93": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card93",
+    "z": 48198,
+    "parent": "xmgu"
+  },
+  "card94": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card94",
+    "z": 48208,
+    "parent": "xmgu"
+  },
+  "card95": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card95",
+    "z": 48163,
+    "parent": "xmgu"
+  },
+  "card96": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card96",
+    "z": 48240,
+    "parent": "xmgu"
+  },
+  "card97": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card97",
+    "z": 48213,
+    "parent": "xmgu"
+  },
+  "card98": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card98",
+    "z": 48141,
+    "parent": "xmgu"
+  },
+  "card99": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card99",
+    "z": 48236,
+    "parent": "xmgu"
+  },
+  "card100": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card100",
+    "z": 48148,
+    "parent": "xmgu"
+  },
+  "card101": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card101",
+    "z": 48222,
+    "parent": "xmgu"
+  },
+  "card102": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card102",
+    "z": 48132,
+    "parent": "xmgu"
+  },
+  "card103": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card103",
+    "z": 2,
+    "parent": "holder-usa-91",
+    "x": 9,
+    "y": 9
+  },
+  "card104": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card104",
+    "z": 48223,
+    "parent": "xmgu"
+  },
+  "card105": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card105",
+    "z": 48203,
+    "parent": "xmgu"
+  },
+  "card106": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card106",
+    "z": 48165,
+    "parent": "xmgu"
+  },
+  "card107": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card107",
+    "z": 48179,
+    "parent": "xmgu"
+  },
+  "card108": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card108",
+    "z": 48140,
+    "parent": "xmgu"
+  },
+  "card109": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card109",
+    "z": 48184,
+    "parent": "xmgu"
+  },
+  "card110": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card110",
+    "z": 48206,
+    "parent": "xmgu"
+  },
+  "card111": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card111",
+    "z": 48143,
+    "parent": "xmgu"
+  },
+  "card112": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card112",
+    "z": 48168,
+    "parent": "xmgu"
+  },
+  "card113": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card113",
+    "z": 48246,
+    "parent": "xmgu"
+  },
+  "card114": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card114",
+    "z": 48242,
+    "parent": "xmgu"
+  },
+  "card115": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card115",
+    "z": 48219,
+    "parent": "xmgu"
+  },
+  "card116": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card116",
+    "z": 48209,
+    "parent": "xmgu"
+  },
+  "card117": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card117",
+    "z": 48194,
+    "parent": "xmgu"
+  },
+  "card118": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card118",
+    "z": 48131,
+    "parent": "xmgu"
+  },
+  "card119": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card119",
+    "z": 2,
+    "parent": "holder-usa-25",
+    "x": 9,
+    "y": 9
+  },
+  "card120": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card120",
+    "z": 48187,
+    "parent": "xmgu"
+  },
+  "card121": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card121",
+    "z": 48244,
+    "parent": "xmgu"
+  },
+  "card122": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card122",
+    "z": 48228,
+    "parent": "xmgu"
+  },
+  "card123": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card123",
+    "z": 48202,
+    "parent": "xmgu"
+  },
+  "card124": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card124",
+    "z": 48183,
+    "parent": "xmgu"
+  },
+  "card125": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card125",
+    "z": 48147,
+    "parent": "xmgu"
+  },
+  "card126": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card126",
+    "z": 48181,
+    "parent": "xmgu"
+  },
+  "card127": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card127",
+    "z": 48188,
+    "parent": "xmgu"
+  },
+  "card128": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card128",
+    "z": 48237,
+    "parent": "xmgu"
+  },
+  "card129": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card129",
+    "z": 2,
+    "parent": "holder-usa-54",
+    "x": 9,
+    "y": 9
+  },
+  "card130": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card130",
+    "z": 48142,
+    "parent": "xmgu"
+  },
+  "card131": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card131",
+    "z": 48241,
+    "parent": "xmgu"
+  },
+  "card132": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card132",
+    "z": 48146,
+    "parent": "xmgu"
+  },
+  "card133": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card133",
+    "z": 48137,
+    "parent": "xmgu"
+  },
+  "card134": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card134",
+    "z": 48211,
+    "parent": "xmgu"
+  },
+  "card135": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card135",
+    "z": 48136,
+    "parent": "xmgu"
+  },
+  "card136": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card136",
+    "z": 48177,
+    "parent": "xmgu"
+  },
+  "card137": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card137",
+    "z": 48220,
+    "parent": "xmgu"
+  },
+  "card138": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card138",
+    "z": 48151,
+    "parent": "xmgu"
+  },
+  "card139": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card139",
+    "z": 48158,
+    "parent": "xmgu"
+  },
+  "card140": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card140",
+    "z": 48225,
+    "parent": "xmgu"
+  },
+  "card141": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card141",
+    "z": 48174,
+    "parent": "xmgu"
+  },
+  "card142": {
+    "deck": "deck-aliens",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card142",
+    "z": 48172,
+    "parent": "xmgu"
+  },
+  "button-score-inc-x-p1": {
+    "type": "button",
+    "id": "button-score-inc-x-p1",
+    "parent": "label-score-seat-p1",
+    "x": 125,
+    "y": 0,
+    "inheritFrom": "button-score-inc-p1",
+    "text": "+X",
+    "clickRoutine": [
+      "var score = ${PROPERTY parent}",
+      "var area = ${PROPERTY parent OF $score}",
+      "var seat = ${PROPERTY linkedToSeat OF $area}",
+      {
+        "func": "IF",
+        "operand1": "${PROPERTY player OF $seat}",
+        "operand2": "",
+        "thenRoutine": [
+          "var playerDesc = 'Player ' + ${PROPERTY index OF $seat}"
+        ],
+        "elseRoutine": [
+          "var playerDesc = ${PROPERTY player OF $seat}"
+        ]
+      },
+      {
+        "func": "INPUT",
+        "header": "Add this many points to your score:",
+        "confirmButtonText": "Add",
+        "cancelButtonText": "Cancel",
+        "fields": [
+          {
+            "type": "number",
+            "variable": "addToScore",
+            "value": ""
+          }
+        ]
+      },
+      "var checkInt = ${addToScore} % 1",
+      {
+        "note": "Sanity check / typo avoidance 1 of 2: only add value if it is an integer",
+        "func": "IF",
+        "operand1": "${checkInt}",
+        "operand2": 0,
+        "thenRoutine": [
+          {
+            "note": "Sanity check / typo avoidance 2 of 2: only add value if it is a three-digit number",
+            "func": "IF",
+            "operand1": "${addToScore}",
+            "relation": "<",
+            "operand2": 1000,
+            "thenRoutine": [
+              {
+                "func": "IF",
+                "operand1": "${addToScore}",
+                "relation": ">",
+                "operand2": -1000,
+                "thenRoutine": [
+                  {
+                    "func": "LABEL",
+                    "label": "${score}",
+                    "mode": "inc",
+                    "value": "${addToScore}"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "button-score-inc-p1": {
+    "type": "button",
+    "id": "button-score-inc-p1",
+    "parent": "label-score-seat-p1",
+    "x": 95,
+    "width": 32,
+    "height": 32,
+    "movableInEdit": false,
+    "css": "font-size: 18px; font-weight:bold",
+    "text": "+1",
+    "clickRoutine": [
+      {
+        "func": "LABEL",
+        "label": "${PROPERTY parent}",
+        "mode": "inc",
+        "value": 1
+      }
+    ]
+  },
+  "button-score-dec-p1": {
+    "type": "button",
+    "id": "button-score-dec-p1",
+    "parent": "label-score-seat-p1",
+    "width": 32,
+    "height": 32,
+    "movableInEdit": false,
+    "classes": "symbols",
+    "css": "font-size: 18px; font-weight:bold",
+    "text": "remove",
+    "clickRoutine": [
+      {
+        "func": "LABEL",
+        "label": "${PROPERTY parent}",
+        "mode": "dec",
+        "value": 1
+      }
+    ],
+    "x": 2
+  },
+  "holder-discs-seat-p1": {
+    "type": "holder",
+    "id": "holder-discs-seat-p1",
+    "parent": "seat-p1",
+    "x": 260,
+    "y": 106,
+    "width": 55,
+    "height": 55,
+    "z": 62127,
+    "dropOffsetX": 2,
+    "dropOffsetY": 2
+  },
+  "deck-discs-seat-p1": {
+    "type": "deck",
+    "id": "deck-discs-seat-p1",
+    "x": 2,
+    "y": 2,
+    "width": 46,
+    "height": 46,
+    "z": 7511,
+    "cardDefaults": {
+      "class": "disc",
+      "width": 45,
+      "height": 45,
+      "borderRadius": 100,
+      "image": "/assets/-992896662_743",
+      "iconColor": "#36639F",
+      "onPileCreation": {
+        "handleCSS": "width:18px; height:18px; background-color:dimgray;color:white;font-size:18px;font-weight:bold; padding:0.22rem 0.22rem 0.22rem 0.22rem;",
+        "handlePosition": "right"
+      },
+      "css": {
+        "border": "3px solid #36639F"
+      }
+    },
+    "cardTypes": {
+      "park": {
+        "bgColor": "#5F8FD3",
+        "alwaysOnTop": true
+      }
+    },
+    "faceTemplates": [
+      {
+        "objects": [
+          {
+            "type": "image",
+            "x": -10,
+            "y": -10,
+            "width": 70,
+            "height": 70,
+            "color": "transparent",
+            "dynamicProperties": {
+              "value": "image"
+            },
+            "svgReplaces": {
+              "#333333": "bgColor"
+            }
+          },
+          {
+            "type": "image",
+            "x": 10,
+            "y": 10,
+            "width": 24,
+            "height": 24,
+            "color": "transparent",
+            "value": "/i/game-icons.net/skoll/spades.svg",
+            "svgReplaces": {
+              "#000": "iconColor"
+            }
+          },
+          {
+            "type": "text",
+            "x": 0,
+            "y": 15,
+            "width": 55,
+            "fontSize": "18",
+            "textAlign": "center",
+            "dynamicProperties": {
+              "value": "textFront",
+              "css": "cssText"
+            }
+          },
+          {
+            "type": "image",
+            "x": 17,
+            "y": 32,
+            "width": 16,
+            "height": 16,
+            "color": "transparent",
+            "dynamicProperties": {
+              "value": "suitIcon"
+            },
+            "svgReplaces": {
+              "#000": "iconColor"
+            }
+          }
+        ]
+      }
+    ],
+    "hoverParent": "holder-discs-seat-p1",
+    "parent": "holder-discs-seat-p1"
+  },
+  "card143": {
+    "deck": "deck-discs-seat-p1",
+    "type": "card",
+    "cardType": "park",
+    "id": "card143",
+    "z": 47969,
+    "parent": "74em"
+  },
+  "card144": {
+    "deck": "deck-discs-seat-p1",
+    "type": "card",
+    "cardType": "park",
+    "id": "card144",
+    "z": 47970,
+    "parent": "74em"
+  },
+  "card145": {
+    "deck": "deck-discs-seat-p1",
+    "type": "card",
+    "cardType": "park",
+    "id": "card145",
+    "z": 47971,
+    "parent": "74em"
+  },
+  "card146": {
+    "deck": "deck-discs-seat-p1",
+    "type": "card",
+    "cardType": "park",
+    "id": "card146",
+    "z": 47972,
+    "parent": "74em"
+  },
+  "card147": {
+    "deck": "deck-discs-seat-p1",
+    "type": "card",
+    "cardType": "park",
+    "id": "card147",
+    "z": 47973,
+    "parent": "74em"
+  },
+  "card148": {
+    "deck": "deck-discs-seat-p1",
+    "type": "card",
+    "cardType": "park",
+    "id": "card148",
+    "z": 47974,
+    "parent": "74em"
+  },
+  "card149": {
+    "deck": "deck-discs-seat-p1",
+    "type": "card",
+    "cardType": "park",
+    "id": "card149",
+    "z": 47975,
+    "parent": "74em"
+  },
+  "card150": {
+    "deck": "deck-discs-seat-p1",
+    "type": "card",
+    "cardType": "park",
+    "id": "card150",
+    "z": 47976,
+    "parent": "74em"
+  },
+  "card151": {
+    "deck": "deck-discs-seat-p1",
+    "type": "card",
+    "cardType": "park",
+    "id": "card151",
+    "z": 47977,
+    "parent": "74em"
+  },
+  "card152": {
+    "deck": "deck-discs-seat-p1",
+    "type": "card",
+    "cardType": "park",
+    "id": "card152",
+    "z": 47978,
+    "parent": "74em"
+  },
+  "card153": {
+    "deck": "deck-discs-seat-p1",
+    "type": "card",
+    "cardType": "park",
+    "id": "card153",
+    "z": 47979,
+    "parent": "74em"
+  },
+  "card154": {
+    "deck": "deck-discs-seat-p1",
+    "type": "card",
+    "cardType": "park",
+    "id": "card154",
+    "z": 47980,
+    "parent": "74em"
+  },
+  "card155": {
+    "deck": "deck-discs-seat-p1",
+    "type": "card",
+    "cardType": "park",
+    "id": "card155",
+    "z": 47981,
+    "parent": "74em"
+  },
+  "card156": {
+    "deck": "deck-discs-seat-p1",
+    "type": "card",
+    "cardType": "park",
+    "id": "card156",
+    "z": 47982,
+    "parent": "74em"
+  },
+  "card157": {
+    "deck": "deck-discs-seat-p1",
+    "type": "card",
+    "cardType": "park",
+    "id": "card157",
+    "z": 47983,
+    "parent": "74em"
+  },
+  "card158": {
+    "deck": "deck-discs-seat-p1",
+    "type": "card",
+    "cardType": "park",
+    "id": "card158",
+    "z": 47984,
+    "parent": "74em"
+  },
+  "card159": {
+    "deck": "deck-discs-seat-p1",
+    "type": "card",
+    "cardType": "park",
+    "id": "card159",
+    "z": 47985,
+    "parent": "74em"
+  },
+  "card160": {
+    "deck": "deck-discs-seat-p1",
+    "type": "card",
+    "cardType": "park",
+    "id": "card160",
+    "z": 47986,
+    "parent": "74em"
+  },
+  "card161": {
+    "deck": "deck-discs-seat-p1",
+    "type": "card",
+    "cardType": "park",
+    "id": "card161",
+    "z": 47987,
+    "parent": "74em"
+  },
+  "card162": {
+    "deck": "deck-discs-seat-p1",
+    "type": "card",
+    "cardType": "park",
+    "id": "card162",
+    "z": 47988,
+    "parent": "74em"
+  },
+  "card163": {
+    "deck": "deck-discs-seat-p1",
+    "type": "card",
+    "cardType": "park",
+    "id": "card163",
+    "z": 47989,
+    "parent": "74em"
+  },
+  "card164": {
+    "deck": "deck-discs-seat-p1",
+    "type": "card",
+    "cardType": "park",
+    "id": "card164",
+    "z": 47990,
+    "parent": "74em"
+  },
+  "card165": {
+    "deck": "deck-discs-seat-p1",
+    "type": "card",
+    "cardType": "park",
+    "id": "card165",
+    "z": 47991,
+    "parent": "74em"
+  },
+  "card166": {
+    "deck": "deck-discs-seat-p1",
+    "type": "card",
+    "cardType": "park",
+    "id": "card166",
+    "z": 47992,
+    "parent": "74em"
+  },
+  "card167": {
+    "deck": "deck-discs-seat-p1",
+    "type": "card",
+    "cardType": "park",
+    "id": "card167",
+    "z": 47993,
+    "parent": "74em"
+  },
+  "card168": {
+    "deck": "deck-discs-seat-p1",
+    "type": "card",
+    "cardType": "park",
+    "id": "card168",
+    "z": 47994,
+    "parent": "74em"
+  },
+  "card169": {
+    "deck": "deck-discs-seat-p1",
+    "type": "card",
+    "cardType": "park",
+    "id": "card169",
+    "z": 47995,
+    "parent": "74em"
+  },
+  "card170": {
+    "deck": "deck-discs-seat-p1",
+    "type": "card",
+    "cardType": "park",
+    "id": "card170",
+    "z": 47996,
+    "parent": "74em"
+  },
+  "card171": {
+    "deck": "deck-discs-seat-p1",
+    "type": "card",
+    "cardType": "park",
+    "id": "card171",
+    "z": 47997,
+    "parent": "74em"
+  },
+  "card172": {
+    "deck": "deck-discs-seat-p1",
+    "type": "card",
+    "cardType": "park",
+    "id": "card172",
+    "z": 47998,
+    "parent": "74em"
+  },
+  "card173": {
+    "deck": "deck-discs-seat-p1",
+    "type": "card",
+    "cardType": "park",
+    "id": "card173",
+    "z": 47999,
+    "parent": "74em"
+  },
+  "card174": {
+    "deck": "deck-discs-seat-p1",
+    "type": "card",
+    "cardType": "park",
+    "id": "card174",
+    "z": 48000,
+    "parent": "74em"
+  },
+  "card175": {
+    "deck": "deck-discs-seat-p1",
+    "type": "card",
+    "cardType": "park",
+    "id": "card175",
+    "z": 48001,
+    "parent": "74em"
+  },
+  "button-recall-parks1": {
+    "type": "button",
+    "id": "button-recall-parks1",
+    "parent": "holder-deck-missions-border",
+    "fixedParent": true,
+    "y": 130,
+    "width": 90,
+    "height": 30,
+    "movableInEdit": false,
+    "text": "Recall",
+    "clickRoutine": [
+      {
+        "func": "RECALL",
+        "holder": "${PROPERTY parent}"
+      },
+      {
+        "func": "FLIP",
+        "holder": "${PROPERTY parent}",
+        "face": 1
+      },
+      {
+        "func": "SHUFFLE",
+        "holder": "${PROPERTY parent}"
+      }
+    ]
+  },
+  "button-recall-parks2": {
+    "type": "button",
+    "id": "button-recall-parks2",
+    "parent": "holder-deck-missions-city",
+    "fixedParent": true,
+    "y": 130,
+    "width": 90,
+    "height": 30,
+    "movableInEdit": false,
+    "text": "Recall",
+    "clickRoutine": [
+      {
+        "func": "RECALL",
+        "holder": "${PROPERTY parent}"
+      },
+      {
+        "func": "FLIP",
+        "holder": "${PROPERTY parent}",
+        "face": 1
+      },
+      {
+        "func": "SHUFFLE",
+        "holder": "${PROPERTY parent}"
+      }
+    ]
+  },
+  "holder-deck-missions-border": {
+    "type": "holder",
+    "id": "holder-deck-missions-border",
+    "x": 1000,
+    "y": 1035,
+    "width": 90,
+    "height": 130,
+    "z": 62228,
+    "dropOffsetX": 0,
+    "dropOffsetY": 0
+  },
+  "deck-missions-border": {
+    "type": "deck",
+    "id": "deck-missions-border",
+    "parent": "holder-deck-missions-border",
+    "x": 4,
+    "y": 4,
+    "width": 66,
+    "height": 66,
+    "z": 72,
+    "cardDefaults": {
+      "class": "missions",
+      "classes": "transition",
+      "width": 90,
+      "height": 130,
+      "enlarge": 3,
+      "bgcolor": "#dbe4ee",
+      "image-bg": "/assets/1350356384_5415",
+      "color-bar-top": "#2b4a78",
+      "css": {
+        "font-weight": "bold"
+      },
+      "cssChapter": "color:white",
+      "onPileCreation": {
+        "handleCSS": {
+          "background": "#000000bb",
+          "color": "#ffffff",
+          "font-weight": "bold"
+        },
+        "handlePosition": "top right"
+      }
+    },
+    "cardTypes": {
+      "pacific": {
+        "chapter": "Pacific\nCoast",
+        "event": "4+ discs: 6 VP\n6+ discs: 14 VP\n7+ discs: 20 VP",
+        "sortingOrder": 1,
+        "image-icon": "/assets/1062061822_261"
+      },
+      "mexico": {
+        "chapter": "Mexico\nBorder",
+        "event": "3+ discs: 6 VP\n4+ discs: 10 VP\n5+ discs: 16 VP",
+        "sortingOrder": 2,
+        "image-icon": "/assets/1062061822_261"
+      },
+      "gulf": {
+        "chapter": "Gulf of Mex. Coast",
+        "event": "4+ discs: 8 VP\n5+ discs: 12 VP\n6+ discs: 18 VP",
+        "sortingOrder": 3,
+        "image-icon": "/assets/1062061822_261"
+      },
+      "atlantic": {
+        "chapter": "Atlantic Coast",
+        "event": "4+ discs: 6 VP\n6+ discs: 14 VP\n7+ discs: 20 VP",
+        "sortingOrder": 4,
+        "image-icon": "/assets/1062061822_261"
+      }
+    },
+    "faceTemplates": [
+      {
+        "objects": [
+          {
+            "type": "image",
+            "x": -30,
+            "y": -30,
+            "width": 120,
+            "height": 220,
+            "dynamicProperties": {
+              "value": "image",
+              "color": "bgcolor"
+            }
+          },
+          {
+            "type": "image",
+            "x": 30,
+            "y": 42,
+            "width": 35,
+            "height": 35,
+            "svgReplaces": {
+              "#000": "color"
+            },
+            "dynamicProperties": {
+              "value": "image-icon",
+              "color": "bgcolor"
+            }
+          },
+          {
+            "type": "image",
+            "x": 0,
+            "y": 0,
+            "width": 120,
+            "height": 40,
+            "svgReplaces": {
+              "#000": "color"
+            },
+            "dynamicProperties": {
+              "value": "image-bar",
+              "color": "color-bar-top"
+            }
+          },
+          {
+            "type": "text",
+            "x": 2,
+            "y": 3,
+            "fontSize": 14,
+            "textAlign": "center",
+            "width": 85,
+            "dynamicProperties": {
+              "value": "chapter",
+              "css": "cssChapter"
+            }
+          },
+          {
+            "type": "text",
+            "x": 28,
+            "y": 29,
+            "fontSize": 14,
+            "textAlign": "left",
+            "width": 112,
+            "dynamicProperties": {
+              "value": "title"
+            }
+          },
+          {
+            "type": "text",
+            "x": 2,
+            "y": 80,
+            "fontSize": 12,
+            "textAlign": "center",
+            "width": 85,
+            "dynamicProperties": {
+              "value": "event"
+            }
+          }
+        ],
+        "border": 1,
+        "radius": 8
+      }
+    ]
+  },
+  "holder-deck-missions-city": {
+    "type": "holder",
+    "id": "holder-deck-missions-city",
+    "x": 884,
+    "width": 90,
+    "height": 130,
+    "z": 62227,
+    "dropOffsetX": 0,
+    "dropOffsetY": 0,
+    "y": 1035
+  },
+  "deck-missions-city": {
+    "type": "deck",
+    "id": "deck-missions-city",
+    "parent": "holder-deck-missions-city",
+    "x": 4,
+    "y": 4,
+    "width": 66,
+    "height": 66,
+    "z": 72,
+    "cardDefaults": {
+      "class": "missions",
+      "classes": "transition",
+      "width": 90,
+      "height": 130,
+      "enlarge": 3,
+      "bgcolor": "#dbe4ee",
+      "image-bg": "/assets/1350356384_5415",
+      "image-test": "/assets/1200250204_328",
+      "color-bar-top": "black",
+      "css": {
+        "font-weight": "bold"
+      },
+      "cssChapter": "color:white",
+      "onPileCreation": {
+        "handleCSS": {
+          "background": "#000000bb",
+          "color": "#ffffff",
+          "font-weight": "bold"
+        },
+        "handlePosition": "top right"
+      }
+    },
+    "cardTypes": {
+      "twos": {
+        "chapter": "Value-2\nCities",
+        "event": "4+ cities: 8 VP\n6+ cities: 16 VP\n7+ cities: 22 VP",
+        "sortingOrder": 1,
+        "image-icon": "/assets/1200250204_328"
+      },
+      "threes": {
+        "chapter": "Value-3\nCities",
+        "event": "4+ cities: 6 VP\n6+ cities: 14 VP\n7+ cities: 20 VP",
+        "sortingOrder": 2,
+        "image-icon": "/assets/-371012403_328"
+      },
+      "fours": {
+        "chapter": "Value-4 \nCities",
+        "event": "3+ cities: 3 VP\n5+ cities: 12 VP\n6+ cities: 18 VP",
+        "sortingOrder": 3,
+        "image-icon": "/assets/337327288_328"
+      },
+      "fives": {
+        "chapter": "Value-5 \nCities",
+        "event": "3+ cities: 3 VP\n5+ cities: 10 VP\n6+ cities: 15 VP",
+        "sortingOrder": 4,
+        "image-icon": "/assets/-1166826199_328"
+      }
+    },
+    "faceTemplates": [
+      {
+        "objects": [
+          {
+            "type": "image",
+            "x": -30,
+            "y": -30,
+            "width": 120,
+            "height": 220,
+            "dynamicProperties": {
+              "value": "image",
+              "color": "bgcolor"
+            }
+          },
+          {
+            "type": "image",
+            "x": 30,
+            "y": 42,
+            "width": 35,
+            "height": 35,
+            "svgReplaces": {
+              "#000": "color"
+            },
+            "dynamicProperties": {
+              "value": "image-icon",
+              "color": "bgcolor"
+            }
+          },
+          {
+            "type": "image",
+            "x": 0,
+            "y": 0,
+            "width": 120,
+            "height": 40,
+            "svgReplaces": {
+              "#000": "color"
+            },
+            "dynamicProperties": {
+              "value": "image-bar",
+              "color": "color-bar-top"
+            }
+          },
+          {
+            "type": "text",
+            "x": 2,
+            "y": 3,
+            "fontSize": 14,
+            "textAlign": "center",
+            "width": 85,
+            "dynamicProperties": {
+              "value": "chapter",
+              "css": "cssChapter"
+            }
+          },
+          {
+            "type": "text",
+            "x": 28,
+            "y": 29,
+            "fontSize": 14,
+            "textAlign": "left",
+            "width": 112,
+            "dynamicProperties": {
+              "value": "title"
+            }
+          },
+          {
+            "type": "text",
+            "x": 2,
+            "y": 80,
+            "fontSize": 12,
+            "textAlign": "center",
+            "width": 85,
+            "dynamicProperties": {
+              "value": "event"
+            }
+          }
+        ],
+        "border": 1,
+        "radius": 8
+      }
+    ]
+  },
+  "card178": {
+    "deck": "deck-missions-city",
+    "type": "card",
+    "cardType": "twos",
+    "id": "card178",
+    "z": 48261,
+    "activeFace": 1,
+    "parent": "holder-mission-city-seat-p4"
+  },
+  "card179": {
+    "deck": "deck-missions-city",
+    "type": "card",
+    "cardType": "threes",
+    "id": "card179",
+    "z": 48259,
+    "activeFace": 1,
+    "parent": "holder-mission-city-seat-p3"
+  },
+  "card180": {
+    "deck": "deck-missions-city",
+    "type": "card",
+    "cardType": "fours",
+    "id": "card180",
+    "z": 48255,
+    "activeFace": 1,
+    "parent": "holder-mission-city-seat-p1"
+  },
+  "box-guide-powers": {
+    "id": "box-guide-powers",
+    "x": 1019,
+    "y": 815,
+    "width": 460,
+    "height": 170,
+    "layer": 0,
+    "z": 32615,
+    "movable": false,
+    "css": {
+      "border": "1px solid black",
+      "background": "silver",
+      "box-shadow": "1px 1px 1px black"
+    }
+  },
+  "text-guide-powers": {
+    "id": "text-guide-powers",
+    "parent": "box-guide-powers",
+    "x": 41,
+    "y": 11,
+    "width": 410,
+    "height": 140,
+    "layer": 3,
+    "z": 85,
+    "movable": false,
+    "css": {
+      "font-weight": "bold",
+      "font-size": "15px",
+      "color": "black",
+      "line-height": "29px",
+      "text-align": "left",
+      "text-shadow": "1px 1px 1px lightgray"
+    },
+    "text": "SPECIAL POWERS (ONE-TIME USE PER PLAYER PER GAME)\n(Protect): protect 1 lost disc from an alien invasion\n(Cover): add 1 disc to an alien base you just captured\n(Neighborhood): capture 1 alien base adjacent to your disc\n(Extra Disc): place 1 extra disc (limit 2x total per round)"
+  },
+  "button-toggle-guide": {
+    "type": "button",
+    "id": "button-toggle-guide",
+    "x": 1490,
+    "y": 814,
+    "height": 55,
+    "z": 43869,
+    "css": {
+      "font-weight": "bold",
+      "border-radius": "7px"
+    },
+    "text": "Hide Guide",
+    "clickRoutine": [
+      {
+        "func": "IF",
+        "operand1": "${PROPERTY text}",
+        "operand2": "Show Guide",
+        "thenRoutine": [
+          {
+            "func": "SET",
+            "collection": [
+              "button-toggle-guide"
+            ],
+            "property": "text",
+            "value": "Hide Guide"
+          },
+          {
+            "func": "SET",
+            "collection": [
+              "box-guide-powers"
+            ],
+            "property": "display",
+            "value": true
+          }
+        ],
+        "elseRoutine": [
+          {
+            "func": "SET",
+            "collection": [
+              "button-toggle-guide"
+            ],
+            "property": "text",
+            "value": "Show Guide"
+          },
+          {
+            "func": "SET",
+            "collection": [
+              "box-guide-powers"
+            ],
+            "property": "display",
+            "value": false
+          }
+        ]
+      }
+    ],
+    "width": 85
+  },
+  "button-recall-parks3": {
+    "type": "button",
+    "id": "button-recall-parks3",
+    "parent": "holder-deck-missions-global",
+    "fixedParent": true,
+    "y": 230,
+    "width": 90,
+    "height": 30,
+    "movableInEdit": false,
+    "text": "Recall",
+    "clickRoutine": [
+      {
+        "func": "RECALL",
+        "holder": "${PROPERTY parent}"
+      },
+      {
+        "func": "FLIP",
+        "holder": "${PROPERTY parent}",
+        "face": 1
+      },
+      {
+        "func": "SHUFFLE",
+        "holder": "${PROPERTY parent}"
+      }
+    ],
+    "x": 130
+  },
+  "holder-deck-missions-global": {
+    "type": "holder",
+    "id": "holder-deck-missions-global",
+    "y": 34,
+    "width": 360,
+    "height": 130,
+    "z": 62209,
+    "dropOffsetX": 0,
+    "dropOffsetY": 0,
+    "stackOffsetX": 90,
+    "parent": "box-missions-global",
+    "css": {
+      "background-color": "transparent"
+    },
+    "x": 20
+  },
+  "deck-missions-global": {
+    "type": "deck",
+    "id": "deck-missions-global",
+    "parent": "holder-deck-missions-global",
+    "x": 4,
+    "y": 4,
+    "width": 66,
+    "height": 66,
+    "z": 72,
+    "cardDefaults": {
+      "class": "missions",
+      "width": 90,
+      "height": 130,
+      "enlarge": 3,
+      "image-bg": "/assets/1350356384_5415",
+      "color-bar-top": "#b9dcc0",
+      "css": {
+        "font-weight": "bold"
+      },
+      "cssChapter": "color:black",
+      "onPileCreation": {
+        "handleCSS": {
+          "background": "#000000bb",
+          "color": "#ffffff",
+          "font-weight": "bold"
+        },
+        "handlePosition": "top right"
+      }
+    },
+    "cardTypes": {
+      "parks": {
+        "chapter": "National\nParks\nDefended",
+        "event": "3+ discs: 5 VP\n5+ discs: 10 VP\n7+ discs: 20 VP",
+        "bgcolor": "beige",
+        "sortingOrder": 1,
+        "image-icon": ""
+      },
+      "alienbases": {
+        "chapter": "Alien\nBases\nCaptured",
+        "event": "5+ discs: 5 VP\n9+ discs: 13 VP\n13+ discs: 25 VP",
+        "bgcolor": "beige",
+        "sortingOrder": 2,
+        "image-icon": ""
+      },
+      "longestchain": {
+        "chapter": "Longest Chain Per Player",
+        "event": "7+ discs: 5 VP\n10+ discs: 12 VP\n14+ discs: 24 VP",
+        "bgcolor": "beige",
+        "sortingOrder": 3,
+        "image-icon": ""
+      },
+      "globalprotection": {
+        "chapter": "Global Protection Bonus",
+        "event": "20 VP if:\n* 4 value-1 cities\n* 4 unique herds\n* touch 4 borders",
+        "bgcolor": "beige",
+        "sortingOrder": 4,
+        "image-icon": ""
+      }
+    },
+    "faceTemplates": [
+      {
+        "objects": [
+          {
+            "type": "image",
+            "x": -30,
+            "y": -30,
+            "width": 120,
+            "height": 220,
+            "dynamicProperties": {
+              "value": "image",
+              "color": "bgcolor"
+            }
+          },
+          {
+            "type": "image",
+            "x": 30,
+            "y": 42,
+            "width": 25,
+            "height": 25,
+            "svgReplaces": {
+              "#000": "color"
+            },
+            "dynamicProperties": {
+              "value": "image-icon",
+              "color": "bgcolor"
+            }
+          },
+          {
+            "type": "image",
+            "x": 0,
+            "y": 0,
+            "width": 120,
+            "height": 60,
+            "svgReplaces": {
+              "#000": "color"
+            },
+            "dynamicProperties": {
+              "value": "image-bar",
+              "color": "color-bar-top"
+            }
+          },
+          {
+            "type": "text",
+            "x": 2,
+            "y": 3,
+            "fontSize": 14,
+            "textAlign": "center",
+            "width": 85,
+            "dynamicProperties": {
+              "value": "chapter",
+              "css": "cssChapter"
+            }
+          },
+          {
+            "type": "text",
+            "x": 28,
+            "y": 29,
+            "fontSize": 14,
+            "textAlign": "left",
+            "width": 112,
+            "dynamicProperties": {
+              "value": "title"
+            }
+          },
+          {
+            "type": "text",
+            "x": 1,
+            "y": 70,
+            "fontSize": 11,
+            "textAlign": "center",
+            "width": 87,
+            "dynamicProperties": {
+              "value": "event"
+            }
+          }
+        ],
+        "border": 1,
+        "radius": 8
+      }
+    ]
+  },
+  "card182": {
+    "deck": "deck-missions-global",
+    "type": "card",
+    "cardType": "parks",
+    "id": "card182",
+    "z": 3,
+    "activeFace": 1,
+    "hoverParent": "holder-deck-missions-global",
+    "parent": "holder-deck-missions-global",
+    "x": 180
+  },
+  "card184": {
+    "deck": "deck-missions-global",
+    "type": "card",
+    "cardType": "alienbases",
+    "id": "card184",
+    "z": 2,
+    "activeFace": 1,
+    "parent": "holder-deck-missions-global",
+    "x": 90
+  },
+  "card185": {
+    "deck": "deck-missions-global",
+    "type": "card",
+    "cardType": "longestchain",
+    "id": "card185",
+    "z": 4,
+    "activeFace": 1,
+    "hoverParent": "holder-deck-missions-global",
+    "parent": "holder-deck-missions-global",
+    "x": 270
+  },
+  "card187": {
+    "deck": "deck-missions-global",
+    "type": "card",
+    "cardType": "globalprotection",
+    "id": "card187",
+    "z": 1,
+    "activeFace": 1,
+    "parent": "holder-deck-missions-global"
+  },
+  "box-seat-p2": {
+    "id": "box-seat-p2",
+    "x": 10,
+    "y": 255,
+    "width": 335,
+    "height": 235,
+    "layer": -3,
+    "z": 62103,
+    "movable": false,
+    "css": {
+      "border": "1px solid black",
+      "background": "silver",
+      "box-shadow": "1px 1px 1px black"
+    }
+  },
+  "seat-p2": {
+    "type": "seat",
+    "id": "seat-p2",
+    "x": 7,
+    "y": 4,
+    "z": 43722,
+    "parent": "box-seat-p2",
+    "width": 210,
+    "css": {
+      "default": {
+        "border": "5px solid #999999",
+        "box-shadow": "0 2px 5px #00000066",
+        "font-size": "30px"
+      },
+      ".seated": {
+        "background": "#D3C2F2",
+        "border": "5px solid #000000",
+        "color": "black"
+      },
+      ".seated.turn": {
+        "border": "5px dotted black"
+      }
+    },
+    "index": 2
+  },
+  "holder-tokens-seat-p2": {
+    "type": "holder",
+    "id": "holder-tokens-seat-p2",
+    "parent": "seat-p2",
+    "y": 172,
+    "width": 360,
+    "height": 53,
+    "scale": 0.9,
+    "z": 62128,
+    "image": "/i/game-icons.net/delapouite/plain-circle.svg",
+    "onEnter": {
+      "activeFace": 1
+    },
+    "onLeave": {
+      "activeFace": 1
+    },
+    "preventPiles": true,
+    "stackOffsetX": 16,
+    "enterRoutine": [
+      {
+        "func": "CALL",
+        "routine": "calculateRoutine",
+        "widget": "button-code",
+        "return": true
+      }
+    ],
+    "leaveRoutine": [
+      {
+        "func": "CALL",
+        "routine": "calculateRoutine",
+        "widget": "button-code",
+        "return": true
+      }
+    ],
+    "x": -26,
+    "dropOffsetY": 2,
+    "css": {
+      "opacity": 0.8
+    }
+  },
+  "button-endturn-seat-p2": {
+    "type": "button",
+    "id": "button-endturn-seat-p2",
+    "parent": "seat-p2",
+    "x": 220,
+    "height": 50,
+    "z": 43723,
+    "css": {
+      "font-size": "20px",
+      "line-height": "20px",
+      "font-weight": "bold",
+      "color": "black",
+      "border-radius": "7px",
+      "background-color": "#D3C2F2"
+    },
+    "text": "End Turn",
+    "clickRoutine": [
+      {
+        "func": "TURN",
+        "turnCycle": "forward"
+      }
+    ],
+    "y": -4,
+    "width": 100
+  },
+  "power-p-p2": {
+    "type": "basic",
+    "id": "power-p-p2",
+    "parent": "seat-p2",
+    "y": 98,
+    "width": 30,
+    "height": 30,
+    "z": 3499,
+    "movable": false,
+    "faces": [
+      {
+        "css": {
+          "opacity": 0.5,
+          "background": "maroon",
+          "border-color": "black",
+          "border-radius": "8px",
+          "border-style": "solid",
+          "border-width": "2px",
+          "color": "white",
+          "font-size": "20px",
+          "line-height": "30px",
+          "text-align": "center"
+        },
+        "text": "P✗"
+      },
+      {
+        "css": {
+          "opacity": 0.5,
+          "background": "darkgreen",
+          "border-color": "black",
+          "border-radius": "8px",
+          "border-style": "solid",
+          "border-width": "2px",
+          "color": "white",
+          "font-size": "20px",
+          "line-height": "30px",
+          "text-align": "center"
+        },
+        "text": "P"
+      }
+    ],
+    "linkedToSeat": "seat-p2",
+    "x": 173,
+    "class": "power",
+    "activeFace": 1
+  },
+  "power-c-p2": {
+    "type": "basic",
+    "id": "power-c-p2",
+    "parent": "seat-p2",
+    "x": 213,
+    "y": 98,
+    "width": 30,
+    "height": 30,
+    "z": 3494,
+    "movable": false,
+    "faces": [
+      {
+        "css": {
+          "opacity": 0.5,
+          "background": "maroon",
+          "border-color": "black",
+          "border-radius": "8px",
+          "border-style": "solid",
+          "border-width": "2px",
+          "color": "white",
+          "font-size": "20px",
+          "line-height": "30px",
+          "text-align": "center"
+        },
+        "text": "C✗"
+      },
+      {
+        "css": {
+          "opacity": 0.5,
+          "background": "darkgreen",
+          "border-color": "black",
+          "border-radius": "8px",
+          "border-style": "solid",
+          "border-width": "2px",
+          "color": "white",
+          "font-size": "20px",
+          "line-height": "30px",
+          "text-align": "center"
+        },
+        "text": "C"
+      }
+    ],
+    "linkedToSeat": "seat-p2",
+    "class": "power",
+    "activeFace": 1
+  },
+  "power-n-p2": {
+    "type": "basic",
+    "id": "power-n-p2",
+    "parent": "seat-p2",
+    "y": 136,
+    "width": 30,
+    "height": 30,
+    "z": 3500,
+    "movable": false,
+    "faces": [
+      {
+        "css": {
+          "opacity": 0.5,
+          "background": "maroon",
+          "border-color": "black",
+          "border-radius": "8px",
+          "border-style": "solid",
+          "border-width": "2px",
+          "color": "white",
+          "font-size": "20px",
+          "line-height": "30px",
+          "text-align": "center"
+        },
+        "text": "N✗"
+      },
+      {
+        "css": {
+          "opacity": 0.5,
+          "background": "darkgreen",
+          "border-color": "black",
+          "border-radius": "8px",
+          "border-style": "solid",
+          "border-width": "2px",
+          "color": "white",
+          "font-size": "20px",
+          "line-height": "30px",
+          "text-align": "center"
+        },
+        "text": "N"
+      }
+    ],
+    "linkedToSeat": "seat-p2",
+    "x": 173,
+    "class": "power",
+    "activeFace": 1
+  },
+  "power-e-p2": {
+    "type": "basic",
+    "id": "power-e-p2",
+    "parent": "seat-p2",
+    "x": 213,
+    "y": 136,
+    "width": 30,
+    "height": 30,
+    "z": 3501,
+    "movable": false,
+    "faces": [
+      {
+        "css": {
+          "opacity": 0.5,
+          "background": "maroon",
+          "border-color": "black",
+          "border-radius": "8px",
+          "border-style": "solid",
+          "border-width": "2px",
+          "color": "white",
+          "font-size": "20px",
+          "line-height": "30px",
+          "text-align": "center"
+        },
+        "text": "E✗"
+      },
+      {
+        "css": {
+          "opacity": 0.5,
+          "background": "darkgreen",
+          "border-color": "black",
+          "border-radius": "8px",
+          "border-style": "solid",
+          "border-width": "2px",
+          "color": "white",
+          "font-size": "20px",
+          "line-height": "30px",
+          "text-align": "center"
+        },
+        "text": "E"
+      }
+    ],
+    "linkedToSeat": "seat-p2",
+    "class": "power",
+    "activeFace": 1
+  },
+  "holder-mission-border-seat-p2": {
+    "type": "holder",
+    "id": "holder-mission-border-seat-p2",
+    "parent": "seat-p2",
+    "x": 76,
+    "y": 47,
+    "width": 90,
+    "height": 130,
+    "z": 62131,
+    "scale": 0.9,
+    "dropOffsetX": 0,
+    "dropOffsetY": 0
+  },
+  "holder-mission-city-seat-p2": {
+    "type": "holder",
+    "id": "holder-mission-city-seat-p2",
+    "parent": "seat-p2",
+    "y": 47,
+    "width": 90,
+    "height": 130,
+    "z": 62130,
+    "x": -10,
+    "scale": 0.9,
+    "dropOffsetX": 0,
+    "dropOffsetY": 0
+  },
+  "card189": {
+    "deck": "deck-missions-city",
+    "type": "card",
+    "cardType": "fives",
+    "id": "card189",
+    "z": 48257,
+    "activeFace": 1,
+    "parent": "holder-mission-city-seat-p2"
+  },
+  "label-score-seat-p2": {
+    "type": "label",
+    "id": "label-score-seat-p2",
+    "parent": "seat-p2",
+    "y": 55,
+    "width": 130,
+    "height": 35,
+    "z": 32,
+    "css": "font-size:28px;color:black",
+    "editable": true,
+    "x": 164,
+    "text": 0
+  },
+  "button-score-inc-x-p2": {
+    "type": "button",
+    "id": "button-score-inc-x-p2",
+    "parent": "label-score-seat-p2",
+    "x": 125,
+    "y": 0,
+    "inheritFrom": "button-score-inc-p2",
+    "text": "+X",
+    "clickRoutine": [
+      "var score = ${PROPERTY parent}",
+      "var area = ${PROPERTY parent OF $score}",
+      "var seat = ${PROPERTY linkedToSeat OF $area}",
+      {
+        "func": "IF",
+        "operand1": "${PROPERTY player OF $seat}",
+        "operand2": "",
+        "thenRoutine": [
+          "var playerDesc = 'Player ' + ${PROPERTY index OF $seat}"
+        ],
+        "elseRoutine": [
+          "var playerDesc = ${PROPERTY player OF $seat}"
+        ]
+      },
+      {
+        "func": "INPUT",
+        "header": "Add this many points to your score:",
+        "confirmButtonText": "Add",
+        "cancelButtonText": "Cancel",
+        "fields": [
+          {
+            "type": "number",
+            "variable": "addToScore",
+            "value": ""
+          }
+        ]
+      },
+      "var checkInt = ${addToScore} % 1",
+      {
+        "note": "Sanity check / typo avoidance 1 of 2: only add value if it is an integer",
+        "func": "IF",
+        "operand1": "${checkInt}",
+        "operand2": 0,
+        "thenRoutine": [
+          {
+            "note": "Sanity check / typo avoidance 2 of 2: only add value if it is a three-digit number",
+            "func": "IF",
+            "operand1": "${addToScore}",
+            "relation": "<",
+            "operand2": 1000,
+            "thenRoutine": [
+              {
+                "func": "IF",
+                "operand1": "${addToScore}",
+                "relation": ">",
+                "operand2": -1000,
+                "thenRoutine": [
+                  {
+                    "func": "LABEL",
+                    "label": "${score}",
+                    "mode": "inc",
+                    "value": "${addToScore}"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "button-score-inc-p2": {
+    "type": "button",
+    "id": "button-score-inc-p2",
+    "parent": "label-score-seat-p2",
+    "x": 95,
+    "width": 32,
+    "height": 32,
+    "movableInEdit": false,
+    "css": "font-size: 18px; font-weight:bold",
+    "text": "+1",
+    "clickRoutine": [
+      {
+        "func": "LABEL",
+        "label": "${PROPERTY parent}",
+        "mode": "inc",
+        "value": 1
+      }
+    ]
+  },
+  "button-score-dec-p2": {
+    "type": "button",
+    "id": "button-score-dec-p2",
+    "parent": "label-score-seat-p2",
+    "width": 32,
+    "height": 32,
+    "movableInEdit": false,
+    "classes": "symbols",
+    "css": "font-size: 18px; font-weight:bold",
+    "text": "remove",
+    "clickRoutine": [
+      {
+        "func": "LABEL",
+        "label": "${PROPERTY parent}",
+        "mode": "dec",
+        "value": 1
+      }
+    ],
+    "x": 2
+  },
+  "holder-discs-seat-p2": {
+    "type": "holder",
+    "id": "holder-discs-seat-p2",
+    "parent": "seat-p2",
+    "x": 260,
+    "y": 106,
+    "width": 55,
+    "height": 55,
+    "z": 62127,
+    "dropOffsetX": 2,
+    "dropOffsetY": 2
+  },
+  "deck-discs-seat-p2": {
+    "type": "deck",
+    "id": "deck-discs-seat-p2",
+    "x": 2,
+    "y": 2,
+    "width": 46,
+    "height": 46,
+    "z": 7511,
+    "cardDefaults": {
+      "class": "disc",
+      "width": 45,
+      "height": 45,
+      "borderRadius": 100,
+      "image": "/assets/-992896662_743",
+      "iconColor": "#8D72C9",
+      "onPileCreation": {
+        "handleCSS": "width:18px; height:18px; background-color:dimgray;color:white;font-size:18px;font-weight:bold; padding:0.22rem 0.22rem 0.22rem 0.22rem;",
+        "handlePosition": "right"
+      },
+      "css": {
+        "border": "3px solid #8D72C9"
+      }
+    },
+    "cardTypes": {
+      "park": {
+        "bgColor": "#D3C2F2",
+        "alwaysOnTop": true
+      }
+    },
+    "faceTemplates": [
+      {
+        "objects": [
+          {
+            "type": "image",
+            "x": -10,
+            "y": -10,
+            "width": 70,
+            "height": 70,
+            "color": "transparent",
+            "dynamicProperties": {
+              "value": "image"
+            },
+            "svgReplaces": {
+              "#333333": "bgColor"
+            }
+          },
+          {
+            "type": "image",
+            "x": 10,
+            "y": 10,
+            "width": 24,
+            "height": 24,
+            "color": "transparent",
+            "value": "/i/game-icons.net/skoll/diamonds.svg",
+            "svgReplaces": {
+              "#000": "iconColor"
+            }
+          },
+          {
+            "type": "text",
+            "x": 0,
+            "y": 15,
+            "width": 55,
+            "fontSize": "18",
+            "textAlign": "center",
+            "dynamicProperties": {
+              "value": "textFront",
+              "css": "cssText"
+            }
+          },
+          {
+            "type": "image",
+            "x": 17,
+            "y": 32,
+            "width": 16,
+            "height": 16,
+            "color": "transparent",
+            "dynamicProperties": {
+              "value": "suitIcon"
+            },
+            "svgReplaces": {
+              "#000": "iconColor"
+            }
+          }
+        ]
+      }
+    ],
+    "hoverParent": "holder-discs-seat-p1",
+    "parent": "holder-discs-seat-p2"
+  },
+  "card190": {
+    "deck": "deck-discs-seat-p2",
+    "type": "card",
+    "cardType": "park",
+    "id": "card190",
+    "z": 48002,
+    "parent": "qqjj"
+  },
+  "card191": {
+    "deck": "deck-discs-seat-p2",
+    "type": "card",
+    "cardType": "park",
+    "id": "card191",
+    "z": 48003,
+    "parent": "qqjj"
+  },
+  "card192": {
+    "deck": "deck-discs-seat-p2",
+    "type": "card",
+    "cardType": "park",
+    "id": "card192",
+    "z": 48004,
+    "parent": "qqjj"
+  },
+  "card193": {
+    "deck": "deck-discs-seat-p2",
+    "type": "card",
+    "cardType": "park",
+    "id": "card193",
+    "z": 48005,
+    "parent": "qqjj"
+  },
+  "card194": {
+    "deck": "deck-discs-seat-p2",
+    "type": "card",
+    "cardType": "park",
+    "id": "card194",
+    "z": 48006,
+    "parent": "qqjj"
+  },
+  "card195": {
+    "deck": "deck-discs-seat-p2",
+    "type": "card",
+    "cardType": "park",
+    "id": "card195",
+    "z": 48007,
+    "parent": "qqjj"
+  },
+  "card196": {
+    "deck": "deck-discs-seat-p2",
+    "type": "card",
+    "cardType": "park",
+    "id": "card196",
+    "z": 48008,
+    "hoverParent": "holder-discs-seat-p2",
+    "parent": "qqjj"
+  },
+  "card197": {
+    "deck": "deck-discs-seat-p2",
+    "type": "card",
+    "cardType": "park",
+    "id": "card197",
+    "z": 48009,
+    "parent": "qqjj"
+  },
+  "card198": {
+    "deck": "deck-discs-seat-p2",
+    "type": "card",
+    "cardType": "park",
+    "id": "card198",
+    "z": 48010,
+    "parent": "qqjj"
+  },
+  "card199": {
+    "deck": "deck-discs-seat-p2",
+    "type": "card",
+    "cardType": "park",
+    "id": "card199",
+    "z": 48011,
+    "parent": "qqjj"
+  },
+  "card200": {
+    "deck": "deck-discs-seat-p2",
+    "type": "card",
+    "cardType": "park",
+    "id": "card200",
+    "z": 48012,
+    "parent": "qqjj"
+  },
+  "card201": {
+    "deck": "deck-discs-seat-p2",
+    "type": "card",
+    "cardType": "park",
+    "id": "card201",
+    "z": 48013,
+    "parent": "qqjj"
+  },
+  "card202": {
+    "deck": "deck-discs-seat-p2",
+    "type": "card",
+    "cardType": "park",
+    "id": "card202",
+    "z": 48014,
+    "parent": "qqjj"
+  },
+  "card203": {
+    "deck": "deck-discs-seat-p2",
+    "type": "card",
+    "cardType": "park",
+    "id": "card203",
+    "z": 48015,
+    "parent": "qqjj"
+  },
+  "card204": {
+    "deck": "deck-discs-seat-p2",
+    "type": "card",
+    "cardType": "park",
+    "id": "card204",
+    "z": 48016,
+    "parent": "qqjj"
+  },
+  "card205": {
+    "deck": "deck-discs-seat-p2",
+    "type": "card",
+    "cardType": "park",
+    "id": "card205",
+    "z": 48017,
+    "parent": "qqjj"
+  },
+  "card206": {
+    "deck": "deck-discs-seat-p2",
+    "type": "card",
+    "cardType": "park",
+    "id": "card206",
+    "z": 48018,
+    "parent": "qqjj"
+  },
+  "card207": {
+    "deck": "deck-discs-seat-p2",
+    "type": "card",
+    "cardType": "park",
+    "id": "card207",
+    "z": 48019,
+    "parent": "qqjj"
+  },
+  "card208": {
+    "deck": "deck-discs-seat-p2",
+    "type": "card",
+    "cardType": "park",
+    "id": "card208",
+    "z": 48020,
+    "parent": "qqjj"
+  },
+  "card209": {
+    "deck": "deck-discs-seat-p2",
+    "type": "card",
+    "cardType": "park",
+    "id": "card209",
+    "z": 48021,
+    "parent": "qqjj"
+  },
+  "card210": {
+    "deck": "deck-discs-seat-p2",
+    "type": "card",
+    "cardType": "park",
+    "id": "card210",
+    "z": 48022,
+    "parent": "qqjj"
+  },
+  "card211": {
+    "deck": "deck-discs-seat-p2",
+    "type": "card",
+    "cardType": "park",
+    "id": "card211",
+    "z": 48023,
+    "parent": "qqjj"
+  },
+  "card212": {
+    "deck": "deck-discs-seat-p2",
+    "type": "card",
+    "cardType": "park",
+    "id": "card212",
+    "z": 48024,
+    "parent": "qqjj"
+  },
+  "card213": {
+    "deck": "deck-discs-seat-p2",
+    "type": "card",
+    "cardType": "park",
+    "id": "card213",
+    "z": 48025,
+    "parent": "qqjj"
+  },
+  "card214": {
+    "deck": "deck-discs-seat-p2",
+    "type": "card",
+    "cardType": "park",
+    "id": "card214",
+    "z": 48026,
+    "parent": "qqjj"
+  },
+  "card215": {
+    "deck": "deck-discs-seat-p2",
+    "type": "card",
+    "cardType": "park",
+    "id": "card215",
+    "z": 48027,
+    "parent": "qqjj"
+  },
+  "card216": {
+    "deck": "deck-discs-seat-p2",
+    "type": "card",
+    "cardType": "park",
+    "id": "card216",
+    "z": 48028,
+    "parent": "qqjj"
+  },
+  "card217": {
+    "deck": "deck-discs-seat-p2",
+    "type": "card",
+    "cardType": "park",
+    "id": "card217",
+    "z": 48029,
+    "parent": "qqjj"
+  },
+  "card218": {
+    "deck": "deck-discs-seat-p2",
+    "type": "card",
+    "cardType": "park",
+    "id": "card218",
+    "z": 48030,
+    "parent": "qqjj"
+  },
+  "card219": {
+    "deck": "deck-discs-seat-p2",
+    "type": "card",
+    "cardType": "park",
+    "id": "card219",
+    "z": 48031,
+    "parent": "qqjj"
+  },
+  "card220": {
+    "deck": "deck-discs-seat-p2",
+    "type": "card",
+    "cardType": "park",
+    "id": "card220",
+    "z": 48032,
+    "parent": "qqjj"
+  },
+  "card221": {
+    "deck": "deck-discs-seat-p2",
+    "type": "card",
+    "cardType": "park",
+    "id": "card221",
+    "z": 48033,
+    "parent": "qqjj"
+  },
+  "card222": {
+    "deck": "deck-discs-seat-p2",
+    "type": "card",
+    "cardType": "park",
+    "id": "card222",
+    "z": 48034,
+    "hoverParent": "holder-discs-seat-p2",
+    "parent": "qqjj"
+  },
+  "box-seat-p3": {
+    "id": "box-seat-p3",
+    "x": 10,
+    "y": 501,
+    "width": 335,
+    "height": 235,
+    "layer": -3,
+    "z": 62103,
+    "movable": false,
+    "css": {
+      "border": "1px solid black",
+      "background": "silver",
+      "box-shadow": "1px 1px 1px black"
+    }
+  },
+  "seat-p3": {
+    "type": "seat",
+    "id": "seat-p3",
+    "x": 7,
+    "y": 4,
+    "z": 43722,
+    "parent": "box-seat-p3",
+    "width": 210,
+    "css": {
+      "default": {
+        "border": "5px solid #999999",
+        "box-shadow": "0 2px 5px #00000066",
+        "font-size": "30px"
+      },
+      ".seated": {
+        "background": "#F09A80",
+        "border": "5px solid #000000",
+        "color": "black"
+      },
+      ".seated.turn": {
+        "border": "5px dotted black"
+      }
+    },
+    "index": 3
+  },
+  "holder-tokens-seat-p3": {
+    "type": "holder",
+    "id": "holder-tokens-seat-p3",
+    "parent": "seat-p3",
+    "y": 172,
+    "width": 360,
+    "height": 53,
+    "scale": 0.9,
+    "z": 62128,
+    "image": "/i/game-icons.net/delapouite/plain-circle.svg",
+    "onEnter": {
+      "activeFace": 1
+    },
+    "onLeave": {
+      "activeFace": 1
+    },
+    "preventPiles": true,
+    "stackOffsetX": 16,
+    "enterRoutine": [
+      {
+        "func": "CALL",
+        "routine": "calculateRoutine",
+        "widget": "button-code",
+        "return": true
+      }
+    ],
+    "leaveRoutine": [
+      {
+        "func": "CALL",
+        "routine": "calculateRoutine",
+        "widget": "button-code",
+        "return": true
+      }
+    ],
+    "x": -26,
+    "dropOffsetY": 2,
+    "css": {
+      "opacity": 0.8
+    }
+  },
+  "button-endturn-seat-p3": {
+    "type": "button",
+    "id": "button-endturn-seat-p3",
+    "parent": "seat-p3",
+    "x": 220,
+    "height": 50,
+    "z": 43723,
+    "css": {
+      "font-size": "20px",
+      "line-height": "20px",
+      "font-weight": "bold",
+      "color": "black",
+      "border-radius": "7px",
+      "background-color": "#F09A80"
+    },
+    "text": "End Turn",
+    "clickRoutine": [
+      {
+        "func": "TURN",
+        "turnCycle": "forward"
+      }
+    ],
+    "y": -4,
+    "width": 100
+  },
+  "power-p-p3": {
+    "type": "basic",
+    "id": "power-p-p3",
+    "parent": "seat-p3",
+    "y": 98,
+    "width": 30,
+    "height": 30,
+    "z": 3499,
+    "movable": false,
+    "faces": [
+      {
+        "css": {
+          "opacity": 0.5,
+          "background": "maroon",
+          "border-color": "black",
+          "border-radius": "8px",
+          "border-style": "solid",
+          "border-width": "2px",
+          "color": "white",
+          "font-size": "20px",
+          "line-height": "30px",
+          "text-align": "center"
+        },
+        "text": "P✗"
+      },
+      {
+        "css": {
+          "opacity": 0.5,
+          "background": "darkgreen",
+          "border-color": "black",
+          "border-radius": "8px",
+          "border-style": "solid",
+          "border-width": "2px",
+          "color": "white",
+          "font-size": "20px",
+          "line-height": "30px",
+          "text-align": "center"
+        },
+        "text": "P"
+      }
+    ],
+    "linkedToSeat": "seat-p3",
+    "x": 173,
+    "class": "power",
+    "activeFace": 1
+  },
+  "power-c-p3": {
+    "type": "basic",
+    "id": "power-c-p3",
+    "parent": "seat-p3",
+    "x": 213,
+    "y": 98,
+    "width": 30,
+    "height": 30,
+    "z": 3494,
+    "movable": false,
+    "faces": [
+      {
+        "css": {
+          "opacity": 0.5,
+          "background": "maroon",
+          "border-color": "black",
+          "border-radius": "8px",
+          "border-style": "solid",
+          "border-width": "2px",
+          "color": "white",
+          "font-size": "20px",
+          "line-height": "30px",
+          "text-align": "center"
+        },
+        "text": "C✗"
+      },
+      {
+        "css": {
+          "opacity": 0.5,
+          "background": "darkgreen",
+          "border-color": "black",
+          "border-radius": "8px",
+          "border-style": "solid",
+          "border-width": "2px",
+          "color": "white",
+          "font-size": "20px",
+          "line-height": "30px",
+          "text-align": "center"
+        },
+        "text": "C"
+      }
+    ],
+    "linkedToSeat": "seat-p3",
+    "class": "power",
+    "activeFace": 1
+  },
+  "power-n-p3": {
+    "type": "basic",
+    "id": "power-n-p3",
+    "parent": "seat-p3",
+    "y": 136,
+    "width": 30,
+    "height": 30,
+    "z": 3500,
+    "movable": false,
+    "faces": [
+      {
+        "css": {
+          "opacity": 0.5,
+          "background": "maroon",
+          "border-color": "black",
+          "border-radius": "8px",
+          "border-style": "solid",
+          "border-width": "2px",
+          "color": "white",
+          "font-size": "20px",
+          "line-height": "30px",
+          "text-align": "center"
+        },
+        "text": "N✗"
+      },
+      {
+        "css": {
+          "opacity": 0.5,
+          "background": "darkgreen",
+          "border-color": "black",
+          "border-radius": "8px",
+          "border-style": "solid",
+          "border-width": "2px",
+          "color": "white",
+          "font-size": "20px",
+          "line-height": "30px",
+          "text-align": "center"
+        },
+        "text": "N"
+      }
+    ],
+    "linkedToSeat": "seat-p3",
+    "x": 173,
+    "class": "power",
+    "activeFace": 1
+  },
+  "power-e-p3": {
+    "type": "basic",
+    "id": "power-e-p3",
+    "parent": "seat-p3",
+    "x": 213,
+    "y": 136,
+    "width": 30,
+    "height": 30,
+    "z": 3501,
+    "movable": false,
+    "faces": [
+      {
+        "css": {
+          "opacity": 0.5,
+          "background": "maroon",
+          "border-color": "black",
+          "border-radius": "8px",
+          "border-style": "solid",
+          "border-width": "2px",
+          "color": "white",
+          "font-size": "20px",
+          "line-height": "30px",
+          "text-align": "center"
+        },
+        "text": "E✗"
+      },
+      {
+        "css": {
+          "opacity": 0.5,
+          "background": "darkgreen",
+          "border-color": "black",
+          "border-radius": "8px",
+          "border-style": "solid",
+          "border-width": "2px",
+          "color": "white",
+          "font-size": "20px",
+          "line-height": "30px",
+          "text-align": "center"
+        },
+        "text": "E"
+      }
+    ],
+    "linkedToSeat": "seat-p3",
+    "class": "power",
+    "activeFace": 1
+  },
+  "holder-mission-border-seat-p3": {
+    "type": "holder",
+    "id": "holder-mission-border-seat-p3",
+    "parent": "seat-p3",
+    "x": 76,
+    "y": 47,
+    "width": 90,
+    "height": 130,
+    "z": 62131,
+    "scale": 0.9,
+    "dropOffsetX": 0,
+    "dropOffsetY": 0
+  },
+  "holder-mission-city-seat-p3": {
+    "type": "holder",
+    "id": "holder-mission-city-seat-p3",
+    "parent": "seat-p3",
+    "y": 47,
+    "width": 90,
+    "height": 130,
+    "z": 62130,
+    "x": -10,
+    "scale": 0.9,
+    "dropOffsetX": 0,
+    "dropOffsetY": 0
+  },
+  "label-score-seat-p3": {
+    "type": "label",
+    "id": "label-score-seat-p3",
+    "parent": "seat-p3",
+    "y": 55,
+    "width": 130,
+    "height": 35,
+    "z": 32,
+    "css": "font-size:28px;color:black",
+    "editable": true,
+    "text": 0,
+    "x": 164
+  },
+  "button-score-inc-x-p3": {
+    "type": "button",
+    "id": "button-score-inc-x-p3",
+    "parent": "label-score-seat-p3",
+    "x": 125,
+    "y": 0,
+    "inheritFrom": "button-score-inc-p3",
+    "text": "+X",
+    "clickRoutine": [
+      "var score = ${PROPERTY parent}",
+      "var area = ${PROPERTY parent OF $score}",
+      "var seat = ${PROPERTY linkedToSeat OF $area}",
+      {
+        "func": "IF",
+        "operand1": "${PROPERTY player OF $seat}",
+        "operand2": "",
+        "thenRoutine": [
+          "var playerDesc = 'Player ' + ${PROPERTY index OF $seat}"
+        ],
+        "elseRoutine": [
+          "var playerDesc = ${PROPERTY player OF $seat}"
+        ]
+      },
+      {
+        "func": "INPUT",
+        "header": "Add this many points to your score:",
+        "confirmButtonText": "Add",
+        "cancelButtonText": "Cancel",
+        "fields": [
+          {
+            "type": "number",
+            "variable": "addToScore",
+            "value": ""
+          }
+        ]
+      },
+      "var checkInt = ${addToScore} % 1",
+      {
+        "note": "Sanity check / typo avoidance 1 of 2: only add value if it is an integer",
+        "func": "IF",
+        "operand1": "${checkInt}",
+        "operand2": 0,
+        "thenRoutine": [
+          {
+            "note": "Sanity check / typo avoidance 2 of 2: only add value if it is a three-digit number",
+            "func": "IF",
+            "operand1": "${addToScore}",
+            "relation": "<",
+            "operand2": 1000,
+            "thenRoutine": [
+              {
+                "func": "IF",
+                "operand1": "${addToScore}",
+                "relation": ">",
+                "operand2": -1000,
+                "thenRoutine": [
+                  {
+                    "func": "LABEL",
+                    "label": "${score}",
+                    "mode": "inc",
+                    "value": "${addToScore}"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "button-score-inc-p3": {
+    "type": "button",
+    "id": "button-score-inc-p3",
+    "parent": "label-score-seat-p3",
+    "x": 95,
+    "width": 32,
+    "height": 32,
+    "movableInEdit": false,
+    "css": "font-size: 18px; font-weight:bold",
+    "text": "+1",
+    "clickRoutine": [
+      {
+        "func": "LABEL",
+        "label": "${PROPERTY parent}",
+        "mode": "inc",
+        "value": 1
+      }
+    ]
+  },
+  "button-score-dec-p3": {
+    "type": "button",
+    "id": "button-score-dec-p3",
+    "parent": "label-score-seat-p3",
+    "width": 32,
+    "height": 32,
+    "movableInEdit": false,
+    "classes": "symbols",
+    "css": "font-size: 18px; font-weight:bold",
+    "text": "remove",
+    "clickRoutine": [
+      {
+        "func": "LABEL",
+        "label": "${PROPERTY parent}",
+        "mode": "dec",
+        "value": 1
+      }
+    ],
+    "x": 2
+  },
+  "holder-discs-seat-p3": {
+    "type": "holder",
+    "id": "holder-discs-seat-p3",
+    "parent": "seat-p3",
+    "x": 260,
+    "y": 106,
+    "width": 55,
+    "height": 55,
+    "z": 62127,
+    "dropOffsetX": 2,
+    "dropOffsetY": 2
+  },
+  "deck-discs-seat-p3": {
+    "type": "deck",
+    "id": "deck-discs-seat-p3",
+    "x": 2,
+    "y": 2,
+    "width": 46,
+    "height": 46,
+    "z": 7511,
+    "cardDefaults": {
+      "class": "disc",
+      "width": 45,
+      "height": 45,
+      "borderRadius": 100,
+      "image": "/assets/-992896662_743",
+      "iconColor": "#C0664C",
+      "onPileCreation": {
+        "handleCSS": "width:18px; height:18px; background-color:dimgray;color:white;font-size:18px;font-weight:bold; padding:0.22rem 0.22rem 0.22rem 0.22rem;",
+        "handlePosition": "right"
+      },
+      "css": {
+        "border": "3px solid #C0664C"
+      }
+    },
+    "cardTypes": {
+      "park": {
+        "bgColor": "#F09A80",
+        "alwaysOnTop": true
+      }
+    },
+    "faceTemplates": [
+      {
+        "objects": [
+          {
+            "type": "image",
+            "x": -10,
+            "y": -10,
+            "width": 70,
+            "height": 70,
+            "color": "transparent",
+            "dynamicProperties": {
+              "value": "image"
+            },
+            "svgReplaces": {
+              "#333333": "bgColor"
+            }
+          },
+          {
+            "type": "image",
+            "x": 10,
+            "y": 10,
+            "width": 24,
+            "height": 24,
+            "color": "transparent",
+            "value": "/i/game-icons.net/skoll/hearts.svg",
+            "svgReplaces": {
+              "#000": "iconColor"
+            }
+          },
+          {
+            "type": "text",
+            "x": 0,
+            "y": 15,
+            "width": 55,
+            "fontSize": "18",
+            "textAlign": "center",
+            "dynamicProperties": {
+              "value": "textFront",
+              "css": "cssText"
+            }
+          },
+          {
+            "type": "image",
+            "x": 17,
+            "y": 32,
+            "width": 16,
+            "height": 16,
+            "color": "transparent",
+            "dynamicProperties": {
+              "value": "suitIcon"
+            },
+            "svgReplaces": {
+              "#000": "iconColor"
+            }
+          }
+        ]
+      }
+    ],
+    "hoverParent": "holder-discs-seat-p1",
+    "parent": "holder-discs-seat-p3"
+  },
+  "card176": {
+    "deck": "deck-discs-seat-p3",
+    "type": "card",
+    "cardType": "park",
+    "id": "card176",
+    "z": 48035,
+    "parent": "hqe8"
+  },
+  "card181": {
+    "deck": "deck-discs-seat-p3",
+    "type": "card",
+    "cardType": "park",
+    "id": "card181",
+    "z": 48036,
+    "parent": "hqe8"
+  },
+  "card223": {
+    "deck": "deck-discs-seat-p3",
+    "type": "card",
+    "cardType": "park",
+    "id": "card223",
+    "z": 48037,
+    "parent": "hqe8"
+  },
+  "card224": {
+    "deck": "deck-discs-seat-p3",
+    "type": "card",
+    "cardType": "park",
+    "id": "card224",
+    "z": 48038,
+    "parent": "hqe8"
+  },
+  "card225": {
+    "deck": "deck-discs-seat-p3",
+    "type": "card",
+    "cardType": "park",
+    "id": "card225",
+    "z": 48039,
+    "parent": "hqe8"
+  },
+  "card226": {
+    "deck": "deck-discs-seat-p3",
+    "type": "card",
+    "cardType": "park",
+    "id": "card226",
+    "z": 48040,
+    "parent": "hqe8"
+  },
+  "card227": {
+    "deck": "deck-discs-seat-p3",
+    "type": "card",
+    "cardType": "park",
+    "id": "card227",
+    "z": 48041,
+    "parent": "hqe8"
+  },
+  "card228": {
+    "deck": "deck-discs-seat-p3",
+    "type": "card",
+    "cardType": "park",
+    "id": "card228",
+    "z": 48042,
+    "parent": "hqe8"
+  },
+  "card229": {
+    "deck": "deck-discs-seat-p3",
+    "type": "card",
+    "cardType": "park",
+    "id": "card229",
+    "z": 48043,
+    "parent": "hqe8"
+  },
+  "card230": {
+    "deck": "deck-discs-seat-p3",
+    "type": "card",
+    "cardType": "park",
+    "id": "card230",
+    "z": 48044,
+    "parent": "hqe8"
+  },
+  "card231": {
+    "deck": "deck-discs-seat-p3",
+    "type": "card",
+    "cardType": "park",
+    "id": "card231",
+    "z": 48045,
+    "parent": "hqe8"
+  },
+  "card232": {
+    "deck": "deck-discs-seat-p3",
+    "type": "card",
+    "cardType": "park",
+    "id": "card232",
+    "z": 48046,
+    "parent": "hqe8"
+  },
+  "card233": {
+    "deck": "deck-discs-seat-p3",
+    "type": "card",
+    "cardType": "park",
+    "id": "card233",
+    "z": 48047,
+    "parent": "hqe8"
+  },
+  "card234": {
+    "deck": "deck-discs-seat-p3",
+    "type": "card",
+    "cardType": "park",
+    "id": "card234",
+    "z": 48048,
+    "parent": "hqe8"
+  },
+  "card235": {
+    "deck": "deck-discs-seat-p3",
+    "type": "card",
+    "cardType": "park",
+    "id": "card235",
+    "z": 48049,
+    "parent": "hqe8"
+  },
+  "card236": {
+    "deck": "deck-discs-seat-p3",
+    "type": "card",
+    "cardType": "park",
+    "id": "card236",
+    "z": 48050,
+    "parent": "hqe8"
+  },
+  "card237": {
+    "deck": "deck-discs-seat-p3",
+    "type": "card",
+    "cardType": "park",
+    "id": "card237",
+    "z": 48051,
+    "parent": "hqe8"
+  },
+  "card238": {
+    "deck": "deck-discs-seat-p3",
+    "type": "card",
+    "cardType": "park",
+    "id": "card238",
+    "z": 48052,
+    "parent": "hqe8"
+  },
+  "card239": {
+    "deck": "deck-discs-seat-p3",
+    "type": "card",
+    "cardType": "park",
+    "id": "card239",
+    "z": 48053,
+    "parent": "hqe8"
+  },
+  "card240": {
+    "deck": "deck-discs-seat-p3",
+    "type": "card",
+    "cardType": "park",
+    "id": "card240",
+    "z": 48054,
+    "parent": "hqe8"
+  },
+  "card241": {
+    "deck": "deck-discs-seat-p3",
+    "type": "card",
+    "cardType": "park",
+    "id": "card241",
+    "z": 48055,
+    "parent": "hqe8"
+  },
+  "card242": {
+    "deck": "deck-discs-seat-p3",
+    "type": "card",
+    "cardType": "park",
+    "id": "card242",
+    "z": 48056,
+    "parent": "hqe8"
+  },
+  "card243": {
+    "deck": "deck-discs-seat-p3",
+    "type": "card",
+    "cardType": "park",
+    "id": "card243",
+    "z": 48057,
+    "parent": "hqe8"
+  },
+  "card244": {
+    "deck": "deck-discs-seat-p3",
+    "type": "card",
+    "cardType": "park",
+    "id": "card244",
+    "z": 48058,
+    "parent": "hqe8"
+  },
+  "card245": {
+    "deck": "deck-discs-seat-p3",
+    "type": "card",
+    "cardType": "park",
+    "id": "card245",
+    "z": 48059,
+    "parent": "hqe8"
+  },
+  "card246": {
+    "deck": "deck-discs-seat-p3",
+    "type": "card",
+    "cardType": "park",
+    "id": "card246",
+    "z": 48060,
+    "parent": "hqe8"
+  },
+  "card247": {
+    "deck": "deck-discs-seat-p3",
+    "type": "card",
+    "cardType": "park",
+    "id": "card247",
+    "z": 48061,
+    "parent": "hqe8"
+  },
+  "card248": {
+    "deck": "deck-discs-seat-p3",
+    "type": "card",
+    "cardType": "park",
+    "id": "card248",
+    "z": 48062,
+    "parent": "hqe8"
+  },
+  "card249": {
+    "deck": "deck-discs-seat-p3",
+    "type": "card",
+    "cardType": "park",
+    "id": "card249",
+    "z": 48063,
+    "parent": "hqe8"
+  },
+  "card250": {
+    "deck": "deck-discs-seat-p3",
+    "type": "card",
+    "cardType": "park",
+    "id": "card250",
+    "z": 48064,
+    "parent": "hqe8"
+  },
+  "card251": {
+    "deck": "deck-discs-seat-p3",
+    "type": "card",
+    "cardType": "park",
+    "id": "card251",
+    "z": 48065,
+    "parent": "hqe8"
+  },
+  "card252": {
+    "deck": "deck-discs-seat-p3",
+    "type": "card",
+    "cardType": "park",
+    "id": "card252",
+    "z": 48066,
+    "parent": "hqe8"
+  },
+  "card253": {
+    "deck": "deck-discs-seat-p3",
+    "type": "card",
+    "cardType": "park",
+    "id": "card253",
+    "z": 48067,
+    "parent": "hqe8"
+  },
+  "box-seat-p4": {
+    "id": "box-seat-p4",
+    "x": 10,
+    "y": 747,
+    "width": 335,
+    "height": 235,
+    "layer": -3,
+    "z": 62103,
+    "movable": false,
+    "css": {
+      "border": "1px solid black",
+      "background": "silver",
+      "box-shadow": "1px 1px 1px black"
+    }
+  },
+  "seat-p4": {
+    "type": "seat",
+    "id": "seat-p4",
+    "x": 7,
+    "y": 4,
+    "z": 43722,
+    "parent": "box-seat-p4",
+    "width": 210,
+    "css": {
+      "default": {
+        "border": "5px solid #999999",
+        "box-shadow": "0 2px 5px #00000066",
+        "font-size": "30px"
+      },
+      ".seated": {
+        "background": "#F4D57A",
+        "border": "5px solid #000000",
+        "color": "black"
+      },
+      ".seated.turn": {
+        "border": "5px dotted black"
+      }
+    },
+    "index": 4
+  },
+  "holder-tokens-seat-p4": {
+    "type": "holder",
+    "id": "holder-tokens-seat-p4",
+    "parent": "seat-p4",
+    "y": 172,
+    "width": 360,
+    "height": 53,
+    "scale": 0.9,
+    "z": 62128,
+    "image": "/i/game-icons.net/delapouite/plain-circle.svg",
+    "onEnter": {
+      "activeFace": 1
+    },
+    "onLeave": {
+      "activeFace": 1
+    },
+    "preventPiles": true,
+    "stackOffsetX": 16,
+    "enterRoutine": [
+      {
+        "func": "CALL",
+        "routine": "calculateRoutine",
+        "widget": "button-code",
+        "return": true
+      }
+    ],
+    "leaveRoutine": [
+      {
+        "func": "CALL",
+        "routine": "calculateRoutine",
+        "widget": "button-code",
+        "return": true
+      }
+    ],
+    "x": -26,
+    "dropOffsetY": 2,
+    "css": {
+      "opacity": 0.8
+    }
+  },
+  "button-endturn-seat-p4": {
+    "type": "button",
+    "id": "button-endturn-seat-p4",
+    "parent": "seat-p4",
+    "x": 220,
+    "height": 50,
+    "z": 43723,
+    "css": {
+      "font-size": "20px",
+      "line-height": "20px",
+      "font-weight": "bold",
+      "color": "black",
+      "border-radius": "7px",
+      "background-color": "#F4D57A"
+    },
+    "text": "End Turn",
+    "clickRoutine": [
+      {
+        "func": "TURN",
+        "turnCycle": "forward"
+      }
+    ],
+    "y": -4,
+    "width": 100
+  },
+  "power-p-p4": {
+    "type": "basic",
+    "id": "power-p-p4",
+    "parent": "seat-p4",
+    "y": 98,
+    "width": 30,
+    "height": 30,
+    "z": 3499,
+    "movable": false,
+    "faces": [
+      {
+        "css": {
+          "opacity": 0.5,
+          "background": "maroon",
+          "border-color": "black",
+          "border-radius": "8px",
+          "border-style": "solid",
+          "border-width": "2px",
+          "color": "white",
+          "font-size": "20px",
+          "line-height": "30px",
+          "text-align": "center"
+        },
+        "text": "P✗"
+      },
+      {
+        "css": {
+          "opacity": 0.5,
+          "background": "darkgreen",
+          "border-color": "black",
+          "border-radius": "8px",
+          "border-style": "solid",
+          "border-width": "2px",
+          "color": "white",
+          "font-size": "20px",
+          "line-height": "30px",
+          "text-align": "center"
+        },
+        "text": "P"
+      }
+    ],
+    "linkedToSeat": "seat-p4",
+    "x": 173,
+    "class": "power",
+    "activeFace": 1
+  },
+  "power-c-p4": {
+    "type": "basic",
+    "id": "power-c-p4",
+    "parent": "seat-p4",
+    "x": 213,
+    "y": 98,
+    "width": 30,
+    "height": 30,
+    "z": 3494,
+    "movable": false,
+    "faces": [
+      {
+        "css": {
+          "opacity": 0.5,
+          "background": "maroon",
+          "border-color": "black",
+          "border-radius": "8px",
+          "border-style": "solid",
+          "border-width": "2px",
+          "color": "white",
+          "font-size": "20px",
+          "line-height": "30px",
+          "text-align": "center"
+        },
+        "text": "C✗"
+      },
+      {
+        "css": {
+          "opacity": 0.5,
+          "background": "darkgreen",
+          "border-color": "black",
+          "border-radius": "8px",
+          "border-style": "solid",
+          "border-width": "2px",
+          "color": "white",
+          "font-size": "20px",
+          "line-height": "30px",
+          "text-align": "center"
+        },
+        "text": "C"
+      }
+    ],
+    "linkedToSeat": "seat-p4",
+    "class": "power",
+    "activeFace": 1
+  },
+  "power-n-p4": {
+    "type": "basic",
+    "id": "power-n-p4",
+    "parent": "seat-p4",
+    "y": 136,
+    "width": 30,
+    "height": 30,
+    "z": 3500,
+    "movable": false,
+    "faces": [
+      {
+        "css": {
+          "opacity": 0.5,
+          "background": "maroon",
+          "border-color": "black",
+          "border-radius": "8px",
+          "border-style": "solid",
+          "border-width": "2px",
+          "color": "white",
+          "font-size": "20px",
+          "line-height": "30px",
+          "text-align": "center"
+        },
+        "text": "N✗"
+      },
+      {
+        "css": {
+          "opacity": 0.5,
+          "background": "darkgreen",
+          "border-color": "black",
+          "border-radius": "8px",
+          "border-style": "solid",
+          "border-width": "2px",
+          "color": "white",
+          "font-size": "20px",
+          "line-height": "30px",
+          "text-align": "center"
+        },
+        "text": "N"
+      }
+    ],
+    "linkedToSeat": "seat-p4",
+    "x": 173,
+    "class": "power",
+    "activeFace": 1
+  },
+  "power-e-p4": {
+    "type": "basic",
+    "id": "power-e-p4",
+    "parent": "seat-p4",
+    "x": 213,
+    "y": 136,
+    "width": 30,
+    "height": 30,
+    "z": 3501,
+    "movable": false,
+    "faces": [
+      {
+        "css": {
+          "opacity": 0.5,
+          "background": "maroon",
+          "border-color": "black",
+          "border-radius": "8px",
+          "border-style": "solid",
+          "border-width": "2px",
+          "color": "white",
+          "font-size": "20px",
+          "line-height": "30px",
+          "text-align": "center"
+        },
+        "text": "E✗"
+      },
+      {
+        "css": {
+          "opacity": 0.5,
+          "background": "darkgreen",
+          "border-color": "black",
+          "border-radius": "8px",
+          "border-style": "solid",
+          "border-width": "2px",
+          "color": "white",
+          "font-size": "20px",
+          "line-height": "30px",
+          "text-align": "center"
+        },
+        "text": "E"
+      }
+    ],
+    "linkedToSeat": "seat-p4",
+    "class": "power",
+    "activeFace": 1
+  },
+  "holder-mission-border-seat-p4": {
+    "type": "holder",
+    "id": "holder-mission-border-seat-p4",
+    "parent": "seat-p4",
+    "x": 76,
+    "y": 47,
+    "width": 90,
+    "height": 130,
+    "z": 62131,
+    "scale": 0.9,
+    "dropOffsetX": 0,
+    "dropOffsetY": 0
+  },
+  "holder-mission-city-seat-p4": {
+    "type": "holder",
+    "id": "holder-mission-city-seat-p4",
+    "parent": "seat-p4",
+    "y": 47,
+    "width": 90,
+    "height": 130,
+    "z": 62130,
+    "x": -10,
+    "scale": 0.9,
+    "dropOffsetX": 0,
+    "dropOffsetY": 0
+  },
+  "label-score-seat-p4": {
+    "type": "label",
+    "id": "label-score-seat-p4",
+    "parent": "seat-p4",
+    "y": 55,
+    "width": 130,
+    "height": 35,
+    "z": 32,
+    "css": "font-size:28px;color:black",
+    "editable": true,
+    "text": 0,
+    "x": 164
+  },
+  "button-score-inc-x-p4": {
+    "type": "button",
+    "id": "button-score-inc-x-p4",
+    "parent": "label-score-seat-p4",
+    "x": 125,
+    "y": 0,
+    "inheritFrom": "button-score-inc-p4",
+    "text": "+X",
+    "clickRoutine": [
+      "var score = ${PROPERTY parent}",
+      "var area = ${PROPERTY parent OF $score}",
+      "var seat = ${PROPERTY linkedToSeat OF $area}",
+      {
+        "func": "IF",
+        "operand1": "${PROPERTY player OF $seat}",
+        "operand2": "",
+        "thenRoutine": [
+          "var playerDesc = 'Player ' + ${PROPERTY index OF $seat}"
+        ],
+        "elseRoutine": [
+          "var playerDesc = ${PROPERTY player OF $seat}"
+        ]
+      },
+      {
+        "func": "INPUT",
+        "header": "Add this many points to your score:",
+        "confirmButtonText": "Add",
+        "cancelButtonText": "Cancel",
+        "fields": [
+          {
+            "type": "number",
+            "variable": "addToScore",
+            "value": ""
+          }
+        ]
+      },
+      "var checkInt = ${addToScore} % 1",
+      {
+        "note": "Sanity check / typo avoidance 1 of 2: only add value if it is an integer",
+        "func": "IF",
+        "operand1": "${checkInt}",
+        "operand2": 0,
+        "thenRoutine": [
+          {
+            "note": "Sanity check / typo avoidance 2 of 2: only add value if it is a three-digit number",
+            "func": "IF",
+            "operand1": "${addToScore}",
+            "relation": "<",
+            "operand2": 1000,
+            "thenRoutine": [
+              {
+                "func": "IF",
+                "operand1": "${addToScore}",
+                "relation": ">",
+                "operand2": -1000,
+                "thenRoutine": [
+                  {
+                    "func": "LABEL",
+                    "label": "${score}",
+                    "mode": "inc",
+                    "value": "${addToScore}"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "button-score-inc-p4": {
+    "type": "button",
+    "id": "button-score-inc-p4",
+    "parent": "label-score-seat-p4",
+    "x": 95,
+    "width": 32,
+    "height": 32,
+    "movableInEdit": false,
+    "css": "font-size: 18px; font-weight:bold",
+    "text": "+1",
+    "clickRoutine": [
+      {
+        "func": "LABEL",
+        "label": "${PROPERTY parent}",
+        "mode": "inc",
+        "value": 1
+      }
+    ]
+  },
+  "button-score-dec-p4": {
+    "type": "button",
+    "id": "button-score-dec-p4",
+    "parent": "label-score-seat-p4",
+    "width": 32,
+    "height": 32,
+    "movableInEdit": false,
+    "classes": "symbols",
+    "css": "font-size: 18px; font-weight:bold",
+    "text": "remove",
+    "clickRoutine": [
+      {
+        "func": "LABEL",
+        "label": "${PROPERTY parent}",
+        "mode": "dec",
+        "value": 1
+      }
+    ],
+    "x": 2
+  },
+  "holder-discs-seat-p4": {
+    "type": "holder",
+    "id": "holder-discs-seat-p4",
+    "parent": "seat-p4",
+    "x": 260,
+    "y": 106,
+    "width": 55,
+    "height": 55,
+    "z": 62127,
+    "dropOffsetX": 2,
+    "dropOffsetY": 2
+  },
+  "deck-discs-seat-p4": {
+    "type": "deck",
+    "id": "deck-discs-seat-p4",
+    "x": 2,
+    "y": 2,
+    "width": 46,
+    "height": 46,
+    "z": 7511,
+    "cardDefaults": {
+      "class": "disc",
+      "width": 45,
+      "height": 45,
+      "borderRadius": 100,
+      "image": "/assets/-992896662_743",
+      "iconColor": "#B08C2E",
+      "onPileCreation": {
+        "handleCSS": "width:18px; height:18px; background-color:dimgray;color:white;font-size:18px;font-weight:bold; padding:0.22rem 0.22rem 0.22rem 0.22rem;",
+        "handlePosition": "right"
+      },
+      "css": {
+        "border": "3px solid #B08C2E"
+      }
+    },
+    "cardTypes": {
+      "park": {
+        "bgColor": "#F4D57A",
+        "alwaysOnTop": true
+      }
+    },
+    "faceTemplates": [
+      {
+        "objects": [
+          {
+            "type": "image",
+            "x": -10,
+            "y": -10,
+            "width": 70,
+            "height": 70,
+            "color": "transparent",
+            "dynamicProperties": {
+              "value": "image"
+            },
+            "svgReplaces": {
+              "#333333": "bgColor"
+            }
+          },
+          {
+            "type": "image",
+            "x": 10,
+            "y": 10,
+            "width": 24,
+            "height": 24,
+            "color": "transparent",
+            "value": "/i/game-icons.net/skoll/clubs.svg",
+            "svgReplaces": {
+              "#000": "iconColor"
+            }
+          },
+          {
+            "type": "text",
+            "x": 0,
+            "y": 15,
+            "width": 55,
+            "fontSize": "18",
+            "textAlign": "center",
+            "dynamicProperties": {
+              "value": "textFront",
+              "css": "cssText"
+            }
+          },
+          {
+            "type": "image",
+            "x": 17,
+            "y": 32,
+            "width": 16,
+            "height": 16,
+            "color": "transparent",
+            "dynamicProperties": {
+              "value": "suitIcon"
+            },
+            "svgReplaces": {
+              "#000": "iconColor"
+            }
+          }
+        ]
+      }
+    ],
+    "hoverParent": "holder-discs-seat-p1",
+    "parent": "holder-discs-seat-p4"
+  },
+  "card254": {
+    "deck": "deck-discs-seat-p4",
+    "type": "card",
+    "cardType": "park",
+    "id": "card254",
+    "z": 48068,
+    "parent": "aduz"
+  },
+  "card255": {
+    "deck": "deck-discs-seat-p4",
+    "type": "card",
+    "cardType": "park",
+    "id": "card255",
+    "z": 48069,
+    "parent": "aduz"
+  },
+  "card256": {
+    "deck": "deck-discs-seat-p4",
+    "type": "card",
+    "cardType": "park",
+    "id": "card256",
+    "z": 48070,
+    "parent": "aduz"
+  },
+  "card257": {
+    "deck": "deck-discs-seat-p4",
+    "type": "card",
+    "cardType": "park",
+    "id": "card257",
+    "z": 48071,
+    "parent": "aduz"
+  },
+  "card258": {
+    "deck": "deck-discs-seat-p4",
+    "type": "card",
+    "cardType": "park",
+    "id": "card258",
+    "z": 48072,
+    "parent": "aduz"
+  },
+  "card259": {
+    "deck": "deck-discs-seat-p4",
+    "type": "card",
+    "cardType": "park",
+    "id": "card259",
+    "z": 48073,
+    "parent": "aduz"
+  },
+  "card260": {
+    "deck": "deck-discs-seat-p4",
+    "type": "card",
+    "cardType": "park",
+    "id": "card260",
+    "z": 48074,
+    "parent": "aduz"
+  },
+  "card261": {
+    "deck": "deck-discs-seat-p4",
+    "type": "card",
+    "cardType": "park",
+    "id": "card261",
+    "z": 48075,
+    "parent": "aduz"
+  },
+  "card262": {
+    "deck": "deck-discs-seat-p4",
+    "type": "card",
+    "cardType": "park",
+    "id": "card262",
+    "z": 48076,
+    "parent": "aduz"
+  },
+  "card263": {
+    "deck": "deck-discs-seat-p4",
+    "type": "card",
+    "cardType": "park",
+    "id": "card263",
+    "z": 48077,
+    "parent": "aduz"
+  },
+  "card264": {
+    "deck": "deck-discs-seat-p4",
+    "type": "card",
+    "cardType": "park",
+    "id": "card264",
+    "z": 48078,
+    "parent": "aduz"
+  },
+  "card265": {
+    "deck": "deck-discs-seat-p4",
+    "type": "card",
+    "cardType": "park",
+    "id": "card265",
+    "z": 48079,
+    "parent": "aduz"
+  },
+  "card266": {
+    "deck": "deck-discs-seat-p4",
+    "type": "card",
+    "cardType": "park",
+    "id": "card266",
+    "z": 48080,
+    "parent": "aduz"
+  },
+  "card267": {
+    "deck": "deck-discs-seat-p4",
+    "type": "card",
+    "cardType": "park",
+    "id": "card267",
+    "z": 48081,
+    "parent": "aduz"
+  },
+  "card268": {
+    "deck": "deck-discs-seat-p4",
+    "type": "card",
+    "cardType": "park",
+    "id": "card268",
+    "z": 48082,
+    "parent": "aduz"
+  },
+  "card269": {
+    "deck": "deck-discs-seat-p4",
+    "type": "card",
+    "cardType": "park",
+    "id": "card269",
+    "z": 48083,
+    "parent": "aduz"
+  },
+  "card270": {
+    "deck": "deck-discs-seat-p4",
+    "type": "card",
+    "cardType": "park",
+    "id": "card270",
+    "z": 48084,
+    "parent": "aduz"
+  },
+  "card271": {
+    "deck": "deck-discs-seat-p4",
+    "type": "card",
+    "cardType": "park",
+    "id": "card271",
+    "z": 48085,
+    "parent": "aduz"
+  },
+  "card272": {
+    "deck": "deck-discs-seat-p4",
+    "type": "card",
+    "cardType": "park",
+    "id": "card272",
+    "z": 48086,
+    "parent": "aduz"
+  },
+  "card273": {
+    "deck": "deck-discs-seat-p4",
+    "type": "card",
+    "cardType": "park",
+    "id": "card273",
+    "z": 48087,
+    "parent": "aduz"
+  },
+  "card274": {
+    "deck": "deck-discs-seat-p4",
+    "type": "card",
+    "cardType": "park",
+    "id": "card274",
+    "z": 48088,
+    "parent": "aduz"
+  },
+  "card275": {
+    "deck": "deck-discs-seat-p4",
+    "type": "card",
+    "cardType": "park",
+    "id": "card275",
+    "z": 48089,
+    "parent": "aduz"
+  },
+  "card276": {
+    "deck": "deck-discs-seat-p4",
+    "type": "card",
+    "cardType": "park",
+    "id": "card276",
+    "z": 48090,
+    "parent": "aduz"
+  },
+  "card277": {
+    "deck": "deck-discs-seat-p4",
+    "type": "card",
+    "cardType": "park",
+    "id": "card277",
+    "z": 48091,
+    "parent": "aduz"
+  },
+  "card278": {
+    "deck": "deck-discs-seat-p4",
+    "type": "card",
+    "cardType": "park",
+    "id": "card278",
+    "z": 48092,
+    "parent": "aduz"
+  },
+  "card279": {
+    "deck": "deck-discs-seat-p4",
+    "type": "card",
+    "cardType": "park",
+    "id": "card279",
+    "z": 48093,
+    "parent": "aduz"
+  },
+  "card280": {
+    "deck": "deck-discs-seat-p4",
+    "type": "card",
+    "cardType": "park",
+    "id": "card280",
+    "z": 48094,
+    "parent": "aduz"
+  },
+  "card281": {
+    "deck": "deck-discs-seat-p4",
+    "type": "card",
+    "cardType": "park",
+    "id": "card281",
+    "z": 48095,
+    "parent": "aduz"
+  },
+  "card282": {
+    "deck": "deck-discs-seat-p4",
+    "type": "card",
+    "cardType": "park",
+    "id": "card282",
+    "z": 48096,
+    "parent": "aduz"
+  },
+  "card283": {
+    "deck": "deck-discs-seat-p4",
+    "type": "card",
+    "cardType": "park",
+    "id": "card283",
+    "z": 48097,
+    "parent": "aduz"
+  },
+  "card284": {
+    "deck": "deck-discs-seat-p4",
+    "type": "card",
+    "cardType": "park",
+    "id": "card284",
+    "z": 48098,
+    "parent": "aduz"
+  },
+  "card285": {
+    "deck": "deck-discs-seat-p4",
+    "type": "card",
+    "cardType": "park",
+    "id": "card285",
+    "z": 48099,
+    "parent": "aduz"
+  },
+  "card286": {
+    "deck": "deck-discs-seat-p4",
+    "type": "card",
+    "cardType": "park",
+    "id": "card286",
+    "z": 48100,
+    "parent": "aduz"
+  },
+  "label-guide-p": {
+    "id": "label-guide-p",
+    "parent": "box-guide-powers",
+    "x": 8,
+    "y": 39,
+    "width": 25,
+    "height": 25,
+    "layer": 3,
+    "z": 83,
+    "movable": false,
+    "faces": [
+      {
+        "css": {
+          "background": "maroon",
+          "border-color": "black",
+          "border-radius": "8px",
+          "border-style": "solid",
+          "border-width": "2px",
+          "color": "white",
+          "font-size": "18px",
+          "line-height": "28px",
+          "text-align": "center"
+        },
+        "text": "P✗"
+      },
+      {
+        "css": {
+          "background": "darkgreen",
+          "border-color": "black",
+          "border-radius": "8px",
+          "border-style": "solid",
+          "border-width": "2px",
+          "color": "white",
+          "font-size": "18px",
+          "line-height": "28px",
+          "text-align": "center"
+        },
+        "text": "P"
+      }
+    ],
+    "activeFace": 1
+  },
+  "label-guide-c": {
+    "id": "label-guide-c",
+    "parent": "box-guide-powers",
+    "x": 8,
+    "y": 68,
+    "width": 25,
+    "height": 25,
+    "layer": 3,
+    "z": 83,
+    "movable": false,
+    "faces": [
+      {
+        "css": {
+          "background": "maroon",
+          "border-color": "black",
+          "border-radius": "8px",
+          "border-style": "solid",
+          "border-width": "2px",
+          "color": "white",
+          "font-size": "18px",
+          "line-height": "28px",
+          "text-align": "center"
+        },
+        "text": "C✗"
+      },
+      {
+        "css": {
+          "background": "darkgreen",
+          "border-color": "black",
+          "border-radius": "8px",
+          "border-style": "solid",
+          "border-width": "2px",
+          "color": "white",
+          "font-size": "18px",
+          "line-height": "28px",
+          "text-align": "center"
+        },
+        "text": "C"
+      }
+    ],
+    "activeFace": 1
+  },
+  "label-guide-n": {
+    "id": "label-guide-n",
+    "parent": "box-guide-powers",
+    "x": 8,
+    "y": 97,
+    "width": 25,
+    "height": 25,
+    "layer": 3,
+    "z": 83,
+    "movable": false,
+    "faces": [
+      {
+        "css": {
+          "background": "maroon",
+          "border-color": "black",
+          "border-radius": "8px",
+          "border-style": "solid",
+          "border-width": "2px",
+          "color": "white",
+          "font-size": "18px",
+          "line-height": "28px",
+          "text-align": "center"
+        },
+        "text": "N✗"
+      },
+      {
+        "css": {
+          "background": "darkgreen",
+          "border-color": "black",
+          "border-radius": "8px",
+          "border-style": "solid",
+          "border-width": "2px",
+          "color": "white",
+          "font-size": "18px",
+          "line-height": "28px",
+          "text-align": "center"
+        },
+        "text": "N"
+      }
+    ],
+    "activeFace": 1
+  },
+  "label-guide-e": {
+    "id": "label-guide-e",
+    "parent": "box-guide-powers",
+    "x": 8,
+    "y": 126,
+    "width": 25,
+    "height": 25,
+    "layer": 3,
+    "z": 83,
+    "movable": false,
+    "faces": [
+      {
+        "css": {
+          "background": "maroon",
+          "border-color": "black",
+          "border-radius": "8px",
+          "border-style": "solid",
+          "border-width": "2px",
+          "color": "white",
+          "font-size": "18px",
+          "line-height": "28px",
+          "text-align": "center"
+        },
+        "text": "E✗"
+      },
+      {
+        "css": {
+          "background": "darkgreen",
+          "border-color": "black",
+          "border-radius": "8px",
+          "border-style": "solid",
+          "border-width": "2px",
+          "color": "white",
+          "font-size": "18px",
+          "line-height": "28px",
+          "text-align": "center"
+        },
+        "text": "E"
+      }
+    ],
+    "activeFace": 1
+  },
+  "aduz": {
+    "type": "pile",
+    "x": 2,
+    "y": 2,
+    "width": 45,
+    "height": 45,
+    "handleCSS": "width:18px; height:18px; background-color:dimgray;color:white;font-size:18px;font-weight:bold; padding:0.22rem 0.22rem 0.22rem 0.22rem;",
+    "handlePosition": "right",
+    "id": "aduz",
+    "z": 35933,
+    "parent": "holder-discs-seat-p4"
+  },
+  "button-recall-aliens1": {
+    "type": "button",
+    "id": "button-recall-aliens1",
+    "parent": "holder-captures",
+    "fixedParent": true,
+    "width": 60,
+    "height": 30,
+    "movableInEdit": false,
+    "text": "Recall",
+    "clickRoutine": [
+      {
+        "func": "INPUT",
+        "header": "Recall",
+        "fields": [
+          {
+            "type": "text",
+            "text": "You're about to recall all capture discs. Are you sure?"
+          }
+        ]
+      },
+      {
+        "func": "RECALL",
+        "holder": "${PROPERTY parent}"
+      },
+      {
+        "func": "FLIP",
+        "holder": "${PROPERTY parent}",
+        "face": 1
+      },
+      {
+        "func": "SHUFFLE",
+        "holder": "${PROPERTY parent}"
+      }
+    ],
+    "y": 360
+  },
+  "deck-captures": {
+    "type": "deck",
+    "id": "deck-captures",
+    "parent": "holder-captures",
+    "x": 4,
+    "y": 4,
+    "width": 66,
+    "height": 66,
+    "z": 72,
+    "cardDefaults": {
+      "class": "disc",
+      "width": 45,
+      "height": 45,
+      "borderRadius": 100,
+      "image": "/assets/-992896662_743",
+      "capturedColor": "white",
+      "cssCaptured": {
+        "opacity": 0.5
+      },
+      "onPileCreation": {
+        "handleCSS": "width:18px; height:18px; background-color:dimgray;color:white;font-size:18px;font-weight:bold; padding:0.22rem 0.22rem 0.22rem 0.22rem;",
+        "handlePosition": "right"
+      },
+      "css": {
+        "border": "3px solid black"
+      }
+    },
+    "cardTypes": {
+      "alien": {
+        "bgColorCaptured": "aliceblue"
+      }
+    },
+    "faceTemplates": [
+      {
+        "objects": [
+          {
+            "type": "image",
+            "x": -10,
+            "y": -10,
+            "width": 70,
+            "height": 70,
+            "color": "transparent",
+            "dynamicProperties": {
+              "value": "image"
+            },
+            "svgReplaces": {
+              "#333333": "bgColorCaptured"
+            }
+          },
+          {
+            "type": "image",
+            "x": 5,
+            "y": 4,
+            "width": 35,
+            "height": 35,
+            "color": "transparent",
+            "value": "/i/noto-emoji/emoji_u1f1fa_1f1f2.svg",
+            "dynamicProperties": {
+              "css": "cssCaptured"
+            },
+            "svgReplaces": {
+              "#000": "capturedColor"
+            }
+          }
+        ]
+      }
+    ],
+    "hoverParent": "holder-aliens"
+  },
+  "holder-captures": {
+    "type": "holder",
+    "id": "holder-captures",
+    "x": 505,
+    "y": 815,
+    "width": 60,
+    "height": 60,
+    "z": 62196,
+    "onEnter": {
+      "activeFace": 1
+    },
+    "image": "/i/noto-emoji/emoji_u1f1fa_1f1f2.svg"
+  },
+  "card287": {
+    "deck": "deck-captures",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card287",
+    "z": 47936,
+    "parent": "2160",
+    "activeFace": 1
+  },
+  "card288": {
+    "deck": "deck-captures",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card288",
+    "z": 47937,
+    "activeFace": 1,
+    "parent": "2160"
+  },
+  "card289": {
+    "deck": "deck-captures",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card289",
+    "z": 47938,
+    "parent": "2160",
+    "x": null,
+    "y": null,
+    "activeFace": 1
+  },
+  "card290": {
+    "deck": "deck-captures",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card290",
+    "z": 47939,
+    "parent": "2160",
+    "activeFace": 1
+  },
+  "card291": {
+    "deck": "deck-captures",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card291",
+    "z": 47940,
+    "activeFace": 1,
+    "parent": "2160"
+  },
+  "card292": {
+    "deck": "deck-captures",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card292",
+    "z": 47941,
+    "activeFace": 1,
+    "parent": "2160"
+  },
+  "card293": {
+    "deck": "deck-captures",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card293",
+    "z": 47942,
+    "activeFace": 1,
+    "parent": "2160"
+  },
+  "card294": {
+    "deck": "deck-captures",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card294",
+    "z": 47943,
+    "activeFace": 1,
+    "parent": "2160"
+  },
+  "card295": {
+    "deck": "deck-captures",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card295",
+    "z": 47944,
+    "activeFace": 1,
+    "parent": "2160"
+  },
+  "card296": {
+    "deck": "deck-captures",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card296",
+    "z": 47945,
+    "activeFace": 1,
+    "parent": "2160"
+  },
+  "card297": {
+    "deck": "deck-captures",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card297",
+    "z": 47946,
+    "activeFace": 1,
+    "parent": "2160"
+  },
+  "card298": {
+    "deck": "deck-captures",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card298",
+    "z": 47947,
+    "activeFace": 1,
+    "parent": "2160"
+  },
+  "card299": {
+    "deck": "deck-captures",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card299",
+    "z": 47948,
+    "activeFace": 1,
+    "parent": "2160"
+  },
+  "card300": {
+    "deck": "deck-captures",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card300",
+    "z": 47949,
+    "activeFace": 1,
+    "parent": "2160"
+  },
+  "card301": {
+    "deck": "deck-captures",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card301",
+    "z": 47950,
+    "activeFace": 1,
+    "parent": "2160"
+  },
+  "card302": {
+    "deck": "deck-captures",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card302",
+    "z": 47951,
+    "activeFace": 1,
+    "parent": "2160"
+  },
+  "card303": {
+    "deck": "deck-captures",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card303",
+    "z": 47952,
+    "activeFace": 1,
+    "parent": "2160"
+  },
+  "card304": {
+    "deck": "deck-captures",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card304",
+    "z": 47953,
+    "activeFace": 1,
+    "parent": "2160"
+  },
+  "card305": {
+    "deck": "deck-captures",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card305",
+    "z": 47954,
+    "activeFace": 1,
+    "parent": "2160"
+  },
+  "card306": {
+    "deck": "deck-captures",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card306",
+    "z": 47955,
+    "activeFace": 1,
+    "parent": "2160"
+  },
+  "card307": {
+    "deck": "deck-captures",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card307",
+    "z": 47956,
+    "activeFace": 1,
+    "parent": "2160"
+  },
+  "card308": {
+    "deck": "deck-captures",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card308",
+    "z": 47957,
+    "activeFace": 1,
+    "parent": "2160"
+  },
+  "card309": {
+    "deck": "deck-captures",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card309",
+    "z": 47958,
+    "activeFace": 1,
+    "parent": "2160"
+  },
+  "card310": {
+    "deck": "deck-captures",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card310",
+    "z": 47959,
+    "activeFace": 1,
+    "parent": "2160"
+  },
+  "card311": {
+    "deck": "deck-captures",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card311",
+    "z": 47960,
+    "activeFace": 1,
+    "parent": "2160"
+  },
+  "card312": {
+    "deck": "deck-captures",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card312",
+    "z": 47961,
+    "activeFace": 1,
+    "parent": "2160"
+  },
+  "card313": {
+    "deck": "deck-captures",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card313",
+    "z": 47962,
+    "activeFace": 1,
+    "parent": "2160"
+  },
+  "card314": {
+    "deck": "deck-captures",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card314",
+    "z": 47963,
+    "activeFace": 1,
+    "parent": "2160"
+  },
+  "card315": {
+    "deck": "deck-captures",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card315",
+    "z": 47964,
+    "activeFace": 1,
+    "parent": "2160"
+  },
+  "card316": {
+    "deck": "deck-captures",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card316",
+    "z": 47965,
+    "activeFace": 1,
+    "parent": "2160"
+  },
+  "holder-aliens1": {
+    "type": "holder",
+    "id": "holder-aliens1",
+    "x": 505,
+    "y": 905,
+    "z": 62222,
+    "height": 60,
+    "width": 60,
+    "onEnter": {
+      "activeFace": 0
+    },
+    "image": "/i/game-icons.net/delapouite/trash-can.svg"
+  },
+  "74em": {
+    "type": "pile",
+    "x": 2,
+    "y": 2,
+    "width": 45,
+    "height": 45,
+    "handleCSS": "width:18px; height:18px; background-color:dimgray;color:white;font-size:18px;font-weight:bold; padding:0.22rem 0.22rem 0.22rem 0.22rem;",
+    "handlePosition": "right",
+    "id": "74em",
+    "z": 35929,
+    "parent": "holder-discs-seat-p1"
+  },
+  "qqjj": {
+    "type": "pile",
+    "x": 2,
+    "y": 2,
+    "width": 45,
+    "height": 45,
+    "handleCSS": "width:18px; height:18px; background-color:dimgray;color:white;font-size:18px;font-weight:bold; padding:0.22rem 0.22rem 0.22rem 0.22rem;",
+    "handlePosition": "right",
+    "id": "qqjj",
+    "z": 35927,
+    "parent": "holder-discs-seat-p2"
+  },
+  "hqe8": {
+    "type": "pile",
+    "x": 2,
+    "y": 2,
+    "width": 45,
+    "height": 45,
+    "handleCSS": "width:18px; height:18px; background-color:dimgray;color:white;font-size:18px;font-weight:bold; padding:0.22rem 0.22rem 0.22rem 0.22rem;",
+    "handlePosition": "right",
+    "id": "hqe8",
+    "z": 35931,
+    "parent": "holder-discs-seat-p3"
+  },
+  "card177": {
+    "deck": "deck-missions-border",
+    "type": "card",
+    "cardType": "pacific",
+    "id": "card177",
+    "z": 48260,
+    "parent": "holder-mission-border-seat-p3"
+  },
+  "card183": {
+    "deck": "deck-missions-border",
+    "type": "card",
+    "cardType": "mexico",
+    "id": "card183",
+    "z": 48258,
+    "parent": "holder-mission-border-seat-p2"
+  },
+  "card186": {
+    "deck": "deck-missions-border",
+    "type": "card",
+    "cardType": "gulf",
+    "id": "card186",
+    "z": 48256,
+    "parent": "holder-mission-border-seat-p1"
+  },
+  "card188": {
+    "deck": "deck-missions-border",
+    "type": "card",
+    "cardType": "atlantic",
+    "id": "card188",
+    "z": 48262,
+    "parent": "holder-mission-border-seat-p4"
+  },
+  "card317": {
+    "deck": "deck-captures",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card317",
+    "z": 47966,
+    "activeFace": 1,
+    "parent": "2160"
+  },
+  "card318": {
+    "deck": "deck-captures",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card318",
+    "z": 47967,
+    "activeFace": 1,
+    "parent": "2160"
+  },
+  "card319": {
+    "deck": "deck-captures",
+    "type": "card",
+    "cardType": "alien",
+    "id": "card319",
+    "z": 47968,
+    "activeFace": 1,
+    "parent": "2160"
+  },
+  "button-toggle-labels": {
+    "type": "button",
+    "id": "button-toggle-labels",
+    "x": 1490,
+    "y": 874,
+    "width": 85,
+    "height": 55,
+    "z": 43870,
+    "css": {
+      "font-weight": "bold",
+      "border-radius": "7px"
+    },
+    "text": "Hide Labels",
+    "clickRoutine": [
+      {
+        "func": "IF",
+        "operand1": "${PROPERTY text}",
+        "operand2": "Show Labels",
+        "thenRoutine": [
+          {
+            "func": "SET",
+            "collection": [
+              "button-toggle-labels"
+            ],
+            "property": "text",
+            "value": "Hide Labels"
+          },
+          {
+            "func": "SET",
+            "collection": [
+              "image-usa"
+            ],
+            "property": "image",
+            "value": "/assets/-1852632171_66916"
+          }
+        ],
+        "elseRoutine": [
+          {
+            "func": "SET",
+            "collection": [
+              "button-toggle-labels"
+            ],
+            "property": "text",
+            "value": "Show Labels"
+          },
+          {
+            "func": "SET",
+            "collection": [
+              "image-usa"
+            ],
+            "property": "image",
+            "value": "/assets/-162224584_44077"
+          }
+        ]
+      }
+    ]
+  },
+  "button-nextround": {
+    "type": "button",
+    "id": "button-nextround",
+    "x": 424,
+    "y": 721,
+    "width": 145,
+    "height": 55,
+    "z": 43876,
+    "css": {
+      "font-weight": "bold",
+      "border-radius": "7px"
+    },
+    "text": "Next Round",
+    "clickRoutine": [
+      {
+        "func": "INPUT",
+        "header": "Next Round",
+        "fields": [
+          {
+            "type": "text",
+            "text": "You're about to start the next round. Are you sure?"
+          }
+        ]
+      },
+      "var playerCount = length ${activeSeats}",
+      "// Aliens to place at setup: 2p (or fewer) = 4, 3p = 5, 4p = 6",
+      "var alienCount = 4",
+      {
+        "func": "IF",
+        "operand1": "${playerCount}",
+        "relation": "==",
+        "operand2": 3,
+        "thenRoutine": [
+          "var alienCount = 5"
+        ]
+      },
+      {
+        "func": "IF",
+        "operand1": "${playerCount}",
+        "relation": "==",
+        "operand2": 4,
+        "thenRoutine": [
+          "var alienCount = 6"
+        ]
+      },
+      {
+        "func": "CALL",
+        "widget": "button-code",
+        "routine": "setupAliensRoutine",
+        "arguments": {
+          "count": "${alienCount}"
+        }
+      },
+      {
+        "func": "VAR",
+        "variables": {
+          "seatOrder": [
+            "seat-p1",
+            "seat-p2",
+            "seat-p3",
+            "seat-p4"
+          ]
+        }
+      },
+      "var players = []",
+      {
+        "func": "FOREACH",
+        "comment": "Keep only occupied seats, in turn order",
+        "in": "${seatOrder}",
+        "loopRoutine": [
+          "var occupied = ${activeSeats} includes ${value}",
+          {
+            "func": "IF",
+            "condition": "${occupied}",
+            "thenRoutine": [
+              "var players = push ${value}"
+            ]
+          }
+        ]
+      },
+      "var numPlayers = length ${players}",
+      "var currentIndex = -1",
+      {
+        "func": "FOREACH",
+        "comment": "Find whose Start Player marker is currently showing",
+        "in": "${players}",
+        "loopRoutine": [
+          "var markerId = 'box-start-' + ${value}",
+          "var showing = ${PROPERTY display OF $markerId}",
+          {
+            "func": "IF",
+            "condition": "${showing}",
+            "thenRoutine": [
+              "var currentIndex = ${key}"
+            ]
+          }
+        ]
+      },
+      "var nextIndex = ${currentIndex} + 1",
+      "var nextIndex = ${nextIndex} % ${numPlayers}",
+      "var nextSeat = ${players} getIndex ${nextIndex}",
+      "var nextMarker = 'box-start-' + ${nextSeat}",
+      {
+        "func": "SET",
+        "comment": "Hide every Start Player marker",
+        "collection": [
+          "box-start-seat-p1",
+          "box-start-seat-p2",
+          "box-start-seat-p3",
+          "box-start-seat-p4"
+        ],
+        "property": "display",
+        "value": false
+      },
+      {
+        "func": "SET",
+        "comment": "Show only the next player's marker",
+        "collection": [
+          "${nextMarker}"
+        ],
+        "property": "display",
+        "value": true
+      },
+      {
+        "func": "TURN",
+        "comment": "The new start player takes the first turn of the round",
+        "turnCycle": "seat",
+        "turn": "${nextSeat}"
+      }
+    ]
+  },
+  "box-missions-global": {
+    "id": "box-missions-global",
+    "x": 595,
+    "y": 815,
+    "width": 400,
+    "height": 170,
+    "layer": -3,
+    "z": 62208,
+    "movable": false,
+    "css": {
+      "border": "1px solid black",
+      "background": "silver",
+      "box-shadow": "1px 1px 1px black"
+    }
+  },
+  "text-missions-global": {
+    "id": "text-missions-global",
+    "parent": "box-missions-global",
+    "x": 50,
+    "y": 4,
+    "width": 300,
+    "height": 30,
+    "layer": 3,
+    "z": 87,
+    "movable": false,
+    "css": {
+      "font-weight": "bold",
+      "font-size": "15px",
+      "color": "black",
+      "line-height": "29px",
+      "text-align": "center",
+      "text-shadow": "1px 1px 1px lightgray"
+    },
+    "text": "GLOBAL MISSIONS"
+  },
+  "xmgu": {
+    "type": "pile",
+    "width": 45,
+    "height": 45,
+    "handleCSS": "width:18px; height:18px; background-color:dimgray;color:white;font-size:18px;font-weight:bold; padding:0.22rem 0.22rem 0.22rem 0.22rem;",
+    "handlePosition": "right",
+    "id": "xmgu",
+    "z": 41520,
+    "hoverParent": "holder-aliens",
+    "parent": "holder-aliens"
+  },
+  "box-start-seat-p1": {
+    "id": "box-start-seat-p1",
+    "x": 340,
+    "width": 35,
+    "height": 235,
+    "layer": -3,
+    "z": 62215,
+    "movable": false,
+    "css": {
+      "font-size": "28px",
+      "font-weight": "bold",
+      "line-height": "32px",
+      "border": "2px solid black",
+      "border-radius": "7px",
+      "background": "#5F8FD3",
+      "box-shadow": "2px 1px 2px black",
+      "writing-mode": "vertical-rl",
+      "text-orientation": "mixed"
+    },
+    "text": " Start Player",
+    "parent": "box-seat-p1",
+    "y": -2,
+    "display": false
+  },
+  "box-start-seat-p2": {
+    "id": "box-start-seat-p2",
+    "css": {
+      "font-size": "28px",
+      "font-weight": "bold",
+      "line-height": "32px",
+      "border": "2px solid black",
+      "border-radius": "7px",
+      "background": "#D3C2F2",
+      "box-shadow": "2px 1px 2px black",
+      "writing-mode": "vertical-rl",
+      "text-orientation": "mixed"
+    },
+    "text": " Start Player",
+    "parent": "box-seat-p2",
+    "inheritFrom": "box-start-seat-p1",
+    "display": false,
+    "activeFace": 0
+  },
+  "box-start-seat-p3": {
+    "id": "box-start-seat-p3",
+    "css": {
+      "font-size": "28px",
+      "font-weight": "bold",
+      "line-height": "32px",
+      "border": "2px solid black",
+      "border-radius": "7px",
+      "background": "#F09A80",
+      "box-shadow": "2px 1px 2px black",
+      "writing-mode": "vertical-rl",
+      "text-orientation": "mixed"
+    },
+    "text": " Start Player",
+    "parent": "box-seat-p3",
+    "inheritFrom": "box-start-seat-p1",
+    "display": false
+  },
+  "box-start-seat-p4": {
+    "id": "box-start-seat-p4",
+    "css": {
+      "font-size": "28px",
+      "font-weight": "bold",
+      "line-height": "32px",
+      "border": "2px solid black",
+      "border-radius": "7px",
+      "background": "#F4D57A",
+      "box-shadow": "2px 1px 2px black",
+      "writing-mode": "vertical-rl",
+      "text-orientation": "mixed"
+    },
+    "text": " Start Player",
+    "parent": "box-seat-p4",
+    "inheritFrom": "box-start-seat-p1",
+    "display": false
+  }
+}
