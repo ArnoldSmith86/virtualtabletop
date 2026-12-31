@@ -125,7 +125,7 @@ class AssetsModule extends SidebarModule {
 
     for(const [ i, assetObj ] of assets.entries()) {
       updateProgress(`Fetching asset ${i+1}/${assets.length}`, (i+1)/assets.length);
-      const blob = await (await fetch(assetObj.asset.substr(1))).blob();
+      const blob = await (await fetch(assetObj.asset.slice(1))).blob();
       const assetFileName = usePropertyFilenames ? `${assetObj.type} ${assetObj.widget} - ${assetObj.keys.join(' - ')}` : `asset ${assetObj.asset.match(/[^\/]+$/)[0]}`;
       // an asset whose bytes name no type at all is served without a Content-Type, which leaves
       // blob.type empty - it still belongs in the zip, just without a real extension
@@ -299,7 +299,7 @@ class AssetsModule extends SidebarModule {
         cell.appendChild(sizeLabel);
       };
 
-      const imageBlob = await (await fetch(asset.asset.substr(1))).blob();
+      const imageBlob = await (await fetch(asset.asset.slice(1))).blob();
       if (imageBlob.type === "image/svg+xml" || !imageBlob.type.match(/^image/)) {
         createOriginalCell(true, asset, imageBlob);
         // There is nothing to offer in the WebP and PNG columns for this one, and leaving them as

@@ -5,6 +5,7 @@ import { $, $a, onLoad, unescapeID, mapAssetURLs } from './domhelpers.js';
 import { getElementTransformRelativeTo } from './geometry.js';
 import { setViewportSize } from './calculateLayout.js';
 import { playerName } from './overlays/players.js';
+import { beginFlipBatch, recordFlipSource, endFlipBatch } from './widgets/widget.js';
 
 let roomID = normalizeRoomID(self.location.pathname.replace(/.*\//, ''));
 let isLoading = true;
@@ -357,32 +358,51 @@ function getDeltaID() {
 function receiveDelta(delta) {
   addDeltaEntryToUndoProtocol(delta);
 
-  // the order of widget changes is not necessarily correct and in order to avoid cyclic children, this first moves affected widgets to the top level
-  for(const widgetID in delta.s)
-    if(delta.s[widgetID] && delta.s[widgetID].parent !== undefined && delta.s[widgetID].id === undefined)
-      widgets.get(widgetID).setLimbo(true);
+  // Read phase: capture each reparenting widget's #topSurface-relative transform
+  // BEFORE setLimbo(true) adds the limbo class (which sets display: none in play mode).
+  const limboTransforms = [];
+  const topSurface = $('#topSurface');
+  for(const widgetID in delta.s) {
+    if(delta.s[widgetID] && delta.s[widgetID].parent !== undefined && delta.s[widgetID].id === undefined) {
+      const w = widgets.get(widgetID);
+      limboTransforms.push([ w, w.isLimbo ? null : getElementTransformRelativeTo(w.domElement, topSurface) ]);
+    }
+  }
+  for(const [ w, topTransform ] of limboTransforms)
+    w.setLimbo(true, topTransform);
 
   for(const widgetID in delta.s)
     if(delta.s[widgetID] !== null && !widgets.has(widgetID))
       addWidget(delta.s[widgetID]);
 
-  for(const widgetID in delta.s) {
-    if(delta.s[widgetID] !== null && widgets.has(widgetID)) { // check widgets.has because addWidget above MIGHT have failed
-      if(delta.s[widgetID].type !== undefined && delta.s[widgetID].type !== widgets.get(widgetID).get('type')) {
-        const currentState = widgets.get(widgetID).state;
-        removeWidget(widgetID);
-        addWidget(Object.assign(currentState, delta.s[widgetID]));
-        for(const child of widgetFilter(w=>w.get('parent')===widgetID))
-          child.applyDelta({ parent: widgetID });
-      } else {
-        widgets.get(widgetID).applyDelta(delta.s[widgetID]);
+  // Batch FLIP transitions so applyDelta() runs first (updating any moving/rotating
+  // parents in this delta) and endFlipBatch() converts the saved #topSurface
+  // transforms into each child's final parent frame in a single read + reflow pass.
+  beginFlipBatch();
+  try {
+    for(const [ w, topTransform ] of limboTransforms)
+      recordFlipSource(w, topTransform);
+
+    for(const widgetID in delta.s) {
+      if(delta.s[widgetID] !== null && widgets.has(widgetID)) { // check widgets.has because addWidget above MIGHT have failed
+        if(delta.s[widgetID].type !== undefined && delta.s[widgetID].type !== widgets.get(widgetID).get('type')) {
+          const currentState = widgets.get(widgetID).state;
+          removeWidget(widgetID);
+          addWidget(Object.assign(currentState, delta.s[widgetID]));
+          for(const child of widgetFilter(w=>w.get('parent')===widgetID))
+            child.applyDelta({ parent: widgetID });
+        } else {
+          widgets.get(widgetID).applyDelta(delta.s[widgetID]);
+        }
       }
     }
-  }
 
-  for(const widgetID in delta.s)
-    if(delta.s[widgetID] === null && widgets.has(widgetID))
-      removeWidget(widgetID);
+    for(const widgetID in delta.s)
+      if(delta.s[widgetID] === null && widgets.has(widgetID))
+        removeWidget(widgetID);
+  } finally {
+    endFlipBatch();
+  }
 
   if(typeof edit != 'undefined' && edit)
     editorReceiveDelta(delta);

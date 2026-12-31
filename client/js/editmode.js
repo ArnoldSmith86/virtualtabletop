@@ -1658,7 +1658,7 @@ async function duplicateWidget(widget, recursive, inheritFrom, inheritProperties
     if(m && zs == l.length)
       return 'A'+[...Array(zs)].map(l=>'A').join('');
     else
-      return l.substr(0, l.length-zs-1) + String.fromCharCode(l.charCodeAt(l.length-zs-1)+1) + [...Array(zs)].map(l=>'A').join('');
+      return l.slice(0, l.length-zs-1) + String.fromCharCode(l.charCodeAt(l.length-zs-1)+1) + [...Array(zs)].map(l=>'A').join('');
   };
 
   const clone = async function(widget, recursive, newParent, xOffset, yOffset) {

@@ -3,7 +3,8 @@ import { expressionCondition, expressionNames, expressionNumber } from '../expre
 import { StateManaged } from '../statemanaged.js';
 import { playerName, playerColor, activePlayers, activeColors, mouseCoords } from '../overlays/players.js';
 import { batchStart, batchEnd, widgetFilter, widgets, flushDelta, runInput } from '../serverstate.js';
-import { showOverlay, shuffleWidgets, sortWidgets, exceedsDropLimit } from '../main.js';
+import { showOverlay, shuffleWidgets, sortWidgets, exceedsDropLimit, getScale } from '../main.js';
+import { getZoomLevel, getPan } from '../zoom.js';
 import { tracingEnabled } from '../tracing.js';
 import { toHex } from '../color.js';
 import { center, distance, overlap, getOffset, getElementTransform, getScreenTransform, getPointOnPlane, dehomogenize, getElementTransformRelativeTo, getTransformOrigin } from '../geometry.js';
@@ -90,6 +91,98 @@ function collectUnnamedWidgetStyles() {
     if($(`#STYLES_${scope}`))
       removeFromDOM($(`#STYLES_${scope}`));
     unnamedWidgetStyles.delete(scope);
+  }
+}
+
+// Batched FLIP transition state used by receiveDelta() so bulk reparents
+// capture #topSurface-relative source transforms before setLimbo(true), let
+// all applyDelta() updates land (including moving/rotating new parents), then
+// convert to each child's final parent frame in one read pass and one reflow.
+let activeFlipBatch = null;
+const recordedFlipSources = new Map();
+// Saved and restored individually: widget css may set only some longhands, in which
+// case the browser cannot serialize the shorthand and reading it returns ''.
+const TRANSITION_LONGHANDS = [ 'transition-property', 'transition-duration', 'transition-timing-function', 'transition-delay', 'transition-behavior' ];
+
+export function beginFlipBatch() {
+  activeFlipBatch = [];
+  recordedFlipSources.clear();
+}
+
+export function recordFlipSource(widget, topTransform) {
+  recordedFlipSources.set(widget, topTransform);
+}
+
+export function endFlipBatch() {
+  const batch = activeFlipBatch;
+  activeFlipBatch = null;
+  recordedFlipSources.clear();
+  if(!batch || !batch.length)
+    return;
+
+  const topSurface = $('#topSurface');
+  const parentInverseCache = new Map();
+  parentInverseCache.set(topSurface, new DOMMatrix());
+
+  // Single read pass: read each unique new parent's final #topSurface-relative
+  // transform plus each child's transformOrigin and offsetLeft/offsetTop before
+  // writing any inline FLIP start transforms.
+  const entries = [];
+  for(const item of batch) {
+    const { widget, childToTop } = item;
+    const elem = widget.domElement;
+    if(!elem.isConnected || !childToTop)
+      continue;
+    const newParent = elem.parentElement;
+    if(!newParent)
+      continue;
+
+    let parentInv;
+    if(parentInverseCache.has(newParent)) {
+      parentInv = parentInverseCache.get(newParent);
+    } else {
+      const parentToTop = getElementTransformRelativeTo(newParent, topSurface);
+      const inv = parentToTop ? parentToTop.inverse() : null;
+      parentInv = (inv && !isNaN(inv.a)) ? inv : null;
+      parentInverseCache.set(newParent, parentInv);
+    }
+    if(!parentInv)
+      continue;
+
+    const origin = getTransformOrigin(elem);
+    const ox = origin.x || 0;
+    const oy = origin.y || 0;
+    const L = elem.offsetLeft || 0;
+    const T = elem.offsetTop || 0;
+    entries.push({ widget, elem, childToTop, parentInv, ox, oy, L, T });
+  }
+  if(!entries.length)
+    return;
+
+  // Compute and apply all FLIP start transforms in one write pass.
+  // Temporarily disable transitions so getComputedStyle() reads in the read pass
+  // cannot cause the start transform itself to transition from targetTransform.
+  for(const entry of entries) {
+    const { elem, childToTop, parentInv, ox, oy, L, T } = entry;
+    const rel = new DOMMatrix(parentInv).multiplySelf(childToTop);
+    const fromTransform = (ox || oy || L || T)
+      ? new DOMMatrix().translateSelf(-ox, -oy).multiplySelf(rel).translateSelf(ox - L, oy - T)
+      : rel;
+    entry.prevTransition = TRANSITION_LONGHANDS.map(p=>[ p, elem.style.getPropertyValue(p), elem.style.getPropertyPriority(p) ]);
+    elem.style.setProperty('transition', 'none', 'important');
+    elem.style.transform = fromTransform;
+  }
+
+  // Single forced style/layout commit so the browser registers all start transforms.
+  void entries[0].elem.offsetTop;
+
+  // Restore transitions and commit final destination transforms in one write pass.
+  for(const { widget, elem, prevTransition } of entries) {
+    elem.style.removeProperty('transition');
+    for(const [ property, value, priority ] of prevTransition)
+      if(value)
+        elem.style.setProperty(property, value, priority);
+    elem.style.transform = widget.targetTransform;
   }
 }
 
@@ -260,13 +353,20 @@ export class Widget extends StateManaged {
     super.applyDeltaToDOM(delta);
 
     let fromTransform = null;
+    let deferredFlipSource = null;
     let newParent = undefined;
     if(delta.parent !== undefined) {
       newParent = delta.parent && widgets.has(delta.parent) ? widgets.get(delta.parent).domElement : $('#topSurface');
       this.setLimbo(delta.parent && !widgets.has(delta.parent));
       // If the widget wasn't newly created, transition from its previous location.
-      if (delta.id === undefined)
-        fromTransform = getElementTransformRelativeTo(this.domElement, newParent);
+      if (delta.id === undefined) {
+        if(activeFlipBatch && recordedFlipSources.has(this)) {
+          deferredFlipSource = recordedFlipSources.get(this);
+          recordedFlipSources.delete(this);
+        } else {
+          fromTransform = getElementTransformRelativeTo(this.domElement, newParent);
+        }
+      }
     }
 
     this.applyCSS(delta);
@@ -282,7 +382,9 @@ export class Widget extends StateManaged {
         this.parent.applyChildRemove(this);
 
       newParent.appendChild(this.domElement);
-      if (fromTransform) {
+      if (deferredFlipSource && !this.isLimbo) {
+        activeFlipBatch.push({ widget: this, childToTop: deferredFlipSource });
+      } else if (fromTransform) {
         // If we changed parents, we apply a transform to the previous location
         // to allow for a smooth transition animation.
         this.domElement.style.transform = fromTransform;
@@ -768,13 +870,11 @@ export class Widget extends StateManaged {
     // effectively controls it: it stays put inside a compensating ancestor and
     // zooms along with a non-compensating one. Only compensate at the top level.
     if(this.get('ignoreZoom') && !this.isNestedInWidget()) {
-      const computedStyle = getComputedStyle(document.documentElement);
-      const zoom = parseFloat(computedStyle.getPropertyValue('--zoom')) || 1;
+      const zoom = getZoomLevel();
 
       if(zoom > 1) {
-        const baseScale = parseFloat(computedStyle.getPropertyValue('--scale')) || 1;
-        const panX = parseFloat(computedStyle.getPropertyValue('--roomPanX')) || 0;
-        const panY = parseFloat(computedStyle.getPropertyValue('--roomPanY')) || 0;
+        const baseScale = getScale() || 1;
+        const { x: panX, y: panY } = getPan();
 
         const transformOrigin = getTransformOrigin(this.domElement);
         const zoomCompensation = 1 - 1 / zoom;
@@ -1402,11 +1502,15 @@ export class Widget extends StateManaged {
           const index = match[3] !== undefined ? variables[unescape(match[4])] : unescape(match[4]);
           if(index !== undefined && (typeof variables[variable] != 'object' || variables[variable] === null))
             problems.push(`The variable ${variable} is not an object, so indexing it doesn't work.`);
+          else if(variable === '__proto__' || variable === 'constructor' || variable === 'prototype')
+            problems.push(`Cannot assign to unsafe variable name ${variable}.`);
+          else if(index === '__proto__' || index === 'constructor' || index === 'prototype')
+            problems.push(`Cannot assign to unsafe property name ${index}.`);
           else if(index !== undefined)
             variables[variable][index] = await getValue(variables[variable][index]);
           else
             variables[variable] = await getValue(variables[variable]);
-          if(routineLogging) jeLoggingRoutineOperationSummary(a.substr(4), JSON.stringify(variables[variable]));
+          if(routineLogging) jeLoggingRoutineOperationSummary(a.slice(4), JSON.stringify(variables[variable]));
         } else {
           const comment = a.match(new RegExp('^(?://(.*))?\x24'));
           if (comment) {
@@ -1442,6 +1546,10 @@ export class Widget extends StateManaged {
               const index = mathExpression[3] !== undefined ? variables[unescape(mathExpression[4])] : unescape(mathExpression[4]);
               if(index !== undefined && (typeof variables[variable] != 'object' || variables[variable] === null))
                 problems.push(`The variable ${variable} is not an object, so indexing it doesn't work.`);
+              else if(variable === '__proto__' || variable === 'constructor' || variable === 'prototype')
+                problems.push(`Cannot assign to unsafe variable name ${variable}.`);
+              else if(index === '__proto__' || index === 'constructor' || index === 'prototype')
+                problems.push(`Cannot assign to unsafe property name ${index}.`);
               else if(index !== undefined)
                 variables[variable][index] = result;
               else
@@ -1453,7 +1561,7 @@ export class Widget extends StateManaged {
                 // and it does so on the whole operation, so a variable whose name contains one of
                 // those words would make every one of its operations look substituted.
                 const writtenExpression = a.replace(new RegExp(`^${left} += +`), '').replace(/ +\/\/.*$/, '');
-                jeLoggingRoutineOperationSummary(a.substr(4) + (writtenExpression == mathExpression[5] ? '' : ' => ' + mathExpression[5]), JSON.stringify(result));
+                jeLoggingRoutineOperationSummary(a.slice(4) + (writtenExpression == mathExpression[5] ? '' : ' => ' + mathExpression[5]), JSON.stringify(result));
               }
             } else {
               problems.push(`String '${a}' could not be interpreted as a valid expression. Please check your syntax and note that many characters have to be escaped.`);
@@ -1839,8 +1947,10 @@ export class Widget extends StateManaged {
               variables[a.variable] = c.length % 2 !== 0 ? nums[mid] : (nums[mid - 1] + nums[mid]) / 2;
               break;
             case 'min':
+              variables[a.variable] = Math.min(...c);
+              break;
             case 'max':
-              variables[a.variable] = Math[a.aggregation](...c);
+              variables[a.variable] = Math.max(...c);
               break;
             case 'sum':
               variables[a.variable] = c.map(w=>+w).reduce((a, b) => a + b);
@@ -3391,11 +3501,13 @@ export class Widget extends StateManaged {
     }
   }
 
-  setLimbo(isLimbo) {
+  setLimbo(isLimbo, precomputedTransform) {
     if(this.isLimbo == isLimbo)
       return;
     if(isLimbo) {
-      const topTransform = getElementTransformRelativeTo(this.domElement, $('#topSurface'));
+      const topTransform = precomputedTransform !== undefined
+        ? precomputedTransform
+        : getElementTransformRelativeTo(this.domElement, $('#topSurface'));
       $('#topSurface').appendChild(this.domElement);
       if(topTransform)
         this.domElement.style.transform = topTransform;

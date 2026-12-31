@@ -9,7 +9,7 @@ class SaveButton extends ToolbarButtonWithContent {
     if(name === null)
       throw new Error('Canceled.');
     if(!name)
-      name = `New Game ${new Date().toISOString().substr(11,5)}`;
+      name = `New Game ${new Date().toISOString().slice(11, 16)}`;
     if((await (await fetch(`saveCurrentState/${roomID}/${mode}/${encodeURIComponent(name)}`)).text()) != 'OK')
       throw new Error('Saving failed.');
   }
@@ -24,7 +24,7 @@ class SaveButton extends ToolbarButtonWithContent {
     updateProgress('Building file...');
     const blob = await zipBlob({ '0.json': fflate.strToU8(JSON.stringify(state)) });
     updateProgress('Saving...');
-    triggerDownload(URL.createObjectURL(blob), `QuickDownload without assets ${new Date().toISOString().substr(0,16).replace(/T/, ' ').replace(/:/, '')} - ${this.currentMetadata.name}.vtt`);
+    triggerDownload(URL.createObjectURL(blob), `QuickDownload without assets ${new Date().toISOString().slice(0, 16).replace(/T/, ' ').replace(/:/, '')} - ${this.currentMetadata.name}.vtt`);
   }
 
   onEditorClose() {

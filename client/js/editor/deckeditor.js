@@ -4387,7 +4387,7 @@ class DeckEditor {
   csvUnescapeField(v) {
     try {
       if(v.match(/^JSON:/))
-        return JSON.parse(v.substr(5));
+        return JSON.parse(v.slice(5));
       else if(v && v.match(/^-?[0-9]*(\.[0-9]+)?(e[0-9]+)?$/))
         return parseFloat(v);
       else if(v)
