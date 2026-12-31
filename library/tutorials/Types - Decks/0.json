@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "version": 21,
+    "version": 24,
     "gameSettings": {
       "legacyModes": {
         "convertNumericVarParametersToNumbers": true,
@@ -17,7 +17,7 @@
       "time": "",
       "attribution": "The example cards in the Basic variant of this tutorial come from various public library games.  Attribution for the images in each deck follows.\n\n\nShape sorter deck:\n\nImages released under CC BY 3.0:\nhttps://game-icons.net/1x1/delapouite/plain-square.html (by Delapouite)\nhttps://game-icons.net/1x1/delapouite/plain-circle.html (by Delapouite)\nhttps://game-icons.net/1x1/delapouite/seven-pointed-star.html (by Delapouite)\nhttps://game-icons.net/1x1/darkzaitzev/star-shuriken.html (by DarkZaitzev)\nhttps://game-icons.net/1x1/skoll/divided-square.html (by Skoll)\nhttps://game-icons.net/1x1/sbed/health-normal.html (by sbed)\n\nTutti Frutti deck:\n\nThe fruit images are CC BY 3.0 from Game Developer Studio available at https://opengameart.org/content/fruit-icons-redo.\n\nThe yogurt, spoon, and ice cream images are CC0 and available at:\n - https://publicdomainvectors.org/en/free-clipart/Vector-illustration-of-yogurt-cup/24664.html\n - https://publicdomainvectors.org/en/free-clipart/Metallic-spoon/50510.html\n - https://publicdomainvectors.org/en/free-clipart/Color-vector-image-of-three-ice-cream-scoops-in-a-cone/5813.html\n\nCard back created at https://pattern.monster/leaves-9/ under MIT License available at https://github.com/catchspider2002/svelte-svg-patterns.\n\nLost Temples deck:\n\nThe jungle image used on the tiles is available under the Pexels License and is available at:\n\nhttps://www.pexels.com/photo/lush-palm-trees-growing-in-tropical-forest-4669542/\n\nThe various icons are available under CC BY 3.0 as follows:\n\n  -  By lorc): https://game-icons.net/1x1/lorc/cut-diamond.html\n\n  -  By faithtoken (gold ore): https://game-icons.net/1x1/faithtoken/ore.html",
       "showName": false,
-      "lastUpdate": 1785778165493,
+      "lastUpdate": 1798738209891,
       "skill": "",
       "description": "",
       "similarImage": "",
@@ -30,7 +30,8 @@
       "variant": "Basic",
       "language": "en-US",
       "players": "1",
-      "usesAIImagery": false
+      "usesAIImagery": false,
+      "usesAILayout": false
     }
   },
   "8fr3": {
@@ -838,7 +839,7 @@
     "type": "card",
     "cardType": "C 01",
     "id": "ikfe",
-    "z": 89772,
+    "z": 1633,
     "activeFace": 1,
     "x": 325,
     "y": 265
@@ -848,7 +849,7 @@
     "type": "card",
     "cardType": "C 02",
     "id": "k39x",
-    "z": 89773,
+    "z": 1634,
     "activeFace": 1,
     "x": 465,
     "y": 265
@@ -858,7 +859,7 @@
     "type": "card",
     "cardType": "C 03",
     "id": "ui27",
-    "z": 89774,
+    "z": 1635,
     "activeFace": 1,
     "x": 605,
     "y": 265
@@ -868,7 +869,7 @@
     "type": "card",
     "cardType": "C 04",
     "id": "sb3g",
-    "z": 89775,
+    "z": 1636,
     "activeFace": 1,
     "x": 745,
     "y": 265
@@ -1981,7 +1982,7 @@
     "type": "card",
     "cardType": "Purple Star",
     "id": "x434",
-    "z": 89536,
+    "z": 1387,
     "parent": "e9sb"
   },
   "bp51": {
@@ -1989,7 +1990,7 @@
     "type": "card",
     "cardType": "Purple Shuriken",
     "id": "bp51",
-    "z": 89524,
+    "z": 1396,
     "parent": "e9sb"
   },
   "e9sb": {
@@ -2007,7 +2008,7 @@
     "type": "card",
     "cardType": "Purple Square",
     "id": "3ad1",
-    "z": 89517,
+    "z": 1386,
     "parent": "e9sb"
   },
   "s7uc": {
@@ -2015,7 +2016,7 @@
     "type": "card",
     "cardType": "Purple Circle",
     "id": "s7uc",
-    "z": 89518,
+    "z": 1377,
     "parent": "e9sb"
   },
   "6q38": {
@@ -2023,7 +2024,7 @@
     "type": "card",
     "cardType": "Purple Cross",
     "id": "6q38",
-    "z": 89532,
+    "z": 1397,
     "parent": "e9sb"
   },
   "jdze": {
@@ -2031,7 +2032,7 @@
     "type": "card",
     "cardType": "Purple Diamond",
     "id": "jdze",
-    "z": 89528,
+    "z": 1393,
     "parent": "e9sb"
   },
   "5rgn": {
@@ -2039,7 +2040,7 @@
     "type": "card",
     "cardType": "Blue Star",
     "id": "5rgn",
-    "z": 89505,
+    "z": 1368,
     "parent": "e9sb"
   },
   "i937": {
@@ -2047,7 +2048,7 @@
     "type": "card",
     "cardType": "Blue Shuriken",
     "id": "i937",
-    "z": 89530,
+    "z": 1364,
     "parent": "e9sb"
   },
   "fla4": {
@@ -2055,7 +2056,7 @@
     "type": "card",
     "cardType": "Blue Square",
     "id": "fla4",
-    "z": 89521,
+    "z": 1389,
     "parent": "e9sb"
   },
   "q67w": {
@@ -2063,7 +2064,7 @@
     "type": "card",
     "cardType": "Blue Circle",
     "id": "q67w",
-    "z": 89540,
+    "z": 1398,
     "parent": "e9sb"
   },
   "qqzr": {
@@ -2071,7 +2072,7 @@
     "type": "card",
     "cardType": "Blue Cross",
     "id": "qqzr",
-    "z": 89507,
+    "z": 1388,
     "parent": "e9sb"
   },
   "98pm": {
@@ -2079,7 +2080,7 @@
     "type": "card",
     "cardType": "Blue Diamond",
     "id": "98pm",
-    "z": 89527,
+    "z": 1369,
     "parent": "e9sb"
   },
   "2jg1": {
@@ -2087,7 +2088,7 @@
     "type": "card",
     "cardType": "Red Star",
     "id": "2jg1",
-    "z": 89526,
+    "z": 1371,
     "parent": "e9sb"
   },
   "qr4j": {
@@ -2095,7 +2096,7 @@
     "type": "card",
     "cardType": "Red Shuriken",
     "id": "qr4j",
-    "z": 89511,
+    "z": 1374,
     "parent": "e9sb"
   },
   "5ndi": {
@@ -2103,7 +2104,7 @@
     "type": "card",
     "cardType": "Red Square",
     "id": "5ndi",
-    "z": 89523,
+    "z": 1378,
     "parent": "e9sb"
   },
   "8do3": {
@@ -2111,7 +2112,7 @@
     "type": "card",
     "cardType": "Red Circle",
     "id": "8do3",
-    "z": 89510,
+    "z": 1394,
     "parent": "e9sb"
   },
   "8txr": {
@@ -2119,7 +2120,7 @@
     "type": "card",
     "cardType": "Red Cross",
     "id": "8txr",
-    "z": 89534,
+    "z": 1390,
     "parent": "e9sb"
   },
   "afzu": {
@@ -2127,7 +2128,7 @@
     "type": "card",
     "cardType": "Red Diamond",
     "id": "afzu",
-    "z": 89513,
+    "z": 1379,
     "parent": "e9sb"
   },
   "6fdh": {
@@ -2135,7 +2136,7 @@
     "type": "card",
     "cardType": "Yellow Star",
     "id": "6fdh",
-    "z": 89508,
+    "z": 1381,
     "parent": "e9sb"
   },
   "8qia": {
@@ -2143,7 +2144,7 @@
     "type": "card",
     "cardType": "Yellow Shuriken",
     "id": "8qia",
-    "z": 89520,
+    "z": 1365,
     "parent": "e9sb"
   },
   "p5vi": {
@@ -2151,7 +2152,7 @@
     "type": "card",
     "cardType": "Yellow Square",
     "id": "p5vi",
-    "z": 89519,
+    "z": 1384,
     "parent": "e9sb"
   },
   "v92f": {
@@ -2159,7 +2160,7 @@
     "type": "card",
     "cardType": "Yellow Circle",
     "id": "v92f",
-    "z": 89525,
+    "z": 1380,
     "parent": "e9sb"
   },
   "ks53": {
@@ -2167,7 +2168,7 @@
     "type": "card",
     "cardType": "Yellow Cross",
     "id": "ks53",
-    "z": 89509,
+    "z": 1373,
     "parent": "e9sb"
   },
   "qpz4": {
@@ -2175,7 +2176,7 @@
     "type": "card",
     "cardType": "Yellow Diamond",
     "id": "qpz4",
-    "z": 89529,
+    "z": 1383,
     "parent": "e9sb"
   },
   "xdt8": {
@@ -2183,7 +2184,7 @@
     "type": "card",
     "cardType": "Green Star",
     "id": "xdt8",
-    "z": 89535,
+    "z": 1391,
     "parent": "e9sb"
   },
   "7nho": {
@@ -2191,7 +2192,7 @@
     "type": "card",
     "cardType": "Green Shuriken",
     "id": "7nho",
-    "z": 89537,
+    "z": 1372,
     "parent": "e9sb"
   },
   "ymn6": {
@@ -2199,7 +2200,7 @@
     "type": "card",
     "cardType": "Green Square",
     "id": "ymn6",
-    "z": 89514,
+    "z": 1366,
     "parent": "e9sb"
   },
   "e3md": {
@@ -2207,7 +2208,7 @@
     "type": "card",
     "cardType": "Green Circle",
     "id": "e3md",
-    "z": 89516,
+    "z": 1392,
     "parent": "e9sb"
   },
   "vsna": {
@@ -2215,7 +2216,7 @@
     "type": "card",
     "cardType": "Green Cross",
     "id": "vsna",
-    "z": 89512,
+    "z": 1367,
     "parent": "e9sb"
   },
   "vy24": {
@@ -2223,7 +2224,7 @@
     "type": "card",
     "cardType": "Green Diamond",
     "id": "vy24",
-    "z": 89533,
+    "z": 1395,
     "parent": "e9sb"
   },
   "pnq4": {
@@ -2231,7 +2232,7 @@
     "type": "card",
     "cardType": "Orange Star",
     "id": "pnq4",
-    "z": 89515,
+    "z": 1376,
     "parent": "e9sb"
   },
   "4kis": {
@@ -2239,7 +2240,7 @@
     "type": "card",
     "cardType": "Orange Shuriken",
     "id": "4kis",
-    "z": 89506,
+    "z": 1385,
     "parent": "e9sb"
   },
   "01i7": {
@@ -2247,7 +2248,7 @@
     "type": "card",
     "cardType": "Orange Square",
     "id": "01i7",
-    "z": 89522,
+    "z": 1370,
     "parent": "e9sb"
   },
   "tcsr": {
@@ -2255,7 +2256,7 @@
     "type": "card",
     "cardType": "Orange Circle",
     "id": "tcsr",
-    "z": 89531,
+    "z": 1382,
     "parent": "e9sb"
   },
   "53nf": {
@@ -2263,7 +2264,7 @@
     "type": "card",
     "cardType": "Orange Cross",
     "id": "53nf",
-    "z": 89538,
+    "z": 1363,
     "parent": "e9sb"
   },
   "joow": {
@@ -2271,7 +2272,7 @@
     "type": "card",
     "cardType": "Orange Diamond",
     "id": "joow",
-    "z": 89539,
+    "z": 1375,
     "parent": "e9sb"
   },
   "example4": {
@@ -2320,7 +2321,7 @@
     "movable": false,
     "movableInEdit": false,
     "css": "font-size: 20px; ",
-    "text": "This deck, from the public library game Tutti Frutti, shows how you can customize piles in the 'cardType' area using 'onPileCreation'. See the wiki and the Piles tutorial for more information about customizing pile handles. The 'clickRoutine' (which will not actually work in this tutorial) moves the card from the hand to a designated holder if in the hand, but otherwise just normally flips the card over. The 'cardTypes' area contains many custom properties which are linked to dynamic objects in 'faceTemplates'. The only custom property not used to change the appearance is 'rank', which is used in that game for sorting purposes.\n\nThe back (face 0) of the card is an image at coordinates -100,y and of sixe 303x360. That image is larger than the card back but the overflow area on a card is not shown. Those values were chosen to make the best visual appearance of the image in the card space. Both faces have a border and a border radius defined.\n\nThe second face also has an enlarge property set that only applies to that face so when looking at the back in face 0, there is no enlargement. The second face has 8 objects. Some are images and some are text. The 'note' is used just to describe for a person looking at the JSON what each object does, but has no effect on the appearance of the card. The first object is just a color that uses a CSS shading gradient unique to each card. The second object is also just a color, but it is the same gray gradient rectangle at the bottom of each card and therefore does not need to be dynamic. The third object is the main image of the fruit. Because each fruit image is slightly different, dynamic values for x, y, width, and height are used in addition to the image value to make the image display correctly. The fourth, fifth, and sixth objects represent the small fruit image in the upper left. Most of the cards only display the image once, but the orange cards can display the fruit from one to three times. This object structure allows that to work. The last two objects add text to the bottom of the card reflecting the name/type of card as well as the card's scoring value. The name of the card has a dynamic CSS used to change the color of the text on each card."
+    "text": "This deck, from the public library game Tutti Frutti, shows how you can customize piles in the 'cardType' area using 'onPileCreation'. See the wiki and the Piles tutorial for more information about customizing pile handles. The 'clickRoutine' shows how to create a custom action if the card is in a hand, but otherwise just normally flips the card over. The 'cardTypes' area contains many custom properties which are linked to dynamic objects in 'faceTemplates'. The only custom property not used to change the appearance is 'rank', which is used in that game for sorting purposes.\n\nThe back (face 0) of the card is an image at coordinates -100,y and of sixe 303x360. That image is larger than the card back but the overflow area on a card is not shown. Those values were chosen to make the best visual appearance of the image in the card space. Both faces have a border and a border radius defined.\n\nThe second face also has an enlarge property set that only applies to that face so when looking at the back in face 0, there is no enlargement. The second face has 8 objects. Some are images and some are text. The 'note' is used just to describe for a person looking at the JSON what each object does, but has no effect on the appearance of the card. The first object is just a color that uses a CSS shading gradient unique to each card. The second object is also just a color, but it is the same gray gradient rectangle at the bottom of each card and therefore does not need to be dynamic. The third object is the main image of the fruit. Because each fruit image is slightly different, dynamic values for x, y, width, and height are used in addition to the image value to make the image display correctly. The fourth, fifth, and sixth objects represent the small fruit image in the upper left. Most of the cards only display the image once, but the orange cards can display the fruit from one to three times. This object structure allows that to work. The last two objects add text to the bottom of the card reflecting the name/type of card as well as the card's scoring value. The name of the card has a dynamic CSS used to change the color of the text on each card."
   },
   "name4": {
     "id": "name4",
@@ -2350,35 +2351,10 @@
           "operand1": "${PROPERTY parent}",
           "operand2": "hand",
           "thenRoutine": [
-            {
-              "func": "SELECT",
-              "property": "player",
-              "value": "${PROPERTY owner}"
-            },
-            {
-              "func": "GET",
-              "property": "index",
-              "variable": "index"
-            },
-            "var moveTo = 'seatDisplay' + ${index}",
-            {
-              "func": "SET",
-              "collection": "thisButton",
-              "property": "parent",
-              "value": "tempHolder"
-            },
-            {
-              "func": "MOVE",
-              "from": "tempHolder",
-              "to": "${moveTo}"
-            },
-            {
-              "func": "SORT",
-              "holder": "hand",
-              "key": "z"
-            }
+            "// Do some custom thing here if the card is in the hand"
           ],
           "elseRoutine": [
+            "// Otherwise just flip the card over",
             {
               "func": "CLICK",
               "collection": "thisButton",
@@ -2751,7 +2727,7 @@
     "type": "card",
     "cardType": "Circle Blue 1",
     "id": "ox5n",
-    "z": 89656,
+    "z": 1516,
     "parent": "i2fx"
   },
   "9h5n": {
@@ -2759,7 +2735,7 @@
     "type": "card",
     "cardType": "Circle Green 1",
     "id": "9h5n",
-    "z": 89640,
+    "z": 1502,
     "parent": "i2fx"
   },
   "i2fx": {
@@ -2777,7 +2753,7 @@
     "type": "card",
     "cardType": "Circle Red 1",
     "id": "g3g9",
-    "z": 89633,
+    "z": 1471,
     "parent": "i2fx"
   },
   "qsb1": {
@@ -2785,7 +2761,7 @@
     "type": "card",
     "cardType": "Circle Yellow 1",
     "id": "qsb1",
-    "z": 89659,
+    "z": 1496,
     "parent": "i2fx"
   },
   "sx1z": {
@@ -2793,7 +2769,7 @@
     "type": "card",
     "cardType": "Cross Blue 1",
     "id": "sx1z",
-    "z": 89652,
+    "z": 1512,
     "parent": "i2fx"
   },
   "6wbr": {
@@ -2801,7 +2777,7 @@
     "type": "card",
     "cardType": "Cross Green 1",
     "id": "6wbr",
-    "z": 89662,
+    "z": 1490,
     "parent": "i2fx"
   },
   "ck9j": {
@@ -2809,7 +2785,7 @@
     "type": "card",
     "cardType": "Cross Red 1",
     "id": "ck9j",
-    "z": 89647,
+    "z": 1482,
     "parent": "i2fx"
   },
   "iu1e": {
@@ -2817,7 +2793,7 @@
     "type": "card",
     "cardType": "Cross Yellow 1",
     "id": "iu1e",
-    "z": 89619,
+    "z": 1466,
     "parent": "i2fx"
   },
   "l0sg": {
@@ -2825,7 +2801,7 @@
     "type": "card",
     "cardType": "Square Blue 1",
     "id": "l0sg",
-    "z": 89658,
+    "z": 1518,
     "parent": "i2fx"
   },
   "y0xu": {
@@ -2833,7 +2809,7 @@
     "type": "card",
     "cardType": "Square Green 1",
     "id": "y0xu",
-    "z": 89654,
+    "z": 1465,
     "parent": "i2fx"
   },
   "zd12": {
@@ -2841,7 +2817,7 @@
     "type": "card",
     "cardType": "Square Yellow 1",
     "id": "zd12",
-    "z": 89667,
+    "z": 1481,
     "parent": "i2fx"
   },
   "t44k": {
@@ -2849,7 +2825,7 @@
     "type": "card",
     "cardType": "Square Red 1",
     "id": "t44k",
-    "z": 89631,
+    "z": 1521,
     "parent": "i2fx"
   },
   "2nfl": {
@@ -2857,7 +2833,7 @@
     "type": "card",
     "cardType": "Triangle Blue 1",
     "id": "2nfl",
-    "z": 89608,
+    "z": 1491,
     "parent": "i2fx"
   },
   "fngd": {
@@ -2865,7 +2841,7 @@
     "type": "card",
     "cardType": "Triangle Green 1",
     "id": "fngd",
-    "z": 89625,
+    "z": 1468,
     "parent": "i2fx"
   },
   "40tf": {
@@ -2873,7 +2849,7 @@
     "type": "card",
     "cardType": "Triangle Red 1",
     "id": "40tf",
-    "z": 89622,
+    "z": 1506,
     "parent": "i2fx"
   },
   "fqz6": {
@@ -2881,7 +2857,7 @@
     "type": "card",
     "cardType": "Triangle Yellow 1",
     "id": "fqz6",
-    "z": 89665,
+    "z": 1528,
     "parent": "i2fx"
   },
   "z36b": {
@@ -2889,7 +2865,7 @@
     "type": "card",
     "cardType": "Circle Blue 2",
     "id": "z36b",
-    "z": 89636,
+    "z": 1480,
     "parent": "i2fx"
   },
   "hbxh": {
@@ -2897,7 +2873,7 @@
     "type": "card",
     "cardType": "Circle Green 2",
     "id": "hbxh",
-    "z": 89638,
+    "z": 1509,
     "parent": "i2fx"
   },
   "xg0i": {
@@ -2905,7 +2881,7 @@
     "type": "card",
     "cardType": "Circle Red 2",
     "id": "xg0i",
-    "z": 89641,
+    "z": 1472,
     "parent": "i2fx"
   },
   "0myl": {
@@ -2913,7 +2889,7 @@
     "type": "card",
     "cardType": "Circle Yellow 2",
     "id": "0myl",
-    "z": 89626,
+    "z": 1484,
     "parent": "i2fx"
   },
   "4om5": {
@@ -2921,7 +2897,7 @@
     "type": "card",
     "cardType": "Cross Blue 2",
     "id": "4om5",
-    "z": 89653,
+    "z": 1510,
     "parent": "i2fx"
   },
   "8r2x": {
@@ -2929,7 +2905,7 @@
     "type": "card",
     "cardType": "Cross Green 2",
     "id": "8r2x",
-    "z": 89648,
+    "z": 1527,
     "parent": "i2fx"
   },
   "0nve": {
@@ -2937,7 +2913,7 @@
     "type": "card",
     "cardType": "Cross Red 2",
     "id": "0nve",
-    "z": 89642,
+    "z": 1497,
     "parent": "i2fx"
   },
   "q6pn": {
@@ -2945,7 +2921,7 @@
     "type": "card",
     "cardType": "Square Green 2",
     "id": "q6pn",
-    "z": 89643,
+    "z": 1473,
     "parent": "i2fx"
   },
   "ifet": {
@@ -2953,7 +2929,7 @@
     "type": "card",
     "cardType": "Square Red 2",
     "id": "ifet",
-    "z": 89616,
+    "z": 1503,
     "parent": "i2fx"
   },
   "ecra": {
@@ -2961,7 +2937,7 @@
     "type": "card",
     "cardType": "Cross Yellow 2",
     "id": "ecra",
-    "z": 89630,
+    "z": 1507,
     "parent": "i2fx"
   },
   "y2fc": {
@@ -2969,7 +2945,7 @@
     "type": "card",
     "cardType": "Square Blue 2",
     "id": "y2fc",
-    "z": 89646,
+    "z": 1495,
     "parent": "i2fx"
   },
   "xlh7": {
@@ -2977,7 +2953,7 @@
     "type": "card",
     "cardType": "Square Yellow 2",
     "id": "xlh7",
-    "z": 89664,
+    "z": 1520,
     "parent": "i2fx"
   },
   "bgq9": {
@@ -2985,7 +2961,7 @@
     "type": "card",
     "cardType": "Triangle Blue 2",
     "id": "bgq9",
-    "z": 89637,
+    "z": 1474,
     "parent": "i2fx"
   },
   "1wou": {
@@ -2993,7 +2969,7 @@
     "type": "card",
     "cardType": "Triangle Green 2",
     "id": "1wou",
-    "z": 89639,
+    "z": 1511,
     "parent": "i2fx"
   },
   "au91": {
@@ -3001,7 +2977,7 @@
     "type": "card",
     "cardType": "Triangle Red 2",
     "id": "au91",
-    "z": 89657,
+    "z": 1467,
     "parent": "i2fx"
   },
   "wus7": {
@@ -3009,7 +2985,7 @@
     "type": "card",
     "cardType": "Triangle Yellow 2",
     "id": "wus7",
-    "z": 89614,
+    "z": 1483,
     "parent": "i2fx"
   },
   "ey3t": {
@@ -3017,7 +2993,7 @@
     "type": "card",
     "cardType": "Circle Blue 3",
     "id": "ey3t",
-    "z": 89611,
+    "z": 1522,
     "parent": "i2fx"
   },
   "lywv": {
@@ -3025,7 +3001,7 @@
     "type": "card",
     "cardType": "Circle Green 3",
     "id": "lywv",
-    "z": 89607,
+    "z": 1504,
     "parent": "i2fx"
   },
   "ncbt": {
@@ -3033,7 +3009,7 @@
     "type": "card",
     "cardType": "Circle Red 3",
     "id": "ncbt",
-    "z": 89612,
+    "z": 1517,
     "parent": "i2fx"
   },
   "mvs3": {
@@ -3041,7 +3017,7 @@
     "type": "card",
     "cardType": "Cross Blue 3",
     "id": "mvs3",
-    "z": 89669,
+    "z": 1514,
     "parent": "i2fx"
   },
   "ef68": {
@@ -3049,7 +3025,7 @@
     "type": "card",
     "cardType": "Circle Yellow 3",
     "id": "ef68",
-    "z": 89649,
+    "z": 1493,
     "parent": "i2fx"
   },
   "wklb": {
@@ -3057,7 +3033,7 @@
     "type": "card",
     "cardType": "Cross Red 3",
     "id": "wklb",
-    "z": 89634,
+    "z": 1487,
     "parent": "i2fx"
   },
   "c06s": {
@@ -3065,7 +3041,7 @@
     "type": "card",
     "cardType": "Cross Green 3",
     "id": "c06s",
-    "z": 89606,
+    "z": 1492,
     "parent": "i2fx"
   },
   "qvno": {
@@ -3073,7 +3049,7 @@
     "type": "card",
     "cardType": "Square Red 3",
     "id": "qvno",
-    "z": 89661,
+    "z": 1479,
     "parent": "i2fx"
   },
   "gq5v": {
@@ -3081,7 +3057,7 @@
     "type": "card",
     "cardType": "Cross Yellow 3",
     "id": "gq5v",
-    "z": 89615,
+    "z": 1525,
     "parent": "i2fx"
   },
   "67x0": {
@@ -3089,7 +3065,7 @@
     "type": "card",
     "cardType": "Square Blue 3",
     "id": "67x0",
-    "z": 89621,
+    "z": 1513,
     "parent": "i2fx"
   },
   "ulf8": {
@@ -3097,7 +3073,7 @@
     "type": "card",
     "cardType": "Square Green 3",
     "id": "ulf8",
-    "z": 89655,
+    "z": 1470,
     "parent": "i2fx"
   },
   "itsp": {
@@ -3105,7 +3081,7 @@
     "type": "card",
     "cardType": "Square Yellow 3",
     "id": "itsp",
-    "z": 89660,
+    "z": 1469,
     "parent": "i2fx"
   },
   "f8wa": {
@@ -3113,7 +3089,7 @@
     "type": "card",
     "cardType": "Triangle Blue 3",
     "id": "f8wa",
-    "z": 89635,
+    "z": 1515,
     "parent": "i2fx"
   },
   "msoj": {
@@ -3121,7 +3097,7 @@
     "type": "card",
     "cardType": "Triangle Green 3",
     "id": "msoj",
-    "z": 89651,
+    "z": 1475,
     "parent": "i2fx"
   },
   "3prt": {
@@ -3129,7 +3105,7 @@
     "type": "card",
     "cardType": "Triangle Red 3",
     "id": "3prt",
-    "z": 89645,
+    "z": 1476,
     "parent": "i2fx"
   },
   "4lea": {
@@ -3137,7 +3113,7 @@
     "type": "card",
     "cardType": "Triangle Yellow 3",
     "id": "4lea",
-    "z": 89629,
+    "z": 1519,
     "parent": "i2fx"
   },
   "8su8": {
@@ -3145,7 +3121,7 @@
     "type": "card",
     "cardType": "Circle Blue 4",
     "id": "8su8",
-    "z": 89628,
+    "z": 1478,
     "parent": "i2fx"
   },
   "hjop": {
@@ -3153,7 +3129,7 @@
     "type": "card",
     "cardType": "Circle Green 4",
     "id": "hjop",
-    "z": 89620,
+    "z": 1485,
     "parent": "i2fx"
   },
   "qhuk": {
@@ -3161,7 +3137,7 @@
     "type": "card",
     "cardType": "Circle Red 4",
     "id": "qhuk",
-    "z": 89617,
+    "z": 1489,
     "parent": "i2fx"
   },
   "ixav": {
@@ -3169,7 +3145,7 @@
     "type": "card",
     "cardType": "Circle Yellow 4",
     "id": "ixav",
-    "z": 89670,
+    "z": 1501,
     "parent": "i2fx"
   },
   "zt71": {
@@ -3177,7 +3153,7 @@
     "type": "card",
     "cardType": "Cross Blue 4",
     "id": "zt71",
-    "z": 89609,
+    "z": 1488,
     "parent": "i2fx"
   },
   "x402": {
@@ -3185,7 +3161,7 @@
     "type": "card",
     "cardType": "Cross Green 4",
     "id": "x402",
-    "z": 89627,
+    "z": 1486,
     "parent": "i2fx"
   },
   "cihn": {
@@ -3193,7 +3169,7 @@
     "type": "card",
     "cardType": "Cross Red 4",
     "id": "cihn",
-    "z": 89663,
+    "z": 1505,
     "parent": "i2fx"
   },
   "kv7h": {
@@ -3201,7 +3177,7 @@
     "type": "card",
     "cardType": "Cross Yellow 4",
     "id": "kv7h",
-    "z": 89644,
+    "z": 1500,
     "parent": "i2fx"
   },
   "v1gt": {
@@ -3209,7 +3185,7 @@
     "type": "card",
     "cardType": "Square Blue 4",
     "id": "v1gt",
-    "z": 89668,
+    "z": 1526,
     "parent": "i2fx"
   },
   "adsf": {
@@ -3217,7 +3193,7 @@
     "type": "card",
     "cardType": "Square Green 4",
     "id": "adsf",
-    "z": 89610,
+    "z": 1523,
     "parent": "i2fx"
   },
   "9uel": {
@@ -3225,7 +3201,7 @@
     "type": "card",
     "cardType": "Square Red 4",
     "id": "9uel",
-    "z": 89623,
+    "z": 1464,
     "parent": "i2fx"
   },
   "5yft": {
@@ -3233,7 +3209,7 @@
     "type": "card",
     "cardType": "Triangle Red 4",
     "id": "5yft",
-    "z": 89632,
+    "z": 1494,
     "parent": "i2fx"
   },
   "stuh": {
@@ -3241,7 +3217,7 @@
     "type": "card",
     "cardType": "Triangle Yellow 4",
     "id": "stuh",
-    "z": 89624,
+    "z": 1499,
     "parent": "i2fx"
   },
   "4keu": {
@@ -3249,7 +3225,7 @@
     "type": "card",
     "cardType": "Square Yellow 4",
     "id": "4keu",
-    "z": 89613,
+    "z": 1508,
     "parent": "i2fx"
   },
   "xkjk": {
@@ -3257,7 +3233,7 @@
     "type": "card",
     "cardType": "Triangle Blue 4",
     "id": "xkjk",
-    "z": 89618,
+    "z": 1477,
     "parent": "i2fx"
   },
   "ymv7": {
@@ -3265,7 +3241,7 @@
     "type": "card",
     "cardType": "Triangle Green 4",
     "id": "ymv7",
-    "z": 89666,
+    "z": 1524,
     "parent": "i2fx"
   },
   "fruw": {
@@ -3273,7 +3249,7 @@
     "type": "card",
     "cardType": "Wild Card",
     "id": "fruw",
-    "z": 89650,
+    "z": 1498,
     "parent": "i2fx"
   },
   "btn5": {
@@ -3361,7 +3337,7 @@
     "type": "card",
     "cardType": "icecream",
     "id": "ryt3",
-    "z": 89685,
+    "z": 1548,
     "parent": "1xo5"
   },
   "x3wn": {
@@ -3369,7 +3345,7 @@
     "type": "card",
     "cardType": "spoon",
     "id": "x3wn",
-    "z": 89689,
+    "z": 1547,
     "parent": "1xo5"
   },
   "k7lx": {
@@ -3377,7 +3353,7 @@
     "type": "card",
     "cardType": "yogurt",
     "id": "k7lx",
-    "z": 89684,
+    "z": 1554,
     "parent": "1xo5"
   },
   "mqn6": {
@@ -3385,7 +3361,7 @@
     "type": "card",
     "cardType": "blackberry",
     "id": "mqn6",
-    "z": 89690,
+    "z": 1552,
     "parent": "1xo5"
   },
   "kxah": {
@@ -3393,7 +3369,7 @@
     "type": "card",
     "cardType": "raspberry",
     "id": "kxah",
-    "z": 89691,
+    "z": 1551,
     "parent": "1xo5"
   },
   "rnjn": {
@@ -3401,7 +3377,7 @@
     "type": "card",
     "cardType": "strawberry",
     "id": "rnjn",
-    "z": 89693,
+    "z": 1546,
     "parent": "1xo5"
   },
   "lb3j": {
@@ -3409,7 +3385,7 @@
     "type": "card",
     "cardType": "orange3",
     "id": "lb3j",
-    "z": 89683,
+    "z": 1556,
     "parent": "1xo5"
   },
   "7ibu": {
@@ -3417,7 +3393,7 @@
     "type": "card",
     "cardType": "orange2",
     "id": "7ibu",
-    "z": 89688,
+    "z": 1545,
     "parent": "1xo5"
   },
   "s5z9": {
@@ -3425,7 +3401,7 @@
     "type": "card",
     "cardType": "orange",
     "id": "s5z9",
-    "z": 89694,
+    "z": 1549,
     "parent": "1xo5"
   },
   "cvhu": {
@@ -3433,7 +3409,7 @@
     "type": "card",
     "cardType": "grape",
     "id": "cvhu",
-    "z": 89687,
+    "z": 1555,
     "parent": "1xo5"
   },
   "gulm": {
@@ -3441,7 +3417,7 @@
     "type": "card",
     "cardType": "banana",
     "id": "gulm",
-    "z": 89692,
+    "z": 1553,
     "parent": "1xo5"
   },
   "sr7n": {
@@ -3449,7 +3425,7 @@
     "type": "card",
     "cardType": "cherry",
     "id": "sr7n",
-    "z": 89686,
+    "z": 1550,
     "parent": "1xo5"
   },
   "example5": {
@@ -3519,10 +3495,10 @@
     "id": "deck5",
     "parent": "example5",
     "cardDefaults": {
+      "movable": "false",
       "i": "/assets/-1974371235_285680",
       "height": 100,
       "width": 100,
-      "movable": "false",
       "onPileCreation": {
         "note": "deck1"
       }
@@ -3909,7 +3885,8 @@
     "type": "card",
     "cardType": "1",
     "id": "igdd",
-    "z": 89753,
+    "z": 1615,
+    "movable": false,
     "parent": "qi86"
   },
   "v3wh": {
@@ -3917,8 +3894,9 @@
     "type": "card",
     "cardType": "2",
     "id": "v3wh",
-    "z": 89754,
-    "parent": "qi86"
+    "z": 1595,
+    "parent": "qi86",
+    "movable": false
   },
   "qi86": {
     "type": "pile",
@@ -3934,63 +3912,71 @@
     "type": "card",
     "cardType": "3",
     "id": "mg3r",
-    "z": 89756,
-    "parent": "qi86"
+    "z": 1596,
+    "parent": "qi86",
+    "movable": false
   },
   "1asi": {
     "deck": "deck5",
     "type": "card",
     "cardType": "4",
     "id": "1asi",
-    "z": 89744,
-    "parent": "qi86"
+    "z": 1610,
+    "parent": "qi86",
+    "movable": false
   },
   "nszc": {
     "deck": "deck5",
     "type": "card",
     "cardType": "5",
     "id": "nszc",
-    "z": 89751,
-    "parent": "qi86"
+    "z": 1593,
+    "parent": "qi86",
+    "movable": false
   },
   "moxz": {
     "deck": "deck5",
     "type": "card",
     "cardType": "6",
     "id": "moxz",
-    "z": 89746,
-    "parent": "qi86"
+    "z": 1598,
+    "parent": "qi86",
+    "movable": false
   },
   "d6xv": {
     "deck": "deck5",
     "type": "card",
     "cardType": "7",
     "id": "d6xv",
-    "z": 89739,
-    "parent": "qi86"
+    "z": 1626,
+    "parent": "qi86",
+    "movable": false
   },
   "w9ff": {
     "deck": "deck5",
     "type": "card",
     "cardType": "8",
     "id": "w9ff",
-    "z": 89760,
-    "parent": "qi86"
+    "z": 1599,
+    "parent": "qi86",
+    "movable": false
   },
   "7yh9": {
     "deck": "deck5",
     "type": "card",
     "cardType": "9",
     "id": "7yh9",
-    "z": 89734,
-    "parent": "qi86"
+    "z": 1628,
+    "parent": "qi86",
+    "movable": false
   },
   "lyr1": {
     "deck": "deck5",
     "type": "card",
     "cardType": "10",
     "id": "lyr1",
-    "z": 89743,
+    "z": 1627,
+    "movable": false,
     "parent": "qi86"
   },
   "ztr5": {
@@ -3998,7 +3984,8 @@
     "type": "card",
     "cardType": "11",
     "id": "ztr5",
-    "z": 89752,
+    "z": 1606,
+    "movable": false,
     "parent": "qi86"
   },
   "pv6f": {
@@ -4006,7 +3993,8 @@
     "type": "card",
     "cardType": "12",
     "id": "pv6f",
-    "z": 89742,
+    "z": 1594,
+    "movable": false,
     "parent": "qi86"
   },
   "g3vy": {
@@ -4014,192 +4002,216 @@
     "type": "card",
     "cardType": "13",
     "id": "g3vy",
-    "z": 89766,
-    "parent": "qi86"
+    "z": 1608,
+    "parent": "qi86",
+    "movable": false
   },
   "vfuj": {
     "deck": "deck5",
     "type": "card",
     "cardType": "14",
     "id": "vfuj",
-    "z": 89749,
-    "parent": "qi86"
+    "z": 1618,
+    "parent": "qi86",
+    "movable": false
   },
   "w4i2": {
     "deck": "deck5",
     "type": "card",
     "cardType": "15",
     "id": "w4i2",
-    "z": 89736,
-    "parent": "qi86"
+    "z": 1617,
+    "parent": "qi86",
+    "movable": false
   },
   "hzp9": {
     "deck": "deck5",
     "type": "card",
     "cardType": "16",
     "id": "hzp9",
-    "z": 89741,
-    "parent": "qi86"
+    "z": 1621,
+    "parent": "qi86",
+    "movable": false
   },
   "kw6r": {
     "deck": "deck5",
     "type": "card",
     "cardType": "17",
     "id": "kw6r",
-    "z": 89747,
-    "parent": "qi86"
+    "z": 1609,
+    "parent": "qi86",
+    "movable": false
   },
   "o5n3": {
     "deck": "deck5",
     "type": "card",
     "cardType": "18",
     "id": "o5n3",
-    "z": 89748,
-    "parent": "qi86"
+    "z": 1602,
+    "parent": "qi86",
+    "movable": false
   },
   "3mtl": {
     "deck": "deck5",
     "type": "card",
     "cardType": "19",
     "id": "3mtl",
-    "z": 89762,
-    "parent": "qi86"
+    "z": 1623,
+    "parent": "qi86",
+    "movable": false
   },
   "sqlw": {
     "deck": "deck5",
     "type": "card",
     "cardType": "20",
     "id": "sqlw",
-    "z": 89745,
-    "parent": "qi86"
+    "z": 1613,
+    "parent": "qi86",
+    "movable": false
   },
   "mq4b": {
     "deck": "deck5",
     "type": "card",
     "cardType": "21",
     "id": "mq4b",
-    "z": 89758,
-    "parent": "qi86"
+    "z": 1603,
+    "parent": "qi86",
+    "movable": false
   },
   "tssv": {
     "deck": "deck5",
     "type": "card",
     "cardType": "22",
     "id": "tssv",
-    "z": 89765,
-    "parent": "qi86"
+    "z": 1616,
+    "parent": "qi86",
+    "movable": false
   },
   "mhqc": {
     "deck": "deck5",
     "type": "card",
     "cardType": "23",
     "id": "mhqc",
-    "z": 89738,
-    "parent": "qi86"
+    "z": 1605,
+    "parent": "qi86",
+    "movable": false
   },
   "q6l0": {
     "deck": "deck5",
     "type": "card",
     "cardType": "24",
     "id": "q6l0",
-    "z": 89759,
-    "parent": "qi86"
+    "z": 1624,
+    "parent": "qi86",
+    "movable": false
   },
   "8q6k": {
     "deck": "deck5",
     "type": "card",
     "cardType": "25",
     "id": "8q6k",
-    "z": 89764,
-    "parent": "qi86"
+    "z": 1625,
+    "parent": "qi86",
+    "movable": false
   },
   "9chx": {
     "deck": "deck5",
     "type": "card",
     "cardType": "26",
     "id": "9chx",
-    "z": 89761,
-    "parent": "qi86"
+    "z": 1597,
+    "parent": "qi86",
+    "movable": false
   },
   "gfen": {
     "deck": "deck5",
     "type": "card",
     "cardType": "27",
     "id": "gfen",
-    "z": 89757,
-    "parent": "qi86"
+    "z": 1601,
+    "parent": "qi86",
+    "movable": false
   },
   "5x7u": {
     "deck": "deck5",
     "type": "card",
     "cardType": "28",
     "id": "5x7u",
-    "z": 89750,
-    "parent": "qi86"
+    "z": 1600,
+    "parent": "qi86",
+    "movable": false
   },
   "c9je": {
     "deck": "deck5",
     "type": "card",
     "cardType": "29",
     "id": "c9je",
-    "z": 89732,
-    "parent": "qi86"
+    "z": 1604,
+    "parent": "qi86",
+    "movable": false
   },
   "n6qr": {
     "deck": "deck5",
     "type": "card",
     "cardType": "30",
     "id": "n6qr",
-    "z": 89731,
-    "parent": "qi86"
+    "z": 1611,
+    "parent": "qi86",
+    "movable": false
   },
   "21id": {
     "deck": "deck5",
     "type": "card",
     "cardType": "31",
     "id": "21id",
-    "z": 89763,
-    "parent": "qi86"
+    "z": 1614,
+    "parent": "qi86",
+    "movable": false
   },
   "t5gv": {
     "deck": "deck5",
     "type": "card",
     "cardType": "32",
     "id": "t5gv",
-    "z": 89733,
-    "parent": "qi86"
+    "z": 1620,
+    "parent": "qi86",
+    "movable": false
   },
   "pcgx": {
     "deck": "deck5",
     "type": "card",
     "cardType": "33",
     "id": "pcgx",
-    "z": 89740,
-    "parent": "qi86"
+    "z": 1622,
+    "parent": "qi86",
+    "movable": false
   },
   "jxn8": {
     "deck": "deck5",
     "type": "card",
     "cardType": "34",
     "id": "jxn8",
-    "z": 89735,
-    "parent": "qi86"
+    "z": 1619,
+    "parent": "qi86",
+    "movable": false
   },
   "p26s": {
     "deck": "deck5",
     "type": "card",
     "cardType": "35",
     "id": "p26s",
-    "z": 89755,
-    "parent": "qi86"
+    "z": 1612,
+    "parent": "qi86",
+    "movable": false
   },
   "93qk": {
     "deck": "deck5",
     "type": "card",
     "cardType": "36",
     "id": "93qk",
-    "z": 89737,
-    "parent": "qi86"
+    "z": 1607,
+    "parent": "qi86",
+    "movable": false
   },
   "deck6": {
     "type": "deck",
@@ -4276,7 +4288,7 @@
     "type": "card",
     "cardType": "type 1",
     "id": "kr1v",
-    "z": 89770,
+    "z": 1631,
     "parent": "mn3d"
   },
   "pkwl": {
@@ -4284,7 +4296,7 @@
     "type": "card",
     "cardType": "type 1",
     "id": "pkwl",
-    "z": 89771,
+    "z": 1632,
     "parent": "mn3d"
   },
   "example6Erase": {
