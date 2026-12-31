@@ -1,37 +1,45 @@
 {
   "_meta": {
-    "version": 17,
+    "version": 24,
     "info": {
       "name": "Herd Hero",
-      "image": "/assets/762549171_16488",
+      "image": "/assets/-314928642_19266",
       "rules": "https://boardgamegeek.com/filepage/100036/english-rules-linko-international-version-of-ablux",
       "bgg": "https://boardgamegeek.com/boardgame/153065/linko",
       "year": "2014",
       "mode": "vs",
       "time": "20",
-      "attribution": "Game layout, library image, and scripting by Robin Harn, released to the Public Domain under CC0.\n\nThe following graphics are from https://game-icons.net and are used under CC BY 3.0:\n* Card Play https://game-icons.net/1x1/quoting/card-play.html\n* Trash Can https://game-icons.net/1x1/delapouite/trash-can.html\n* Card Joker https://game-icons.net/1x1/delapouite/card-joker.html\n* Cat https://game-icons.net/1x1/lorc/cat.html\n* Mite https://game-icons.net/1x1/carl-olsen/mite-alt.html\n* Sea Turtle https://game-icons.net/1x1/delapouite/sea-turtle.html\n* Chicken https://game-icons.net/1x1/delapouite/chicken.html\n* Koala https://game-icons.net/1x1/delapouite/koala.html\n* Kangaroo https://game-icons.net/1x1/delapouite/kangaroo.html\n* Squid https://game-icons.net/1x1/lorc/squid.html\n* Elephant https://game-icons.net/1x1/delapouite/elephant.html\n* Donkey https://game-icons.net/1x1/skoll/donkey.html\n* Dolphin https://game-icons.net/1x1/delapouite/dolphin.html\n* Parrot https://game-icons.net/1x1/lorc/parrot-head.html\n* Swan https://game-icons.net/1x1/lorc/swan.html\n* Fox https://game-icons.net/1x1/caro-asercion/fox.html\n* Cross Mark https://game-icons.net/1x1/lorc/cross-mark.html\n\nThe following graphics are from Google Noto Color Emoji and are used under the SIL Open Font License: https://fonts.google.com/noto/specimen/Noto+Color+Emoji\n* Left Arrow https://emojipedia.org/google/16.0/left-arrow\n* Right Arrow https://emojipedia.org/google/16.0/right-arrow",
+      "attribution": "Game layout, library image, and scripting by Robin Harn, released to the Public Domain under CC0.\n\nThe following graphics are from https://game-icons.net and are used under CC BY 3.0:\n* Card Play https://game-icons.net/1x1/quoting/card-play.html\n* Trash Can https://game-icons.net/1x1/delapouite/trash-can.html\n* Card Joker https://game-icons.net/1x1/delapouite/card-joker.html\n* Cat https://game-icons.net/1x1/lorc/cat.html\n* Mite https://game-icons.net/1x1/carl-olsen/mite-alt.html\n* Sea Turtle https://game-icons.net/1x1/delapouite/sea-turtle.html\n* Chicken https://game-icons.net/1x1/delapouite/chicken.html\n* Koala https://game-icons.net/1x1/delapouite/koala.html\n* Kangaroo https://game-icons.net/1x1/delapouite/kangaroo.html\n* Squid https://game-icons.net/1x1/lorc/squid.html\n* Elephant https://game-icons.net/1x1/delapouite/elephant.html\n* Donkey https://game-icons.net/1x1/skoll/donkey.html\n* Dolphin https://game-icons.net/1x1/delapouite/dolphin.html\n* Parrot https://game-icons.net/1x1/lorc/parrot-head.html\n* Swan https://game-icons.net/1x1/lorc/swan.html\n* Fox https://game-icons.net/1x1/caro-asercion/fox.html\n* Cross Mark https://game-icons.net/1x1/lorc/cross-mark.html\n<div>* Fast Forward https://game-icons.net/1x1/delapouite/fast-forward-button.html</div><div>* Fast Backward https://game-icons.net/1x1/delapouite/fast-backward-button.html</div>",
       "importerTime": 1747841946886,
-      "lastUpdate": 1748628496092,
+      "lastUpdate": 1798414785042,
       "importer": "PCIO",
       "showName": true,
       "skill": "",
-      "description": "Deploy herds of animals, steal herds from opponents, and upgrade your hand strategically from the market to become the best wrangler in town!",
+      "description": "Deploy herds of animals, steal herds from opponents, and upgrade your hand via the market to become the best wrangler in town!",
       "similarImage": "",
       "similarName": "Linko",
       "similarDesigner": "Michael Kiesling, Wolfgang Kramer",
       "similarAwards": "2018 Juego del Año Recommended\n2015 Origins Awards Best Card Game Nominee\n2014 Spiel der Spiele Game of the Year Winner\n2014 Meeples Choice Award Nominee\n2014 International Gamers Award - General Strategy: Multi-player Nominee\n2014 Golden Geek Best Card Game Nominee\n2014 Fairplay À la carte Winner\n2014 Essener Feder Best Written Rules Winner",
       "ruleText": "(see rules overview link)",
-      "helpText": "<div>* To deploy a herd of animals, drag cards from your hand into the next available empty row under your name. A new available empty row will then appear under it for future turns.</div><div><br></div><div>* To steal a herd of animals from an opponent, or to take back a herd of animals into your hand, click on the hand icon next to that row of cards on the board.</div><div><br></div><div>* To trash a herd of animals before replacing them via the market, click on the trash icon next to that row of cards on the board.</div><div><br></div><div>* In the rare instance you're able to deploy more than seven herds of animals, you will have to manually track them instead of dragging them into a new row (this implementation only displays up to seven rows due to space constraints).</div>",
-      "variantImage": "",
+      "helpText": "<div>* To deploy a herd, tap a card in your hand; every card of that number will get selected. Tap a selected card to leave it out, or tap jokers (X) to add them, then click Play Selected.</div><div><br></div><div>* The trash and collect icons sit next to each player's newest herd, the only one that can be stolen. After you play cards, any eligible herd you can steal glows until you end your turn. The collect icon takes the herd into your hand; the trash icon discards it.</div><div><br></div><div>* Your hand sorts itself whenever cards are added. Scores update automatically (cards on the table minus cards in hand).</div><div><br></div><div>* Rows squeeze together as the game gets longer. In the rare case you deploy more than 12 herds, your two oldest will become tucked together to make room; the score is unaffected.</div><div><br></div><div>* The game ends when a player sheds out, or when the deck and market are both empty. The winner is announced automatically; click the banner to dismiss it and keep playing.</div>",
+      "variantImage": "/assets/-314928642_19266",
       "variant": "",
       "language": "en-US",
-      "players": "2-5"
+      "players": "2-5",
+      "usesAIImagery": false,
+      "usesAILayout": false
+    },
+    "gameSettings": {
+      "legacyModes": {
+        "convertNumericVarParametersToNumbers": true,
+        "useOneAsDefaultForVarParameters": true
+      }
     }
   },
   "hand": {
     "id": "hand",
     "x": 270,
-    "y": 616,
+    "y": 686,
     "z": 5270,
     "type": "holder",
     "onEnter": {
@@ -40,21 +48,128 @@
     "onLeave": {
       "css": ""
     },
-    "stackOffsetX": 40,
+    "stackOffsetX": 0,
     "inheritChildZ": true,
     "childrenPerOwner": true,
     "width": 1000,
-    "height": 150,
+    "height": 130,
     "dropShadow": true,
     "hidePlayerCursors": true,
-    "css": {}
+    "css": {},
+    "leaveRoutine": [
+      "// Remember that a selected card was dragged out, so the rest can follow",
+      {
+        "func": "GET",
+        "collection": "child",
+        "property": "picked",
+        "variable": "picked"
+      },
+      {
+        "func": "IF",
+        "condition": "${picked}",
+        "thenRoutine": [
+          {
+            "func": "SET",
+            "collection": "child",
+            "property": "lead",
+            "value": true
+          }
+        ]
+      },
+      {
+        "func": "SET",
+        "collection": "child",
+        "property": "picked",
+        "value": null
+      },
+      {
+        "func": "SET",
+        "collection": "child",
+        "property": "css",
+        "value": null
+      },
+      {
+        "func": "GET",
+        "collection": "child",
+        "property": "owner",
+        "variable": "who"
+      },
+      "var mine = ! ${who}",
+      {
+        "func": "IF",
+        "condition": "${mine}",
+        "thenRoutine": [
+          "var who = ${playerName}"
+        ]
+      },
+      {
+        "func": "IF",
+        "condition": "${PROPERTY dealing OF button-code}",
+        "thenRoutine": [],
+        "elseRoutine": [
+          {
+            "func": "CALL",
+            "widget": "button-code",
+            "routine": "sortRoutine",
+            "arguments": {
+              "who": "${who}"
+            }
+          }
+        ]
+      }
+    ],
+    "enterRoutine": [
+      {
+        "func": "SET",
+        "collection": "child",
+        "property": "lead",
+        "value": null
+      },
+      {
+        "func": "GET",
+        "collection": "child",
+        "property": "owner",
+        "variable": "who"
+      },
+      "var mine = ! ${who}",
+      {
+        "func": "IF",
+        "condition": "${mine}",
+        "thenRoutine": [
+          "var who = ${playerName}"
+        ]
+      },
+      {
+        "func": "IF",
+        "condition": "${PROPERTY dealing OF button-code}",
+        "thenRoutine": [],
+        "elseRoutine": [
+          {
+            "func": "CALL",
+            "widget": "button-code",
+            "routine": "sortRoutine",
+            "arguments": {
+              "who": "${who}"
+            }
+          }
+        ]
+      },
+      {
+        "func": "CALL",
+        "widget": "button-code",
+        "routine": "endCheckRoutine",
+        "arguments": {}
+      }
+    ],
+    "alignChildren": false,
+    "preventPiles": true
   },
   "holder-market-1": {
     "type": "holder",
     "id": "holder-market-1",
     "x": 269,
-    "y": 799,
-    "height": 150,
+    "y": 849,
+    "height": 130,
     "z": 5312,
     "inheritChildZ": true,
     "dropLimit": 1,
@@ -66,7 +181,7 @@
     "type": "holder",
     "id": "holder-market-2",
     "x": 387,
-    "y": 799,
+    "y": 849,
     "inheritFrom": "holder-market-1",
     "z": 5303
   },
@@ -74,7 +189,7 @@
     "type": "holder",
     "id": "holder-market-3",
     "x": 505,
-    "y": 799,
+    "y": 849,
     "inheritFrom": "holder-market-1",
     "z": 5304
   },
@@ -82,7 +197,7 @@
     "type": "holder",
     "id": "holder-market-4",
     "x": 622,
-    "y": 799,
+    "y": 849,
     "inheritFrom": "holder-market-1",
     "z": 5305
   },
@@ -90,7 +205,7 @@
     "type": "holder",
     "id": "holder-market-5",
     "x": 740,
-    "y": 799,
+    "y": 849,
     "inheritFrom": "holder-market-1",
     "z": 5306
   },
@@ -98,7 +213,7 @@
     "type": "holder",
     "id": "holder-market-6",
     "x": 858,
-    "y": 799,
+    "y": 849,
     "inheritFrom": "holder-market-1",
     "z": 5322
   },
@@ -106,16 +221,16 @@
     "type": "holder",
     "id": "holder-discard",
     "x": 1460,
-    "y": 616,
+    "y": 686,
     "z": 5370,
     "preventPiles": true,
-    "height": 150
+    "height": 130
   },
   "holder-deck": {
     "type": "holder",
     "id": "holder-deck",
     "x": 1154,
-    "y": 800,
+    "y": 850,
     "z": 5348,
     "onEnter": {
       "activeFace": 0
@@ -123,62 +238,27 @@
     "onLeave": {
       "activeFace": 1
     },
-    "height": 150
-  },
-  "fsf4D": {
-    "id": "fsf4D",
-    "parent": "label-p1",
-    "fixedParent": true,
-    "x": -38,
-    "y": 1,
-    "width": 36,
-    "height": 36,
-    "type": "button",
-    "movableInEdit": false,
-    "classes": "symbols",
-    "css": "font-size: 28px",
-    "text": "remove",
-    "clickRoutine": [
-      {
-        "func": "LABEL",
-        "label": "${PROPERTY parent}",
-        "mode": "dec",
-        "value": 1
-      }
-    ]
-  },
-  "fsf4U": {
-    "id": "fsf4U",
-    "parent": "label-p1",
-    "fixedParent": true,
-    "x": 68,
-    "y": 1,
-    "width": 36,
-    "height": 36,
-    "type": "button",
-    "movableInEdit": false,
-    "classes": "symbols",
-    "css": "font-size: 28px",
-    "text": "add",
-    "clickRoutine": [
-      {
-        "func": "LABEL",
-        "label": "${PROPERTY parent}",
-        "mode": "inc",
-        "value": 1
-      }
-    ]
+    "height": 130
   },
   "label-p1": {
     "type": "label",
     "id": "label-p1",
-    "x": 50,
+    "x": 39,
     "y": 43,
-    "width": 65,
-    "height": 40,
+    "width": 76,
+    "height": 30,
     "z": 11964,
-    "css": "font-size: 30px; font-weight:bold",
-    "editable": true,
+    "css": {
+      "font-size": "25px",
+      "font-weight": "900",
+      "line-height": "30px",
+      "color": "#ffffff",
+      "background-color": "#1d2433",
+      "border": "3px solid #999999",
+      "border-radius": "20px",
+      "box-shadow": "0 3px 6px #00000080"
+    },
+    "editable": false,
     "text": 0,
     "parent": "seat-p1"
   },
@@ -186,7 +266,7 @@
     "type": "seat",
     "id": "seat-p1",
     "x": 161,
-    "y": 15,
+    "y": 52,
     "width": 160,
     "height": 35,
     "z": 12079,
@@ -243,40 +323,32 @@
         "value": "${foreground}"
       },
       {
-        "func": "SELECT",
-        "property": "id",
-        "value": "button-endturn-p1"
-      },
-      {
-        "func": "SET",
-        "property": "css",
-        "value": "color:${PROPERTY foreground};font-size:18px;font-weight:900;border-radius:10px;background-color:${PROPERTY color}"
-      },
-      {
-        "func": "FOREACH",
-        "range": 7,
-        "loopRoutine": [
-          {
-            "func": "SELECT",
-            "property": "id",
-            "value": "holder-p1-l$value}"
-          },
-          {
-            "func": "SET",
-            "property": "css",
-            "value": "background:${PROPERTY foreground}"
-          }
-        ]
+        "func": "CALL",
+        "widget": "button-code",
+        "routine": "panelRoutine",
+        "arguments": {
+          "p": 1
+        }
       }
     ],
     "foreground": "#000000",
-    "hideWhenUnused": true
+    "hideWhenUnused": true,
+    "turnChangeRoutine": [
+      {
+        "func": "CALL",
+        "widget": "button-code",
+        "routine": "panelRoutine",
+        "arguments": {
+          "p": 1
+        }
+      }
+    ]
   },
   "button-refill": {
     "type": "button",
     "id": "button-refill",
     "x": 1019,
-    "y": 812,
+    "y": 857,
     "width": 90,
     "height": 50,
     "z": 12018,
@@ -306,7 +378,7 @@
     "type": "button",
     "id": "button-draw",
     "x": -136,
-    "y": 80,
+    "y": 72,
     "width": 90,
     "height": 50,
     "z": 12085,
@@ -347,7 +419,7 @@
     "width": 30,
     "height": 30,
     "z": 17,
-    "image": "/i/noto-emoji/emoji_u27a1.svg",
+    "image": "/i/game-icons.net/delapouite/fast-forward-button.svg",
     "movable": false,
     "parent": "button-draw"
   },
@@ -358,7 +430,7 @@
     "width": 30,
     "height": 30,
     "z": 19,
-    "image": "/i/noto-emoji/emoji_u2b05.svg",
+    "image": "/i/game-icons.net/delapouite/fast-backward-button.svg",
     "movable": false,
     "parent": "button-refill"
   },
@@ -371,7 +443,7 @@
     "twoRowBottomAlign": true,
     "text": "Market",
     "z": 11959,
-    "y": 757
+    "y": 807
   },
   "label-hand": {
     "type": "label",
@@ -381,8 +453,8 @@
     "z": 11966,
     "text": "Your Hand",
     "twoRowBottomAlign": true,
-    "x": 720,
-    "y": 574
+    "x": 703,
+    "y": 644
   },
   "label-discard": {
     "type": "label",
@@ -396,530 +468,6 @@
     "text": "Discard",
     "twoRowBottomAlign": true
   },
-  "button-trash-p1-l1": {
-    "type": "button",
-    "id": "button-trash-p1-l1",
-    "x": -110,
-    "width": 50,
-    "height": 50,
-    "z": 12069,
-    "color": "white",
-    "css": {
-      "font-weight": "bold",
-      "border-radius": "5px"
-    },
-    "image": "/i/game-icons.net/delapouite/trash-can.svg",
-    "svgReplaces": {
-      "#000": "color"
-    },
-    "clickRoutine": [
-      {
-        "func": "MOVE",
-        "from": "holder-p1-l1",
-        "to": "holder-discard",
-        "count": "all"
-      }
-    ],
-    "parent": "holder-p1-l1",
-    "y": 6
-  },
-  "holder-p1-l1": {
-    "type": "holder",
-    "id": "holder-p1-l1",
-    "x": -40,
-    "y": 67,
-    "width": 250,
-    "height": 110,
-    "stackOffsetX": 30,
-    "parent": "seat-p1",
-    "enterRoutine": [
-      {
-        "func": "SELECT",
-        "property": "id",
-        "value": "holder-p1-l2"
-      },
-      {
-        "func": "SET",
-        "property": "display",
-        "value": true
-      }
-    ],
-    "scale": 0.7,
-    "z": 1,
-    "leaveRoutine": [
-      {
-        "func": "SELECT",
-        "property": "id",
-        "value": "holder-p1-l2"
-      },
-      {
-        "func": "SET",
-        "property": "display",
-        "value": false
-      }
-    ]
-  },
-  "button-snatch-p1-l1": {
-    "type": "button",
-    "id": "button-snatch-p1-l1",
-    "x": -55,
-    "y": 6,
-    "width": 50,
-    "height": 50,
-    "z": 12040,
-    "color": "white",
-    "css": {
-      "font-weight": "bold",
-      "border-radius": "5px"
-    },
-    "image": "/i/game-icons.net/quoting/card-play.svg",
-    "svgReplaces": {
-      "#000": "color"
-    },
-    "clickRoutine": [
-      {
-        "note": "Active player moves all cards in this holder to their hand",
-        "func": "MOVE",
-        "from": "holder-p1-l1",
-        "to": "hand",
-        "count": "all"
-      }
-    ],
-    "parent": "holder-p1-l1"
-  },
-  "holder-p1-l2": {
-    "type": "holder",
-    "id": "holder-p1-l2",
-    "x": -40,
-    "y": 131,
-    "parent": "seat-p1",
-    "enterRoutine": [
-      {
-        "func": "SELECT",
-        "property": "id",
-        "value": "holder-p1-l3"
-      },
-      {
-        "func": "SET",
-        "property": "display",
-        "value": true
-      }
-    ],
-    "width": 250,
-    "height": 110,
-    "scale": 0.7,
-    "stackOffsetX": 30,
-    "z": 2,
-    "leaveRoutine": [
-      {
-        "func": "SELECT",
-        "property": "id",
-        "value": "holder-p1-l3"
-      },
-      {
-        "func": "SET",
-        "property": "display",
-        "value": false
-      }
-    ],
-    "display": false
-  },
-  "button-trash-p1-l2": {
-    "type": "button",
-    "id": "button-trash-p1-l2",
-    "x": -110,
-    "width": 50,
-    "height": 50,
-    "z": 12068,
-    "color": "white",
-    "css": {
-      "font-weight": "bold",
-      "border-radius": "5px"
-    },
-    "image": "/i/game-icons.net/delapouite/trash-can.svg",
-    "svgReplaces": {
-      "#000": "color"
-    },
-    "clickRoutine": [
-      {
-        "func": "MOVE",
-        "from": "holder-p1-l2",
-        "to": "holder-discard",
-        "count": "all"
-      }
-    ],
-    "parent": "holder-p1-l2",
-    "y": 6
-  },
-  "button-snatch-p1-l2": {
-    "type": "button",
-    "id": "button-snatch-p1-l2",
-    "x": -55,
-    "y": 6,
-    "width": 50,
-    "height": 50,
-    "z": 12040,
-    "color": "white",
-    "css": {
-      "font-weight": "bold",
-      "border-radius": "5px"
-    },
-    "image": "/i/game-icons.net/quoting/card-play.svg",
-    "svgReplaces": {
-      "#000": "color"
-    },
-    "clickRoutine": [
-      {
-        "note": "Active player moves all cards in this holder to their hand",
-        "func": "MOVE",
-        "from": "holder-p1-l2",
-        "to": "hand",
-        "count": "all"
-      }
-    ],
-    "parent": "holder-p1-l2"
-  },
-  "holder-p1-l3": {
-    "type": "holder",
-    "id": "holder-p1-l3",
-    "x": -40,
-    "y": 195,
-    "parent": "seat-p1",
-    "enterRoutine": [
-      {
-        "func": "SELECT",
-        "property": "id",
-        "value": "holder-p1-l4"
-      },
-      {
-        "func": "SET",
-        "property": "display",
-        "value": true
-      }
-    ],
-    "leaveRoutine": [
-      {
-        "func": "SELECT",
-        "property": "id",
-        "value": "holder-p1-l4"
-      },
-      {
-        "func": "SET",
-        "property": "display",
-        "value": false
-      }
-    ],
-    "width": 250,
-    "height": 110,
-    "scale": 0.7,
-    "stackOffsetX": 30,
-    "z": 3,
-    "display": false
-  },
-  "holder-p1-l4": {
-    "type": "holder",
-    "id": "holder-p1-l4",
-    "y": 259,
-    "parent": "seat-p1",
-    "enterRoutine": [
-      {
-        "func": "SELECT",
-        "property": "id",
-        "value": "holder-p1-l5"
-      },
-      {
-        "func": "SET",
-        "property": "display",
-        "value": true
-      }
-    ],
-    "leaveRoutine": [
-      {
-        "func": "SELECT",
-        "property": "id",
-        "value": "holder-p1-l5"
-      },
-      {
-        "func": "SET",
-        "property": "display",
-        "value": false
-      }
-    ],
-    "width": 250,
-    "height": 110,
-    "scale": 0.7,
-    "stackOffsetX": 30,
-    "x": -40,
-    "z": 4,
-    "display": false
-  },
-  "holder-p1-l5": {
-    "type": "holder",
-    "id": "holder-p1-l5",
-    "x": -40,
-    "y": 323,
-    "parent": "seat-p1",
-    "enterRoutine": [
-      {
-        "func": "SELECT",
-        "property": "id",
-        "value": "holder-p1-l6"
-      },
-      {
-        "func": "SET",
-        "property": "display",
-        "value": true
-      }
-    ],
-    "leaveRoutine": [
-      {
-        "func": "SELECT",
-        "property": "id",
-        "value": "holder-p1-l6"
-      },
-      {
-        "func": "SET",
-        "property": "display",
-        "value": false
-      }
-    ],
-    "width": 250,
-    "height": 110,
-    "scale": 0.7,
-    "stackOffsetX": 30,
-    "z": 5,
-    "display": false
-  },
-  "holder-p1-l6": {
-    "type": "holder",
-    "id": "holder-p1-l6",
-    "x": -40,
-    "y": 387,
-    "parent": "seat-p1",
-    "width": 250,
-    "height": 110,
-    "scale": 0.7,
-    "stackOffsetX": 30,
-    "z": 6,
-    "enterRoutine": [
-      {
-        "func": "SELECT",
-        "property": "id",
-        "value": "holder-p1-l7"
-      },
-      {
-        "func": "SET",
-        "property": "display",
-        "value": true
-      }
-    ],
-    "leaveRoutine": [
-      {
-        "func": "SELECT",
-        "property": "id",
-        "value": "holder-p1-l7"
-      },
-      {
-        "func": "SET",
-        "property": "display",
-        "value": false
-      }
-    ],
-    "display": false
-  },
-  "button-snatch-p1-l3": {
-    "type": "button",
-    "id": "button-snatch-p1-l3",
-    "parent": "holder-p1-l3",
-    "x": -55,
-    "y": 6,
-    "width": 50,
-    "height": 50,
-    "z": 12040,
-    "color": "white",
-    "css": {
-      "font-weight": "bold",
-      "border-radius": "5px"
-    },
-    "image": "/i/game-icons.net/quoting/card-play.svg",
-    "svgReplaces": {
-      "#000": "color"
-    },
-    "clickRoutine": [
-      {
-        "note": "Active player moves all cards in this holder to their hand",
-        "func": "MOVE",
-        "from": "holder-p1-l3",
-        "to": "hand",
-        "count": "all"
-      }
-    ]
-  },
-  "button-snatch-p1-l4": {
-    "type": "button",
-    "id": "button-snatch-p1-l4",
-    "parent": "holder-p1-l4",
-    "x": -55,
-    "y": 6,
-    "width": 50,
-    "height": 50,
-    "z": 12040,
-    "color": "white",
-    "css": {
-      "font-weight": "bold",
-      "border-radius": "5px"
-    },
-    "image": "/i/game-icons.net/quoting/card-play.svg",
-    "svgReplaces": {
-      "#000": "color"
-    },
-    "clickRoutine": [
-      {
-        "note": "Active player moves all cards in this holder to their hand",
-        "func": "MOVE",
-        "from": "holder-p1-l4",
-        "to": "hand",
-        "count": "all"
-      }
-    ]
-  },
-  "button-snatch-p1-l5": {
-    "type": "button",
-    "id": "button-snatch-p1-l5",
-    "parent": "holder-p1-l5",
-    "x": -55,
-    "y": 6,
-    "width": 50,
-    "height": 50,
-    "z": 12040,
-    "color": "white",
-    "css": {
-      "font-weight": "bold",
-      "border-radius": "5px"
-    },
-    "image": "/i/game-icons.net/quoting/card-play.svg",
-    "svgReplaces": {
-      "#000": "color"
-    },
-    "clickRoutine": [
-      {
-        "note": "Active player moves all cards in this holder to their hand",
-        "func": "MOVE",
-        "from": "holder-p1-l5",
-        "to": "hand",
-        "count": "all"
-      }
-    ]
-  },
-  "button-snatch-p1-l6": {
-    "type": "button",
-    "id": "button-snatch-p1-l6",
-    "parent": "holder-p1-l6",
-    "x": -55,
-    "y": 6,
-    "width": 50,
-    "height": 50,
-    "z": 12040,
-    "color": "white",
-    "css": {
-      "font-weight": "bold",
-      "border-radius": "5px"
-    },
-    "image": "/i/game-icons.net/quoting/card-play.svg",
-    "svgReplaces": {
-      "#000": "color"
-    },
-    "clickRoutine": [
-      {
-        "note": "Active player moves all cards in this holder to their hand",
-        "func": "MOVE",
-        "from": "holder-p1-l6",
-        "to": "hand",
-        "count": "all"
-      }
-    ]
-  },
-  "button-trash-p1-l4": {
-    "type": "button",
-    "id": "button-trash-p1-l4",
-    "parent": "holder-p1-l4",
-    "x": -109,
-    "y": 6,
-    "width": 50,
-    "height": 50,
-    "z": 12042,
-    "color": "white",
-    "css": {
-      "font-weight": "bold",
-      "border-radius": "5px"
-    },
-    "image": "/i/game-icons.net/delapouite/trash-can.svg",
-    "svgReplaces": {
-      "#000": "color"
-    },
-    "clickRoutine": [
-      {
-        "func": "MOVE",
-        "from": "holder-p1-l4",
-        "to": "holder-discard",
-        "count": "all"
-      }
-    ]
-  },
-  "button-trash-p1-l3": {
-    "type": "button",
-    "id": "button-trash-p1-l3",
-    "parent": "holder-p1-l3",
-    "x": -110,
-    "y": 6,
-    "width": 50,
-    "height": 50,
-    "z": 12112,
-    "color": "white",
-    "css": {
-      "font-weight": "bold",
-      "border-radius": "5px"
-    },
-    "image": "/i/game-icons.net/delapouite/trash-can.svg",
-    "svgReplaces": {
-      "#000": "color"
-    },
-    "clickRoutine": [
-      {
-        "func": "MOVE",
-        "from": "holder-p1-l3",
-        "to": "holder-discard",
-        "count": "all"
-      }
-    ]
-  },
-  "button-trash-p1-l5": {
-    "type": "button",
-    "id": "button-trash-p1-l5",
-    "parent": "holder-p1-l5",
-    "x": -109,
-    "y": 6,
-    "width": 50,
-    "height": 50,
-    "z": 12042,
-    "color": "white",
-    "css": {
-      "font-weight": "bold",
-      "border-radius": "5px"
-    },
-    "image": "/i/game-icons.net/delapouite/trash-can.svg",
-    "svgReplaces": {
-      "#000": "color"
-    },
-    "clickRoutine": [
-      {
-        "func": "MOVE",
-        "from": "holder-p1-l5",
-        "to": "holder-discard",
-        "count": "all"
-      }
-    ]
-  },
   "deck-cards": {
     "type": "deck",
     "id": "deck-cards",
@@ -931,9 +479,9 @@
       "classes": "transition",
       "ignoreOnLeave": true,
       "width": 100,
-      "height": 140,
-      "cssText1": "font-weight:bold",
-      "cssText2": "font-weight:bold",
+      "height": 120,
+      "cssText1": "font-weight:bold;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 4px #fff",
+      "cssText2": "font-weight:bold;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 4px #fff",
       "onPileCreation": {
         "handleCSS": {
           "border": "2px solid black",
@@ -949,7 +497,174 @@
         "handleSize": "auto",
         "handleOffset": 15,
         "handlePosition": "top right"
-      }
+      },
+      "clickRoutine": [
+        "// In hand: tap selects every card of that number; tap again to drop one. Elsewhere: flip, as before",
+        {
+          "func": "IF",
+          "operand1": "${PROPERTY parent}",
+          "relation": "!=",
+          "operand2": "hand",
+          "thenRoutine": [
+            {
+              "func": "CLICK",
+              "collection": "thisButton",
+              "mode": "ignoreClickRoutine"
+            }
+          ],
+          "elseRoutine": [
+            {
+              "func": "IF",
+              "condition": "${PROPERTY picked}",
+              "thenRoutine": [
+                {
+                  "func": "SET",
+                  "collection": "thisButton",
+                  "property": "picked",
+                  "value": null
+                },
+                {
+                  "func": "SET",
+                  "collection": "thisButton",
+                  "property": "css",
+                  "value": null
+                }
+              ],
+              "elseRoutine": [
+                {
+                  "func": "SELECT",
+                  "property": "parent",
+                  "value": "hand",
+                  "type": "card",
+                  "collection": "mine"
+                },
+                {
+                  "func": "SELECT",
+                  "property": "owner",
+                  "value": "${playerName}",
+                  "source": "mine",
+                  "collection": "mine"
+                },
+                "var v = ${PROPERTY sortingOrder}",
+                {
+                  "func": "IF",
+                  "operand1": "${v}",
+                  "relation": "==",
+                  "operand2": 14,
+                  "thenRoutine": [
+                    {
+                      "func": "SET",
+                      "collection": "thisButton",
+                      "property": "picked",
+                      "value": true
+                    },
+                    {
+                      "func": "SET",
+                      "collection": "thisButton",
+                      "property": "css",
+                      "value": {
+                        "translate": "0 -24px",
+                        "box-shadow": "0 0 0 4px #ffb300",
+                        "border-radius": "8px"
+                      }
+                    }
+                  ],
+                  "elseRoutine": [
+                    {
+                      "func": "SELECT",
+                      "property": "picked",
+                      "value": true,
+                      "source": "mine",
+                      "collection": "picks"
+                    },
+                    {
+                      "func": "SELECT",
+                      "property": "sortingOrder",
+                      "value": "${v}",
+                      "source": "picks",
+                      "collection": "same"
+                    },
+                    {
+                      "func": "COUNT",
+                      "collection": "same",
+                      "variable": "n"
+                    },
+                    {
+                      "func": "IF",
+                      "operand1": "${n}",
+                      "relation": ">",
+                      "operand2": 0,
+                      "thenRoutine": [
+                        {
+                          "func": "SET",
+                          "collection": "thisButton",
+                          "property": "picked",
+                          "value": true
+                        },
+                        {
+                          "func": "SET",
+                          "collection": "thisButton",
+                          "property": "css",
+                          "value": {
+                            "translate": "0 -24px",
+                            "box-shadow": "0 0 0 4px #ffb300",
+                            "border-radius": "8px"
+                          }
+                        }
+                      ],
+                      "elseRoutine": [
+                        {
+                          "func": "SELECT",
+                          "property": "sortingOrder",
+                          "value": 14,
+                          "relation": "!=",
+                          "source": "picks",
+                          "collection": "drop"
+                        },
+                        {
+                          "func": "SET",
+                          "collection": "drop",
+                          "property": "picked",
+                          "value": null
+                        },
+                        {
+                          "func": "SET",
+                          "collection": "drop",
+                          "property": "css",
+                          "value": null
+                        },
+                        {
+                          "func": "SELECT",
+                          "property": "sortingOrder",
+                          "value": "${v}",
+                          "source": "mine",
+                          "collection": "same"
+                        },
+                        {
+                          "func": "SET",
+                          "collection": "same",
+                          "property": "picked",
+                          "value": true
+                        },
+                        {
+                          "func": "SET",
+                          "collection": "same",
+                          "property": "css",
+                          "value": {
+                            "translate": "0 -24px",
+                            "box-shadow": "0 0 0 4px #ffb300",
+                            "border-radius": "8px"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
     },
     "cardTypes": {
       "1-cat": {
@@ -1056,18 +771,18 @@
         "objects": [
           {
             "width": 100,
-            "height": 140,
+            "height": 120,
             "type": "image",
             "color": "white",
             "value": ""
           },
           {
             "type": "image",
-            "x": -32,
-            "y": -20,
+            "x": -22,
+            "y": -18,
             "value": "/i/game-icons.net/delapouite/card-joker.svg",
-            "width": 165,
-            "height": 180
+            "width": 144,
+            "height": 156
           }
         ],
         "border": 1,
@@ -1077,17 +792,17 @@
         "objects": [
           {
             "width": 100,
-            "height": 140,
+            "height": 120,
             "type": "image",
             "color": "white",
             "value": ""
           },
           {
             "type": "image",
-            "x": 5,
-            "y": 7,
+            "x": 7,
+            "y": 14,
             "width": 90,
-            "height": 130,
+            "height": 90,
             "svgReplaces": {
               "#000": "color"
             },
@@ -1112,7 +827,7 @@
           {
             "type": "text",
             "x": -4,
-            "y": 110,
+            "y": 90,
             "fontSize": "24",
             "textAlign": "right",
             "textFont": null,
@@ -1133,7 +848,7 @@
     "type": "button",
     "id": "button-reset",
     "x": 1470,
-    "y": 812,
+    "y": 857,
     "width": 90,
     "height": 50,
     "z": 12109,
@@ -1159,6 +874,42 @@
       }
     ],
     "gameStartRoutine": [
+      {
+        "func": "SELECT",
+        "property": "id",
+        "value": "button-code"
+      },
+      {
+        "func": "SET",
+        "property": "gameOn",
+        "value": false
+      },
+      {
+        "func": "SET",
+        "property": "dealing",
+        "value": true
+      },
+      {
+        "func": "SET",
+        "property": "attacker",
+        "value": 0
+      },
+      {
+        "func": "CALL",
+        "widget": "button-code",
+        "routine": "glowRoutine",
+        "arguments": {}
+      },
+      {
+        "func": "SELECT",
+        "property": "id",
+        "value": "banner-end"
+      },
+      {
+        "func": "SET",
+        "property": "display",
+        "value": false
+      },
       {
         "func": "RESET",
         "property": "button-resetReset"
@@ -1224,27 +975,50 @@
         "turnCycle": "random"
       },
       {
-        "note": "Set each player's point total to 0",
+        "note": "Refresh rows and scores for every seat",
         "func": "FOREACH",
         "range": 5,
         "loopRoutine": [
           {
-            "func": "SELECT",
-            "property": "playerIndex",
-            "value": "${value}"
-          },
-          {
-            "func": "SELECT",
-            "property": "id",
-            "value": "label-p${value}"
-          },
-          {
-            "func": "SET",
-            "property": "text",
-            "relation": "=",
-            "value": 0
+            "func": "CALL",
+            "widget": "button-code",
+            "routine": "layoutRoutine",
+            "arguments": {
+              "p": "${value}"
+            }
           }
         ]
+      },
+      {
+        "note": "Sort and center every hand",
+        "func": "FOREACH",
+        "collection": "activeSeats",
+        "loopRoutine": [
+          "var who = ${PROPERTY player OF $widgetID}",
+          {
+            "func": "CALL",
+            "widget": "button-code",
+            "routine": "sortRoutine",
+            "arguments": {
+              "who": "${who}"
+            }
+          }
+        ]
+      },
+      {
+        "func": "SELECT",
+        "property": "id",
+        "value": "button-code"
+      },
+      {
+        "func": "SET",
+        "property": "dealing",
+        "value": false
+      },
+      {
+        "func": "SET",
+        "property": "gameOn",
+        "value": true
       }
     ]
   },
@@ -1281,11 +1055,11 @@
   "button-code": {
     "type": "button",
     "id": "button-code",
-    "x": 995,
-    "y": 1012,
+    "x": 1020,
+    "y": 1023,
     "width": 90,
     "height": 50,
-    "z": 12075,
+    "z": 12202,
     "css": {
       "_, .transition": {
         "transition": "transform 500ms"
@@ -1310,14 +1084,954 @@
         "from": "holder-deck",
         "face": 1
       }
+    ],
+    "gameOn": true,
+    "layoutRoutine": [
+      "// Args: p = seat number. Shows every row up to the newest herd plus one empty row, and squeezes the spacing when needed",
+      "var last = 0",
+      {
+        "func": "FOREACH",
+        "range": 12,
+        "loopRoutine": [
+          {
+            "func": "COUNT",
+            "holder": "holder-p${p}-l${value}",
+            "variable": "c"
+          },
+          {
+            "func": "IF",
+            "operand1": "${c}",
+            "relation": ">",
+            "operand2": 0,
+            "thenRoutine": [
+              "var last = ${value}"
+            ]
+          },
+          "var gap = 30",
+          {
+            "func": "IF",
+            "operand1": "${c}",
+            "relation": ">",
+            "operand2": 6,
+            "thenRoutine": [
+              "var gap = 150 / (${c} - 1)"
+            ]
+          },
+          {
+            "func": "SELECT",
+            "property": "id",
+            "value": "holder-p${p}-l${value}",
+            "collection": "row"
+          },
+          {
+            "func": "SET",
+            "collection": "row",
+            "property": "stackOffsetX",
+            "value": "${gap}"
+          }
+        ]
+      },
+      "var shown = ${last} + 1",
+      {
+        "func": "IF",
+        "operand1": "${shown}",
+        "relation": ">",
+        "operand2": 12,
+        "thenRoutine": [
+          "var shown = 12"
+        ]
+      },
+      "var pitch = 66",
+      {
+        "func": "IF",
+        "operand1": "${shown}",
+        "relation": ">",
+        "operand2": 7,
+        "thenRoutine": [
+          "// Older herds share the squeeze; the newest keeps its full height above the empty row",
+          "var room = 432",
+          {
+            "func": "IF",
+            "operand1": "${shown}",
+            "relation": ">",
+            "operand2": "${last}",
+            "thenRoutine": [
+              "var room = 366"
+            ]
+          },
+          "var pitch = ${room} / (${last} - 1)",
+          "var pitch = floor ${pitch}"
+        ]
+      },
+      {
+        "func": "FOREACH",
+        "range": 12,
+        "loopRoutine": [
+          "var show = ${value} <= ${shown}",
+          "var y = 66 + (${value} - 1) * ${pitch}",
+          {
+            "func": "IF",
+            "operand1": "${value}",
+            "relation": ">",
+            "operand2": "${last}",
+            "thenRoutine": [
+              {
+                "func": "IF",
+                "operand1": "${last}",
+                "relation": ">",
+                "operand2": 0,
+                "thenRoutine": [
+                  "var y = 132 + (${last} - 1) * ${pitch}"
+                ]
+              }
+            ]
+          },
+          {
+            "func": "SELECT",
+            "property": "id",
+            "value": "holder-p${p}-l${value}",
+            "collection": "row"
+          },
+          {
+            "func": "SET",
+            "collection": "row",
+            "property": "y",
+            "value": "${y}"
+          },
+          {
+            "func": "SET",
+            "collection": "row",
+            "property": "display",
+            "value": "${show}"
+          }
+        ]
+      },
+      "// One Trash/Take pair, parked beside the newest herd",
+      "var any = ${last} > 0",
+      {
+        "func": "SELECT",
+        "property": "id",
+        "value": [
+          "button-trash-p${p}",
+          "button-snatch-p${p}"
+        ],
+        "relation": "in",
+        "collection": "btns"
+      },
+      {
+        "func": "IF",
+        "condition": "${any}",
+        "thenRoutine": [
+          "var y = 89 + (${last} - 1) * ${pitch}",
+          {
+            "func": "SET",
+            "collection": "btns",
+            "property": "y",
+            "value": "${y}"
+          }
+        ]
+      },
+      {
+        "func": "SET",
+        "collection": "btns",
+        "property": "display",
+        "value": "${any}"
+      },
+      {
+        "func": "SET",
+        "collection": "btns",
+        "property": "row",
+        "value": "${last}"
+      },
+      {
+        "func": "CALL",
+        "widget": "button-code",
+        "routine": "scoreRoutine",
+        "arguments": {
+          "p": "${p}"
+        }
+      }
+    ],
+    "scoreRoutine": [
+      "// Args: p = seat number. Score = cards on the table minus cards in hand",
+      "var table = 0",
+      {
+        "func": "FOREACH",
+        "range": 12,
+        "loopRoutine": [
+          {
+            "func": "COUNT",
+            "holder": "holder-p${p}-l${value}",
+            "variable": "c"
+          },
+          "var table = ${table} + ${c}"
+        ]
+      },
+      "var held = 0",
+      "var seat = 'seat-p' + ${p}",
+      "var who = ${PROPERTY player OF $seat}",
+      {
+        "func": "IF",
+        "condition": "${who}",
+        "thenRoutine": [
+          {
+            "func": "SELECT",
+            "property": "parent",
+            "value": "hand",
+            "type": "card",
+            "collection": "held"
+          },
+          {
+            "func": "COUNT",
+            "collection": "held",
+            "owner": "${who}",
+            "variable": "held"
+          }
+        ]
+      },
+      "var score = ${table} - ${held}",
+      {
+        "func": "LABEL",
+        "label": "label-p${p}",
+        "mode": "set",
+        "value": "${score}"
+      }
+    ],
+    "compactRoutine": [
+      "// Args: p = seat number. Closes empty gaps between herds, returns the number of herds",
+      "var next = 1",
+      {
+        "func": "FOREACH",
+        "range": 12,
+        "loopRoutine": [
+          {
+            "func": "COUNT",
+            "holder": "holder-p${p}-l${value}",
+            "variable": "c"
+          },
+          {
+            "func": "IF",
+            "operand1": "${c}",
+            "relation": ">",
+            "operand2": 0,
+            "thenRoutine": [
+              {
+                "func": "IF",
+                "operand1": "${value}",
+                "relation": "!=",
+                "operand2": "${next}",
+                "thenRoutine": [
+                  {
+                    "func": "MOVE",
+                    "from": "holder-p${p}-l${value}",
+                    "to": "holder-p${p}-l${next}",
+                    "count": "all"
+                  }
+                ]
+              },
+              "var next = ${next} + 1"
+            ]
+          }
+        ]
+      },
+      "var result = ${next} - 1"
+    ],
+    "takeTopRoutine": [
+      "// Args: p = seat number, dest = hand or holder-discard",
+      "var btn = 'button-snatch-p' + ${p}",
+      "var row = ${PROPERTY row OF $btn}",
+      {
+        "func": "IF",
+        "operand1": "${row}",
+        "relation": ">",
+        "operand2": 0,
+        "thenRoutine": [
+          {
+            "func": "MOVE",
+            "from": "holder-p${p}-l${row}",
+            "to": "${dest}",
+            "count": "all"
+          },
+          {
+            "func": "CALL",
+            "widget": "button-code",
+            "routine": "compactRoutine",
+            "arguments": {
+              "p": "${p}"
+            }
+          },
+          "// This opponent has been hit; the herd underneath is safe until next turn",
+          "var hit = ${PROPERTY hit}",
+          "var hit = push ${p}",
+          {
+            "func": "SET",
+            "collection": "thisButton",
+            "property": "hit",
+            "value": "${hit}"
+          },
+          {
+            "func": "CALL",
+            "widget": "button-code",
+            "routine": "glowRoutine",
+            "arguments": {}
+          }
+        ]
+      }
+    ],
+    "playRoutine": [
+      "// Which seat is mine? (prefers the one whose turn it is, for solo testing)",
+      {
+        "func": "SELECT",
+        "property": "turn",
+        "value": true,
+        "source": "playerSeats",
+        "collection": "seat"
+      },
+      {
+        "func": "COUNT",
+        "collection": "seat",
+        "variable": "n"
+      },
+      {
+        "func": "IF",
+        "operand1": "${n}",
+        "relation": "==",
+        "operand2": 0,
+        "thenRoutine": [
+          {
+            "func": "SELECT",
+            "property": "type",
+            "value": "seat",
+            "source": "playerSeats",
+            "collection": "seat",
+            "max": 1
+          }
+        ]
+      },
+      {
+        "func": "SELECT",
+        "property": "parent",
+        "value": "hand",
+        "type": "card",
+        "collection": "mine"
+      },
+      {
+        "func": "SELECT",
+        "property": "owner",
+        "value": "${playerName}",
+        "source": "mine",
+        "collection": "mine"
+      },
+      {
+        "func": "SELECT",
+        "property": "picked",
+        "value": true,
+        "source": "mine",
+        "collection": "picks",
+        "sortBy": "sortingOrder"
+      },
+      {
+        "func": "COUNT",
+        "collection": "picks",
+        "variable": "picks"
+      },
+      {
+        "func": "COUNT",
+        "collection": "seat",
+        "variable": "n"
+      },
+      "var ready = ${n} && ${picks}",
+      {
+        "func": "IF",
+        "condition": "${ready}",
+        "thenRoutine": [
+          {
+            "func": "GET",
+            "collection": "seat",
+            "property": "index",
+            "variable": "p"
+          },
+          {
+            "func": "CALL",
+            "widget": "button-code",
+            "routine": "compactRoutine",
+            "arguments": {
+              "p": "${p}"
+            }
+          },
+          {
+            "func": "IF",
+            "operand1": "${result}",
+            "relation": ">=",
+            "operand2": 12,
+            "thenRoutine": [
+              "// All rows used: tuck the two oldest herds together to free one",
+              {
+                "func": "MOVE",
+                "from": "holder-p${p}-l2",
+                "to": "holder-p${p}-l1",
+                "count": "all"
+              },
+              {
+                "func": "CALL",
+                "widget": "button-code",
+                "routine": "compactRoutine",
+                "arguments": {
+                  "p": "${p}"
+                }
+              }
+            ]
+          },
+          "var row = ${result} + 1",
+          {
+            "func": "SET",
+            "collection": "picks",
+            "property": "picked",
+            "value": null
+          },
+          {
+            "func": "MOVE",
+            "collection": "picks",
+            "to": "holder-p${p}-l${row}"
+          },
+          "// No stealing if that play just ended the game",
+          {
+            "func": "IF",
+            "condition": "${PROPERTY gameOn OF button-code}",
+            "thenRoutine": [
+              {
+                "func": "CALL",
+                "widget": "button-code",
+                "routine": "attackRoutine",
+                "arguments": {
+                  "p": "${p}"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "attacker": 0,
+    "atkCount": 2,
+    "atkValue": 13,
+    "hit": [],
+    "dealing": false,
+    "sortRoutine": [
+      "// Args: who = player name. Sorts that player's hand high to low and centers it in the tray (tighter spacing past 23 cards)",
+      {
+        "func": "SELECT",
+        "property": "parent",
+        "value": "hand",
+        "type": "card",
+        "collection": "cards"
+      },
+      {
+        "func": "SELECT",
+        "property": "owner",
+        "value": "${who}",
+        "source": "cards",
+        "collection": "cards",
+        "sortBy": {
+          "key": "sortingOrder",
+          "reverse": true
+        }
+      },
+      {
+        "func": "COUNT",
+        "collection": "cards",
+        "variable": "n"
+      },
+      "var gap = 40",
+      {
+        "func": "IF",
+        "operand1": "${n}",
+        "relation": ">",
+        "operand2": 23,
+        "thenRoutine": [
+          "var gap = 890 / (${n} - 1)"
+        ]
+      },
+      "var left = (900 - (${n} - 1) * ${gap}) / 2",
+      "var i = 0",
+      {
+        "func": "FOREACH",
+        "collection": "cards",
+        "loopRoutine": [
+          "var x = ${left} + ${i} * ${gap}",
+          "var i = ${i} + 1",
+          {
+            "func": "SET",
+            "property": "x",
+            "value": "${x}"
+          },
+          {
+            "func": "SET",
+            "property": "y",
+            "value": 4
+          },
+          {
+            "func": "SET",
+            "property": "z",
+            "value": "${i}"
+          }
+        ]
+      }
+    ],
+    "panelRoutine": [
+      "// Args: p = seat number. End Turn panel: solid for the active player, faded for everyone else",
+      "var seat = 'seat-p' + ${p}",
+      "var fade = 0.3",
+      {
+        "func": "IF",
+        "condition": "${PROPERTY turn OF $seat}",
+        "thenRoutine": [
+          "var fade = 1"
+        ]
+      },
+      "var bg = ${PROPERTY color OF $seat}",
+      "var fg = ${PROPERTY foreground OF $seat}",
+      {
+        "func": "SELECT",
+        "property": "id",
+        "value": "button-endturn-p${p}",
+        "collection": "panel"
+      },
+      {
+        "func": "SET",
+        "collection": "panel",
+        "property": "css",
+        "value": {
+          "opacity": "${fade}",
+          "background-color": "${bg}",
+          "color": "${fg}",
+          "font-size": "18px",
+          "font-weight": "900",
+          "border-radius": "8px",
+          "border": "3px solid #000"
+        }
+      },
+      "// Score pill gets a border in the player's color",
+      {
+        "func": "SELECT",
+        "property": "id",
+        "value": "label-p${p}",
+        "collection": "pill"
+      },
+      {
+        "func": "SET",
+        "collection": "pill",
+        "property": "css",
+        "value": {
+          "font-size": "25px",
+          "font-weight": "900",
+          "line-height": "30px",
+          "color": "#ffffff",
+          "background-color": "#1d2433",
+          "border": "3px solid ${bg}",
+          "border-radius": "20px",
+          "box-shadow": "0 3px 6px #00000080"
+        }
+      }
+    ],
+    "herdRoutine": [
+      "// Args: p = seat number. Returns [size, value] of the newest herd; jokers count as the number they were played with, or 14 alone",
+      "var btn = 'button-snatch-p' + ${p}",
+      "var row = ${PROPERTY row OF $btn}",
+      "var size = 0",
+      "var worth = 0",
+      {
+        "func": "IF",
+        "operand1": "${row}",
+        "relation": ">",
+        "operand2": 0,
+        "thenRoutine": [
+          {
+            "func": "SELECT",
+            "property": "parent",
+            "value": "holder-p${p}-l${row}",
+            "type": "card",
+            "collection": "herd"
+          },
+          {
+            "func": "COUNT",
+            "collection": "herd",
+            "variable": "size"
+          },
+          {
+            "func": "GET",
+            "collection": "herd",
+            "property": "sortingOrder",
+            "aggregation": "min",
+            "variable": "worth"
+          }
+        ]
+      },
+      "var result = []",
+      "var result.0 = ${size}",
+      "var result.1 = ${worth}"
+    ],
+    "attackRoutine": [
+      "// Args: p = seat that just played. Remembers the herd's size and value, then highlights what it can steal",
+      {
+        "func": "CALL",
+        "widget": "button-code",
+        "routine": "herdRoutine",
+        "arguments": {
+          "p": "${p}"
+        }
+      },
+      {
+        "func": "SET",
+        "collection": "thisButton",
+        "property": "attacker",
+        "value": "${p}"
+      },
+      {
+        "func": "SET",
+        "collection": "thisButton",
+        "property": "atkCount",
+        "value": "${result.0}"
+      },
+      {
+        "func": "SET",
+        "collection": "thisButton",
+        "property": "atkValue",
+        "value": "${result.1}"
+      },
+      {
+        "func": "SET",
+        "collection": "thisButton",
+        "property": "hit",
+        "value": []
+      },
+      {
+        "func": "CALL",
+        "widget": "button-code",
+        "routine": "glowRoutine",
+        "arguments": {}
+      }
+    ],
+    "glowRoutine": [
+      "// Highlights each opponent's newest herd with the same size and a lower value. One steal per opponent per turn",
+      "var from = ${PROPERTY attacker}",
+      "var need = ${PROPERTY atkCount}",
+      "var beat = ${PROPERTY atkValue}",
+      "var hit = ${PROPERTY hit}",
+      {
+        "func": "FOREACH",
+        "range": 5,
+        "loopRoutine": [
+          "var q = ${value}",
+          "var glow = false",
+          "var done = ${hit} includes ${q}",
+          {
+            "func": "CALL",
+            "widget": "button-code",
+            "routine": "herdRoutine",
+            "arguments": {
+              "p": "${q}"
+            }
+          },
+          "var same = ${result.0} == ${need}",
+          "var lower = ${result.1} < ${beat}",
+          "var other = ${q} != ${from}",
+          "var fresh = ! ${done}",
+          {
+            "func": "IF",
+            "operand1": "${from}",
+            "relation": ">",
+            "operand2": 0,
+            "thenRoutine": [
+              "var glow = ${same} && ${lower}",
+              "var glow = ${glow} && ${other}",
+              "var glow = ${glow} && ${fresh}"
+            ]
+          },
+          "var btn = 'button-snatch-p' + ${q}",
+          "var top = ${PROPERTY row OF $btn}",
+          {
+            "func": "SELECT",
+            "property": "seatNo",
+            "value": "${q}",
+            "type": "holder",
+            "collection": "rowsQ"
+          },
+          {
+            "func": "SET",
+            "collection": "rowsQ",
+            "property": "css",
+            "value": null
+          },
+          {
+            "func": "SELECT",
+            "property": "id",
+            "value": "button-snatch-p${q}",
+            "collection": "take"
+          },
+          {
+            "func": "SET",
+            "collection": "take",
+            "property": "css",
+            "value": {
+              "font-weight": "bold",
+              "border-radius": "5px"
+            }
+          },
+          {
+            "func": "IF",
+            "condition": "${glow}",
+            "thenRoutine": [
+              {
+                "func": "SELECT",
+                "property": "id",
+                "value": "holder-p${q}-l${top}",
+                "collection": "hot"
+              },
+              {
+                "func": "SET",
+                "collection": "hot",
+                "property": "css",
+                "value": {
+                  "background-color": "#ffd766",
+                  "box-shadow": "0 0 0 7px #ffb300, 0 0 28px 12px #ffb300"
+                }
+              },
+              {
+                "func": "SET",
+                "collection": "take",
+                "property": "css",
+                "value": {
+                  "font-weight": "bold",
+                  "border-radius": "5px",
+                  "background-color": "#d17a00",
+                  "box-shadow": "0 0 0 4px #ffb300"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "endCheckRoutine": [
+      "// Ends the game when a player sheds out, or when the deck and market are both empty",
+      {
+        "func": "IF",
+        "condition": "${PROPERTY gameOn OF button-code}",
+        "thenRoutine": [
+          "var reason = ''",
+          {
+            "func": "SELECT",
+            "property": "parent",
+            "value": "hand",
+            "type": "card",
+            "collection": "held"
+          },
+          {
+            "func": "FOREACH",
+            "collection": "activeSeats",
+            "loopRoutine": [
+              "var who = ${PROPERTY player OF $widgetID}",
+              "var p = ${PROPERTY index OF $widgetID}",
+              {
+                "func": "COUNT",
+                "collection": "held",
+                "owner": "${who}",
+                "variable": "n"
+              },
+              {
+                "func": "COUNT",
+                "holder": [
+                  "holder-p${p}-l1",
+                  "holder-p${p}-l2",
+                  "holder-p${p}-l3",
+                  "holder-p${p}-l4",
+                  "holder-p${p}-l5",
+                  "holder-p${p}-l6",
+                  "holder-p${p}-l7",
+                  "holder-p${p}-l8",
+                  "holder-p${p}-l9",
+                  "holder-p${p}-l10",
+                  "holder-p${p}-l11",
+                  "holder-p${p}-l12"
+                ],
+                "variable": "t"
+              },
+              "var shed = ${n} == 0",
+              "var played = ${t} > 0",
+              "var shed = ${shed} && ${played}",
+              {
+                "func": "IF",
+                "condition": "${shed}",
+                "thenRoutine": [
+                  "var reason = ${who} + ' shed out!'"
+                ]
+              }
+            ]
+          },
+          {
+            "func": "COUNT",
+            "holder": [
+              "holder-deck",
+              "holder-market-1",
+              "holder-market-2",
+              "holder-market-3",
+              "holder-market-4",
+              "holder-market-5",
+              "holder-market-6"
+            ],
+            "variable": "left"
+          },
+          {
+            "func": "IF",
+            "operand1": "${left}",
+            "relation": "==",
+            "operand2": 0,
+            "thenRoutine": [
+              {
+                "func": "IF",
+                "operand1": "${reason}",
+                "relation": "==",
+                "operand2": "",
+                "thenRoutine": [
+                  "var reason = 'Deck and market are empty!'"
+                ]
+              }
+            ]
+          },
+          {
+            "func": "IF",
+            "operand1": "${reason}",
+            "relation": "!=",
+            "operand2": "",
+            "thenRoutine": [
+              {
+                "func": "CALL",
+                "widget": "button-code",
+                "routine": "finishRoutine",
+                "arguments": {
+                  "reason": "${reason}"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "finishRoutine": [
+      "// Args: reason. Most points wins; ties go to the smaller hand",
+      {
+        "func": "SET",
+        "collection": "thisButton",
+        "property": "gameOn",
+        "value": false
+      },
+      {
+        "func": "SET",
+        "collection": "thisButton",
+        "property": "attacker",
+        "value": 0
+      },
+      {
+        "func": "CALL",
+        "widget": "button-code",
+        "routine": "glowRoutine",
+        "arguments": {}
+      },
+      "var best = -999999",
+      "var bestHeld = 0",
+      "var bestScore = 0",
+      "var winners = ''",
+      "var tie = false",
+      {
+        "func": "SELECT",
+        "property": "parent",
+        "value": "hand",
+        "type": "card",
+        "collection": "inHands"
+      },
+      {
+        "func": "FOREACH",
+        "collection": "activeSeats",
+        "loopRoutine": [
+          "var name = ${PROPERTY player OF $widgetID}",
+          "var p = ${PROPERTY index OF $widgetID}",
+          {
+            "func": "CALL",
+            "widget": "button-code",
+            "routine": "scoreRoutine",
+            "arguments": {
+              "p": "${p}"
+            }
+          },
+          {
+            "func": "COUNT",
+            "collection": "inHands",
+            "owner": "${name}",
+            "variable": "h"
+          },
+          "var lab = 'label-p' + ${p}",
+          "var pts = ${PROPERTY text OF $lab}",
+          "var rank = ${pts} * 1000 - ${h}",
+          {
+            "func": "IF",
+            "operand1": "${rank}",
+            "relation": "==",
+            "operand2": "${best}",
+            "thenRoutine": [
+              "var winners = ${winners} + ' & '",
+              "var winners = ${winners} + ${name}",
+              "var tie = true"
+            ]
+          },
+          {
+            "func": "IF",
+            "operand1": "${rank}",
+            "relation": ">",
+            "operand2": "${best}",
+            "thenRoutine": [
+              "var best = ${rank}",
+              "var winners = ${name}",
+              "var bestScore = ${pts}",
+              "var tie = false"
+            ]
+          }
+        ]
+      },
+      "var verb = ' wins with a score of '",
+      {
+        "func": "IF",
+        "condition": "${tie}",
+        "thenRoutine": [
+          "var verb = ' tie with a score of '"
+        ]
+      },
+      {
+        "func": "SELECT",
+        "property": "id",
+        "value": "banner-end",
+        "collection": "banner"
+      },
+      {
+        "func": "SET",
+        "collection": "banner",
+        "property": "text",
+        "value": "${reason} ${winners}${verb}${bestScore}."
+      },
+      {
+        "func": "SET",
+        "collection": "banner",
+        "property": "display",
+        "value": true
+      }
     ]
   },
   "handsize-p1": {
     "id": "handsize-p1",
     "parent": "seat-p1",
     "fixedParent": true,
-    "x": 150,
-    "y": -15,
+    "x": 171,
+    "y": -2,
     "width": 35,
     "height": 35,
     "borderRadius": 100,
@@ -1362,124 +2076,15 @@
         "routine": "ownerGlobalUpdateRoutine",
         "widget": "${PROPERTY id}"
       }
-    ]
-  },
-  "holder-p1-l7": {
-    "type": "holder",
-    "id": "holder-p1-l7",
-    "x": -40,
-    "y": 451,
-    "parent": "seat-p1",
-    "width": 250,
-    "height": 110,
-    "scale": 0.7,
-    "stackOffsetX": 30,
-    "z": 7,
-    "enterRoutine": [
-      {
-        "func": "SELECT",
-        "property": "id",
-        "value": "holder-p1-l8"
-      },
-      {
-        "func": "SET",
-        "property": "display",
-        "value": true
-      }
     ],
-    "leaveRoutine": [
+    "textChangeRoutine": [
       {
-        "func": "SELECT",
-        "property": "id",
-        "value": "holder-p1-l8"
-      },
-      {
-        "func": "SET",
-        "property": "display",
-        "value": false
-      }
-    ],
-    "display": false
-  },
-  "button-snatch-p1-l7": {
-    "type": "button",
-    "id": "button-snatch-p1-l7",
-    "parent": "holder-p1-l7",
-    "x": -55,
-    "y": 6,
-    "width": 50,
-    "height": 50,
-    "z": 12040,
-    "color": "white",
-    "css": {
-      "font-weight": "bold",
-      "border-radius": "5px"
-    },
-    "image": "/i/game-icons.net/quoting/card-play.svg",
-    "svgReplaces": {
-      "#000": "color"
-    },
-    "clickRoutine": [
-      {
-        "note": "Active player moves all cards in this holder to their hand",
-        "func": "MOVE",
-        "from": "holder-p1-l6",
-        "to": "hand",
-        "count": "all"
-      }
-    ]
-  },
-  "button-trash-p1-l6": {
-    "type": "button",
-    "id": "button-trash-p1-l6",
-    "parent": "holder-p1-l6",
-    "x": -109,
-    "y": 6,
-    "width": 50,
-    "height": 50,
-    "z": 12042,
-    "color": "white",
-    "css": {
-      "font-weight": "bold",
-      "border-radius": "5px"
-    },
-    "image": "/i/game-icons.net/delapouite/trash-can.svg",
-    "svgReplaces": {
-      "#000": "color"
-    },
-    "clickRoutine": [
-      {
-        "func": "MOVE",
-        "from": "holder-p1-l6",
-        "to": "holder-discard",
-        "count": "all"
-      }
-    ]
-  },
-  "button-trash-p1-l7": {
-    "type": "button",
-    "id": "button-trash-p1-l7",
-    "parent": "holder-p1-l7",
-    "x": -109,
-    "y": 6,
-    "width": 50,
-    "height": 50,
-    "z": 12042,
-    "color": "white",
-    "css": {
-      "font-weight": "bold",
-      "border-radius": "5px"
-    },
-    "image": "/i/game-icons.net/delapouite/trash-can.svg",
-    "svgReplaces": {
-      "#000": "color"
-    },
-    "clickRoutine": [
-      {
-        "func": "MOVE",
-        "from": "holder-p1-l7",
-        "to": "holder-discard",
-        "count": "all"
+        "func": "CALL",
+        "widget": "button-code",
+        "routine": "scoreRoutine",
+        "arguments": {
+          "p": 1
+        }
       }
     ]
   },
@@ -1487,7 +2092,7 @@
     "type": "seat",
     "id": "seat-p2",
     "x": 446,
-    "y": 15,
+    "y": 52,
     "width": 160,
     "height": 35,
     "z": 12077,
@@ -1545,82 +2150,55 @@
         "value": "${foreground}"
       },
       {
-        "func": "SELECT",
-        "property": "id",
-        "value": "button-endturn-p2"
-      },
-      {
-        "func": "SET",
-        "property": "css",
-        "value": "color:${PROPERTY foreground};font-size:18px;font-weight:900;border-radius:10px;background-color:${PROPERTY color}"
+        "func": "CALL",
+        "widget": "button-code",
+        "routine": "panelRoutine",
+        "arguments": {
+          "p": 2
+        }
       }
     ],
     "index": 2,
-    "hideWhenUnused": true
+    "hideWhenUnused": true,
+    "turnChangeRoutine": [
+      {
+        "func": "CALL",
+        "widget": "button-code",
+        "routine": "panelRoutine",
+        "arguments": {
+          "p": 2
+        }
+      }
+    ]
   },
   "label-p2": {
     "type": "label",
     "id": "label-p2",
-    "x": 50,
+    "x": 39,
     "y": 43,
-    "width": 65,
-    "height": 40,
+    "width": 76,
+    "height": 30,
     "z": 11964,
-    "css": "font-size: 30px; font-weight:bold",
-    "editable": true,
+    "css": {
+      "font-size": "25px",
+      "font-weight": "900",
+      "line-height": "30px",
+      "color": "#ffffff",
+      "background-color": "#1d2433",
+      "border": "3px solid #999999",
+      "border-radius": "20px",
+      "box-shadow": "0 3px 6px #00000080"
+    },
+    "editable": false,
     "text": 0,
     "parent": "seat-p2"
-  },
-  "fsf5D": {
-    "id": "fsf5D",
-    "parent": "label-p2",
-    "fixedParent": true,
-    "x": -38,
-    "y": 1,
-    "width": 36,
-    "height": 36,
-    "type": "button",
-    "movableInEdit": false,
-    "classes": "symbols",
-    "css": "font-size: 28px",
-    "text": "remove",
-    "clickRoutine": [
-      {
-        "func": "LABEL",
-        "label": "${PROPERTY parent}",
-        "mode": "dec",
-        "value": 1
-      }
-    ]
-  },
-  "fsf5U": {
-    "id": "fsf5U",
-    "parent": "label-p2",
-    "fixedParent": true,
-    "x": 68,
-    "y": 1,
-    "width": 36,
-    "height": 36,
-    "type": "button",
-    "movableInEdit": false,
-    "classes": "symbols",
-    "css": "font-size: 28px",
-    "text": "add",
-    "clickRoutine": [
-      {
-        "func": "LABEL",
-        "label": "${PROPERTY parent}",
-        "mode": "inc",
-        "value": 1
-      }
-    ]
   },
   "handsize-p2": {
     "id": "handsize-p2",
     "parent": "seat-p2",
     "fixedParent": true,
-    "x": 150,
-    "y": -15,
+    "x": 171,
+    "y": -2,
     "width": 35,
     "height": 35,
     "borderRadius": 100,
@@ -1665,271 +2243,23 @@
         "routine": "ownerGlobalUpdateRoutine",
         "widget": "${PROPERTY id}"
       }
+    ],
+    "textChangeRoutine": [
+      {
+        "func": "CALL",
+        "widget": "button-code",
+        "routine": "scoreRoutine",
+        "arguments": {
+          "p": 2
+        }
+      }
     ]
-  },
-  "holder-p2-l1": {
-    "type": "holder",
-    "id": "holder-p2-l1",
-    "parent": "seat-p2",
-    "x": -40,
-    "y": 67,
-    "width": 250,
-    "height": 110,
-    "scale": 0.7,
-    "stackOffsetX": 30,
-    "enterRoutine": [
-      {
-        "func": "SELECT",
-        "property": "id",
-        "value": "holder-p2-l2"
-      },
-      {
-        "func": "SET",
-        "property": "display",
-        "value": true
-      }
-    ],
-    "leaveRoutine": [
-      {
-        "func": "SELECT",
-        "property": "id",
-        "value": "holder-p2-l2"
-      },
-      {
-        "func": "SET",
-        "property": "display",
-        "value": false
-      }
-    ],
-    "z": 1
-  },
-  "holder-p2-l2": {
-    "type": "holder",
-    "id": "holder-p2-l2",
-    "parent": "seat-p2",
-    "x": -40,
-    "y": 131,
-    "width": 250,
-    "height": 110,
-    "scale": 0.7,
-    "stackOffsetX": 30,
-    "enterRoutine": [
-      {
-        "func": "SELECT",
-        "property": "id",
-        "value": "holder-p2-l3"
-      },
-      {
-        "func": "SET",
-        "property": "display",
-        "value": true
-      }
-    ],
-    "leaveRoutine": [
-      {
-        "func": "SELECT",
-        "property": "id",
-        "value": "holder-p2-l3"
-      },
-      {
-        "func": "SET",
-        "property": "display",
-        "value": false
-      }
-    ],
-    "z": 2,
-    "display": false
-  },
-  "holder-p2-l7": {
-    "type": "holder",
-    "id": "holder-p2-l7",
-    "parent": "seat-p2",
-    "x": -40,
-    "y": 451,
-    "width": 250,
-    "height": 110,
-    "scale": 0.7,
-    "z": 7,
-    "stackOffsetX": 30,
-    "enterRoutine": [
-      {
-        "func": "SELECT",
-        "property": "id",
-        "value": "holder-p2-l8"
-      },
-      {
-        "func": "SET",
-        "property": "display",
-        "value": true
-      }
-    ],
-    "leaveRoutine": [
-      {
-        "func": "SELECT",
-        "property": "id",
-        "value": "holder-p2-l8"
-      },
-      {
-        "func": "SET",
-        "property": "display",
-        "value": false
-      }
-    ],
-    "display": false
-  },
-  "holder-p2-l6": {
-    "type": "holder",
-    "id": "holder-p2-l6",
-    "parent": "seat-p2",
-    "x": -40,
-    "y": 387,
-    "width": 250,
-    "height": 110,
-    "scale": 0.7,
-    "z": 6,
-    "stackOffsetX": 30,
-    "enterRoutine": [
-      {
-        "func": "SELECT",
-        "property": "id",
-        "value": "holder-p2-l7"
-      },
-      {
-        "func": "SET",
-        "property": "display",
-        "value": true
-      }
-    ],
-    "leaveRoutine": [
-      {
-        "func": "SELECT",
-        "property": "id",
-        "value": "holder-p2-l7"
-      },
-      {
-        "func": "SET",
-        "property": "display",
-        "value": false
-      }
-    ],
-    "display": false
-  },
-  "holder-p2-l5": {
-    "type": "holder",
-    "id": "holder-p2-l5",
-    "parent": "seat-p2",
-    "x": -40,
-    "y": 323,
-    "width": 250,
-    "height": 110,
-    "scale": 0.7,
-    "stackOffsetX": 30,
-    "enterRoutine": [
-      {
-        "func": "SELECT",
-        "property": "id",
-        "value": "holder-p2-l6"
-      },
-      {
-        "func": "SET",
-        "property": "display",
-        "value": true
-      }
-    ],
-    "leaveRoutine": [
-      {
-        "func": "SELECT",
-        "property": "id",
-        "value": "holder-p2-l6"
-      },
-      {
-        "func": "SET",
-        "property": "display",
-        "value": false
-      }
-    ],
-    "z": 5,
-    "display": false
-  },
-  "holder-p2-l4": {
-    "type": "holder",
-    "id": "holder-p2-l4",
-    "parent": "seat-p2",
-    "x": -40,
-    "y": 259,
-    "width": 250,
-    "height": 110,
-    "scale": 0.7,
-    "stackOffsetX": 30,
-    "enterRoutine": [
-      {
-        "func": "SELECT",
-        "property": "id",
-        "value": "holder-p2-l5"
-      },
-      {
-        "func": "SET",
-        "property": "display",
-        "value": true
-      }
-    ],
-    "leaveRoutine": [
-      {
-        "func": "SELECT",
-        "property": "id",
-        "value": "holder-p2-l5"
-      },
-      {
-        "func": "SET",
-        "property": "display",
-        "value": false
-      }
-    ],
-    "z": 4,
-    "display": false
-  },
-  "holder-p2-l3": {
-    "type": "holder",
-    "id": "holder-p2-l3",
-    "parent": "seat-p2",
-    "x": -40,
-    "y": 195,
-    "width": 250,
-    "height": 110,
-    "scale": 0.7,
-    "stackOffsetX": 30,
-    "enterRoutine": [
-      {
-        "func": "SELECT",
-        "property": "id",
-        "value": "holder-p2-l4"
-      },
-      {
-        "func": "SET",
-        "property": "display",
-        "value": true
-      }
-    ],
-    "leaveRoutine": [
-      {
-        "func": "SELECT",
-        "property": "id",
-        "value": "holder-p2-l4"
-      },
-      {
-        "func": "SET",
-        "property": "display",
-        "value": false
-      }
-    ],
-    "z": 3,
-    "display": false
   },
   "seat-p3": {
     "type": "seat",
     "id": "seat-p3",
     "x": 731,
-    "y": 15,
+    "y": 52,
     "width": 160,
     "height": 35,
     "z": 12077,
@@ -1987,82 +2317,56 @@
         "value": "${foreground}"
       },
       {
-        "func": "SELECT",
-        "property": "id",
-        "value": "button-endturn-p3"
-      },
-      {
-        "func": "SET",
-        "property": "css",
-        "value": "color:${PROPERTY foreground};font-size:18px;font-weight:900;border-radius:10px;background-color:${PROPERTY color}"
+        "func": "CALL",
+        "widget": "button-code",
+        "routine": "panelRoutine",
+        "arguments": {
+          "p": 3
+        }
       }
     ],
     "index": 3,
-    "hideWhenUnused": true
+    "hideWhenUnused": true,
+    "turnChangeRoutine": [
+      {
+        "func": "CALL",
+        "widget": "button-code",
+        "routine": "panelRoutine",
+        "arguments": {
+          "p": 3
+        }
+      }
+    ],
+    "turn": true
   },
   "label-p3": {
     "type": "label",
     "id": "label-p3",
-    "x": 50,
+    "x": 39,
     "y": 43,
-    "width": 65,
-    "height": 40,
+    "width": 76,
+    "height": 30,
     "z": 11964,
-    "css": "font-size: 30px; font-weight:bold",
-    "editable": true,
+    "css": {
+      "font-size": "25px",
+      "font-weight": "900",
+      "line-height": "30px",
+      "color": "#ffffff",
+      "background-color": "#1d2433",
+      "border": "3px solid #999999",
+      "border-radius": "20px",
+      "box-shadow": "0 3px 6px #00000080"
+    },
+    "editable": false,
     "text": 0,
     "parent": "seat-p3"
-  },
-  "fsf6D": {
-    "id": "fsf6D",
-    "parent": "label-p3",
-    "fixedParent": true,
-    "x": -38,
-    "y": 1,
-    "width": 36,
-    "height": 36,
-    "type": "button",
-    "movableInEdit": false,
-    "classes": "symbols",
-    "css": "font-size: 28px",
-    "text": "remove",
-    "clickRoutine": [
-      {
-        "func": "LABEL",
-        "label": "${PROPERTY parent}",
-        "mode": "dec",
-        "value": 1
-      }
-    ]
-  },
-  "fsf6U": {
-    "id": "fsf6U",
-    "parent": "label-p3",
-    "fixedParent": true,
-    "x": 68,
-    "y": 1,
-    "width": 36,
-    "height": 36,
-    "type": "button",
-    "movableInEdit": false,
-    "classes": "symbols",
-    "css": "font-size: 28px",
-    "text": "add",
-    "clickRoutine": [
-      {
-        "func": "LABEL",
-        "label": "${PROPERTY parent}",
-        "mode": "inc",
-        "value": 1
-      }
-    ]
   },
   "handsize-p3": {
     "id": "handsize-p3",
     "parent": "seat-p3",
     "fixedParent": true,
-    "x": 150,
-    "y": -15,
+    "x": 171,
+    "y": -2,
     "width": 35,
     "height": 35,
     "borderRadius": 100,
@@ -2106,6 +2410,16 @@
         "func": "CALL",
         "routine": "ownerGlobalUpdateRoutine",
         "widget": "${PROPERTY id}"
+      }
+    ],
+    "textChangeRoutine": [
+      {
+        "func": "CALL",
+        "widget": "button-code",
+        "routine": "scoreRoutine",
+        "arguments": {
+          "p": 3
+        }
       }
     ]
   },
@@ -2113,7 +2427,7 @@
     "type": "seat",
     "id": "seat-p4",
     "x": 1016,
-    "y": 15,
+    "y": 52,
     "width": 160,
     "height": 35,
     "z": 12077,
@@ -2171,82 +2485,55 @@
         "value": "${foreground}"
       },
       {
-        "func": "SELECT",
-        "property": "id",
-        "value": "button-endturn-p4"
-      },
-      {
-        "func": "SET",
-        "property": "css",
-        "value": "color:${PROPERTY foreground};font-size:18px;font-weight:900;border-radius:10px;background-color:${PROPERTY color}"
+        "func": "CALL",
+        "widget": "button-code",
+        "routine": "panelRoutine",
+        "arguments": {
+          "p": 4
+        }
       }
     ],
     "index": 4,
-    "hideWhenUnused": true
+    "hideWhenUnused": true,
+    "turnChangeRoutine": [
+      {
+        "func": "CALL",
+        "widget": "button-code",
+        "routine": "panelRoutine",
+        "arguments": {
+          "p": 4
+        }
+      }
+    ]
   },
   "label-p4": {
     "type": "label",
     "id": "label-p4",
-    "x": 50,
+    "x": 39,
     "y": 43,
-    "width": 65,
-    "height": 40,
+    "width": 76,
+    "height": 30,
     "z": 11964,
-    "css": "font-size: 30px; font-weight:bold",
-    "editable": true,
+    "css": {
+      "font-size": "25px",
+      "font-weight": "900",
+      "line-height": "30px",
+      "color": "#ffffff",
+      "background-color": "#1d2433",
+      "border": "3px solid #999999",
+      "border-radius": "20px",
+      "box-shadow": "0 3px 6px #00000080"
+    },
+    "editable": false,
     "text": 0,
     "parent": "seat-p4"
-  },
-  "fsf7D": {
-    "id": "fsf7D",
-    "parent": "label-p4",
-    "fixedParent": true,
-    "x": -38,
-    "y": 1,
-    "width": 36,
-    "height": 36,
-    "type": "button",
-    "movableInEdit": false,
-    "classes": "symbols",
-    "css": "font-size: 28px",
-    "text": "remove",
-    "clickRoutine": [
-      {
-        "func": "LABEL",
-        "label": "${PROPERTY parent}",
-        "mode": "dec",
-        "value": 1
-      }
-    ]
-  },
-  "fsf7U": {
-    "id": "fsf7U",
-    "parent": "label-p4",
-    "fixedParent": true,
-    "x": 68,
-    "y": 1,
-    "width": 36,
-    "height": 36,
-    "type": "button",
-    "movableInEdit": false,
-    "classes": "symbols",
-    "css": "font-size: 28px",
-    "text": "add",
-    "clickRoutine": [
-      {
-        "func": "LABEL",
-        "label": "${PROPERTY parent}",
-        "mode": "inc",
-        "value": 1
-      }
-    ]
   },
   "handsize-p4": {
     "id": "handsize-p4",
     "parent": "seat-p4",
     "fixedParent": true,
-    "x": 150,
-    "y": -15,
+    "x": 171,
+    "y": -2,
     "width": 35,
     "height": 35,
     "borderRadius": 100,
@@ -2291,13 +2578,23 @@
         "routine": "ownerGlobalUpdateRoutine",
         "widget": "${PROPERTY id}"
       }
+    ],
+    "textChangeRoutine": [
+      {
+        "func": "CALL",
+        "widget": "button-code",
+        "routine": "scoreRoutine",
+        "arguments": {
+          "p": 4
+        }
+      }
     ]
   },
   "seat-p5": {
     "type": "seat",
     "id": "seat-p5",
     "x": 1301,
-    "y": 15,
+    "y": 52,
     "width": 160,
     "height": 35,
     "z": 12086,
@@ -2354,84 +2651,56 @@
         "value": "${foreground}"
       },
       {
-        "func": "SELECT",
-        "property": "id",
-        "value": "button-endturn-p5"
-      },
-      {
-        "func": "SET",
-        "property": "css",
-        "value": "color:${PROPERTY foreground};font-size:18px;font-weight:900;border-radius:10px;background-color:${PROPERTY color}"
+        "func": "CALL",
+        "widget": "button-code",
+        "routine": "panelRoutine",
+        "arguments": {
+          "p": 5
+        }
       }
     ],
     "index": 5,
     "foreground": "#000000",
-    "turn": true,
-    "hideWhenUnused": true
+    "hideWhenUnused": true,
+    "turnChangeRoutine": [
+      {
+        "func": "CALL",
+        "widget": "button-code",
+        "routine": "panelRoutine",
+        "arguments": {
+          "p": 5
+        }
+      }
+    ]
   },
   "label-p5": {
     "type": "label",
     "id": "label-p5",
-    "x": 50,
+    "x": 39,
     "y": 43,
-    "width": 65,
-    "height": 40,
+    "width": 76,
+    "height": 30,
     "z": 11964,
-    "css": "font-size: 30px; font-weight:bold",
-    "editable": true,
+    "css": {
+      "font-size": "25px",
+      "font-weight": "900",
+      "line-height": "30px",
+      "color": "#ffffff",
+      "background-color": "#1d2433",
+      "border": "3px solid #999999",
+      "border-radius": "20px",
+      "box-shadow": "0 3px 6px #00000080"
+    },
+    "editable": false,
     "text": 0,
     "parent": "seat-p5"
-  },
-  "fsf8D": {
-    "id": "fsf8D",
-    "parent": "label-p5",
-    "fixedParent": true,
-    "x": -38,
-    "y": 1,
-    "width": 36,
-    "height": 36,
-    "type": "button",
-    "movableInEdit": false,
-    "classes": "symbols",
-    "css": "font-size: 28px",
-    "text": "remove",
-    "clickRoutine": [
-      {
-        "func": "LABEL",
-        "label": "${PROPERTY parent}",
-        "mode": "dec",
-        "value": 1
-      }
-    ]
-  },
-  "fsf8U": {
-    "id": "fsf8U",
-    "parent": "label-p5",
-    "fixedParent": true,
-    "x": 68,
-    "y": 1,
-    "width": 36,
-    "height": 36,
-    "type": "button",
-    "movableInEdit": false,
-    "classes": "symbols",
-    "css": "font-size: 28px",
-    "text": "add",
-    "clickRoutine": [
-      {
-        "func": "LABEL",
-        "label": "${PROPERTY parent}",
-        "mode": "inc",
-        "value": 1
-      }
-    ]
   },
   "handsize-p5": {
     "id": "handsize-p5",
     "parent": "seat-p5",
     "fixedParent": true,
-    "x": 150,
-    "y": -15,
+    "x": 171,
+    "y": -2,
     "width": 35,
     "height": 35,
     "borderRadius": 100,
@@ -2476,2319 +2745,15 @@
         "routine": "ownerGlobalUpdateRoutine",
         "widget": "${PROPERTY id}"
       }
-    ]
-  },
-  "holder-p3-l1": {
-    "type": "holder",
-    "id": "holder-p3-l1",
-    "parent": "seat-p3",
-    "x": -40,
-    "y": 67,
-    "width": 250,
-    "height": 110,
-    "scale": 0.7,
-    "z": 1,
-    "stackOffsetX": 30,
-    "enterRoutine": [
-      {
-        "func": "SELECT",
-        "property": "id",
-        "value": "holder-p3-l2"
-      },
-      {
-        "func": "SET",
-        "property": "display",
-        "value": true
-      }
     ],
-    "leaveRoutine": [
-      {
-        "func": "SELECT",
-        "property": "id",
-        "value": "holder-p3-l2"
-      },
-      {
-        "func": "SET",
-        "property": "display",
-        "value": false
-      }
-    ]
-  },
-  "holder-p3-l2": {
-    "type": "holder",
-    "id": "holder-p3-l2",
-    "parent": "seat-p3",
-    "x": -40,
-    "y": 131,
-    "width": 250,
-    "height": 110,
-    "scale": 0.7,
-    "z": 2,
-    "stackOffsetX": 30,
-    "enterRoutine": [
-      {
-        "func": "SELECT",
-        "property": "id",
-        "value": "holder-p3-l3"
-      },
-      {
-        "func": "SET",
-        "property": "display",
-        "value": true
-      }
-    ],
-    "leaveRoutine": [
-      {
-        "func": "SELECT",
-        "property": "id",
-        "value": "holder-p3-l3"
-      },
-      {
-        "func": "SET",
-        "property": "display",
-        "value": false
-      }
-    ],
-    "display": false
-  },
-  "holder-p3-l3": {
-    "type": "holder",
-    "id": "holder-p3-l3",
-    "parent": "seat-p3",
-    "x": -40,
-    "y": 195,
-    "width": 250,
-    "height": 110,
-    "scale": 0.7,
-    "z": 3,
-    "stackOffsetX": 30,
-    "enterRoutine": [
-      {
-        "func": "SELECT",
-        "property": "id",
-        "value": "holder-p3-l4"
-      },
-      {
-        "func": "SET",
-        "property": "display",
-        "value": true
-      }
-    ],
-    "leaveRoutine": [
-      {
-        "func": "SELECT",
-        "property": "id",
-        "value": "holder-p3-l4"
-      },
-      {
-        "func": "SET",
-        "property": "display",
-        "value": false
-      }
-    ],
-    "display": false
-  },
-  "holder-p3-l4": {
-    "type": "holder",
-    "id": "holder-p3-l4",
-    "parent": "seat-p3",
-    "x": -40,
-    "y": 259,
-    "width": 250,
-    "height": 110,
-    "scale": 0.7,
-    "z": 4,
-    "stackOffsetX": 30,
-    "enterRoutine": [
-      {
-        "func": "SELECT",
-        "property": "id",
-        "value": "holder-p3-l5"
-      },
-      {
-        "func": "SET",
-        "property": "display",
-        "value": true
-      }
-    ],
-    "leaveRoutine": [
-      {
-        "func": "SELECT",
-        "property": "id",
-        "value": "holder-p3-l5"
-      },
-      {
-        "func": "SET",
-        "property": "display",
-        "value": false
-      }
-    ],
-    "display": false
-  },
-  "holder-p3-l5": {
-    "type": "holder",
-    "id": "holder-p3-l5",
-    "parent": "seat-p3",
-    "x": -40,
-    "y": 323,
-    "width": 250,
-    "height": 110,
-    "scale": 0.7,
-    "z": 5,
-    "stackOffsetX": 30,
-    "enterRoutine": [
-      {
-        "func": "SELECT",
-        "property": "id",
-        "value": "holder-p3-l6"
-      },
-      {
-        "func": "SET",
-        "property": "display",
-        "value": true
-      }
-    ],
-    "leaveRoutine": [
-      {
-        "func": "SELECT",
-        "property": "id",
-        "value": "holder-p3-l6"
-      },
-      {
-        "func": "SET",
-        "property": "display",
-        "value": false
-      }
-    ],
-    "display": false
-  },
-  "holder-p3-l6": {
-    "type": "holder",
-    "id": "holder-p3-l6",
-    "parent": "seat-p3",
-    "x": -40,
-    "y": 387,
-    "width": 250,
-    "height": 110,
-    "scale": 0.7,
-    "z": 6,
-    "stackOffsetX": 30,
-    "enterRoutine": [
-      {
-        "func": "SELECT",
-        "property": "id",
-        "value": "holder-p3-l7"
-      },
-      {
-        "func": "SET",
-        "property": "display",
-        "value": true
-      }
-    ],
-    "leaveRoutine": [
-      {
-        "func": "SELECT",
-        "property": "id",
-        "value": "holder-p3-l7"
-      },
-      {
-        "func": "SET",
-        "property": "display",
-        "value": false
-      }
-    ],
-    "display": false
-  },
-  "holder-p3-l7": {
-    "type": "holder",
-    "id": "holder-p3-l7",
-    "parent": "seat-p3",
-    "x": -40,
-    "y": 451,
-    "width": 250,
-    "height": 110,
-    "scale": 0.7,
-    "z": 7,
-    "stackOffsetX": 30,
-    "enterRoutine": [
-      {
-        "func": "SELECT",
-        "property": "id",
-        "value": "holder-p3-l8"
-      },
-      {
-        "func": "SET",
-        "property": "display",
-        "value": true
-      }
-    ],
-    "leaveRoutine": [
-      {
-        "func": "SELECT",
-        "property": "id",
-        "value": "holder-p3-l8"
-      },
-      {
-        "func": "SET",
-        "property": "display",
-        "value": false
-      }
-    ],
-    "display": false
-  },
-  "holder-p4-l1": {
-    "type": "holder",
-    "id": "holder-p4-l1",
-    "parent": "seat-p4",
-    "x": -40,
-    "y": 67,
-    "width": 250,
-    "height": 110,
-    "scale": 0.7,
-    "z": 1,
-    "stackOffsetX": 30,
-    "enterRoutine": [
-      {
-        "func": "SELECT",
-        "property": "id",
-        "value": "holder-p4-l2"
-      },
-      {
-        "func": "SET",
-        "property": "display",
-        "value": true
-      }
-    ],
-    "leaveRoutine": [
-      {
-        "func": "SELECT",
-        "property": "id",
-        "value": "holder-p4-l2"
-      },
-      {
-        "func": "SET",
-        "property": "display",
-        "value": false
-      }
-    ]
-  },
-  "holder-p4-l2": {
-    "type": "holder",
-    "id": "holder-p4-l2",
-    "parent": "seat-p4",
-    "x": -40,
-    "y": 131,
-    "width": 250,
-    "height": 110,
-    "scale": 0.7,
-    "z": 2,
-    "stackOffsetX": 30,
-    "enterRoutine": [
-      {
-        "func": "SELECT",
-        "property": "id",
-        "value": "holder-p4-l3"
-      },
-      {
-        "func": "SET",
-        "property": "display",
-        "value": true
-      }
-    ],
-    "leaveRoutine": [
-      {
-        "func": "SELECT",
-        "property": "id",
-        "value": "holder-p4-l3"
-      },
-      {
-        "func": "SET",
-        "property": "display",
-        "value": false
-      }
-    ],
-    "display": false
-  },
-  "holder-p4-l3": {
-    "type": "holder",
-    "id": "holder-p4-l3",
-    "parent": "seat-p4",
-    "x": -40,
-    "y": 195,
-    "width": 250,
-    "height": 110,
-    "scale": 0.7,
-    "z": 3,
-    "stackOffsetX": 30,
-    "enterRoutine": [
-      {
-        "func": "SELECT",
-        "property": "id",
-        "value": "holder-p4-l4"
-      },
-      {
-        "func": "SET",
-        "property": "display",
-        "value": true
-      }
-    ],
-    "leaveRoutine": [
-      {
-        "func": "SELECT",
-        "property": "id",
-        "value": "holder-p4-l4"
-      },
-      {
-        "func": "SET",
-        "property": "display",
-        "value": false
-      }
-    ],
-    "display": false
-  },
-  "holder-p4-l4": {
-    "type": "holder",
-    "id": "holder-p4-l4",
-    "parent": "seat-p4",
-    "x": -40,
-    "y": 259,
-    "width": 250,
-    "height": 110,
-    "scale": 0.7,
-    "z": 4,
-    "stackOffsetX": 30,
-    "enterRoutine": [
-      {
-        "func": "SELECT",
-        "property": "id",
-        "value": "holder-p4-l5"
-      },
-      {
-        "func": "SET",
-        "property": "display",
-        "value": true
-      }
-    ],
-    "leaveRoutine": [
-      {
-        "func": "SELECT",
-        "property": "id",
-        "value": "holder-p4-l5"
-      },
-      {
-        "func": "SET",
-        "property": "display",
-        "value": false
-      }
-    ],
-    "display": false
-  },
-  "holder-p4-l5": {
-    "type": "holder",
-    "id": "holder-p4-l5",
-    "parent": "seat-p4",
-    "x": -40,
-    "y": 323,
-    "width": 250,
-    "height": 110,
-    "scale": 0.7,
-    "z": 5,
-    "stackOffsetX": 30,
-    "enterRoutine": [
-      {
-        "func": "SELECT",
-        "property": "id",
-        "value": "holder-p4-l6"
-      },
-      {
-        "func": "SET",
-        "property": "display",
-        "value": true
-      }
-    ],
-    "leaveRoutine": [
-      {
-        "func": "SELECT",
-        "property": "id",
-        "value": "holder-p4-l6"
-      },
-      {
-        "func": "SET",
-        "property": "display",
-        "value": false
-      }
-    ],
-    "display": false
-  },
-  "holder-p4-l6": {
-    "type": "holder",
-    "id": "holder-p4-l6",
-    "parent": "seat-p4",
-    "x": -40,
-    "y": 387,
-    "width": 250,
-    "height": 110,
-    "scale": 0.7,
-    "z": 6,
-    "stackOffsetX": 30,
-    "enterRoutine": [
-      {
-        "func": "SELECT",
-        "property": "id",
-        "value": "holder-p4-l7"
-      },
-      {
-        "func": "SET",
-        "property": "display",
-        "value": true
-      }
-    ],
-    "leaveRoutine": [
-      {
-        "func": "SELECT",
-        "property": "id",
-        "value": "holder-p4-l7"
-      },
-      {
-        "func": "SET",
-        "property": "display",
-        "value": false
-      }
-    ],
-    "display": false
-  },
-  "holder-p4-l7": {
-    "type": "holder",
-    "id": "holder-p4-l7",
-    "parent": "seat-p4",
-    "x": -40,
-    "y": 451,
-    "width": 250,
-    "height": 110,
-    "scale": 0.7,
-    "z": 7,
-    "stackOffsetX": 30,
-    "enterRoutine": [
-      {
-        "func": "SELECT",
-        "property": "id",
-        "value": "holder-p4-l8"
-      },
-      {
-        "func": "SET",
-        "property": "display",
-        "value": true
-      }
-    ],
-    "leaveRoutine": [
-      {
-        "func": "SELECT",
-        "property": "id",
-        "value": "holder-p4-l8"
-      },
-      {
-        "func": "SET",
-        "property": "display",
-        "value": false
-      }
-    ],
-    "display": false
-  },
-  "holder-p5-l1": {
-    "type": "holder",
-    "id": "holder-p5-l1",
-    "parent": "seat-p5",
-    "x": -40,
-    "y": 67,
-    "width": 250,
-    "height": 110,
-    "scale": 0.7,
-    "z": 1,
-    "stackOffsetX": 30,
-    "enterRoutine": [
-      {
-        "func": "SELECT",
-        "property": "id",
-        "value": "holder-p5-l2"
-      },
-      {
-        "func": "SET",
-        "property": "display",
-        "value": true
-      }
-    ],
-    "leaveRoutine": [
-      {
-        "func": "SELECT",
-        "property": "id",
-        "value": "holder-p5-l2"
-      },
-      {
-        "func": "SET",
-        "property": "display",
-        "value": false
-      }
-    ]
-  },
-  "holder-p5-l2": {
-    "type": "holder",
-    "id": "holder-p5-l2",
-    "parent": "seat-p5",
-    "x": -40,
-    "y": 131,
-    "width": 250,
-    "height": 110,
-    "scale": 0.7,
-    "z": 2,
-    "stackOffsetX": 30,
-    "enterRoutine": [
-      {
-        "func": "SELECT",
-        "property": "id",
-        "value": "holder-p5-l3"
-      },
-      {
-        "func": "SET",
-        "property": "display",
-        "value": true
-      }
-    ],
-    "leaveRoutine": [
-      {
-        "func": "SELECT",
-        "property": "id",
-        "value": "holder-p5-l3"
-      },
-      {
-        "func": "SET",
-        "property": "display",
-        "value": false
-      }
-    ],
-    "display": false
-  },
-  "holder-p5-l3": {
-    "type": "holder",
-    "id": "holder-p5-l3",
-    "parent": "seat-p5",
-    "x": -40,
-    "y": 195,
-    "width": 250,
-    "height": 110,
-    "scale": 0.7,
-    "z": 3,
-    "stackOffsetX": 30,
-    "enterRoutine": [
-      {
-        "func": "SELECT",
-        "property": "id",
-        "value": "holder-p5-l4"
-      },
-      {
-        "func": "SET",
-        "property": "display",
-        "value": true
-      }
-    ],
-    "leaveRoutine": [
-      {
-        "func": "SELECT",
-        "property": "id",
-        "value": "holder-p5-l4"
-      },
-      {
-        "func": "SET",
-        "property": "display",
-        "value": false
-      }
-    ],
-    "display": false
-  },
-  "holder-p5-l4": {
-    "type": "holder",
-    "id": "holder-p5-l4",
-    "parent": "seat-p5",
-    "x": -40,
-    "y": 259,
-    "width": 250,
-    "height": 110,
-    "scale": 0.7,
-    "z": 4,
-    "stackOffsetX": 30,
-    "enterRoutine": [
-      {
-        "func": "SELECT",
-        "property": "id",
-        "value": "holder-p5-l5"
-      },
-      {
-        "func": "SET",
-        "property": "display",
-        "value": true
-      }
-    ],
-    "leaveRoutine": [
-      {
-        "func": "SELECT",
-        "property": "id",
-        "value": "holder-p5-l5"
-      },
-      {
-        "func": "SET",
-        "property": "display",
-        "value": false
-      }
-    ],
-    "display": false
-  },
-  "holder-p5-l5": {
-    "type": "holder",
-    "id": "holder-p5-l5",
-    "parent": "seat-p5",
-    "x": -40,
-    "y": 323,
-    "width": 250,
-    "height": 110,
-    "scale": 0.7,
-    "z": 5,
-    "stackOffsetX": 30,
-    "enterRoutine": [
-      {
-        "func": "SELECT",
-        "property": "id",
-        "value": "holder-p5-l6"
-      },
-      {
-        "func": "SET",
-        "property": "display",
-        "value": true
-      }
-    ],
-    "leaveRoutine": [
-      {
-        "func": "SELECT",
-        "property": "id",
-        "value": "holder-p5-l6"
-      },
-      {
-        "func": "SET",
-        "property": "display",
-        "value": false
-      }
-    ],
-    "display": false
-  },
-  "holder-p5-l6": {
-    "type": "holder",
-    "id": "holder-p5-l6",
-    "parent": "seat-p5",
-    "x": -40,
-    "y": 387,
-    "width": 250,
-    "height": 110,
-    "scale": 0.7,
-    "z": 6,
-    "stackOffsetX": 30,
-    "enterRoutine": [
-      {
-        "func": "SELECT",
-        "property": "id",
-        "value": "holder-p5-l7"
-      },
-      {
-        "func": "SET",
-        "property": "display",
-        "value": true
-      }
-    ],
-    "leaveRoutine": [
-      {
-        "func": "SELECT",
-        "property": "id",
-        "value": "holder-p5-l7"
-      },
-      {
-        "func": "SET",
-        "property": "display",
-        "value": false
-      }
-    ],
-    "display": false
-  },
-  "holder-p5-l7": {
-    "type": "holder",
-    "id": "holder-p5-l7",
-    "parent": "seat-p5",
-    "x": -40,
-    "y": 451,
-    "width": 250,
-    "height": 110,
-    "scale": 0.7,
-    "z": 7,
-    "stackOffsetX": 30,
-    "enterRoutine": [
-      {
-        "func": "SELECT",
-        "property": "id",
-        "value": "holder-p5-l8"
-      },
-      {
-        "func": "SET",
-        "property": "display",
-        "value": true
-      }
-    ],
-    "leaveRoutine": [
-      {
-        "func": "SELECT",
-        "property": "id",
-        "value": "holder-p5-l8"
-      },
-      {
-        "func": "SET",
-        "property": "display",
-        "value": false
-      }
-    ],
-    "display": false
-  },
-  "button-trash-p2-l1": {
-    "type": "button",
-    "id": "button-trash-p2-l1",
-    "parent": "holder-p2-l1",
-    "x": -110,
-    "y": 6,
-    "width": 50,
-    "height": 50,
-    "z": 12069,
-    "color": "white",
-    "css": {
-      "font-weight": "bold",
-      "border-radius": "5px"
-    },
-    "image": "/i/game-icons.net/delapouite/trash-can.svg",
-    "svgReplaces": {
-      "#000": "color"
-    },
-    "clickRoutine": [
-      {
-        "func": "MOVE",
-        "from": "holder-p2-l1",
-        "to": "holder-discard",
-        "count": "all"
-      }
-    ]
-  },
-  "button-trash-p2-l2": {
-    "type": "button",
-    "id": "button-trash-p2-l2",
-    "parent": "holder-p2-l2",
-    "x": -110,
-    "y": 6,
-    "width": 50,
-    "height": 50,
-    "z": 12068,
-    "color": "white",
-    "css": {
-      "font-weight": "bold",
-      "border-radius": "5px"
-    },
-    "image": "/i/game-icons.net/delapouite/trash-can.svg",
-    "svgReplaces": {
-      "#000": "color"
-    },
-    "clickRoutine": [
-      {
-        "func": "MOVE",
-        "from": "holder-p2-l2",
-        "to": "holder-discard",
-        "count": "all"
-      }
-    ]
-  },
-  "button-snatch-p2-l1": {
-    "type": "button",
-    "id": "button-snatch-p2-l1",
-    "parent": "holder-p2-l1",
-    "x": -55,
-    "y": 6,
-    "width": 50,
-    "height": 50,
-    "z": 12040,
-    "color": "white",
-    "css": {
-      "font-weight": "bold",
-      "border-radius": "5px"
-    },
-    "image": "/i/game-icons.net/quoting/card-play.svg",
-    "svgReplaces": {
-      "#000": "color"
-    },
-    "clickRoutine": [
-      {
-        "note": "Active player moves all cards in this holder to their hand",
-        "func": "MOVE",
-        "from": "holder-p2-l1",
-        "to": "hand",
-        "count": "all"
-      }
-    ]
-  },
-  "button-snatch-p2-l2": {
-    "type": "button",
-    "id": "button-snatch-p2-l2",
-    "parent": "holder-p2-l2",
-    "x": -55,
-    "y": 6,
-    "width": 50,
-    "height": 50,
-    "z": 12040,
-    "color": "white",
-    "css": {
-      "font-weight": "bold",
-      "border-radius": "5px"
-    },
-    "image": "/i/game-icons.net/quoting/card-play.svg",
-    "svgReplaces": {
-      "#000": "color"
-    },
-    "clickRoutine": [
-      {
-        "note": "Active player moves all cards in this holder to their hand",
-        "func": "MOVE",
-        "from": "holder-p2-l2",
-        "to": "hand",
-        "count": "all"
-      }
-    ]
-  },
-  "button-trash-p2-l3": {
-    "type": "button",
-    "id": "button-trash-p2-l3",
-    "parent": "holder-p2-l3",
-    "x": -109,
-    "y": 6,
-    "width": 50,
-    "height": 50,
-    "z": 12042,
-    "color": "white",
-    "css": {
-      "font-weight": "bold",
-      "border-radius": "5px"
-    },
-    "image": "/i/game-icons.net/delapouite/trash-can.svg",
-    "svgReplaces": {
-      "#000": "color"
-    },
-    "clickRoutine": [
-      {
-        "func": "MOVE",
-        "from": "holder-p2-l3",
-        "to": "holder-discard",
-        "count": "all"
-      }
-    ]
-  },
-  "button-snatch-p2-l3": {
-    "type": "button",
-    "id": "button-snatch-p2-l3",
-    "parent": "holder-p2-l3",
-    "x": -55,
-    "y": 6,
-    "width": 50,
-    "height": 50,
-    "z": 12040,
-    "color": "white",
-    "css": {
-      "font-weight": "bold",
-      "border-radius": "5px"
-    },
-    "image": "/i/game-icons.net/quoting/card-play.svg",
-    "svgReplaces": {
-      "#000": "color"
-    },
-    "clickRoutine": [
-      {
-        "note": "Active player moves all cards in this holder to their hand",
-        "func": "MOVE",
-        "from": "holder-p2-l3",
-        "to": "hand",
-        "count": "all"
-      }
-    ]
-  },
-  "button-snatch-p2-l4": {
-    "type": "button",
-    "id": "button-snatch-p2-l4",
-    "parent": "holder-p2-l4",
-    "x": -55,
-    "y": 6,
-    "width": 50,
-    "height": 50,
-    "z": 12040,
-    "color": "white",
-    "css": {
-      "font-weight": "bold",
-      "border-radius": "5px"
-    },
-    "image": "/i/game-icons.net/quoting/card-play.svg",
-    "svgReplaces": {
-      "#000": "color"
-    },
-    "clickRoutine": [
-      {
-        "note": "Active player moves all cards in this holder to their hand",
-        "func": "MOVE",
-        "from": "holder-p2-l4",
-        "to": "hand",
-        "count": "all"
-      }
-    ]
-  },
-  "button-trash-p2-l4": {
-    "type": "button",
-    "id": "button-trash-p2-l4",
-    "parent": "holder-p2-l4",
-    "x": -109,
-    "y": 6,
-    "width": 50,
-    "height": 50,
-    "z": 12042,
-    "color": "white",
-    "css": {
-      "font-weight": "bold",
-      "border-radius": "5px"
-    },
-    "image": "/i/game-icons.net/delapouite/trash-can.svg",
-    "svgReplaces": {
-      "#000": "color"
-    },
-    "clickRoutine": [
-      {
-        "func": "MOVE",
-        "from": "holder-p2-l4",
-        "to": "holder-discard",
-        "count": "all"
-      }
-    ]
-  },
-  "button-trash-p2-l5": {
-    "type": "button",
-    "id": "button-trash-p2-l5",
-    "parent": "holder-p2-l5",
-    "x": -109,
-    "y": 6,
-    "width": 50,
-    "height": 50,
-    "z": 12042,
-    "color": "white",
-    "css": {
-      "font-weight": "bold",
-      "border-radius": "5px"
-    },
-    "image": "/i/game-icons.net/delapouite/trash-can.svg",
-    "svgReplaces": {
-      "#000": "color"
-    },
-    "clickRoutine": [
-      {
-        "func": "MOVE",
-        "from": "holder-p2-l5",
-        "to": "holder-discard",
-        "count": "all"
-      }
-    ]
-  },
-  "button-snatch-p2-l5": {
-    "type": "button",
-    "id": "button-snatch-p2-l5",
-    "parent": "holder-p2-l5",
-    "x": -55,
-    "y": 6,
-    "width": 50,
-    "height": 50,
-    "z": 12040,
-    "color": "white",
-    "css": {
-      "font-weight": "bold",
-      "border-radius": "5px"
-    },
-    "image": "/i/game-icons.net/quoting/card-play.svg",
-    "svgReplaces": {
-      "#000": "color"
-    },
-    "clickRoutine": [
-      {
-        "note": "Active player moves all cards in this holder to their hand",
-        "func": "MOVE",
-        "from": "holder-p2-l5",
-        "to": "hand",
-        "count": "all"
-      }
-    ]
-  },
-  "button-snatch-p2-l6": {
-    "type": "button",
-    "id": "button-snatch-p2-l6",
-    "parent": "holder-p2-l6",
-    "x": -55,
-    "y": 6,
-    "width": 50,
-    "height": 50,
-    "z": 12040,
-    "color": "white",
-    "css": {
-      "font-weight": "bold",
-      "border-radius": "5px"
-    },
-    "image": "/i/game-icons.net/quoting/card-play.svg",
-    "svgReplaces": {
-      "#000": "color"
-    },
-    "clickRoutine": [
-      {
-        "note": "Active player moves all cards in this holder to their hand",
-        "func": "MOVE",
-        "from": "holder-p2-l6",
-        "to": "hand",
-        "count": "all"
-      }
-    ]
-  },
-  "button-trash-p2-l6": {
-    "type": "button",
-    "id": "button-trash-p2-l6",
-    "parent": "holder-p2-l6",
-    "x": -109,
-    "y": 6,
-    "width": 50,
-    "height": 50,
-    "z": 12042,
-    "color": "white",
-    "css": {
-      "font-weight": "bold",
-      "border-radius": "5px"
-    },
-    "image": "/i/game-icons.net/delapouite/trash-can.svg",
-    "svgReplaces": {
-      "#000": "color"
-    },
-    "clickRoutine": [
-      {
-        "func": "MOVE",
-        "from": "holder-p2-l6",
-        "to": "holder-discard",
-        "count": "all"
-      }
-    ]
-  },
-  "button-snatch-p2-l7": {
-    "type": "button",
-    "id": "button-snatch-p2-l7",
-    "parent": "holder-p2-l7",
-    "x": -55,
-    "y": 6,
-    "width": 50,
-    "height": 50,
-    "z": 12040,
-    "color": "white",
-    "css": {
-      "font-weight": "bold",
-      "border-radius": "5px"
-    },
-    "image": "/i/game-icons.net/quoting/card-play.svg",
-    "svgReplaces": {
-      "#000": "color"
-    },
-    "clickRoutine": [
-      {
-        "note": "Active player moves all cards in this holder to their hand",
-        "func": "MOVE",
-        "from": "holder-p2-l7",
-        "to": "hand",
-        "count": "all"
-      }
-    ]
-  },
-  "button-trash-p2-l7": {
-    "type": "button",
-    "id": "button-trash-p2-l7",
-    "parent": "holder-p2-l7",
-    "x": -109,
-    "y": 6,
-    "width": 50,
-    "height": 50,
-    "z": 12042,
-    "color": "white",
-    "css": {
-      "font-weight": "bold",
-      "border-radius": "5px"
-    },
-    "image": "/i/game-icons.net/delapouite/trash-can.svg",
-    "svgReplaces": {
-      "#000": "color"
-    },
-    "clickRoutine": [
-      {
-        "func": "MOVE",
-        "from": "holder-p2-l7",
-        "to": "holder-discard",
-        "count": "all"
-      }
-    ]
-  },
-  "button-trash-p3-l1": {
-    "type": "button",
-    "id": "button-trash-p3-l1",
-    "parent": "holder-p3-l1",
-    "x": -110,
-    "y": 6,
-    "width": 50,
-    "height": 50,
-    "z": 12069,
-    "color": "white",
-    "css": {
-      "font-weight": "bold",
-      "border-radius": "5px"
-    },
-    "image": "/i/game-icons.net/delapouite/trash-can.svg",
-    "svgReplaces": {
-      "#000": "color"
-    },
-    "clickRoutine": [
-      {
-        "func": "MOVE",
-        "from": "holder-p3-l1",
-        "to": "holder-discard",
-        "count": "all"
-      }
-    ]
-  },
-  "button-snatch-p3-l1": {
-    "type": "button",
-    "id": "button-snatch-p3-l1",
-    "parent": "holder-p3-l1",
-    "x": -55,
-    "y": 6,
-    "width": 50,
-    "height": 50,
-    "z": 12040,
-    "color": "white",
-    "css": {
-      "font-weight": "bold",
-      "border-radius": "5px"
-    },
-    "image": "/i/game-icons.net/quoting/card-play.svg",
-    "svgReplaces": {
-      "#000": "color"
-    },
-    "clickRoutine": [
-      {
-        "note": "Active player moves all cards in this holder to their hand",
-        "func": "MOVE",
-        "from": "holder-p3-l1",
-        "to": "hand",
-        "count": "all"
-      }
-    ]
-  },
-  "button-snatch-p3-l2": {
-    "type": "button",
-    "id": "button-snatch-p3-l2",
-    "parent": "holder-p3-l2",
-    "x": -55,
-    "y": 6,
-    "width": 50,
-    "height": 50,
-    "z": 12040,
-    "color": "white",
-    "css": {
-      "font-weight": "bold",
-      "border-radius": "5px"
-    },
-    "image": "/i/game-icons.net/quoting/card-play.svg",
-    "svgReplaces": {
-      "#000": "color"
-    },
-    "clickRoutine": [
-      {
-        "note": "Active player moves all cards in this holder to their hand",
-        "func": "MOVE",
-        "from": "holder-p3-l2",
-        "to": "hand",
-        "count": "all"
-      }
-    ]
-  },
-  "button-trash-p3-l2": {
-    "type": "button",
-    "id": "button-trash-p3-l2",
-    "parent": "holder-p3-l2",
-    "x": -110,
-    "y": 6,
-    "width": 50,
-    "height": 50,
-    "z": 12068,
-    "color": "white",
-    "css": {
-      "font-weight": "bold",
-      "border-radius": "5px"
-    },
-    "image": "/i/game-icons.net/delapouite/trash-can.svg",
-    "svgReplaces": {
-      "#000": "color"
-    },
-    "clickRoutine": [
-      {
-        "func": "MOVE",
-        "from": "holder-p3-l2",
-        "to": "holder-discard",
-        "count": "all"
-      }
-    ]
-  },
-  "button-trash-p3-l3": {
-    "type": "button",
-    "id": "button-trash-p3-l3",
-    "parent": "holder-p3-l3",
-    "x": -109,
-    "y": 6,
-    "width": 50,
-    "height": 50,
-    "z": 12042,
-    "color": "white",
-    "css": {
-      "font-weight": "bold",
-      "border-radius": "5px"
-    },
-    "image": "/i/game-icons.net/delapouite/trash-can.svg",
-    "svgReplaces": {
-      "#000": "color"
-    },
-    "clickRoutine": [
-      {
-        "func": "MOVE",
-        "from": "holder-p3-l3",
-        "to": "holder-discard",
-        "count": "all"
-      }
-    ]
-  },
-  "button-snatch-p3-l3": {
-    "type": "button",
-    "id": "button-snatch-p3-l3",
-    "parent": "holder-p3-l3",
-    "x": -56,
-    "y": 6,
-    "width": 50,
-    "height": 50,
-    "z": 12087,
-    "color": "white",
-    "css": {
-      "font-weight": "bold",
-      "border-radius": "5px"
-    },
-    "image": "/i/game-icons.net/quoting/card-play.svg",
-    "svgReplaces": {
-      "#000": "color"
-    },
-    "clickRoutine": [
-      {
-        "note": "Active player moves all cards in this holder to their hand",
-        "func": "MOVE",
-        "from": "holder-p3-l3",
-        "to": "hand",
-        "count": "all"
-      }
-    ]
-  },
-  "button-snatch-p3-l4": {
-    "type": "button",
-    "id": "button-snatch-p3-l4",
-    "parent": "holder-p3-l4",
-    "x": -55,
-    "y": 6,
-    "width": 50,
-    "height": 50,
-    "z": 12040,
-    "color": "white",
-    "css": {
-      "font-weight": "bold",
-      "border-radius": "5px"
-    },
-    "image": "/i/game-icons.net/quoting/card-play.svg",
-    "svgReplaces": {
-      "#000": "color"
-    },
-    "clickRoutine": [
-      {
-        "note": "Active player moves all cards in this holder to their hand",
-        "func": "MOVE",
-        "from": "holder-p3-l4",
-        "to": "hand",
-        "count": "all"
-      }
-    ]
-  },
-  "button-trash-p3-l4": {
-    "type": "button",
-    "id": "button-trash-p3-l4",
-    "parent": "holder-p3-l4",
-    "x": -109,
-    "y": 6,
-    "width": 50,
-    "height": 50,
-    "z": 12042,
-    "color": "white",
-    "css": {
-      "font-weight": "bold",
-      "border-radius": "5px"
-    },
-    "image": "/i/game-icons.net/delapouite/trash-can.svg",
-    "svgReplaces": {
-      "#000": "color"
-    },
-    "clickRoutine": [
-      {
-        "func": "MOVE",
-        "from": "holder-p3-l4",
-        "to": "holder-discard",
-        "count": "all"
-      }
-    ]
-  },
-  "button-snatch-p3-l5": {
-    "type": "button",
-    "id": "button-snatch-p3-l5",
-    "parent": "holder-p3-l5",
-    "x": -55,
-    "y": 6,
-    "width": 50,
-    "height": 50,
-    "z": 12040,
-    "color": "white",
-    "css": {
-      "font-weight": "bold",
-      "border-radius": "5px"
-    },
-    "image": "/i/game-icons.net/quoting/card-play.svg",
-    "svgReplaces": {
-      "#000": "color"
-    },
-    "clickRoutine": [
-      {
-        "note": "Active player moves all cards in this holder to their hand",
-        "func": "MOVE",
-        "from": "holder-p3-l5",
-        "to": "hand",
-        "count": "all"
-      }
-    ]
-  },
-  "button-trash-p3-l5": {
-    "type": "button",
-    "id": "button-trash-p3-l5",
-    "parent": "holder-p3-l5",
-    "x": -109,
-    "y": 6,
-    "width": 50,
-    "height": 50,
-    "z": 12042,
-    "color": "white",
-    "css": {
-      "font-weight": "bold",
-      "border-radius": "5px"
-    },
-    "image": "/i/game-icons.net/delapouite/trash-can.svg",
-    "svgReplaces": {
-      "#000": "color"
-    },
-    "clickRoutine": [
-      {
-        "func": "MOVE",
-        "from": "holder-p3-l5",
-        "to": "holder-discard",
-        "count": "all"
-      }
-    ]
-  },
-  "button-snatch-p3-l6": {
-    "type": "button",
-    "id": "button-snatch-p3-l6",
-    "parent": "holder-p3-l6",
-    "x": -55,
-    "y": 6,
-    "width": 50,
-    "height": 50,
-    "z": 12040,
-    "color": "white",
-    "css": {
-      "font-weight": "bold",
-      "border-radius": "5px"
-    },
-    "image": "/i/game-icons.net/quoting/card-play.svg",
-    "svgReplaces": {
-      "#000": "color"
-    },
-    "clickRoutine": [
-      {
-        "note": "Active player moves all cards in this holder to their hand",
-        "func": "MOVE",
-        "from": "holder-p3-l6",
-        "to": "hand",
-        "count": "all"
-      }
-    ]
-  },
-  "button-trash-p3-l6": {
-    "type": "button",
-    "id": "button-trash-p3-l6",
-    "parent": "holder-p3-l6",
-    "x": -109,
-    "y": 6,
-    "width": 50,
-    "height": 50,
-    "z": 12042,
-    "color": "white",
-    "css": {
-      "font-weight": "bold",
-      "border-radius": "5px"
-    },
-    "image": "/i/game-icons.net/delapouite/trash-can.svg",
-    "svgReplaces": {
-      "#000": "color"
-    },
-    "clickRoutine": [
-      {
-        "func": "MOVE",
-        "from": "holder-p3-l6",
-        "to": "holder-discard",
-        "count": "all"
-      }
-    ]
-  },
-  "button-snatch-p3-l7": {
-    "type": "button",
-    "id": "button-snatch-p3-l7",
-    "parent": "holder-p3-l7",
-    "x": -55,
-    "y": 6,
-    "width": 50,
-    "height": 50,
-    "z": 12040,
-    "color": "white",
-    "css": {
-      "font-weight": "bold",
-      "border-radius": "5px"
-    },
-    "image": "/i/game-icons.net/quoting/card-play.svg",
-    "svgReplaces": {
-      "#000": "color"
-    },
-    "clickRoutine": [
-      {
-        "note": "Active player moves all cards in this holder to their hand",
-        "func": "MOVE",
-        "from": "holder-p3-l7",
-        "to": "hand",
-        "count": "all"
-      }
-    ]
-  },
-  "button-trash-p3-l7": {
-    "type": "button",
-    "id": "button-trash-p3-l7",
-    "parent": "holder-p3-l7",
-    "x": -109,
-    "y": 6,
-    "width": 50,
-    "height": 50,
-    "z": 12042,
-    "color": "white",
-    "css": {
-      "font-weight": "bold",
-      "border-radius": "5px"
-    },
-    "image": "/i/game-icons.net/delapouite/trash-can.svg",
-    "svgReplaces": {
-      "#000": "color"
-    },
-    "clickRoutine": [
-      {
-        "func": "MOVE",
-        "from": "holder-p3-l7",
-        "to": "holder-discard",
-        "count": "all"
-      }
-    ]
-  },
-  "button-trash-p4-l1": {
-    "type": "button",
-    "id": "button-trash-p4-l1",
-    "parent": "holder-p4-l1",
-    "x": -110,
-    "y": 6,
-    "width": 50,
-    "height": 50,
-    "z": 12069,
-    "color": "white",
-    "css": {
-      "font-weight": "bold",
-      "border-radius": "5px"
-    },
-    "image": "/i/game-icons.net/delapouite/trash-can.svg",
-    "svgReplaces": {
-      "#000": "color"
-    },
-    "clickRoutine": [
-      {
-        "func": "MOVE",
-        "from": "holder-p4-l1",
-        "to": "holder-discard",
-        "count": "all"
-      }
-    ]
-  },
-  "button-snatch-p4-l1": {
-    "type": "button",
-    "id": "button-snatch-p4-l1",
-    "parent": "holder-p4-l1",
-    "x": -55,
-    "y": 6,
-    "width": 50,
-    "height": 50,
-    "z": 12040,
-    "color": "white",
-    "css": {
-      "font-weight": "bold",
-      "border-radius": "5px"
-    },
-    "image": "/i/game-icons.net/quoting/card-play.svg",
-    "svgReplaces": {
-      "#000": "color"
-    },
-    "clickRoutine": [
-      {
-        "note": "Active player moves all cards in this holder to their hand",
-        "func": "MOVE",
-        "from": "holder-p4-l1",
-        "to": "hand",
-        "count": "all"
-      }
-    ]
-  },
-  "button-snatch-p4-l2": {
-    "type": "button",
-    "id": "button-snatch-p4-l2",
-    "parent": "holder-p4-l2",
-    "x": -55,
-    "y": 6,
-    "width": 50,
-    "height": 50,
-    "z": 12040,
-    "color": "white",
-    "css": {
-      "font-weight": "bold",
-      "border-radius": "5px"
-    },
-    "image": "/i/game-icons.net/quoting/card-play.svg",
-    "svgReplaces": {
-      "#000": "color"
-    },
-    "clickRoutine": [
-      {
-        "note": "Active player moves all cards in this holder to their hand",
-        "func": "MOVE",
-        "from": "holder-p4-l2",
-        "to": "hand",
-        "count": "all"
-      }
-    ]
-  },
-  "button-trash-p4-l2": {
-    "type": "button",
-    "id": "button-trash-p4-l2",
-    "parent": "holder-p4-l2",
-    "x": -110,
-    "y": 6,
-    "width": 50,
-    "height": 50,
-    "z": 12068,
-    "color": "white",
-    "css": {
-      "font-weight": "bold",
-      "border-radius": "5px"
-    },
-    "image": "/i/game-icons.net/delapouite/trash-can.svg",
-    "svgReplaces": {
-      "#000": "color"
-    },
-    "clickRoutine": [
-      {
-        "func": "MOVE",
-        "from": "holder-p4-l2",
-        "to": "holder-discard",
-        "count": "all"
-      }
-    ]
-  },
-  "button-snatch-p4-l3": {
-    "type": "button",
-    "id": "button-snatch-p4-l3",
-    "parent": "holder-p4-l3",
-    "x": -55,
-    "y": 6,
-    "width": 50,
-    "height": 50,
-    "z": 12040,
-    "color": "white",
-    "css": {
-      "font-weight": "bold",
-      "border-radius": "5px"
-    },
-    "image": "/i/game-icons.net/quoting/card-play.svg",
-    "svgReplaces": {
-      "#000": "color"
-    },
-    "clickRoutine": [
-      {
-        "note": "Active player moves all cards in this holder to their hand",
-        "func": "MOVE",
-        "from": "holder-p4-l3",
-        "to": "hand",
-        "count": "all"
-      }
-    ]
-  },
-  "button-trash-p4-l3": {
-    "type": "button",
-    "id": "button-trash-p4-l3",
-    "parent": "holder-p4-l3",
-    "x": -109,
-    "y": 6,
-    "width": 50,
-    "height": 50,
-    "z": 12042,
-    "color": "white",
-    "css": {
-      "font-weight": "bold",
-      "border-radius": "5px"
-    },
-    "image": "/i/game-icons.net/delapouite/trash-can.svg",
-    "svgReplaces": {
-      "#000": "color"
-    },
-    "clickRoutine": [
-      {
-        "func": "MOVE",
-        "from": "holder-p4-l3",
-        "to": "holder-discard",
-        "count": "all"
-      }
-    ]
-  },
-  "button-snatch-p4-l4": {
-    "type": "button",
-    "id": "button-snatch-p4-l4",
-    "parent": "holder-p4-l4",
-    "x": -55,
-    "y": 6,
-    "width": 50,
-    "height": 50,
-    "z": 12040,
-    "color": "white",
-    "css": {
-      "font-weight": "bold",
-      "border-radius": "5px"
-    },
-    "image": "/i/game-icons.net/quoting/card-play.svg",
-    "svgReplaces": {
-      "#000": "color"
-    },
-    "clickRoutine": [
-      {
-        "note": "Active player moves all cards in this holder to their hand",
-        "func": "MOVE",
-        "from": "holder-p4-l4",
-        "to": "hand",
-        "count": "all"
-      }
-    ]
-  },
-  "button-trash-p4-l4": {
-    "type": "button",
-    "id": "button-trash-p4-l4",
-    "parent": "holder-p4-l4",
-    "x": -109,
-    "y": 6,
-    "width": 50,
-    "height": 50,
-    "z": 12042,
-    "color": "white",
-    "css": {
-      "font-weight": "bold",
-      "border-radius": "5px"
-    },
-    "image": "/i/game-icons.net/delapouite/trash-can.svg",
-    "svgReplaces": {
-      "#000": "color"
-    },
-    "clickRoutine": [
-      {
-        "func": "MOVE",
-        "from": "holder-p4-l4",
-        "to": "holder-discard",
-        "count": "all"
-      }
-    ]
-  },
-  "button-snatch-p4-l5": {
-    "type": "button",
-    "id": "button-snatch-p4-l5",
-    "parent": "holder-p4-l5",
-    "x": -55,
-    "y": 6,
-    "width": 50,
-    "height": 50,
-    "z": 12040,
-    "color": "white",
-    "css": {
-      "font-weight": "bold",
-      "border-radius": "5px"
-    },
-    "image": "/i/game-icons.net/quoting/card-play.svg",
-    "svgReplaces": {
-      "#000": "color"
-    },
-    "clickRoutine": [
-      {
-        "note": "Active player moves all cards in this holder to their hand",
-        "func": "MOVE",
-        "from": "holder-p4-l5",
-        "to": "hand",
-        "count": "all"
-      }
-    ]
-  },
-  "button-trash-p4-l5": {
-    "type": "button",
-    "id": "button-trash-p4-l5",
-    "parent": "holder-p4-l5",
-    "x": -109,
-    "y": 6,
-    "width": 50,
-    "height": 50,
-    "z": 12042,
-    "color": "white",
-    "css": {
-      "font-weight": "bold",
-      "border-radius": "5px"
-    },
-    "image": "/i/game-icons.net/delapouite/trash-can.svg",
-    "svgReplaces": {
-      "#000": "color"
-    },
-    "clickRoutine": [
-      {
-        "func": "MOVE",
-        "from": "holder-p4-l5",
-        "to": "holder-discard",
-        "count": "all"
-      }
-    ]
-  },
-  "button-snatch-p4-l6": {
-    "type": "button",
-    "id": "button-snatch-p4-l6",
-    "parent": "holder-p4-l6",
-    "x": -55,
-    "y": 6,
-    "width": 50,
-    "height": 50,
-    "z": 12040,
-    "color": "white",
-    "css": {
-      "font-weight": "bold",
-      "border-radius": "5px"
-    },
-    "image": "/i/game-icons.net/quoting/card-play.svg",
-    "svgReplaces": {
-      "#000": "color"
-    },
-    "clickRoutine": [
-      {
-        "note": "Active player moves all cards in this holder to their hand",
-        "func": "MOVE",
-        "from": "holder-p4-l6",
-        "to": "hand",
-        "count": "all"
-      }
-    ]
-  },
-  "button-trash-p4-l6": {
-    "type": "button",
-    "id": "button-trash-p4-l6",
-    "parent": "holder-p4-l6",
-    "x": -109,
-    "y": 6,
-    "width": 50,
-    "height": 50,
-    "z": 12042,
-    "color": "white",
-    "css": {
-      "font-weight": "bold",
-      "border-radius": "5px"
-    },
-    "image": "/i/game-icons.net/delapouite/trash-can.svg",
-    "svgReplaces": {
-      "#000": "color"
-    },
-    "clickRoutine": [
-      {
-        "func": "MOVE",
-        "from": "holder-p4-l6",
-        "to": "holder-discard",
-        "count": "all"
-      }
-    ]
-  },
-  "button-snatch-p4-l7": {
-    "type": "button",
-    "id": "button-snatch-p4-l7",
-    "parent": "holder-p4-l7",
-    "x": -55,
-    "y": 6,
-    "width": 50,
-    "height": 50,
-    "z": 12040,
-    "color": "white",
-    "css": {
-      "font-weight": "bold",
-      "border-radius": "5px"
-    },
-    "image": "/i/game-icons.net/quoting/card-play.svg",
-    "svgReplaces": {
-      "#000": "color"
-    },
-    "clickRoutine": [
-      {
-        "note": "Active player moves all cards in this holder to their hand",
-        "func": "MOVE",
-        "from": "holder-p4-l7",
-        "to": "hand",
-        "count": "all"
-      }
-    ]
-  },
-  "button-trash-p4-l7": {
-    "type": "button",
-    "id": "button-trash-p4-l7",
-    "parent": "holder-p4-l7",
-    "x": -109,
-    "y": 6,
-    "width": 50,
-    "height": 50,
-    "z": 12042,
-    "color": "white",
-    "css": {
-      "font-weight": "bold",
-      "border-radius": "5px"
-    },
-    "image": "/i/game-icons.net/delapouite/trash-can.svg",
-    "svgReplaces": {
-      "#000": "color"
-    },
-    "clickRoutine": [
-      {
-        "func": "MOVE",
-        "from": "holder-p4-l7",
-        "to": "holder-discard",
-        "count": "all"
-      }
-    ]
-  },
-  "button-snatch-p5-l1": {
-    "type": "button",
-    "id": "button-snatch-p5-l1",
-    "parent": "holder-p5-l1",
-    "x": -55,
-    "y": 6,
-    "width": 50,
-    "height": 50,
-    "z": 12040,
-    "color": "white",
-    "css": {
-      "font-weight": "bold",
-      "border-radius": "5px"
-    },
-    "image": "/i/game-icons.net/quoting/card-play.svg",
-    "svgReplaces": {
-      "#000": "color"
-    },
-    "clickRoutine": [
-      {
-        "note": "Active player moves all cards in this holder to their hand",
-        "func": "MOVE",
-        "from": "holder-p5-l1",
-        "to": "hand",
-        "count": "all"
-      }
-    ]
-  },
-  "button-trash-p5-l1": {
-    "type": "button",
-    "id": "button-trash-p5-l1",
-    "parent": "holder-p5-l1",
-    "x": -110,
-    "y": 6,
-    "width": 50,
-    "height": 50,
-    "z": 12069,
-    "color": "white",
-    "css": {
-      "font-weight": "bold",
-      "border-radius": "5px"
-    },
-    "image": "/i/game-icons.net/delapouite/trash-can.svg",
-    "svgReplaces": {
-      "#000": "color"
-    },
-    "clickRoutine": [
-      {
-        "func": "MOVE",
-        "from": "holder-p5-l1",
-        "to": "holder-discard",
-        "count": "all"
-      }
-    ]
-  },
-  "button-snatch-p5-l2": {
-    "type": "button",
-    "id": "button-snatch-p5-l2",
-    "parent": "holder-p5-l2",
-    "x": -55,
-    "y": 6,
-    "width": 50,
-    "height": 50,
-    "z": 12040,
-    "color": "white",
-    "css": {
-      "font-weight": "bold",
-      "border-radius": "5px"
-    },
-    "image": "/i/game-icons.net/quoting/card-play.svg",
-    "svgReplaces": {
-      "#000": "color"
-    },
-    "clickRoutine": [
-      {
-        "note": "Active player moves all cards in this holder to their hand",
-        "func": "MOVE",
-        "from": "holder-p5-l2",
-        "to": "hand",
-        "count": "all"
-      }
-    ]
-  },
-  "button-trash-p5-l2": {
-    "type": "button",
-    "id": "button-trash-p5-l2",
-    "parent": "holder-p5-l2",
-    "x": -110,
-    "y": 6,
-    "width": 50,
-    "height": 50,
-    "z": 12068,
-    "color": "white",
-    "css": {
-      "font-weight": "bold",
-      "border-radius": "5px"
-    },
-    "image": "/i/game-icons.net/delapouite/trash-can.svg",
-    "svgReplaces": {
-      "#000": "color"
-    },
-    "clickRoutine": [
-      {
-        "func": "MOVE",
-        "from": "holder-p5-l2",
-        "to": "holder-discard",
-        "count": "all"
-      }
-    ]
-  },
-  "button-snatch-p5-l3": {
-    "type": "button",
-    "id": "button-snatch-p5-l3",
-    "parent": "holder-p5-l3",
-    "x": -55,
-    "y": 6,
-    "width": 50,
-    "height": 50,
-    "z": 12040,
-    "color": "white",
-    "css": {
-      "font-weight": "bold",
-      "border-radius": "5px"
-    },
-    "image": "/i/game-icons.net/quoting/card-play.svg",
-    "svgReplaces": {
-      "#000": "color"
-    },
-    "clickRoutine": [
-      {
-        "note": "Active player moves all cards in this holder to their hand",
-        "func": "MOVE",
-        "from": "holder-p5-l3",
-        "to": "hand",
-        "count": "all"
-      }
-    ]
-  },
-  "button-trash-p5-l3": {
-    "type": "button",
-    "id": "button-trash-p5-l3",
-    "parent": "holder-p5-l3",
-    "x": -109,
-    "y": 6,
-    "width": 50,
-    "height": 50,
-    "z": 12042,
-    "color": "white",
-    "css": {
-      "font-weight": "bold",
-      "border-radius": "5px"
-    },
-    "image": "/i/game-icons.net/delapouite/trash-can.svg",
-    "svgReplaces": {
-      "#000": "color"
-    },
-    "clickRoutine": [
-      {
-        "func": "MOVE",
-        "from": "holder-p5-l3",
-        "to": "holder-discard",
-        "count": "all"
-      }
-    ]
-  },
-  "button-snatch-p5-l4": {
-    "type": "button",
-    "id": "button-snatch-p5-l4",
-    "parent": "holder-p5-l4",
-    "x": -55,
-    "y": 6,
-    "width": 50,
-    "height": 50,
-    "z": 12040,
-    "color": "white",
-    "css": {
-      "font-weight": "bold",
-      "border-radius": "5px"
-    },
-    "image": "/i/game-icons.net/quoting/card-play.svg",
-    "svgReplaces": {
-      "#000": "color"
-    },
-    "clickRoutine": [
-      {
-        "note": "Active player moves all cards in this holder to their hand",
-        "func": "MOVE",
-        "from": "holder-p5-l4",
-        "to": "hand",
-        "count": "all"
-      }
-    ]
-  },
-  "button-trash-p5-l4": {
-    "type": "button",
-    "id": "button-trash-p5-l4",
-    "parent": "holder-p5-l4",
-    "x": -109,
-    "y": 6,
-    "width": 50,
-    "height": 50,
-    "z": 12042,
-    "color": "white",
-    "css": {
-      "font-weight": "bold",
-      "border-radius": "5px"
-    },
-    "image": "/i/game-icons.net/delapouite/trash-can.svg",
-    "svgReplaces": {
-      "#000": "color"
-    },
-    "clickRoutine": [
-      {
-        "func": "MOVE",
-        "from": "holder-p5-l4",
-        "to": "holder-discard",
-        "count": "all"
-      }
-    ]
-  },
-  "button-snatch-p5-l5": {
-    "type": "button",
-    "id": "button-snatch-p5-l5",
-    "parent": "holder-p5-l5",
-    "x": -55,
-    "y": 6,
-    "width": 50,
-    "height": 50,
-    "z": 12040,
-    "color": "white",
-    "css": {
-      "font-weight": "bold",
-      "border-radius": "5px"
-    },
-    "image": "/i/game-icons.net/quoting/card-play.svg",
-    "svgReplaces": {
-      "#000": "color"
-    },
-    "clickRoutine": [
-      {
-        "note": "Active player moves all cards in this holder to their hand",
-        "func": "MOVE",
-        "from": "holder-p5-l5",
-        "to": "hand",
-        "count": "all"
-      }
-    ]
-  },
-  "button-trash-p5-l5": {
-    "type": "button",
-    "id": "button-trash-p5-l5",
-    "parent": "holder-p5-l5",
-    "x": -109,
-    "y": 6,
-    "width": 50,
-    "height": 50,
-    "z": 12042,
-    "color": "white",
-    "css": {
-      "font-weight": "bold",
-      "border-radius": "5px"
-    },
-    "image": "/i/game-icons.net/delapouite/trash-can.svg",
-    "svgReplaces": {
-      "#000": "color"
-    },
-    "clickRoutine": [
-      {
-        "func": "MOVE",
-        "from": "holder-p5-l5",
-        "to": "holder-discard",
-        "count": "all"
-      }
-    ]
-  },
-  "button-snatch-p5-l6": {
-    "type": "button",
-    "id": "button-snatch-p5-l6",
-    "parent": "holder-p5-l6",
-    "x": -55,
-    "y": 6,
-    "width": 50,
-    "height": 50,
-    "z": 12040,
-    "color": "white",
-    "css": {
-      "font-weight": "bold",
-      "border-radius": "5px"
-    },
-    "image": "/i/game-icons.net/quoting/card-play.svg",
-    "svgReplaces": {
-      "#000": "color"
-    },
-    "clickRoutine": [
-      {
-        "note": "Active player moves all cards in this holder to their hand",
-        "func": "MOVE",
-        "from": "holder-p5-l6",
-        "to": "hand",
-        "count": "all"
-      }
-    ]
-  },
-  "button-trash-p5-l6": {
-    "type": "button",
-    "id": "button-trash-p5-l6",
-    "parent": "holder-p5-l6",
-    "x": -109,
-    "y": 6,
-    "width": 50,
-    "height": 50,
-    "z": 12042,
-    "color": "white",
-    "css": {
-      "font-weight": "bold",
-      "border-radius": "5px"
-    },
-    "image": "/i/game-icons.net/delapouite/trash-can.svg",
-    "svgReplaces": {
-      "#000": "color"
-    },
-    "clickRoutine": [
-      {
-        "func": "MOVE",
-        "from": "holder-p5-l6",
-        "to": "holder-discard",
-        "count": "all"
-      }
-    ]
-  },
-  "button-snatch-p5-l7": {
-    "type": "button",
-    "id": "button-snatch-p5-l7",
-    "parent": "holder-p5-l7",
-    "x": -55,
-    "y": 6,
-    "width": 50,
-    "height": 50,
-    "z": 12040,
-    "color": "white",
-    "css": {
-      "font-weight": "bold",
-      "border-radius": "5px"
-    },
-    "image": "/i/game-icons.net/quoting/card-play.svg",
-    "svgReplaces": {
-      "#000": "color"
-    },
-    "clickRoutine": [
-      {
-        "note": "Active player moves all cards in this holder to their hand",
-        "func": "MOVE",
-        "from": "holder-p5-l7",
-        "to": "hand",
-        "count": "all"
-      }
-    ]
-  },
-  "button-trash-p5-l7": {
-    "type": "button",
-    "id": "button-trash-p5-l7",
-    "parent": "holder-p5-l7",
-    "x": -109,
-    "y": 6,
-    "width": 50,
-    "height": 50,
-    "z": 12042,
-    "color": "white",
-    "css": {
-      "font-weight": "bold",
-      "border-radius": "5px"
-    },
-    "image": "/i/game-icons.net/delapouite/trash-can.svg",
-    "svgReplaces": {
-      "#000": "color"
-    },
-    "clickRoutine": [
-      {
-        "func": "MOVE",
-        "from": "holder-p5-l7",
-        "to": "holder-discard",
-        "count": "all"
+    "textChangeRoutine": [
+      {
+        "func": "CALL",
+        "widget": "button-code",
+        "routine": "scoreRoutine",
+        "arguments": {
+          "p": 5
+        }
       }
     ]
   },
@@ -4815,14 +2780,37 @@
   "button-endturn-p1": {
     "type": "button",
     "id": "button-endturn-p1",
-    "x": -82,
-    "y": -8,
-    "width": 70,
-    "height": 50,
+    "x": -5,
+    "y": -41,
+    "width": 170,
+    "height": 35,
     "z": 12111,
-    "css": "color:#000000;font-size:18px;font-weight:900;border-radius:10px;background-color:#999999",
+    "css": {
+      "opacity": 0.3,
+      "background-color": "#999999",
+      "color": "#000000",
+      "font-size": "18px",
+      "font-weight": "900",
+      "border-radius": "8px",
+      "border": "3px solid #000"
+    },
     "text": "End Turn",
     "clickRoutine": [
+      "// Clear any steal highlights, then pass the turn",
+      {
+        "func": "SET",
+        "collection": [
+          "button-code"
+        ],
+        "property": "attacker",
+        "value": 0
+      },
+      {
+        "func": "CALL",
+        "widget": "button-code",
+        "routine": "glowRoutine",
+        "arguments": {}
+      },
       {
         "func": "TURN",
         "turnCycle": "forward"
@@ -4833,14 +2821,37 @@
   "button-endturn-p4": {
     "type": "button",
     "id": "button-endturn-p4",
-    "x": -79,
-    "y": -8,
-    "width": 70,
-    "height": 50,
+    "x": -5,
+    "y": -41,
+    "width": 170,
+    "height": 35,
     "z": 12104,
-    "css": "color:#000000;font-size:18px;font-weight:900;border-radius:10px;background-color:#999999",
+    "css": {
+      "opacity": 0.3,
+      "background-color": "#999999",
+      "color": "#000000",
+      "font-size": "18px",
+      "font-weight": "900",
+      "border-radius": "8px",
+      "border": "3px solid #000"
+    },
     "text": "End Turn",
     "clickRoutine": [
+      "// Clear any steal highlights, then pass the turn",
+      {
+        "func": "SET",
+        "collection": [
+          "button-code"
+        ],
+        "property": "attacker",
+        "value": 0
+      },
+      {
+        "func": "CALL",
+        "widget": "button-code",
+        "routine": "glowRoutine",
+        "arguments": {}
+      },
       {
         "func": "TURN",
         "turnCycle": "forward"
@@ -4851,63 +2862,132 @@
   "button-endturn-p2": {
     "type": "button",
     "id": "button-endturn-p2",
-    "x": -79,
-    "width": 70,
-    "height": 50,
+    "x": -5,
+    "width": 170,
+    "height": 35,
     "z": 12105,
-    "css": "color:#000000;font-size:18px;font-weight:900;border-radius:10px;background-color:#999999",
+    "css": {
+      "opacity": 0.3,
+      "background-color": "#999999",
+      "color": "#000000",
+      "font-size": "18px",
+      "font-weight": "900",
+      "border-radius": "8px",
+      "border": "3px solid #000"
+    },
     "text": "End Turn",
     "clickRoutine": [
+      "// Clear any steal highlights, then pass the turn",
+      {
+        "func": "SET",
+        "collection": [
+          "button-code"
+        ],
+        "property": "attacker",
+        "value": 0
+      },
+      {
+        "func": "CALL",
+        "widget": "button-code",
+        "routine": "glowRoutine",
+        "arguments": {}
+      },
       {
         "func": "TURN",
         "turnCycle": "forward"
       }
     ],
     "parent": "seat-p2",
-    "y": -8
+    "y": -41
   },
   "button-endturn-p3": {
     "type": "button",
     "id": "button-endturn-p3",
-    "x": -79,
-    "width": 70,
-    "height": 50,
+    "x": -5,
+    "width": 170,
+    "height": 35,
     "z": 12105,
-    "css": "color:#000000;font-size:18px;font-weight:900;border-radius:10px;background-color:#999999",
+    "css": {
+      "opacity": 1,
+      "background-color": "#999999",
+      "color": "#000000",
+      "font-size": "18px",
+      "font-weight": "900",
+      "border-radius": "8px",
+      "border": "3px solid #000"
+    },
     "text": "End Turn",
     "clickRoutine": [
+      "// Clear any steal highlights, then pass the turn",
+      {
+        "func": "SET",
+        "collection": [
+          "button-code"
+        ],
+        "property": "attacker",
+        "value": 0
+      },
+      {
+        "func": "CALL",
+        "widget": "button-code",
+        "routine": "glowRoutine",
+        "arguments": {}
+      },
       {
         "func": "TURN",
         "turnCycle": "forward"
       }
     ],
     "parent": "seat-p3",
-    "y": -8
+    "y": -41
   },
   "button-endturn-p5": {
     "type": "button",
     "id": "button-endturn-p5",
-    "x": -79,
-    "width": 70,
-    "height": 50,
+    "x": -5,
+    "width": 170,
+    "height": 35,
     "z": 12105,
-    "css": "color:#000000;font-size:18px;font-weight:900;border-radius:10px;background-color:#999999",
+    "css": {
+      "opacity": 0.3,
+      "background-color": "#999999",
+      "color": "#000000",
+      "font-size": "18px",
+      "font-weight": "900",
+      "border-radius": "8px",
+      "border": "3px solid #000"
+    },
     "text": "End Turn",
     "clickRoutine": [
+      "// Clear any steal highlights, then pass the turn",
+      {
+        "func": "SET",
+        "collection": [
+          "button-code"
+        ],
+        "property": "attacker",
+        "value": 0
+      },
+      {
+        "func": "CALL",
+        "widget": "button-code",
+        "routine": "glowRoutine",
+        "arguments": {}
+      },
       {
         "func": "TURN",
         "turnCycle": "forward"
       }
     ],
     "parent": "seat-p5",
-    "y": -8
+    "y": -41
   },
   "gilk": {
     "deck": "deck-cards",
     "type": "card",
     "cardType": "1-cat",
     "id": "gilk",
-    "z": 38648,
+    "z": 41175,
     "parent": "a80a"
   },
   "illn": {
@@ -4915,13 +2995,13 @@
     "type": "card",
     "cardType": "1-cat",
     "id": "illn",
-    "z": 38625,
+    "z": 41188,
     "parent": "a80a"
   },
   "a80a": {
     "type": "pile",
     "width": 100,
-    "height": 140,
+    "height": 120,
     "handleCSS": {
       "border": "2px solid black",
       "font-size": "24px",
@@ -4945,7 +3025,7 @@
     "type": "card",
     "cardType": "1-cat",
     "id": "9o5u",
-    "z": 38663,
+    "z": 41241,
     "parent": "a80a"
   },
   "zkd6": {
@@ -4953,7 +3033,7 @@
     "type": "card",
     "cardType": "1-cat",
     "id": "zkd6",
-    "z": 38664,
+    "z": 41173,
     "parent": "a80a"
   },
   "vn4g": {
@@ -4961,7 +3041,7 @@
     "type": "card",
     "cardType": "1-cat",
     "id": "vn4g",
-    "z": 38629,
+    "z": 41185,
     "parent": "a80a"
   },
   "1ny8": {
@@ -4969,7 +3049,7 @@
     "type": "card",
     "cardType": "1-cat",
     "id": "1ny8",
-    "z": 38620,
+    "z": 41187,
     "parent": "a80a"
   },
   "srfh": {
@@ -4977,7 +3057,7 @@
     "type": "card",
     "cardType": "1-cat",
     "id": "srfh",
-    "z": 38632,
+    "z": 41231,
     "parent": "a80a"
   },
   "tlh1": {
@@ -4985,7 +3065,7 @@
     "type": "card",
     "cardType": "1-cat",
     "id": "tlh1",
-    "z": 38584,
+    "z": 41179,
     "parent": "a80a"
   },
   "j62m": {
@@ -4993,7 +3073,7 @@
     "type": "card",
     "cardType": "2-mite",
     "id": "j62m",
-    "z": 38578,
+    "z": 41245,
     "parent": "a80a"
   },
   "t7tj": {
@@ -5001,7 +3081,7 @@
     "type": "card",
     "cardType": "2-mite",
     "id": "t7tj",
-    "z": 38586,
+    "z": 41238,
     "parent": "a80a"
   },
   "xkay": {
@@ -5009,28 +3089,23 @@
     "type": "card",
     "cardType": "2-mite",
     "id": "xkay",
-    "z": 38634,
-    "parent": "a80a",
-    "x": null,
-    "y": null
+    "z": 41177,
+    "parent": "a80a"
   },
   "2yn8": {
     "deck": "deck-cards",
     "type": "card",
     "cardType": "2-mite",
     "id": "2yn8",
-    "z": 38686,
-    "parent": "holder-market-2",
-    "activeFace": 1,
-    "x": 4,
-    "y": 4
+    "z": 41176,
+    "parent": "a80a"
   },
   "ge0m": {
     "deck": "deck-cards",
     "type": "card",
     "cardType": "2-mite",
     "id": "ge0m",
-    "z": 38593,
+    "z": 41228,
     "parent": "a80a"
   },
   "fcc3": {
@@ -5038,7 +3113,7 @@
     "type": "card",
     "cardType": "2-mite",
     "id": "fcc3",
-    "z": 38631,
+    "z": 41249,
     "parent": "a80a"
   },
   "yz37": {
@@ -5046,15 +3121,18 @@
     "type": "card",
     "cardType": "2-mite",
     "id": "yz37",
-    "z": 38592,
-    "parent": "a80a"
+    "z": 41275,
+    "parent": "holder-market-3",
+    "activeFace": 1,
+    "x": 4,
+    "y": 4
   },
   "bjy4": {
     "deck": "deck-cards",
     "type": "card",
     "cardType": "2-mite",
     "id": "bjy4",
-    "z": 38594,
+    "z": 41199,
     "parent": "a80a"
   },
   "hlps": {
@@ -5062,15 +3140,18 @@
     "type": "card",
     "cardType": "3-turtle",
     "id": "hlps",
-    "z": 38619,
-    "parent": "a80a"
+    "z": 41276,
+    "parent": "holder-market-4",
+    "activeFace": 1,
+    "x": 4,
+    "y": 4
   },
   "3ypa": {
     "deck": "deck-cards",
     "type": "card",
     "cardType": "3-turtle",
     "id": "3ypa",
-    "z": 38611,
+    "z": 41257,
     "parent": "a80a"
   },
   "883a": {
@@ -5078,17 +3159,18 @@
     "type": "card",
     "cardType": "3-turtle",
     "id": "883a",
-    "z": 38615,
-    "parent": "a80a",
-    "x": null,
-    "y": null
+    "z": 41273,
+    "parent": "holder-market-1",
+    "x": 4,
+    "y": 4,
+    "activeFace": 1
   },
   "6jwn": {
     "deck": "deck-cards",
     "type": "card",
     "cardType": "3-turtle",
     "id": "6jwn",
-    "z": 38640,
+    "z": 41164,
     "parent": "a80a"
   },
   "h1dt": {
@@ -5096,7 +3178,7 @@
     "type": "card",
     "cardType": "3-turtle",
     "id": "h1dt",
-    "z": 38643,
+    "z": 41215,
     "parent": "a80a"
   },
   "p31m": {
@@ -5104,7 +3186,7 @@
     "type": "card",
     "cardType": "3-turtle",
     "id": "p31m",
-    "z": 38617,
+    "z": 41171,
     "parent": "a80a"
   },
   "9aaq": {
@@ -5112,7 +3194,7 @@
     "type": "card",
     "cardType": "3-turtle",
     "id": "9aaq",
-    "z": 38672,
+    "z": 41229,
     "parent": "a80a"
   },
   "q9br": {
@@ -5120,7 +3202,7 @@
     "type": "card",
     "cardType": "3-turtle",
     "id": "q9br",
-    "z": 38604,
+    "z": 41252,
     "parent": "a80a"
   },
   "fa2x": {
@@ -5128,7 +3210,7 @@
     "type": "card",
     "cardType": "4-chicken",
     "id": "fa2x",
-    "z": 38678,
+    "z": 41197,
     "parent": "a80a"
   },
   "id95": {
@@ -5136,7 +3218,7 @@
     "type": "card",
     "cardType": "4-chicken",
     "id": "id95",
-    "z": 38637,
+    "z": 41232,
     "parent": "a80a"
   },
   "30ra": {
@@ -5144,18 +3226,15 @@
     "type": "card",
     "cardType": "4-chicken",
     "id": "30ra",
-    "z": 38689,
-    "parent": "holder-market-5",
-    "activeFace": 1,
-    "x": 4,
-    "y": 4
+    "z": 41236,
+    "parent": "a80a"
   },
   "af81": {
     "deck": "deck-cards",
     "type": "card",
     "cardType": "4-chicken",
     "id": "af81",
-    "z": 38667,
+    "z": 41234,
     "parent": "a80a"
   },
   "hsfv": {
@@ -5163,7 +3242,7 @@
     "type": "card",
     "cardType": "4-chicken",
     "id": "hsfv",
-    "z": 38626,
+    "z": 41205,
     "parent": "a80a"
   },
   "i430": {
@@ -5171,7 +3250,7 @@
     "type": "card",
     "cardType": "4-chicken",
     "id": "i430",
-    "z": 38610,
+    "z": 41242,
     "parent": "a80a"
   },
   "1gfj": {
@@ -5179,7 +3258,7 @@
     "type": "card",
     "cardType": "4-chicken",
     "id": "1gfj",
-    "z": 38649,
+    "z": 41222,
     "parent": "a80a"
   },
   "6kkj": {
@@ -5187,7 +3266,7 @@
     "type": "card",
     "cardType": "4-chicken",
     "id": "6kkj",
-    "z": 38598,
+    "z": 41207,
     "parent": "a80a"
   },
   "kp04": {
@@ -5195,7 +3274,7 @@
     "type": "card",
     "cardType": "8-elephant",
     "id": "kp04",
-    "z": 38627,
+    "z": 41221,
     "parent": "a80a"
   },
   "jzzu": {
@@ -5203,7 +3282,7 @@
     "type": "card",
     "cardType": "8-elephant",
     "id": "jzzu",
-    "z": 38657,
+    "z": 41256,
     "parent": "a80a"
   },
   "0g6a": {
@@ -5211,7 +3290,7 @@
     "type": "card",
     "cardType": "8-elephant",
     "id": "0g6a",
-    "z": 38588,
+    "z": 41168,
     "parent": "a80a"
   },
   "oyga": {
@@ -5219,7 +3298,7 @@
     "type": "card",
     "cardType": "8-elephant",
     "id": "oyga",
-    "z": 38605,
+    "z": 41200,
     "parent": "a80a"
   },
   "nyc4": {
@@ -5227,7 +3306,7 @@
     "type": "card",
     "cardType": "8-elephant",
     "id": "nyc4",
-    "z": 38655,
+    "z": 41193,
     "parent": "a80a",
     "x": null,
     "y": null
@@ -5237,7 +3316,7 @@
     "type": "card",
     "cardType": "8-elephant",
     "id": "cojf",
-    "z": 38577,
+    "z": 41253,
     "parent": "a80a"
   },
   "euqs": {
@@ -5245,7 +3324,7 @@
     "type": "card",
     "cardType": "8-elephant",
     "id": "euqs",
-    "z": 38624,
+    "z": 41235,
     "parent": "a80a"
   },
   "7m1t": {
@@ -5253,7 +3332,7 @@
     "type": "card",
     "cardType": "8-elephant",
     "id": "7m1t",
-    "z": 38676,
+    "z": 41224,
     "parent": "a80a"
   },
   "tup5": {
@@ -5261,15 +3340,18 @@
     "type": "card",
     "cardType": "7-squid",
     "id": "tup5",
-    "z": 38602,
-    "parent": "a80a"
+    "z": 41277,
+    "parent": "holder-market-5",
+    "activeFace": 1,
+    "x": 4,
+    "y": 4
   },
   "x8zv": {
     "deck": "deck-cards",
     "type": "card",
     "cardType": "7-squid",
     "id": "x8zv",
-    "z": 38603,
+    "z": 41172,
     "parent": "a80a"
   },
   "h813": {
@@ -5277,7 +3359,7 @@
     "type": "card",
     "cardType": "7-squid",
     "id": "h813",
-    "z": 38670,
+    "z": 41260,
     "parent": "a80a"
   },
   "a7pp": {
@@ -5285,7 +3367,7 @@
     "type": "card",
     "cardType": "7-squid",
     "id": "a7pp",
-    "z": 38600,
+    "z": 41210,
     "parent": "a80a"
   },
   "30o3": {
@@ -5293,7 +3375,7 @@
     "type": "card",
     "cardType": "7-squid",
     "id": "30o3",
-    "z": 38639,
+    "z": 41202,
     "parent": "a80a"
   },
   "yyao": {
@@ -5301,17 +3383,15 @@
     "type": "card",
     "cardType": "7-squid",
     "id": "yyao",
-    "z": 38633,
-    "parent": "a80a",
-    "x": null,
-    "y": null
+    "z": 41219,
+    "parent": "a80a"
   },
   "r68s": {
     "deck": "deck-cards",
     "type": "card",
     "cardType": "7-squid",
     "id": "r68s",
-    "z": 38630,
+    "z": 41248,
     "parent": "a80a"
   },
   "cy10": {
@@ -5319,7 +3399,7 @@
     "type": "card",
     "cardType": "7-squid",
     "id": "cy10",
-    "z": 38621,
+    "z": 41211,
     "parent": "a80a"
   },
   "3kxr": {
@@ -5327,7 +3407,7 @@
     "type": "card",
     "cardType": "6-kangaroo",
     "id": "3kxr",
-    "z": 38673,
+    "z": 41247,
     "parent": "a80a"
   },
   "4a8i": {
@@ -5335,7 +3415,7 @@
     "type": "card",
     "cardType": "6-kangaroo",
     "id": "4a8i",
-    "z": 38654,
+    "z": 41208,
     "parent": "a80a"
   },
   "ikct": {
@@ -5343,7 +3423,7 @@
     "type": "card",
     "cardType": "6-kangaroo",
     "id": "ikct",
-    "z": 38576,
+    "z": 41261,
     "parent": "a80a"
   },
   "hdco": {
@@ -5351,15 +3431,18 @@
     "type": "card",
     "cardType": "6-kangaroo",
     "id": "hdco",
-    "z": 38674,
-    "parent": "a80a"
+    "z": 41278,
+    "parent": "holder-market-6",
+    "activeFace": 1,
+    "x": 4,
+    "y": 4
   },
   "8r00": {
     "deck": "deck-cards",
     "type": "card",
     "cardType": "6-kangaroo",
     "id": "8r00",
-    "z": 38671,
+    "z": 41174,
     "parent": "a80a"
   },
   "1fqf": {
@@ -5367,7 +3450,7 @@
     "type": "card",
     "cardType": "6-kangaroo",
     "id": "1fqf",
-    "z": 38675,
+    "z": 41230,
     "parent": "a80a"
   },
   "argn": {
@@ -5375,7 +3458,7 @@
     "type": "card",
     "cardType": "6-kangaroo",
     "id": "argn",
-    "z": 38608,
+    "z": 41180,
     "parent": "a80a"
   },
   "idzp": {
@@ -5383,7 +3466,7 @@
     "type": "card",
     "cardType": "6-kangaroo",
     "id": "idzp",
-    "z": 38645,
+    "z": 41212,
     "parent": "a80a"
   },
   "4gs5": {
@@ -5391,7 +3474,7 @@
     "type": "card",
     "cardType": "5-koala",
     "id": "4gs5",
-    "z": 38660,
+    "z": 41250,
     "parent": "a80a"
   },
   "xyso": {
@@ -5399,7 +3482,7 @@
     "type": "card",
     "cardType": "5-koala",
     "id": "xyso",
-    "z": 38616,
+    "z": 41216,
     "parent": "a80a"
   },
   "grwj": {
@@ -5407,7 +3490,7 @@
     "type": "card",
     "cardType": "5-koala",
     "id": "grwj",
-    "z": 38601,
+    "z": 41255,
     "parent": "a80a"
   },
   "8xhw": {
@@ -5415,7 +3498,7 @@
     "type": "card",
     "cardType": "5-koala",
     "id": "8xhw",
-    "z": 38591,
+    "z": 41243,
     "parent": "a80a"
   },
   "q2nu": {
@@ -5423,7 +3506,7 @@
     "type": "card",
     "cardType": "5-koala",
     "id": "q2nu",
-    "z": 38661,
+    "z": 41190,
     "parent": "a80a"
   },
   "v9vw": {
@@ -5431,17 +3514,15 @@
     "type": "card",
     "cardType": "5-koala",
     "id": "v9vw",
-    "z": 38656,
-    "parent": "a80a",
-    "x": null,
-    "y": null
+    "z": 41191,
+    "parent": "a80a"
   },
   "mjx5": {
     "deck": "deck-cards",
     "type": "card",
     "cardType": "5-koala",
     "id": "mjx5",
-    "z": 38641,
+    "z": 41196,
     "parent": "a80a"
   },
   "tfad": {
@@ -5449,7 +3530,7 @@
     "type": "card",
     "cardType": "5-koala",
     "id": "tfad",
-    "z": 38596,
+    "z": 41258,
     "parent": "a80a"
   },
   "8qle": {
@@ -5457,7 +3538,7 @@
     "type": "card",
     "cardType": "9-donkey",
     "id": "8qle",
-    "z": 38658,
+    "z": 41262,
     "parent": "a80a"
   },
   "382b": {
@@ -5465,42 +3546,44 @@
     "type": "card",
     "cardType": "9-donkey",
     "id": "382b",
-    "z": 38646,
-    "parent": "a80a"
+    "z": 41274,
+    "parent": "holder-market-2",
+    "activeFace": 1,
+    "x": 4,
+    "y": 4
   },
   "ilyp": {
     "deck": "deck-cards",
     "type": "card",
     "cardType": "9-donkey",
     "id": "ilyp",
-    "z": 38642,
-    "parent": "a80a"
+    "z": 41233,
+    "parent": "a80a",
+    "lead": true
   },
   "1lwf": {
     "deck": "deck-cards",
     "type": "card",
     "cardType": "9-donkey",
     "id": "1lwf",
-    "z": 38685,
-    "parent": "holder-market-1",
-    "activeFace": 1,
-    "x": 4,
-    "y": 4
+    "z": 41246,
+    "parent": "a80a"
   },
   "dz0t": {
     "deck": "deck-cards",
     "type": "card",
     "cardType": "9-donkey",
     "id": "dz0t",
-    "z": 38669,
-    "parent": "a80a"
+    "z": 41227,
+    "parent": "a80a",
+    "lead": true
   },
   "gpoz": {
     "deck": "deck-cards",
     "type": "card",
     "cardType": "9-donkey",
     "id": "gpoz",
-    "z": 38647,
+    "z": 41192,
     "parent": "a80a"
   },
   "rjd1": {
@@ -5508,7 +3591,7 @@
     "type": "card",
     "cardType": "9-donkey",
     "id": "rjd1",
-    "z": 38609,
+    "z": 41189,
     "parent": "a80a"
   },
   "4u7d": {
@@ -5516,7 +3599,7 @@
     "type": "card",
     "cardType": "9-donkey",
     "id": "4u7d",
-    "z": 38636,
+    "z": 41209,
     "parent": "a80a"
   },
   "qnn5": {
@@ -5524,7 +3607,7 @@
     "type": "card",
     "cardType": "10-dolphin",
     "id": "qnn5",
-    "z": 38628,
+    "z": 41225,
     "parent": "a80a"
   },
   "25jg": {
@@ -5532,7 +3615,7 @@
     "type": "card",
     "cardType": "10-dolphin",
     "id": "25jg",
-    "z": 38606,
+    "z": 41194,
     "parent": "a80a"
   },
   "e5d5": {
@@ -5540,7 +3623,7 @@
     "type": "card",
     "cardType": "10-dolphin",
     "id": "e5d5",
-    "z": 38590,
+    "z": 41184,
     "parent": "a80a"
   },
   "12oc": {
@@ -5548,7 +3631,7 @@
     "type": "card",
     "cardType": "10-dolphin",
     "id": "12oc",
-    "z": 38659,
+    "z": 41169,
     "parent": "a80a"
   },
   "8wqj": {
@@ -5556,7 +3639,7 @@
     "type": "card",
     "cardType": "10-dolphin",
     "id": "8wqj",
-    "z": 38618,
+    "z": 41266,
     "parent": "a80a"
   },
   "0wsk": {
@@ -5564,7 +3647,7 @@
     "type": "card",
     "cardType": "10-dolphin",
     "id": "0wsk",
-    "z": 38595,
+    "z": 41259,
     "parent": "a80a"
   },
   "m587": {
@@ -5572,7 +3655,7 @@
     "type": "card",
     "cardType": "10-dolphin",
     "id": "m587",
-    "z": 38668,
+    "z": 41195,
     "parent": "a80a"
   },
   "jqfm": {
@@ -5580,7 +3663,7 @@
     "type": "card",
     "cardType": "10-dolphin",
     "id": "jqfm",
-    "z": 38589,
+    "z": 41263,
     "parent": "a80a"
   },
   "vw3o": {
@@ -5588,7 +3671,7 @@
     "type": "card",
     "cardType": "11-parrot",
     "id": "vw3o",
-    "z": 38650,
+    "z": 41226,
     "parent": "a80a"
   },
   "6wad": {
@@ -5596,7 +3679,7 @@
     "type": "card",
     "cardType": "11-parrot",
     "id": "6wad",
-    "z": 38585,
+    "z": 41239,
     "parent": "a80a"
   },
   "dv22": {
@@ -5604,7 +3687,7 @@
     "type": "card",
     "cardType": "11-parrot",
     "id": "dv22",
-    "z": 38677,
+    "z": 41223,
     "parent": "a80a"
   },
   "6xbx": {
@@ -5612,18 +3695,15 @@
     "type": "card",
     "cardType": "11-parrot",
     "id": "6xbx",
-    "z": 38688,
-    "parent": "holder-market-4",
-    "activeFace": 1,
-    "x": 4,
-    "y": 4
+    "z": 41165,
+    "parent": "a80a"
   },
   "3jly": {
     "deck": "deck-cards",
     "type": "card",
     "cardType": "11-parrot",
     "id": "3jly",
-    "z": 38662,
+    "z": 41186,
     "parent": "a80a"
   },
   "ita6": {
@@ -5631,7 +3711,7 @@
     "type": "card",
     "cardType": "11-parrot",
     "id": "ita6",
-    "z": 38635,
+    "z": 41220,
     "parent": "a80a"
   },
   "wsoz": {
@@ -5639,7 +3719,7 @@
     "type": "card",
     "cardType": "11-parrot",
     "id": "wsoz",
-    "z": 38644,
+    "z": 41214,
     "parent": "a80a"
   },
   "xqeo": {
@@ -5647,7 +3727,7 @@
     "type": "card",
     "cardType": "11-parrot",
     "id": "xqeo",
-    "z": 38651,
+    "z": 41181,
     "parent": "a80a"
   },
   "4k4m": {
@@ -5655,7 +3735,7 @@
     "type": "card",
     "cardType": "12-swan",
     "id": "4k4m",
-    "z": 38612,
+    "z": 41254,
     "parent": "a80a"
   },
   "6ssu": {
@@ -5663,7 +3743,7 @@
     "type": "card",
     "cardType": "12-swan",
     "id": "6ssu",
-    "z": 38579,
+    "z": 41198,
     "parent": "a80a"
   },
   "n6nd": {
@@ -5671,7 +3751,7 @@
     "type": "card",
     "cardType": "12-swan",
     "id": "n6nd",
-    "z": 38582,
+    "z": 41206,
     "parent": "a80a"
   },
   "tjo5": {
@@ -5679,7 +3759,7 @@
     "type": "card",
     "cardType": "12-swan",
     "id": "tjo5",
-    "z": 38581,
+    "z": 41251,
     "parent": "a80a"
   },
   "r2qk": {
@@ -5687,7 +3767,7 @@
     "type": "card",
     "cardType": "12-swan",
     "id": "r2qk",
-    "z": 38623,
+    "z": 41166,
     "parent": "a80a"
   },
   "ddhh": {
@@ -5695,7 +3775,7 @@
     "type": "card",
     "cardType": "12-swan",
     "id": "ddhh",
-    "z": 38652,
+    "z": 41170,
     "parent": "a80a"
   },
   "ttwr": {
@@ -5703,7 +3783,7 @@
     "type": "card",
     "cardType": "12-swan",
     "id": "ttwr",
-    "z": 38607,
+    "z": 41201,
     "parent": "a80a"
   },
   "0u7h": {
@@ -5711,7 +3791,7 @@
     "type": "card",
     "cardType": "12-swan",
     "id": "0u7h",
-    "z": 38665,
+    "z": 41167,
     "parent": "a80a"
   },
   "v16o": {
@@ -5719,7 +3799,7 @@
     "type": "card",
     "cardType": "14-x",
     "id": "v16o",
-    "z": 38587,
+    "z": 41178,
     "parent": "a80a"
   },
   "684q": {
@@ -5727,18 +3807,15 @@
     "type": "card",
     "cardType": "14-x",
     "id": "684q",
-    "z": 38690,
-    "parent": "holder-market-6",
-    "activeFace": 1,
-    "x": 4,
-    "y": 4
+    "z": 41237,
+    "parent": "a80a"
   },
   "jx78": {
     "deck": "deck-cards",
     "type": "card",
     "cardType": "14-x",
     "id": "jx78",
-    "z": 38622,
+    "z": 41213,
     "parent": "a80a"
   },
   "42cr": {
@@ -5746,7 +3823,7 @@
     "type": "card",
     "cardType": "14-x",
     "id": "42cr",
-    "z": 38583,
+    "z": 41240,
     "parent": "a80a"
   },
   "fvu2": {
@@ -5754,7 +3831,7 @@
     "type": "card",
     "cardType": "14-x",
     "id": "fvu2",
-    "z": 38580,
+    "z": 41203,
     "parent": "a80a",
     "x": null,
     "y": null
@@ -5764,7 +3841,7 @@
     "type": "card",
     "cardType": "13-fox",
     "id": "ea3a",
-    "z": 38614,
+    "z": 41182,
     "parent": "a80a"
   },
   "h6b8": {
@@ -5772,18 +3849,15 @@
     "type": "card",
     "cardType": "13-fox",
     "id": "h6b8",
-    "z": 38687,
-    "parent": "holder-market-3",
-    "activeFace": 1,
-    "x": 4,
-    "y": 4
+    "z": 41218,
+    "parent": "a80a"
   },
   "9u5x": {
     "deck": "deck-cards",
     "type": "card",
     "cardType": "13-fox",
     "id": "9u5x",
-    "z": 38638,
+    "z": 41265,
     "parent": "a80a"
   },
   "20v8": {
@@ -5791,7 +3865,7 @@
     "type": "card",
     "cardType": "13-fox",
     "id": "20v8",
-    "z": 38597,
+    "z": 41217,
     "parent": "a80a"
   },
   "llui": {
@@ -5799,7 +3873,7 @@
     "type": "card",
     "cardType": "13-fox",
     "id": "llui",
-    "z": 38653,
+    "z": 41204,
     "parent": "a80a"
   },
   "54fb": {
@@ -5807,17 +3881,15 @@
     "type": "card",
     "cardType": "13-fox",
     "id": "54fb",
-    "z": 38599,
-    "parent": "a80a",
-    "x": null,
-    "y": null
+    "z": 41244,
+    "parent": "a80a"
   },
   "cxd8": {
     "deck": "deck-cards",
     "type": "card",
     "cardType": "13-fox",
     "id": "cxd8",
-    "z": 38613,
+    "z": 41183,
     "parent": "a80a"
   },
   "zmsj": {
@@ -5825,7 +3897,1685 @@
     "type": "card",
     "cardType": "13-fox",
     "id": "zmsj",
-    "z": 38666,
+    "z": 41264,
     "parent": "a80a"
+  },
+  "button-trash-p1": {
+    "type": "button",
+    "id": "button-trash-p1",
+    "x": -80,
+    "width": 35,
+    "height": 35,
+    "z": 12069,
+    "color": "white",
+    "css": {
+      "font-weight": "bold",
+      "border-radius": "5px"
+    },
+    "image": "/i/game-icons.net/delapouite/trash-can.svg",
+    "svgReplaces": {
+      "#000": "color"
+    },
+    "clickRoutine": [
+      {
+        "func": "CALL",
+        "widget": "button-code",
+        "routine": "takeTopRoutine",
+        "arguments": {
+          "p": "${PROPERTY seatNo}",
+          "dest": "holder-discard"
+        }
+      }
+    ],
+    "parent": "seat-p1",
+    "y": 89,
+    "seatNo": 1,
+    "display": false,
+    "row": 0
+  },
+  "button-snatch-p1": {
+    "type": "button",
+    "id": "button-snatch-p1",
+    "x": -41,
+    "y": 89,
+    "width": 35,
+    "height": 35,
+    "z": 12040,
+    "color": "white",
+    "css": {
+      "font-weight": "bold",
+      "border-radius": "5px"
+    },
+    "image": "/i/game-icons.net/quoting/card-play.svg",
+    "svgReplaces": {
+      "#000": "color"
+    },
+    "clickRoutine": [
+      {
+        "func": "CALL",
+        "widget": "button-code",
+        "routine": "takeTopRoutine",
+        "arguments": {
+          "p": "${PROPERTY seatNo}",
+          "dest": "hand"
+        }
+      }
+    ],
+    "parent": "seat-p1",
+    "seatNo": 1,
+    "display": false,
+    "row": 0
+  },
+  "button-trash-p2": {
+    "type": "button",
+    "id": "button-trash-p2",
+    "parent": "seat-p2",
+    "x": -80,
+    "y": 89,
+    "width": 35,
+    "height": 35,
+    "z": 12069,
+    "color": "white",
+    "css": {
+      "font-weight": "bold",
+      "border-radius": "5px"
+    },
+    "image": "/i/game-icons.net/delapouite/trash-can.svg",
+    "svgReplaces": {
+      "#000": "color"
+    },
+    "clickRoutine": [
+      {
+        "func": "CALL",
+        "widget": "button-code",
+        "routine": "takeTopRoutine",
+        "arguments": {
+          "p": "${PROPERTY seatNo}",
+          "dest": "holder-discard"
+        }
+      }
+    ],
+    "seatNo": 2,
+    "row": 0,
+    "display": false
+  },
+  "button-snatch-p2": {
+    "type": "button",
+    "id": "button-snatch-p2",
+    "parent": "seat-p2",
+    "x": -41,
+    "y": 89,
+    "width": 35,
+    "height": 35,
+    "z": 12040,
+    "color": "white",
+    "css": {
+      "font-weight": "bold",
+      "border-radius": "5px"
+    },
+    "image": "/i/game-icons.net/quoting/card-play.svg",
+    "svgReplaces": {
+      "#000": "color"
+    },
+    "clickRoutine": [
+      {
+        "func": "CALL",
+        "widget": "button-code",
+        "routine": "takeTopRoutine",
+        "arguments": {
+          "p": "${PROPERTY seatNo}",
+          "dest": "hand"
+        }
+      }
+    ],
+    "seatNo": 2,
+    "row": 0,
+    "display": false
+  },
+  "button-trash-p3": {
+    "type": "button",
+    "id": "button-trash-p3",
+    "parent": "seat-p3",
+    "x": -80,
+    "y": 453,
+    "width": 35,
+    "height": 35,
+    "z": 12069,
+    "color": "white",
+    "css": {
+      "font-weight": "bold",
+      "border-radius": "5px"
+    },
+    "image": "/i/game-icons.net/delapouite/trash-can.svg",
+    "svgReplaces": {
+      "#000": "color"
+    },
+    "clickRoutine": [
+      {
+        "func": "CALL",
+        "widget": "button-code",
+        "routine": "takeTopRoutine",
+        "arguments": {
+          "p": "${PROPERTY seatNo}",
+          "dest": "holder-discard"
+        }
+      }
+    ],
+    "seatNo": 3,
+    "row": 0,
+    "display": false
+  },
+  "button-snatch-p3": {
+    "type": "button",
+    "id": "button-snatch-p3",
+    "parent": "seat-p3",
+    "x": -41,
+    "y": 453,
+    "width": 35,
+    "height": 35,
+    "z": 12040,
+    "color": "white",
+    "css": {
+      "font-weight": "bold",
+      "border-radius": "5px"
+    },
+    "image": "/i/game-icons.net/quoting/card-play.svg",
+    "svgReplaces": {
+      "#000": "color"
+    },
+    "clickRoutine": [
+      {
+        "func": "CALL",
+        "widget": "button-code",
+        "routine": "takeTopRoutine",
+        "arguments": {
+          "p": "${PROPERTY seatNo}",
+          "dest": "hand"
+        }
+      }
+    ],
+    "seatNo": 3,
+    "row": 0,
+    "display": false
+  },
+  "button-trash-p4": {
+    "type": "button",
+    "id": "button-trash-p4",
+    "parent": "seat-p4",
+    "x": -80,
+    "y": 453,
+    "width": 35,
+    "height": 35,
+    "z": 12069,
+    "color": "white",
+    "css": {
+      "font-weight": "bold",
+      "border-radius": "5px"
+    },
+    "image": "/i/game-icons.net/delapouite/trash-can.svg",
+    "svgReplaces": {
+      "#000": "color"
+    },
+    "clickRoutine": [
+      {
+        "func": "CALL",
+        "widget": "button-code",
+        "routine": "takeTopRoutine",
+        "arguments": {
+          "p": "${PROPERTY seatNo}",
+          "dest": "holder-discard"
+        }
+      }
+    ],
+    "seatNo": 4,
+    "row": 0,
+    "display": false
+  },
+  "button-snatch-p4": {
+    "type": "button",
+    "id": "button-snatch-p4",
+    "parent": "seat-p4",
+    "x": -41,
+    "y": 453,
+    "width": 35,
+    "height": 35,
+    "z": 12040,
+    "color": "white",
+    "css": {
+      "font-weight": "bold",
+      "border-radius": "5px"
+    },
+    "image": "/i/game-icons.net/quoting/card-play.svg",
+    "svgReplaces": {
+      "#000": "color"
+    },
+    "clickRoutine": [
+      {
+        "func": "CALL",
+        "widget": "button-code",
+        "routine": "takeTopRoutine",
+        "arguments": {
+          "p": "${PROPERTY seatNo}",
+          "dest": "hand"
+        }
+      }
+    ],
+    "seatNo": 4,
+    "row": 0,
+    "display": false
+  },
+  "button-trash-p5": {
+    "type": "button",
+    "id": "button-trash-p5",
+    "parent": "seat-p5",
+    "x": -80,
+    "y": 89,
+    "width": 35,
+    "height": 35,
+    "z": 12069,
+    "color": "white",
+    "css": {
+      "font-weight": "bold",
+      "border-radius": "5px"
+    },
+    "image": "/i/game-icons.net/delapouite/trash-can.svg",
+    "svgReplaces": {
+      "#000": "color"
+    },
+    "clickRoutine": [
+      {
+        "func": "CALL",
+        "widget": "button-code",
+        "routine": "takeTopRoutine",
+        "arguments": {
+          "p": "${PROPERTY seatNo}",
+          "dest": "holder-discard"
+        }
+      }
+    ],
+    "seatNo": 5,
+    "display": false,
+    "row": 0
+  },
+  "button-snatch-p5": {
+    "type": "button",
+    "id": "button-snatch-p5",
+    "parent": "seat-p5",
+    "x": -41,
+    "y": 89,
+    "width": 35,
+    "height": 35,
+    "z": 12040,
+    "color": "white",
+    "css": {
+      "font-weight": "bold",
+      "border-radius": "5px"
+    },
+    "image": "/i/game-icons.net/quoting/card-play.svg",
+    "svgReplaces": {
+      "#000": "color"
+    },
+    "clickRoutine": [
+      {
+        "func": "CALL",
+        "widget": "button-code",
+        "routine": "takeTopRoutine",
+        "arguments": {
+          "p": "${PROPERTY seatNo}",
+          "dest": "hand"
+        }
+      }
+    ],
+    "seatNo": 5,
+    "display": false,
+    "row": 0
+  },
+  "holder-p1-l1": {
+    "type": "holder",
+    "id": "holder-p1-l1",
+    "parent": "seat-p1",
+    "seatNo": 1,
+    "x": -40,
+    "y": 66,
+    "z": 1,
+    "width": 250,
+    "height": 124,
+    "scale": 0.7,
+    "stackOffsetX": 30,
+    "enterRoutine": [
+      "// If a selected card was dragged here, the rest of the selection follows it",
+      {
+        "func": "GET",
+        "collection": "child",
+        "property": "lead",
+        "variable": "lead"
+      },
+      {
+        "func": "IF",
+        "condition": "${lead}",
+        "thenRoutine": [
+          {
+            "func": "SET",
+            "collection": "child",
+            "property": "lead",
+            "value": null
+          },
+          {
+            "func": "SELECT",
+            "property": "parent",
+            "value": "hand",
+            "collection": "picks"
+          },
+          {
+            "func": "SELECT",
+            "property": "owner",
+            "value": "${playerName}",
+            "source": "picks",
+            "collection": "picks"
+          },
+          {
+            "func": "SELECT",
+            "property": "picked",
+            "value": true,
+            "source": "picks",
+            "collection": "picks",
+            "sortBy": "sortingOrder"
+          },
+          {
+            "func": "SET",
+            "collection": "picks",
+            "property": "picked",
+            "value": null
+          },
+          {
+            "func": "MOVE",
+            "collection": "picks",
+            "to": "${PROPERTY id}"
+          }
+        ]
+      },
+      {
+        "func": "CALL",
+        "widget": "button-code",
+        "routine": "layoutRoutine",
+        "arguments": {
+          "p": "${PROPERTY seatNo}"
+        }
+      },
+      "// Dragged in by hand (not moved by a button): look for herds it can steal",
+      "var dragged = ! ${oldParentID}",
+      "var live = ${PROPERTY gameOn OF button-code}",
+      "var dragged = ${dragged} && ${live}",
+      {
+        "func": "IF",
+        "condition": "${dragged}",
+        "thenRoutine": [
+          {
+            "func": "CALL",
+            "widget": "button-code",
+            "routine": "attackRoutine",
+            "arguments": {
+              "p": "${PROPERTY seatNo}"
+            }
+          }
+        ]
+      },
+      {
+        "func": "CALL",
+        "widget": "button-code",
+        "routine": "endCheckRoutine",
+        "arguments": {}
+      }
+    ],
+    "leaveRoutine": [
+      {
+        "func": "CALL",
+        "widget": "button-code",
+        "routine": "layoutRoutine",
+        "arguments": {
+          "p": "${PROPERTY seatNo}"
+        }
+      }
+    ]
+  },
+  "holder-p1-l2": {
+    "type": "holder",
+    "id": "holder-p1-l2",
+    "inheritFrom": {
+      "holder-p1-l1": [
+        "width",
+        "height",
+        "scale",
+        "enterRoutine",
+        "leaveRoutine"
+      ]
+    },
+    "parent": "seat-p1",
+    "seatNo": 1,
+    "x": -40,
+    "y": 132,
+    "z": 2,
+    "stackOffsetX": 30,
+    "display": false
+  },
+  "holder-p1-l3": {
+    "type": "holder",
+    "id": "holder-p1-l3",
+    "inheritFrom": {
+      "holder-p1-l1": [
+        "width",
+        "height",
+        "scale",
+        "enterRoutine",
+        "leaveRoutine"
+      ]
+    },
+    "parent": "seat-p1",
+    "seatNo": 1,
+    "x": -40,
+    "y": 198,
+    "z": 3,
+    "stackOffsetX": 30,
+    "display": false
+  },
+  "holder-p1-l4": {
+    "type": "holder",
+    "id": "holder-p1-l4",
+    "inheritFrom": {
+      "holder-p1-l1": [
+        "width",
+        "height",
+        "scale",
+        "enterRoutine",
+        "leaveRoutine"
+      ]
+    },
+    "parent": "seat-p1",
+    "seatNo": 1,
+    "x": -40,
+    "y": 264,
+    "z": 4,
+    "stackOffsetX": 30,
+    "display": false
+  },
+  "holder-p1-l5": {
+    "type": "holder",
+    "id": "holder-p1-l5",
+    "inheritFrom": {
+      "holder-p1-l1": [
+        "width",
+        "height",
+        "scale",
+        "enterRoutine",
+        "leaveRoutine"
+      ]
+    },
+    "parent": "seat-p1",
+    "seatNo": 1,
+    "x": -40,
+    "y": 330,
+    "z": 5,
+    "stackOffsetX": 30,
+    "display": false
+  },
+  "holder-p1-l6": {
+    "type": "holder",
+    "id": "holder-p1-l6",
+    "inheritFrom": {
+      "holder-p1-l1": [
+        "width",
+        "height",
+        "scale",
+        "enterRoutine",
+        "leaveRoutine"
+      ]
+    },
+    "parent": "seat-p1",
+    "seatNo": 1,
+    "x": -40,
+    "y": 396,
+    "z": 6,
+    "stackOffsetX": 30,
+    "display": false
+  },
+  "holder-p1-l7": {
+    "type": "holder",
+    "id": "holder-p1-l7",
+    "inheritFrom": {
+      "holder-p1-l1": [
+        "width",
+        "height",
+        "scale",
+        "enterRoutine",
+        "leaveRoutine"
+      ]
+    },
+    "parent": "seat-p1",
+    "seatNo": 1,
+    "x": -40,
+    "y": 462,
+    "z": 7,
+    "stackOffsetX": 30,
+    "display": false
+  },
+  "holder-p1-l8": {
+    "type": "holder",
+    "id": "holder-p1-l8",
+    "inheritFrom": {
+      "holder-p1-l1": [
+        "width",
+        "height",
+        "scale",
+        "enterRoutine",
+        "leaveRoutine"
+      ]
+    },
+    "parent": "seat-p1",
+    "seatNo": 1,
+    "x": -40,
+    "y": 528,
+    "z": 8,
+    "stackOffsetX": 30,
+    "display": false
+  },
+  "holder-p1-l9": {
+    "type": "holder",
+    "id": "holder-p1-l9",
+    "inheritFrom": {
+      "holder-p1-l1": [
+        "width",
+        "height",
+        "scale",
+        "enterRoutine",
+        "leaveRoutine"
+      ]
+    },
+    "parent": "seat-p1",
+    "seatNo": 1,
+    "x": -40,
+    "y": 594,
+    "z": 9,
+    "stackOffsetX": 30,
+    "display": false
+  },
+  "holder-p1-l10": {
+    "type": "holder",
+    "id": "holder-p1-l10",
+    "inheritFrom": {
+      "holder-p1-l1": [
+        "width",
+        "height",
+        "scale",
+        "enterRoutine",
+        "leaveRoutine"
+      ]
+    },
+    "parent": "seat-p1",
+    "seatNo": 1,
+    "x": -40,
+    "y": 660,
+    "z": 10,
+    "stackOffsetX": 30,
+    "display": false
+  },
+  "holder-p1-l11": {
+    "type": "holder",
+    "id": "holder-p1-l11",
+    "inheritFrom": {
+      "holder-p1-l1": [
+        "width",
+        "height",
+        "scale",
+        "enterRoutine",
+        "leaveRoutine"
+      ]
+    },
+    "parent": "seat-p1",
+    "seatNo": 1,
+    "x": -40,
+    "y": 726,
+    "z": 11,
+    "stackOffsetX": 30,
+    "display": false
+  },
+  "holder-p1-l12": {
+    "type": "holder",
+    "id": "holder-p1-l12",
+    "inheritFrom": {
+      "holder-p1-l1": [
+        "width",
+        "height",
+        "scale",
+        "enterRoutine",
+        "leaveRoutine"
+      ]
+    },
+    "parent": "seat-p1",
+    "seatNo": 1,
+    "x": -40,
+    "y": 792,
+    "z": 12,
+    "stackOffsetX": 30,
+    "display": false
+  },
+  "holder-p2-l1": {
+    "type": "holder",
+    "id": "holder-p2-l1",
+    "inheritFrom": {
+      "holder-p1-l1": [
+        "width",
+        "height",
+        "scale",
+        "enterRoutine",
+        "leaveRoutine"
+      ]
+    },
+    "parent": "seat-p2",
+    "seatNo": 2,
+    "x": -40,
+    "y": 66,
+    "z": 1,
+    "stackOffsetX": 30,
+    "display": true
+  },
+  "holder-p2-l2": {
+    "type": "holder",
+    "id": "holder-p2-l2",
+    "inheritFrom": {
+      "holder-p1-l1": [
+        "width",
+        "height",
+        "scale",
+        "enterRoutine",
+        "leaveRoutine"
+      ]
+    },
+    "parent": "seat-p2",
+    "seatNo": 2,
+    "x": -40,
+    "y": 132,
+    "z": 2,
+    "stackOffsetX": 30,
+    "display": false
+  },
+  "holder-p2-l3": {
+    "type": "holder",
+    "id": "holder-p2-l3",
+    "inheritFrom": {
+      "holder-p1-l1": [
+        "width",
+        "height",
+        "scale",
+        "enterRoutine",
+        "leaveRoutine"
+      ]
+    },
+    "parent": "seat-p2",
+    "seatNo": 2,
+    "x": -40,
+    "y": 198,
+    "z": 3,
+    "stackOffsetX": 30,
+    "display": false
+  },
+  "holder-p2-l4": {
+    "type": "holder",
+    "id": "holder-p2-l4",
+    "inheritFrom": {
+      "holder-p1-l1": [
+        "width",
+        "height",
+        "scale",
+        "enterRoutine",
+        "leaveRoutine"
+      ]
+    },
+    "parent": "seat-p2",
+    "seatNo": 2,
+    "x": -40,
+    "y": 264,
+    "z": 4,
+    "stackOffsetX": 30,
+    "display": false
+  },
+  "holder-p2-l5": {
+    "type": "holder",
+    "id": "holder-p2-l5",
+    "inheritFrom": {
+      "holder-p1-l1": [
+        "width",
+        "height",
+        "scale",
+        "enterRoutine",
+        "leaveRoutine"
+      ]
+    },
+    "parent": "seat-p2",
+    "seatNo": 2,
+    "x": -40,
+    "y": 330,
+    "z": 5,
+    "stackOffsetX": 30,
+    "display": false
+  },
+  "holder-p2-l6": {
+    "type": "holder",
+    "id": "holder-p2-l6",
+    "inheritFrom": {
+      "holder-p1-l1": [
+        "width",
+        "height",
+        "scale",
+        "enterRoutine",
+        "leaveRoutine"
+      ]
+    },
+    "parent": "seat-p2",
+    "seatNo": 2,
+    "x": -40,
+    "y": 396,
+    "z": 6,
+    "stackOffsetX": 30,
+    "display": false
+  },
+  "holder-p2-l7": {
+    "type": "holder",
+    "id": "holder-p2-l7",
+    "inheritFrom": {
+      "holder-p1-l1": [
+        "width",
+        "height",
+        "scale",
+        "enterRoutine",
+        "leaveRoutine"
+      ]
+    },
+    "parent": "seat-p2",
+    "seatNo": 2,
+    "x": -40,
+    "y": 462,
+    "z": 7,
+    "stackOffsetX": 30,
+    "display": false
+  },
+  "holder-p2-l8": {
+    "type": "holder",
+    "id": "holder-p2-l8",
+    "inheritFrom": {
+      "holder-p1-l1": [
+        "width",
+        "height",
+        "scale",
+        "enterRoutine",
+        "leaveRoutine"
+      ]
+    },
+    "parent": "seat-p2",
+    "seatNo": 2,
+    "x": -40,
+    "y": 528,
+    "z": 8,
+    "stackOffsetX": 30,
+    "display": false
+  },
+  "holder-p2-l9": {
+    "type": "holder",
+    "id": "holder-p2-l9",
+    "inheritFrom": {
+      "holder-p1-l1": [
+        "width",
+        "height",
+        "scale",
+        "enterRoutine",
+        "leaveRoutine"
+      ]
+    },
+    "parent": "seat-p2",
+    "seatNo": 2,
+    "x": -40,
+    "y": 594,
+    "z": 9,
+    "stackOffsetX": 30,
+    "display": false
+  },
+  "holder-p2-l10": {
+    "type": "holder",
+    "id": "holder-p2-l10",
+    "inheritFrom": {
+      "holder-p1-l1": [
+        "width",
+        "height",
+        "scale",
+        "enterRoutine",
+        "leaveRoutine"
+      ]
+    },
+    "parent": "seat-p2",
+    "seatNo": 2,
+    "x": -40,
+    "y": 660,
+    "z": 10,
+    "stackOffsetX": 30,
+    "display": false
+  },
+  "holder-p2-l11": {
+    "type": "holder",
+    "id": "holder-p2-l11",
+    "inheritFrom": {
+      "holder-p1-l1": [
+        "width",
+        "height",
+        "scale",
+        "enterRoutine",
+        "leaveRoutine"
+      ]
+    },
+    "parent": "seat-p2",
+    "seatNo": 2,
+    "x": -40,
+    "y": 726,
+    "z": 11,
+    "stackOffsetX": 30,
+    "display": false
+  },
+  "holder-p2-l12": {
+    "type": "holder",
+    "id": "holder-p2-l12",
+    "inheritFrom": {
+      "holder-p1-l1": [
+        "width",
+        "height",
+        "scale",
+        "enterRoutine",
+        "leaveRoutine"
+      ]
+    },
+    "parent": "seat-p2",
+    "seatNo": 2,
+    "x": -40,
+    "y": 792,
+    "z": 12,
+    "stackOffsetX": 30,
+    "display": false
+  },
+  "holder-p3-l1": {
+    "type": "holder",
+    "id": "holder-p3-l1",
+    "inheritFrom": {
+      "holder-p1-l1": [
+        "width",
+        "height",
+        "scale",
+        "enterRoutine",
+        "leaveRoutine"
+      ]
+    },
+    "parent": "seat-p3",
+    "seatNo": 3,
+    "x": -40,
+    "y": 66,
+    "z": 1,
+    "stackOffsetX": 30,
+    "display": true
+  },
+  "holder-p3-l2": {
+    "type": "holder",
+    "id": "holder-p3-l2",
+    "inheritFrom": {
+      "holder-p1-l1": [
+        "width",
+        "height",
+        "scale",
+        "enterRoutine",
+        "leaveRoutine"
+      ]
+    },
+    "parent": "seat-p3",
+    "seatNo": 3,
+    "x": -40,
+    "y": 132,
+    "z": 2,
+    "stackOffsetX": 30,
+    "display": false
+  },
+  "holder-p3-l3": {
+    "type": "holder",
+    "id": "holder-p3-l3",
+    "inheritFrom": {
+      "holder-p1-l1": [
+        "width",
+        "height",
+        "scale",
+        "enterRoutine",
+        "leaveRoutine"
+      ]
+    },
+    "parent": "seat-p3",
+    "seatNo": 3,
+    "x": -40,
+    "y": 198,
+    "z": 3,
+    "stackOffsetX": 30,
+    "display": false
+  },
+  "holder-p3-l4": {
+    "type": "holder",
+    "id": "holder-p3-l4",
+    "inheritFrom": {
+      "holder-p1-l1": [
+        "width",
+        "height",
+        "scale",
+        "enterRoutine",
+        "leaveRoutine"
+      ]
+    },
+    "parent": "seat-p3",
+    "seatNo": 3,
+    "x": -40,
+    "y": 264,
+    "z": 4,
+    "stackOffsetX": 30,
+    "display": false
+  },
+  "holder-p3-l5": {
+    "type": "holder",
+    "id": "holder-p3-l5",
+    "inheritFrom": {
+      "holder-p1-l1": [
+        "width",
+        "height",
+        "scale",
+        "enterRoutine",
+        "leaveRoutine"
+      ]
+    },
+    "parent": "seat-p3",
+    "seatNo": 3,
+    "x": -40,
+    "y": 330,
+    "z": 5,
+    "stackOffsetX": 30,
+    "display": false
+  },
+  "holder-p3-l6": {
+    "type": "holder",
+    "id": "holder-p3-l6",
+    "inheritFrom": {
+      "holder-p1-l1": [
+        "width",
+        "height",
+        "scale",
+        "enterRoutine",
+        "leaveRoutine"
+      ]
+    },
+    "parent": "seat-p3",
+    "seatNo": 3,
+    "x": -40,
+    "y": 396,
+    "z": 6,
+    "stackOffsetX": 30,
+    "display": false
+  },
+  "holder-p3-l7": {
+    "type": "holder",
+    "id": "holder-p3-l7",
+    "inheritFrom": {
+      "holder-p1-l1": [
+        "width",
+        "height",
+        "scale",
+        "enterRoutine",
+        "leaveRoutine"
+      ]
+    },
+    "parent": "seat-p3",
+    "seatNo": 3,
+    "x": -40,
+    "y": 462,
+    "z": 7,
+    "stackOffsetX": 30,
+    "display": false
+  },
+  "holder-p3-l8": {
+    "type": "holder",
+    "id": "holder-p3-l8",
+    "inheritFrom": {
+      "holder-p1-l1": [
+        "width",
+        "height",
+        "scale",
+        "enterRoutine",
+        "leaveRoutine"
+      ]
+    },
+    "parent": "seat-p3",
+    "seatNo": 3,
+    "x": -40,
+    "y": 528,
+    "z": 8,
+    "stackOffsetX": 30,
+    "display": false
+  },
+  "holder-p3-l9": {
+    "type": "holder",
+    "id": "holder-p3-l9",
+    "inheritFrom": {
+      "holder-p1-l1": [
+        "width",
+        "height",
+        "scale",
+        "enterRoutine",
+        "leaveRoutine"
+      ]
+    },
+    "parent": "seat-p3",
+    "seatNo": 3,
+    "x": -40,
+    "y": 594,
+    "z": 9,
+    "stackOffsetX": 30,
+    "display": false
+  },
+  "holder-p3-l10": {
+    "type": "holder",
+    "id": "holder-p3-l10",
+    "inheritFrom": {
+      "holder-p1-l1": [
+        "width",
+        "height",
+        "scale",
+        "enterRoutine",
+        "leaveRoutine"
+      ]
+    },
+    "parent": "seat-p3",
+    "seatNo": 3,
+    "x": -40,
+    "y": 660,
+    "z": 10,
+    "stackOffsetX": 30,
+    "display": false
+  },
+  "holder-p3-l11": {
+    "type": "holder",
+    "id": "holder-p3-l11",
+    "inheritFrom": {
+      "holder-p1-l1": [
+        "width",
+        "height",
+        "scale",
+        "enterRoutine",
+        "leaveRoutine"
+      ]
+    },
+    "parent": "seat-p3",
+    "seatNo": 3,
+    "x": -40,
+    "y": 726,
+    "z": 11,
+    "stackOffsetX": 30,
+    "display": false
+  },
+  "holder-p3-l12": {
+    "type": "holder",
+    "id": "holder-p3-l12",
+    "inheritFrom": {
+      "holder-p1-l1": [
+        "width",
+        "height",
+        "scale",
+        "enterRoutine",
+        "leaveRoutine"
+      ]
+    },
+    "parent": "seat-p3",
+    "seatNo": 3,
+    "x": -40,
+    "y": 792,
+    "z": 12,
+    "stackOffsetX": 30,
+    "display": false
+  },
+  "holder-p4-l1": {
+    "type": "holder",
+    "id": "holder-p4-l1",
+    "inheritFrom": {
+      "holder-p1-l1": [
+        "width",
+        "height",
+        "scale",
+        "enterRoutine",
+        "leaveRoutine"
+      ]
+    },
+    "parent": "seat-p4",
+    "seatNo": 4,
+    "x": -40,
+    "y": 66,
+    "z": 1,
+    "stackOffsetX": 30,
+    "display": true
+  },
+  "holder-p4-l2": {
+    "type": "holder",
+    "id": "holder-p4-l2",
+    "inheritFrom": {
+      "holder-p1-l1": [
+        "width",
+        "height",
+        "scale",
+        "enterRoutine",
+        "leaveRoutine"
+      ]
+    },
+    "parent": "seat-p4",
+    "seatNo": 4,
+    "x": -40,
+    "y": 132,
+    "z": 2,
+    "stackOffsetX": 30,
+    "display": false
+  },
+  "holder-p4-l3": {
+    "type": "holder",
+    "id": "holder-p4-l3",
+    "inheritFrom": {
+      "holder-p1-l1": [
+        "width",
+        "height",
+        "scale",
+        "enterRoutine",
+        "leaveRoutine"
+      ]
+    },
+    "parent": "seat-p4",
+    "seatNo": 4,
+    "x": -40,
+    "y": 198,
+    "z": 3,
+    "stackOffsetX": 30,
+    "display": false
+  },
+  "holder-p4-l4": {
+    "type": "holder",
+    "id": "holder-p4-l4",
+    "inheritFrom": {
+      "holder-p1-l1": [
+        "width",
+        "height",
+        "scale",
+        "enterRoutine",
+        "leaveRoutine"
+      ]
+    },
+    "parent": "seat-p4",
+    "seatNo": 4,
+    "x": -40,
+    "y": 264,
+    "z": 4,
+    "stackOffsetX": 30,
+    "display": false
+  },
+  "holder-p4-l5": {
+    "type": "holder",
+    "id": "holder-p4-l5",
+    "inheritFrom": {
+      "holder-p1-l1": [
+        "width",
+        "height",
+        "scale",
+        "enterRoutine",
+        "leaveRoutine"
+      ]
+    },
+    "parent": "seat-p4",
+    "seatNo": 4,
+    "x": -40,
+    "y": 330,
+    "z": 5,
+    "stackOffsetX": 30,
+    "display": false
+  },
+  "holder-p4-l6": {
+    "type": "holder",
+    "id": "holder-p4-l6",
+    "inheritFrom": {
+      "holder-p1-l1": [
+        "width",
+        "height",
+        "scale",
+        "enterRoutine",
+        "leaveRoutine"
+      ]
+    },
+    "parent": "seat-p4",
+    "seatNo": 4,
+    "x": -40,
+    "y": 396,
+    "z": 6,
+    "stackOffsetX": 30,
+    "display": false
+  },
+  "holder-p4-l7": {
+    "type": "holder",
+    "id": "holder-p4-l7",
+    "inheritFrom": {
+      "holder-p1-l1": [
+        "width",
+        "height",
+        "scale",
+        "enterRoutine",
+        "leaveRoutine"
+      ]
+    },
+    "parent": "seat-p4",
+    "seatNo": 4,
+    "x": -40,
+    "y": 462,
+    "z": 7,
+    "stackOffsetX": 30,
+    "display": false
+  },
+  "holder-p4-l8": {
+    "type": "holder",
+    "id": "holder-p4-l8",
+    "inheritFrom": {
+      "holder-p1-l1": [
+        "width",
+        "height",
+        "scale",
+        "enterRoutine",
+        "leaveRoutine"
+      ]
+    },
+    "parent": "seat-p4",
+    "seatNo": 4,
+    "x": -40,
+    "y": 528,
+    "z": 8,
+    "stackOffsetX": 30,
+    "display": false
+  },
+  "holder-p4-l9": {
+    "type": "holder",
+    "id": "holder-p4-l9",
+    "inheritFrom": {
+      "holder-p1-l1": [
+        "width",
+        "height",
+        "scale",
+        "enterRoutine",
+        "leaveRoutine"
+      ]
+    },
+    "parent": "seat-p4",
+    "seatNo": 4,
+    "x": -40,
+    "y": 594,
+    "z": 9,
+    "stackOffsetX": 30,
+    "display": false
+  },
+  "holder-p4-l10": {
+    "type": "holder",
+    "id": "holder-p4-l10",
+    "inheritFrom": {
+      "holder-p1-l1": [
+        "width",
+        "height",
+        "scale",
+        "enterRoutine",
+        "leaveRoutine"
+      ]
+    },
+    "parent": "seat-p4",
+    "seatNo": 4,
+    "x": -40,
+    "y": 660,
+    "z": 10,
+    "stackOffsetX": 30,
+    "display": false
+  },
+  "holder-p4-l11": {
+    "type": "holder",
+    "id": "holder-p4-l11",
+    "inheritFrom": {
+      "holder-p1-l1": [
+        "width",
+        "height",
+        "scale",
+        "enterRoutine",
+        "leaveRoutine"
+      ]
+    },
+    "parent": "seat-p4",
+    "seatNo": 4,
+    "x": -40,
+    "y": 726,
+    "z": 11,
+    "stackOffsetX": 30,
+    "display": false
+  },
+  "holder-p4-l12": {
+    "type": "holder",
+    "id": "holder-p4-l12",
+    "inheritFrom": {
+      "holder-p1-l1": [
+        "width",
+        "height",
+        "scale",
+        "enterRoutine",
+        "leaveRoutine"
+      ]
+    },
+    "parent": "seat-p4",
+    "seatNo": 4,
+    "x": -40,
+    "y": 792,
+    "z": 12,
+    "stackOffsetX": 30,
+    "display": false
+  },
+  "holder-p5-l1": {
+    "type": "holder",
+    "id": "holder-p5-l1",
+    "inheritFrom": {
+      "holder-p1-l1": [
+        "width",
+        "height",
+        "scale",
+        "enterRoutine",
+        "leaveRoutine"
+      ]
+    },
+    "parent": "seat-p5",
+    "seatNo": 5,
+    "x": -40,
+    "y": 66,
+    "z": 1,
+    "stackOffsetX": 30,
+    "display": true
+  },
+  "holder-p5-l2": {
+    "type": "holder",
+    "id": "holder-p5-l2",
+    "inheritFrom": {
+      "holder-p1-l1": [
+        "width",
+        "height",
+        "scale",
+        "enterRoutine",
+        "leaveRoutine"
+      ]
+    },
+    "parent": "seat-p5",
+    "seatNo": 5,
+    "x": -40,
+    "y": 132,
+    "z": 2,
+    "stackOffsetX": 30,
+    "display": false
+  },
+  "holder-p5-l3": {
+    "type": "holder",
+    "id": "holder-p5-l3",
+    "inheritFrom": {
+      "holder-p1-l1": [
+        "width",
+        "height",
+        "scale",
+        "enterRoutine",
+        "leaveRoutine"
+      ]
+    },
+    "parent": "seat-p5",
+    "seatNo": 5,
+    "x": -40,
+    "y": 198,
+    "z": 3,
+    "stackOffsetX": 30,
+    "display": false
+  },
+  "holder-p5-l4": {
+    "type": "holder",
+    "id": "holder-p5-l4",
+    "inheritFrom": {
+      "holder-p1-l1": [
+        "width",
+        "height",
+        "scale",
+        "enterRoutine",
+        "leaveRoutine"
+      ]
+    },
+    "parent": "seat-p5",
+    "seatNo": 5,
+    "x": -40,
+    "y": 264,
+    "z": 4,
+    "stackOffsetX": 30,
+    "display": false
+  },
+  "holder-p5-l5": {
+    "type": "holder",
+    "id": "holder-p5-l5",
+    "inheritFrom": {
+      "holder-p1-l1": [
+        "width",
+        "height",
+        "scale",
+        "enterRoutine",
+        "leaveRoutine"
+      ]
+    },
+    "parent": "seat-p5",
+    "seatNo": 5,
+    "x": -40,
+    "y": 330,
+    "z": 5,
+    "stackOffsetX": 30,
+    "display": false
+  },
+  "holder-p5-l6": {
+    "type": "holder",
+    "id": "holder-p5-l6",
+    "inheritFrom": {
+      "holder-p1-l1": [
+        "width",
+        "height",
+        "scale",
+        "enterRoutine",
+        "leaveRoutine"
+      ]
+    },
+    "parent": "seat-p5",
+    "seatNo": 5,
+    "x": -40,
+    "y": 396,
+    "z": 6,
+    "stackOffsetX": 30,
+    "display": false
+  },
+  "holder-p5-l7": {
+    "type": "holder",
+    "id": "holder-p5-l7",
+    "inheritFrom": {
+      "holder-p1-l1": [
+        "width",
+        "height",
+        "scale",
+        "enterRoutine",
+        "leaveRoutine"
+      ]
+    },
+    "parent": "seat-p5",
+    "seatNo": 5,
+    "x": -40,
+    "y": 462,
+    "z": 7,
+    "stackOffsetX": 30,
+    "display": false
+  },
+  "holder-p5-l8": {
+    "type": "holder",
+    "id": "holder-p5-l8",
+    "inheritFrom": {
+      "holder-p1-l1": [
+        "width",
+        "height",
+        "scale",
+        "enterRoutine",
+        "leaveRoutine"
+      ]
+    },
+    "parent": "seat-p5",
+    "seatNo": 5,
+    "x": -40,
+    "y": 528,
+    "z": 8,
+    "stackOffsetX": 30,
+    "display": false
+  },
+  "holder-p5-l9": {
+    "type": "holder",
+    "id": "holder-p5-l9",
+    "inheritFrom": {
+      "holder-p1-l1": [
+        "width",
+        "height",
+        "scale",
+        "enterRoutine",
+        "leaveRoutine"
+      ]
+    },
+    "parent": "seat-p5",
+    "seatNo": 5,
+    "x": -40,
+    "y": 594,
+    "z": 9,
+    "stackOffsetX": 30,
+    "display": false
+  },
+  "holder-p5-l10": {
+    "type": "holder",
+    "id": "holder-p5-l10",
+    "inheritFrom": {
+      "holder-p1-l1": [
+        "width",
+        "height",
+        "scale",
+        "enterRoutine",
+        "leaveRoutine"
+      ]
+    },
+    "parent": "seat-p5",
+    "seatNo": 5,
+    "x": -40,
+    "y": 660,
+    "z": 10,
+    "stackOffsetX": 30,
+    "display": false
+  },
+  "holder-p5-l11": {
+    "type": "holder",
+    "id": "holder-p5-l11",
+    "inheritFrom": {
+      "holder-p1-l1": [
+        "width",
+        "height",
+        "scale",
+        "enterRoutine",
+        "leaveRoutine"
+      ]
+    },
+    "parent": "seat-p5",
+    "seatNo": 5,
+    "x": -40,
+    "y": 726,
+    "z": 11,
+    "stackOffsetX": 30,
+    "display": false
+  },
+  "holder-p5-l12": {
+    "type": "holder",
+    "id": "holder-p5-l12",
+    "inheritFrom": {
+      "holder-p1-l1": [
+        "width",
+        "height",
+        "scale",
+        "enterRoutine",
+        "leaveRoutine"
+      ]
+    },
+    "parent": "seat-p5",
+    "seatNo": 5,
+    "x": -40,
+    "y": 792,
+    "z": 12,
+    "stackOffsetX": 30,
+    "display": false
+  },
+  "button-play": {
+    "type": "button",
+    "id": "button-play",
+    "x": 1277,
+    "y": 686,
+    "width": 90,
+    "height": 130,
+    "z": 12204,
+    "css": {
+      "font-weight": "bold",
+      "border-radius": "10px"
+    },
+    "text": "Play Selected",
+    "clickRoutine": [
+      {
+        "func": "CALL",
+        "widget": "button-code",
+        "routine": "playRoutine",
+        "arguments": {}
+      }
+    ]
+  },
+  "banner-end": {
+    "type": "button",
+    "id": "banner-end",
+    "x": 270,
+    "y": 626,
+    "width": 1000,
+    "height": 56,
+    "z": 12200,
+    "text": "Guest704 shed out! Guest704 wins with a score of 14.",
+    "css": {
+      "background-color": "#ffb300",
+      "color": "#000",
+      "border": "3px solid #000",
+      "border-radius": "12px",
+      "font-size": "26px",
+      "font-weight": "bold"
+    },
+    "clickRoutine": [
+      "// Click to dismiss and keep playing (e.g. after undoing a mistake)",
+      {
+        "func": "SET",
+        "collection": "thisButton",
+        "property": "display",
+        "value": false
+      },
+      {
+        "func": "SELECT",
+        "property": "id",
+        "value": "button-code"
+      },
+      {
+        "func": "SET",
+        "property": "gameOn",
+        "value": true
+      }
+    ],
+    "display": false
   }
 }
