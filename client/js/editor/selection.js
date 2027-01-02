@@ -260,6 +260,13 @@ function setSelection(newSelectedWidgets) {
   // click in the room does not make the JSON editor's tree or an "Edit line ..."
   // link something else than the editor moving on, so it ends with its popup.
   endWidgetPickerWithoutTarget();
+
+  // Selecting anything inside a smart clone selects the clone itself, because its
+  // children are overwritten from the source. A widget picker is exempt: it does
+  // not edit what it catches, it only needs to know which widget it was.
+  if(!isWidgetPickerChangingSelection() && !isWidgetPickerRestoringSelection())
+    newSelectedWidgets = smartCloneProcessSelection(newSelectedWidgets);
+
   const editorMovedOn = !isWidgetPickerChangingSelection() && !isWidgetPickerRestoringSelection()
                         && selectionChanged(previousSelectedWidgets, newSelectedWidgets);
   if(editorMovedOn)
@@ -335,6 +342,7 @@ export function editorReceiveDelta(delta) {
     button.onDeltaReceived(delta);
   selectionBarDeltaReceived(delta);
   deckEditorReceiveDelta(delta);
+  smartCloneDeltaReceived(delta);
 }
 
 function receiveStateFromServer(state) {
@@ -346,6 +354,7 @@ function receiveStateFromServer(state) {
   // The selection survives leaving edit mode, so this happens while playing too.
   deckEditorStateReplaced();
   endDrill();
+  smartCloneInit();
   setSelection([]);
   for(const module of sidebarModules)
     module.onStateReceived(state);

@@ -1,7 +1,7 @@
 // Engine properties that have no default: the ID, the widget type and the bookkeeping the editor keeps on a
 // widget. Together with the widget defaults they are every property the engine itself owns on a card - see
 // Card.reservedProperties(). validate_gamefile.js builds the same set from its own property table.
-const enginePropertiesWithoutDefault = [ 'id', 'type', 'clonedFrom', 'editorGroup', 'editorAddToRoomRoutine' ];
+const enginePropertiesWithoutDefault = [ 'id', 'type', 'clonedFrom', 'editorGroup', 'editorSmartClone', 'editorAddToRoomRoutine' ];
 
 // contenteditable="plaintext-only" keeps everything a player types or pastes plain text. The few browsers
 // that don't know the value throw on the IDL setter and get plain contenteditable plus a paste handler.
