@@ -23,9 +23,10 @@ class Statistics {
 
   // Runs at import time and must never throw - statistics are a nice-to-have and may not keep
   // the server from starting. Anything missing, unreadable, unparseable or shaped differently
-  // than expected falls back to empty statistics. The shape is checked deep enough that every
-  // value the rest of the class reads is a number, so a half-written file cannot turn into a
-  // TypeError while the public library listing is being assembled. A file that does have
+  // than expected falls back to empty statistics. The shape is checked deep enough that a
+  // half-written file cannot turn into a TypeError while the public library listing is being
+  // assembled. Single star counts are not checked because older files can contain strings like
+  // "12" or "1-11-11" - getStateStars() turns those into numbers. A file that does have
   // content is moved aside first: the next autosave would overwrite it within a minute
   // otherwise, while a file truncated mid-write is usually still mostly recoverable by hand.
   readFromFilesystem() {
@@ -50,8 +51,8 @@ class Statistics {
       const data = JSON.parse(raw);
       if(!isObject(data))
         throw new Error('it does not contain a JSON object');
-      if(data.starsPerState !== undefined && !isNumberMap(data.starsPerState))
-        throw new Error('its starsPerState is not a map of numbers');
+      if(data.starsPerState !== undefined && !isObject(data.starsPerState))
+        throw new Error('its starsPerState is not a map');
       if(data.timePerState !== undefined && !(isObject(data.timePerState) && Object.values(data.timePerState).every(isNumberMap)))
         throw new Error('its timePerState is not a map of maps of numbers');
       return Object.assign(empty, data);
@@ -77,12 +78,17 @@ class Statistics {
   }
 
   toggleStateStar(publicLibraryStateID, starred) {
-    this.data.starsPerState[publicLibraryStateID] = (this.data.starsPerState[publicLibraryStateID] ?? 0) + (starred ? 1 : -1);
+    return this.data.starsPerState[publicLibraryStateID] = this.getStateStars(publicLibraryStateID) + (starred ? 1 : -1);
+  }
+
+  getStateStars(publicLibraryStateID) {
+    const stars = Number(this.data.starsPerState[publicLibraryStateID]);
+    return Number.isFinite(stars) ? stars : 0;
   }
 
   updateDataInsideStates(states) {
     for(const [ id, state ] of Object.entries(states)) {
-      state.stars = this.data.starsPerState[state.publicLibrary] || 0;
+      state.stars = this.getStateStars(state.publicLibrary);
       state.timePlayed = Object.entries(this.data.timePerState[state.publicLibrary] ?? {}).map(a=>a[0]*a[1]).reduce((a,b)=>a+b, 0);
     }
   }

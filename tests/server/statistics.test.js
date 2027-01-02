@@ -77,13 +77,24 @@ describe('server/statistics.mjs', function() {
 
   test.each([
     '{"starsPerState":42}',
-    '{"starsPerState":{"a":"3"}}',
+    '{"starsPerState":[]}',
     '{"timePerState":[]}',
     '{"timePerState":{"a":42}}',
     '{"timePerState":{"a":{"2":"5"}}}'
   ])('moves a file aside whose content is shaped wrongly: %s', function(content) {
     expectEmpty(load(content));
     expect(fs.readFileSync(filename + '.corrupt', 'utf8')).toEqual(content);
+  });
+
+  test('keeps a file with star counts that are not numbers and reports them as numbers', function() {
+    const statistics = load('{"starsPerState":{"a":"12","b":"1-11-11","c":null,"d":3},"timePerState":{"a":{"2":5}}}');
+    expect(fs.readdirSync(directory)).toEqual([ 'statistics.json' ]);
+    expect(logs).toEqual([]);
+    const states = Object.fromEntries([ 'a', 'b', 'c', 'd' ].map(id=>[ id, { publicLibrary: id } ]));
+    statistics.updateDataInsideStates(states);
+    expect(Object.values(states).map(s=>s.stars)).toEqual([ 12, 0, 0, 3 ]);
+    expect(states.a.timePlayed).toBe(10);
+    expect(statistics.toggleStateStar('a', true)).toBe(13);
   });
 
   test('does not overwrite a copy that was preserved earlier', function() {
